@@ -83,6 +83,11 @@ html.grid-mode .stage > section, html.scroll-mode .stage > section {
   box-shadow: 0 8px 40px rgba(0, 0, 0, .35); border-radius: 16px;
 }
 html.scroll-mode .stage > section { cursor: auto; border-radius: 24px }
+/* 縦長のスマホ：各ページの画像を縦に並べる（動くページは描かない） */
+.shots { display: none }
+html.has-shots .viewport { display: none }
+html.has-shots .shots { display: flex; flex-direction: column; gap: 14px; padding: 12px 12px 28px }
+.shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; background: #F5F7FD }
 html.grid-mode .stage > section.is-current { outline: 10px solid #5C86FF; outline-offset: 10px }
 
 /* ══════════════════ アニメーションの部品 ══════════════════

@@ -132,17 +132,39 @@
     mode = m;
     html.classList.toggle('grid-mode', m === 'grid');
     html.classList.toggle('scroll-mode', m === 'scroll');
+    if (m !== 'scroll') html.classList.remove('has-shots');
     if (io) { io.disconnect(); io = null; }
     for (const s of slides) deactivate(s);
     layout();
     if (m === 'present') { const i = cur; cur = -1; go(i < 0 ? 0 : i, { push: false }); }
     else if (m === 'grid') { slides[cur]?.scrollIntoView({ block: 'center' }); }
-    else if (m === 'scroll') {
-      io = new IntersectionObserver(es => {
-        for (const e of es) { if (e.isIntersecting) { if (!e.target.classList.contains('is-active')) activate(e.target); } else deactivate(e.target); }
-      }, { threshold: .45 });
-      slides.forEach(s => io.observe(s));
+    else if (m === 'scroll') showShots();
+  }
+
+  /* ── 縦長のスマホ：動くページは描かず、書き出しておいた各ページの画像を縦に並べる ──
+     18 ページを動かしながら描くと、スマホ（とくに iPhone）ではメモリが足りずページが落ちるため。
+     画像がないとき（release の前の確認など）は、動きのないページをそのまま並べる。 */
+  let shotsBox = null;
+  function showShots() {
+    let list = [];
+    try { list = JSON.parse(stage.dataset.shots || '[]'); } catch (e) {}
+    if (list.length !== slides.length) return;
+    html.classList.add('has-shots');
+    if (!shotsBox) {
+      shotsBox = document.createElement('div');
+      shotsBox.className = 'shots';
+      list.forEach((src, i) => {
+        const img = document.createElement('img');
+        img.src = src; img.width = 1600; img.height = 900;
+        img.loading = i < 2 ? 'eager' : 'lazy'; img.decoding = 'async';
+        img.id = 'shot-' + slides[i].id;
+        img.alt = (slides[i].querySelector('.title, .cover-title')?.textContent || '').trim() || `${i + 1}ページ`;
+        shotsBox.appendChild(img);
+      });
+      document.getElementById('viewport').after(shotsBox);
     }
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h && h !== 'cover') document.getElementById('shot-' + h)?.scrollIntoView();
   }
   const wantsScroll = () => !CHECK && window.innerWidth < 760 && window.innerHeight > window.innerWidth;
 
@@ -218,6 +240,7 @@
 
   /* ── はじめ ── */
   stage.classList.add('instant');
+  if (wantsScroll()) setMode('scroll'); // 先に決める（表紙を動かし始めてから止める、をしない）
   layout();
   go(fromHash(), { push: false });
   requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('instant')));
@@ -228,7 +251,6 @@
       requestAnimationFrame(() => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = T; } });
     });
   }
-  if (wantsScroll()) setMode('scroll');
   if (!STATIC && !SHOT) poke();
 
   /* ── 確かめる（?check）：はみ出し・重なり・小さすぎる文字・下端・見出しの行数 ── */

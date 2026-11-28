@@ -115,6 +115,8 @@ def cmd_release(a):
     """公開の前に: docs/ をつくり、PDF（ダウンロード用）と共有用の画像（og.png）を書き出して、もう一度 docs/ をつくる。"""
     out = os.path.join(build.ROOT, 'docs')
     deck = json.loads(build.read(os.path.join(build.SRC, 'deck.json')))
+    sdir = os.path.join(out, 'shots')
+    shutil.rmtree(sdir, ignore_errors=True)  # 古いページの画像を残さない
     path, n = build.build(out)
     pdf = deck.get('pdf')
     if pdf:
@@ -124,6 +126,14 @@ def cmd_release(a):
     og = os.path.join(out, 'og.png')
     run_chrome(['--window-size=1200,675', f'--screenshot={og}', f'file://{path}?static&shot#cover'], budget=6000)
     print(f'og: {og}' if os.path.exists(og) else 'og.png を書き出せませんでした')
+    # 縦長のスマホで並べる各ページの画像（動きのない、出きった姿）
+    os.makedirs(sdir, exist_ok=True)
+    for i, sid in enumerate(ids_in(path)):
+        img = os.path.join(sdir, f'{i + 1:02d}.webp')
+        run_chrome(['--window-size=1600,900', f'--screenshot={img}', f'file://{path}?static&shot#{sid}'], budget=6000)
+        if not os.path.exists(img):
+            print(f'ページの画像を書き出せませんでした: {sid}')
+    print(f'shots: {sdir}（{len(os.listdir(sdir))} 枚）')
     path, n = build.build(out)
     print(f'built: {path}（{n} 枚）')
 

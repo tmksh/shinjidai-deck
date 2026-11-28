@@ -128,6 +128,12 @@ def build(out, only=None):
     # 更新のたびに CSS・JS の URL を変え、ブラウザに残った古いものを読まないようにする
     ver = lambda f: hashlib.sha1(open(os.path.join(adir, f), 'rb').read()).hexdigest()[:8]
     page = page.replace('href="assets/deck.css"', f'href="assets/deck.css?v={ver("deck.css")}"').replace('src="assets/deck.js"', f'src="assets/deck.js?v={ver("deck.js")}"')
+    # release が書き出した各ページの画像（縦長のスマホで並べる）。枚数が合うときだけ使う
+    sdir = os.path.join(out, 'shots')
+    shots = [os.path.join(sdir, f'{i + 1:02d}.webp') for i in range(len(slides))]
+    if all(os.path.exists(p) for p in shots):
+        lst = [f'shots/{os.path.basename(p)}?v={hashlib.sha1(open(p, "rb").read()).hexdigest()[:8]}' for p in shots]
+        page = page.replace('<div class="stage" id="stage">', f'<div class="stage" id="stage" data-shots="{html.escape(json.dumps(lst))}">')
     page = (page.replace('{{TITLE}}', title).replace('{{DESCRIPTION}}', desc)
             .replace('{{PDF}}', html.escape(pdf) if pdf_ok else '').replace('{{OG_IMAGE}}', og_tag)
             .replace('{{SLIDES}}', '\n\n'.join(slides)).replace('{{COUNT}}', str(len(slides))))
