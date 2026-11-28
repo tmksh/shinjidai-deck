@@ -1,8 +1,4 @@
-/* 表紙：商談でお見せする資料の表紙（宛名・資料名・日付・会社名）。宛名は ?to=株式会社〇〇 で入る */
-#cover .cover-to { display: flex; width: fit-content; align-items: baseline; gap: 28px; min-width: 580px; max-width: 860px; margin-bottom: 56px; padding-bottom: 14px; border-bottom: 2px solid rgba(250,251,255,.6); font-size: 40px; font-weight: 700; line-height: 1.3; color: #FAFBFF; white-space: nowrap }
-#cover .cover-to[hidden] { display: none }
-#cover .cover-to-name { flex: 1 }
-#cover .cover-to-hon { font-size: 32px }
+/* 表紙：商談でお見せする資料の表紙（資料名・日付・会社名） */
 #cover .cover-kind { display: inline-block; padding: 6px 22px; border: 2px solid rgba(250,251,255,.75); border-radius: 8px; font-size: 28px; font-weight: 700; letter-spacing: .08em; color: #FAFBFF }
 #cover .cover-title { margin-top: 32px }
 #cover .cover-date { margin-bottom: 14px; font-size: 28px; font-weight: 700; color: #C9D7FF }

@@ -17,18 +17,8 @@
   const ui = document.getElementById('ui');
   const bar = document.getElementById('ui-bar');
   const count = document.getElementById('ui-count');
-  /* ── 表紙の宛名と日付：?to=株式会社〇〇 で「株式会社〇〇 御中」、?date=12月3日 で日付を差し替える（ないときは今月） ── */
+  /* ── 表紙の日付：?date=12月3日 で差し替える（ないときは今月） ── */
   (() => {
-    const to = (params.get('to') || '').trim();
-    const box = document.querySelector('#cover .cover-to');
-    if (to && box) {
-      const name = box.querySelector('.cover-to-name');
-      name.textContent = to;
-      box.hidden = false;
-      document.title = `${to} 御中｜${document.title}`;
-      const fit = () => { let f = 40; box.style.fontSize = ''; while (box.scrollWidth > 860 && f > 26) { f -= 2; box.style.fontSize = f + 'px'; } };
-      fit(); document.fonts?.ready.then(fit);
-    }
     const d = document.querySelector('#cover .cover-date');
     if (d) {
       const now = new Date();
@@ -151,7 +141,7 @@
   }
   function printDeck() {
     const pdf = document.getElementById('ui-print').dataset.pdf;
-    if (pdf && !params.has('to') && !params.has('date')) { // 宛名・日付を入れたときは、その表紙のまま印刷（PDF に保存）する
+    if (pdf && !params.has('date')) { // 日付を入れたときは、その表紙のまま印刷（PDF に保存）する
       const a = document.createElement('a');
       a.href = pdf; a.download = 'SHINJIDAI_会社紹介.pdf';
       document.body.appendChild(a); a.click(); a.remove();
