@@ -283,6 +283,12 @@
           const nr = rel(range.getBoundingClientRect());
           if (nr.r > 1620) issues.push(`章のナビが右下の SHINJIDAIくんに届く（右端 ${Math.round(nr.r)}px）`);
         }
+        // 文字と <br> をじかに入れた箱を flex / grid にすると、Safari では行がばらばらに並んで細かく折り返す
+        for (const el of sec.querySelectorAll('*')) {
+          const d = getComputedStyle(el).display;
+          if (!/flex|grid/.test(d) || !el.querySelector(':scope > br')) continue;
+          if ([...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) { issues.push(`文字と改行を flex/grid の箱にじかに入れている（Safari で崩れる）: ${el.textContent.trim().slice(0, 14)}`); el.classList.add('__bad'); }
+        }
         for (const ic of sec.querySelectorAll('x-icon')) if (!ic.querySelector('svg')) issues.push(`使えないアイコンの名前: ${ic.getAttribute('name')}`);
         for (const im of sec.querySelectorAll('img')) if (!im.complete || !im.naturalWidth) issues.push(`読めない画像: ${im.getAttribute('src')}`);
         if (issues.length) {
