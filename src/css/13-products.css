@@ -1,0 +1,45 @@
+/* 05 自社・共同のサービス：4 枚の札（上に画面の写真、AED はドラレコの映像を解析する小さな図） */
+#products .pr-grid { margin-top: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px }
+#products .pr-card { display: flex; flex-direction: column; padding: 16px 16px 22px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+
+/* 画面の写真（線で囲み、高さをそろえる） */
+#products .pr-shot { position: relative; box-sizing: border-box; height: 200px; overflow: hidden; background: #EEF3FE; border: 2px solid #D5DEF5; border-radius: 8px }
+#products .pr-zoom { position: absolute; inset: 0; transform: scale(1.06); transform-origin: 50% 50% }
+#products .pr-img { position: absolute; max-width: none }
+#products .pr-img-kikubari { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50% }
+#products .pr-img-akinai { left: -90px; top: -38px; width: 905px; height: 509px }
+#products .pr-img-signai { left: -209px; top: -24px; width: 573px; height: 322px }
+
+/* 名前・業種の札・ひとこと・説明・自社／共同 */
+#products .pr-head { margin-top: 18px; padding: 0 6px; display: flex; align-items: center; gap: 8px }
+#products .pr-name { flex: 1; font-size: 32px; font-weight: 700; line-height: 1.35; color: #141B3A }
+#products .pr-ind { flex: none; padding: 2px 12px; background: #EEF3FE; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.45; color: #164EEC }
+#products .pr-soon { flex: none; box-sizing: border-box; padding: 0 10px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.45; color: #444B60 }
+#products .pr-catch { margin-top: 6px; padding: 0 6px; font-size: 24px; font-weight: 700; line-height: 1.5; color: #164EEC }
+#products .pr-desc { flex: 1; margin-top: 6px; padding: 0 6px; font-size: 24px; line-height: 1.55; color: #444B60 }
+#products .pr-own { margin: 14px 6px 0; padding-top: 12px; border-top: 2px dotted #C9D4F2; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 1.5; color: #7A8095 }
+#products .pr-key { flex: none; box-sizing: border-box; padding: 0 10px; border: 2px solid #164EEC; border-radius: 6px; font-weight: 700; line-height: 1.35; color: #164EEC }
+
+/* AED：ドライブレコーダーの映像（ふだんの姿は、前の車に近づいた場面を検出したところ） */
+#products .pr-cam-svg { position: absolute; left: 0; top: 0; display: block }
+#products .pr-dash, #products .pr-post, #products .pr-car, #products .pr-lock { transform-box: view-box; transform-origin: 179px 80px }
+#products .pr-dash, #products .pr-post { transform: scale(var(--k)) }
+#products .pr-lock { transform-origin: 179px 95px }
+#products .pr-alert { transform-box: view-box; transform-origin: 248px 44px }
+
+/* 写真がゆっくり少し寄る */
+#products.is-active .pr-zoom { animation: products-zoom 3.2s cubic-bezier(.3, .1, .3, 1) var(--zat, 400ms) both }
+@keyframes products-zoom { from { transform: scale(1) } }
+/* 走っている：車線の破線と標柱が手前へ流れ続ける（手前ほど速く） */
+#products.is-active .pr-dash { animation: products-lane 1.2s cubic-bezier(.55, 0, .95, .5) infinite; animation-delay: calc(var(--d) * -.4s) }
+#products.is-active .pr-post { animation: products-lane 2s cubic-bezier(.55, 0, .95, .5) infinite; animation-delay: calc(var(--d) * -1s) }
+@keyframes products-lane { 0% { transform: scale(.3); opacity: 0 } 10% { opacity: 1 } 100% { transform: scale(3.4); opacity: 1 } }
+/* 前の車に近づく → AIが映像をなぞる → 検出の枠と印 */
+#products.is-active .pr-car { animation: products-car .9s cubic-bezier(.45, 0, .3, 1) 1.5s both }
+@keyframes products-car { from { transform: scale(.76) } }
+#products.is-active .pr-scan { animation: products-scan .9s cubic-bezier(.4, 0, .4, 1) 1.1s both }
+@keyframes products-scan { from { transform: translateX(0) } to { transform: translateX(390px) } }
+#products.is-active .pr-lock { animation: products-lock .5s var(--ease-back) 2.05s both }
+@keyframes products-lock { from { opacity: 0; transform: scale(1.4) } }
+#products.is-active .pr-alert { animation: products-alert .45s var(--ease-back) 2.35s both }
+@keyframes products-alert { from { opacity: 0; transform: scale(0) } }

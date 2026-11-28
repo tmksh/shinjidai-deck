@@ -1,0 +1,95 @@
+<section id="design" data-ch="03" data-topic="現場起点の要件整理">
+<h2 class="title a-rise" style="--at:120">現場の声から、<span class="hl">使われる要件</span>を整理します</h2>
+<div class="ds-body">
+  <div class="ds-sort a-fade" style="--at:220;--dur:.5s">
+    <svg class="ds-art" width="880" height="530" viewBox="0 0 880 530" role="img" aria-label="現場の方の声をふせんに書き出し、マネージャーと開発メンバーがヒアリングしながら、必要な機能・画面と流れ・あとで検討の 3 つに仕分ける図">
+      <!-- ふせんの通り道（吹き出し → 机 → 3 つの箱） -->
+      <path class="a-fade" style="--at:500" d="M320 72C410 72 452 140 470 204" stroke="#AFC3F9" stroke-width="2.5" stroke-dasharray="7 8" stroke-linecap="round" fill="none"/>
+      <path class="a-fade" style="--at:600" d="M670 284V304M158 304H722M158 304V326M440 304V326M722 304V326" stroke="#AFC3F9" stroke-width="2.5" stroke-dasharray="7 8" stroke-linecap="round" fill="none"/>
+
+      <!-- 現場の方（作業着と帽子。手を上げて話している） -->
+      <ellipse cx="150" cy="284" rx="46" ry="8" fill="#164EEC" fill-opacity=".12"/>
+      <rect x="134" y="226" width="13" height="52" rx="6" fill="#444B60"/>
+      <rect x="153" y="226" width="13" height="52" rx="6" fill="#444B60"/>
+      <ellipse cx="139" cy="280" rx="11" ry="5.5" fill="#141B3A"/>
+      <ellipse cx="161" cy="280" rx="11" ry="5.5" fill="#141B3A"/>
+      <path d="M121 172Q108 198 112 224" stroke="#AFC3F9" stroke-width="13" stroke-linecap="round" fill="none"/>
+      <circle cx="112" cy="227" r="6.5" fill="#FFE6D1" stroke="#141B3A" stroke-width="2"/>
+      <path d="M118 236V180Q118 157 140 157H160Q182 157 182 180V236Z" fill="#AFC3F9" stroke="#141B3A" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="119.5" y="206" width="61" height="8" fill="#FAFBFF"/>
+      <path d="M150 158V236" stroke="#141B3A" stroke-width="2" fill="none"/>
+      <g class="ds-arm">
+        <path d="M178 170Q198 176 203 156" stroke="#AFC3F9" stroke-width="13" stroke-linecap="round" fill="none"/>
+        <circle cx="204" cy="151" r="6.5" fill="#FFE6D1" stroke="#141B3A" stroke-width="2"/>
+      </g>
+      <circle cx="150" cy="130" r="24" fill="#FFE6D1" stroke="#141B3A" stroke-width="2.4"/>
+      <path d="M126.5 126A23.5 23.5 0 0 1 173.5 126Z" fill="#164EEC" stroke="#141B3A" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M170 125H188" stroke="#164EEC" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="142" cy="135" rx="2.4" ry="3.2" fill="#141B3A"/>
+      <ellipse cx="158" cy="135" rx="2.4" ry="3.2" fill="#141B3A"/>
+      <ellipse cx="135" cy="143" rx="4" ry="2.4" fill="#FFB3C4"/>
+      <ellipse cx="165" cy="143" rx="4" ry="2.4" fill="#FFB3C4"/>
+      <ellipse class="ds-mouth" cx="150" cy="145" rx="3.6" ry="2.6" fill="#141B3A"/>
+      <!-- 吹き出し -->
+      <path d="M216 36H298Q316 36 316 54V82Q316 100 298 100H226L202 120L210 100Q196 98 196 82V54Q196 36 216 36Z" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle class="ds-talk" cx="232" cy="68" r="6" fill="#AFC3F9"/>
+      <circle class="ds-talk" cx="256" cy="68" r="6" fill="#AFC3F9" style="--k:1"/>
+      <circle class="ds-talk" cx="280" cy="68" r="6" fill="#AFC3F9" style="--k:2"/>
+
+      <!-- マネージャー（紺の上着・青いネクタイ） -->
+      <path d="M566 212V198Q566 178 588 178H652Q674 178 674 198V212Z" fill="#141B3A" stroke="#141B3A" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M605 178H635L620 200Z" fill="#FAFBFF"/>
+      <path d="M616 184H624L627 204L620 212L613 204Z" fill="#164EEC"/>
+      <g class="ds-nod">
+        <circle cx="620" cy="150" r="26" fill="#FFE6D1" stroke="#141B3A" stroke-width="2.4"/>
+        <path d="M594 148A26 26 0 0 1 646 148Q638 134 622 138Q606 132 594 148Z" fill="#141B3A"/>
+        <ellipse cx="611" cy="155" rx="2.4" ry="3.2" fill="#141B3A"/>
+        <ellipse cx="629" cy="155" rx="2.4" ry="3.2" fill="#141B3A"/>
+        <ellipse cx="604" cy="163" rx="4" ry="2.4" fill="#FFB3C4"/>
+        <ellipse cx="636" cy="163" rx="4" ry="2.4" fill="#FFB3C4"/>
+        <path d="M614 164q6 5 12 0" stroke="#141B3A" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      </g>
+      <!-- 開発メンバー（青いパーカー・眼鏡） -->
+      <path d="M716 212V198Q716 178 738 178H802Q824 178 824 198V212Z" fill="#164EEC" stroke="#141B3A" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M750 179Q770 194 790 179" stroke="#141B3A" stroke-width="2" fill="none"/>
+      <path d="M761 186V200M779 186V200" stroke="#FAFBFF" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="770" cy="150" r="26" fill="#FFE6D1" stroke="#141B3A" stroke-width="2.4"/>
+      <path d="M744 150A26 26 0 0 1 796 148Q792 140 784 138Q778 132 768 136Q758 130 750 138Q744 142 744 150Z" fill="#141B3A"/>
+      <circle cx="761" cy="155" r="6.5" fill="#FAFBFF" fill-opacity=".5" stroke="#141B3A" stroke-width="2"/>
+      <circle cx="779" cy="155" r="6.5" fill="#FAFBFF" fill-opacity=".5" stroke="#141B3A" stroke-width="2"/>
+      <path d="M767.5 155H772.5" stroke="#141B3A" stroke-width="2"/>
+      <ellipse cx="761" cy="155.5" rx="1.9" ry="2.6" fill="#141B3A"/>
+      <ellipse cx="779" cy="155.5" rx="1.9" ry="2.6" fill="#141B3A"/>
+      <path d="M764 166q6 4 12 0" stroke="#141B3A" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+      <!-- 机（天板と手前の面）・ペン・ノートパソコン -->
+      <rect x="480" y="256" width="380" height="26" rx="10" fill="#E4EBFD" stroke="#AFC3F9" stroke-width="2"/>
+      <rect x="480" y="210" width="380" height="58" rx="10" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+      <g transform="rotate(-16 530 240)">
+        <rect x="506" y="236" width="44" height="7" rx="3.5" fill="#164EEC"/>
+        <rect x="540" y="236" width="10" height="7" rx="2" fill="#141B3A"/>
+        <path d="M506 236.5L497 239.5L506 242.5Z" fill="#E4EBFD" stroke="#141B3A" stroke-width="1.4" stroke-linejoin="round"/>
+      </g>
+      <rect x="750" y="206" width="80" height="46" rx="6" fill="#D5DEF5" stroke="#AFC3F9" stroke-width="2"/>
+      <circle cx="790" cy="229" r="6" fill="#FAFBFF"/>
+      <rect x="742" y="250" width="96" height="7" rx="3" fill="#AFC3F9"/>
+    </svg>
+    <div class="ds-tray" style="left:24px"><p class="ds-tray-t">必要な機能</p></div>
+    <div class="ds-tray" style="left:306px"><p class="ds-tray-t">画面と流れ</p></div>
+    <div class="ds-tray ds-tray-later" style="left:588px"><p class="ds-tray-t">あとで検討</p></div>
+    <p class="ds-note" style="left:318px;top:386px;--t:650;--bx:-184px;--by:-342px;--w1x:-18px;--w1y:-296px;--w2x:30px;--w2y:-206px;--dx:176px;--dy:-170px;--r:-5deg">ご要望</p>
+    <p class="ds-note" style="left:36px;top:386px;--t:970;--bx:98px;--by:-342px;--w1x:264px;--w1y:-296px;--w2x:312px;--w2y:-206px;--dx:458px;--dy:-170px;--r:4deg">現場の悩み</p>
+    <p class="ds-note" style="left:36px;top:442px;--t:1290;--bx:98px;--by:-398px;--w1x:264px;--w1y:-352px;--w2x:312px;--w2y:-262px;--dx:458px;--dy:-226px;--r:-4deg">本当にやりたいこと</p>
+    <p class="ds-note" style="left:318px;top:442px;--t:1610;--bx:-184px;--by:-398px;--w1x:-18px;--w1y:-352px;--w2x:30px;--w2y:-262px;--dx:176px;--dy:-226px;--r:5deg">利用者の課題</p>
+    <p class="ds-note ds-note-later" style="left:600px;top:386px;--t:1930;--bx:-466px;--by:-342px;--w1x:-300px;--w1y:-296px;--w2x:-252px;--w2y:-206px;--dx:-106px;--dy:-170px;--r:-3deg">将来の構想</p>
+  </div>
+  <div class="cmp ds-cmp">
+    <p class="cmp-key"></p><p class="cmp-head-a a-fade" style="--at:300">よくある受託開発</p><p class="cmp-key"></p><p class="cmp-head-b a-fade" style="--at:300">FDE型（SHINJIDAI）</p>
+    <p class="cmp-key a-fade" style="--at:480">始め方</p><p class="cmp-a a-left" style="--at:540">作るものが<br>決まってから</p><x-shape kind="arrow-right" class="cmp-arw a-grow-x" style="--at:640;--dur:.35s"></x-shape><p class="cmp-b a-left" style="--at:720">何を作るか<br>決まっていない段階から</p>
+    <p class="cmp-key a-fade" style="--at:700">決め方</p><p class="cmp-a a-left" style="--at:760">書面で仕様を<br>固めてから開発</p><x-shape kind="arrow-right" class="cmp-arw a-grow-x" style="--at:860;--dur:.35s"></x-shape><p class="cmp-b a-left" style="--at:940">現場の業務を<br>一緒に見て決める</p>
+    <p class="cmp-key a-fade" style="--at:920">進め方</p><p class="cmp-a a-left" style="--at:980">合意した範囲・<br>成果物どおりに</p><x-shape kind="arrow-right" class="cmp-arw a-grow-x" style="--at:1080;--dur:.35s"></x-shape><p class="cmp-b a-left" style="--at:1160">作って、<br>使われ方を見て直す</p>
+    <p class="cmp-key a-fade" style="--at:1140">ゴール</p><p class="cmp-a a-left" style="--at:1200">納品</p><x-shape kind="arrow-right" class="cmp-arw a-grow-x" style="--at:1300;--dur:.35s"></x-shape><p class="cmp-b a-left" style="--at:1380">現場に定着し、<br>効果が出ること</p>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2300"><p class="bar-point">POINT</p><p class="bar-text">ヒアリングの段階で業務の悩みを拾い上げ、<span class="bar-hl"><u>導入後の使いづらさ</u></span>を防ぎます</p></div>
+</section>

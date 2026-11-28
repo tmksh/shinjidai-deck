@@ -1,0 +1,178 @@
+/* ══════════════════════════════════════════════════════════════
+   SHINJIDAI Web 資料のエンジン（表示・ページ送り・アニメーションの部品）
+   ページの見た目（色・札・まとめ帯など）は base.css（FDE 資料と同じ）にある。
+   アニメーションの決まり：
+   - 要素のふだんの CSS は「動き終わった姿」にする。動きは keyframes の from 側で書き、
+     .slide.is-active の中だけで animation を付ける（fill-mode: both）。
+   - html.static（?static）・印刷・一覧では animation を止め、動き終わった姿を見せる。
+   - 動いているときだけ意味のある物（流れる点など）には .motion-only を付ける。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Slides と同じ既定値（base.css はこの上で書かれている） ── */
+* { margin: 0 }
+html, body { height: 100% }
+body { font: 32px/1.2 'Noto Sans JP', 'Hiragino Sans', sans-serif; background: #0F1533; color: #141B3A; -webkit-font-smoothing: antialiased; overflow: hidden }
+h1 { font-size: 96px; font-weight: 600 }
+h2 { font-size: 64px; font-weight: 600 }
+h3 { font-size: 44px; font-weight: 600 }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; word-break: auto-phrase }
+ul { padding: 0; list-style: none }
+/* base.css の箇条書きの部品は、FDE 資料（Slides）と同じく点を付ける */
+.do li, .dots li, .role-list li { list-style: disc }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }
+img { display: block }
+a { color: inherit }
+x-shape, x-icon { display: block }
+x-shape[kind=arrow-right] { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%) }
+x-shape[kind=arrow-left] { clip-path: polygon(100% 30%, 40% 30%, 40% 0, 0 50%, 40% 100%, 40% 70%, 100% 70%) }
+x-shape[kind=arrow-down] { clip-path: polygon(30% 0, 70% 0, 70% 60%, 100% 60%, 50% 100%, 0 60%, 30% 60%) }
+x-shape[kind=arrow-up] { clip-path: polygon(30% 100%, 70% 100%, 70% 40%, 100% 40%, 50% 0, 0 40%, 30% 40%) }
+x-shape[kind=ellipse] { border-radius: 50% }
+x-icon:not(:has(svg)) { box-sizing: border-box; border: 3px solid #E5243B; border-radius: 30% }
+x-icon > svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+
+/* ── 画面いっぱいに 1920×1080 のページを縮めて置く ── */
+.viewport { position: fixed; inset: 0; overflow: hidden }
+.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0 }
+.stage > section {
+  position: absolute; left: 0; top: 0;
+  width: 1920px; height: 1080px; overflow: hidden; isolation: isolate;
+  box-sizing: border-box;
+  visibility: hidden; opacity: 0;
+  transition: opacity .45s ease, transform .6s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .45s;
+  transform: translateX(var(--enter, 28px));
+}
+.stage > section.is-current { visibility: visible; opacity: 1; transform: none; transition: opacity .45s ease, transform .6s cubic-bezier(.2, .7, .2, 1), visibility 0s }
+.stage.back > section { --enter: -28px }
+.stage.instant > section { transition: none !important }
+/* 本文より前に置く飾り（方眼・帯・段の線）は下に敷く */
+.stage > section > .grid, .stage > section > .band, .stage > section > .joint { z-index: -1 }
+.stage > section > .eyebrow, .stage > section > .title, .stage > section > .lead { position: relative }
+
+/* ── 操作の帯（マウスを動かすと出て、しばらくすると隠れる） ── */
+.ui { position: fixed; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 20 }
+.ui-progress { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(22, 78, 236, .18) }
+.ui-progress span { display: block; height: 100%; width: 0; background: #164EEC; transition: width .5s cubic-bezier(.2, .7, .2, 1) }
+.ui-ctrl {
+  position: absolute; left: 50%; bottom: 18px; transform: translate(-50%, 12px);
+  display: flex; align-items: center; gap: 4px; padding: 6px 8px;
+  background: rgba(20, 27, 58, .86); border-radius: 999px; backdrop-filter: blur(8px);
+  opacity: 0; transition: opacity .3s ease, transform .3s ease; pointer-events: auto;
+  font: 500 14px/1 'Inter', 'Noto Sans JP', sans-serif; color: #FAFBFF;
+}
+.ui.show .ui-ctrl, .ui-ctrl:hover, .ui-ctrl:focus-within { opacity: 1; transform: translate(-50%, 0) }
+.ui-btn { width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer }
+.ui-btn:hover { background: rgba(255, 255, 255, .14) }
+.ui-btn:focus-visible { outline: 2px solid #8FB0FF; outline-offset: 1px }
+.ui-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.ui-count { min-width: 64px; text-align: center; letter-spacing: .04em; font-variant-numeric: tabular-nums }
+.ui-sep { width: 1px; height: 20px; margin: 0 6px; background: rgba(255, 255, 255, .22) }
+html.grid-mode body, html.scroll-mode body { overflow: auto }
+html.grid-mode .ui-progress, html.scroll-mode .ui-progress { display: none }
+html.scroll-mode .ui { display: none }
+.rotate-hint { display: none }
+html.scroll-mode .rotate-hint { display: block; margin: 0; padding: 14px 16px 2px; font: 500 13px/1.5 'Noto Sans JP', sans-serif; color: #C9D7FF; text-align: center }
+
+/* ── 一覧（G）と、縦長の小さい画面（縦に並べてスクロール） ── */
+html.grid-mode .viewport, html.scroll-mode .viewport { position: relative; inset: auto; overflow: visible }
+html.grid-mode .stage > section, html.scroll-mode .stage > section {
+  visibility: visible; opacity: 1; transition: none; cursor: pointer;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, .35); border-radius: 16px;
+}
+html.scroll-mode .stage > section { cursor: auto; border-radius: 24px }
+html.grid-mode .stage > section.is-current { outline: 10px solid #5C86FF; outline-offset: 10px }
+
+/* ══════════════════ アニメーションの部品 ══════════════════
+   使い方：<div class="a-rise" style="--d:2"> … --d は順番（1 つ 110ms ずつ遅れる）
+   --at（ms）で始まりを直接決めてもよい：style="--at:1200" */
+:root { --ease: cubic-bezier(.2, .7, .2, 1); --ease-back: cubic-bezier(.3, 1.45, .55, 1) }
+.slide.is-active .a-rise, .slide.is-active .a-fade, .slide.is-active .a-pop, .slide.is-active .a-left,
+.slide.is-active .a-right, .slide.is-active .a-down, .slide.is-active .a-grow-x, .slide.is-active .a-grow-y,
+.slide.is-active .a-draw, .slide.is-active .a-blur {
+  animation-duration: var(--dur, .7s); animation-timing-function: var(--ease); animation-fill-mode: both;
+  animation-delay: calc(var(--at, 260) * 1ms + var(--d, 0) * 110ms);
+}
+.slide.is-active .a-rise { animation-name: a-rise }
+.slide.is-active .a-fade { animation-name: a-fade }
+.slide.is-active .a-pop { animation-name: a-pop; animation-timing-function: var(--ease-back) }
+.slide.is-active .a-left { animation-name: a-left }
+.slide.is-active .a-right { animation-name: a-right }
+.slide.is-active .a-down { animation-name: a-down }
+.slide.is-active .a-grow-x { animation-name: a-grow-x; transform-origin: left center }
+.slide.is-active .a-grow-y { animation-name: a-grow-y; transform-origin: center bottom }
+.slide.is-active .a-blur { animation-name: a-blur }
+/* SVG の線を引く：pathLength="1" を付けた path / line / polyline に */
+.slide.is-active .a-draw { animation-name: a-draw; stroke-dasharray: 1; --dur: 1.1s }
+@keyframes a-rise { from { opacity: 0; transform: translateY(28px) } }
+@keyframes a-down { from { opacity: 0; transform: translateY(-24px) } }
+@keyframes a-fade { from { opacity: 0 } }
+@keyframes a-pop { from { opacity: 0; transform: scale(.82) } }
+@keyframes a-left { from { opacity: 0; transform: translateX(-36px) } }
+@keyframes a-right { from { opacity: 0; transform: translateX(36px) } }
+@keyframes a-grow-x { from { transform: scaleX(0) } }
+@keyframes a-grow-y { from { transform: scaleY(0) } }
+@keyframes a-blur { from { opacity: 0; filter: blur(10px); transform: scale(1.04) } }
+@keyframes a-draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+
+/* ── ずっと続く動き（ページを開いている間だけ） ── */
+/* 点線が流れる：stroke-dasharray を持つ SVG の線に */
+.slide.is-active .a-dash { animation: a-dash var(--dur, 1.2s) linear infinite }
+@keyframes a-dash { to { stroke-dashoffset: var(--dash, -24) } }
+/* 線の上を点が進む：style="offset-path: path('M…')" を付けた要素に */
+.slide.is-active .a-travel {
+  animation: a-travel var(--dur, 3s) linear infinite; animation-delay: calc(var(--at, 600) * 1ms + var(--d, 0) * 400ms);
+  offset-rotate: 0deg;
+}
+.a-travel { offset-distance: 0%; opacity: 0 }
+@keyframes a-travel { 0% { offset-distance: 0%; opacity: 0 } 8% { opacity: 1 } 90% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+/* 波紋：主役の丸の後ろに置く */
+.slide.is-active .a-pulse { animation: a-pulse var(--dur, 2.4s) var(--ease) infinite; animation-delay: calc(var(--at, 900) * 1ms + var(--d, 0) * 300ms) }
+.a-pulse { opacity: 0 }
+@keyframes a-pulse { 0% { opacity: .55; transform: scale(.85) } 100% { opacity: 0; transform: scale(1.7) } }
+/* ふわふわ浮く */
+.slide.is-active .a-float { animation: a-float var(--dur, 4.8s) ease-in-out infinite; animation-delay: calc(var(--d, 0) * -1.1s) }
+@keyframes a-float { 50% { transform: translateY(-10px) } }
+/* きらめき */
+.slide.is-active .a-twinkle { animation: a-twinkle var(--dur, 2.6s) ease-in-out infinite; animation-delay: calc(var(--d, 0) * -.7s); transform-box: fill-box; transform-origin: center }
+@keyframes a-twinkle { 50% { opacity: .35; transform: scale(.7) } }
+/* ゆれる（手を振るなど）：transform-origin を要素ごとに決める */
+.slide.is-active .a-wave { animation: a-wave var(--dur, 2.2s) ease-in-out infinite; transform-box: view-box }
+@keyframes a-wave { 0%, 60%, 100% { transform: rotate(0) } 15%, 45% { transform: rotate(-14deg) } 30% { transform: rotate(10deg) } }
+
+/* 右下の SHINJIDAIくん：ページを開くとぴょこっと出て、ときどき瞬きする */
+.slide.is-active > .mate { animation: mate-in .8s var(--ease-back) .5s both }
+@keyframes mate-in { from { opacity: 0; transform: translateY(16px) } }
+
+/* 数字が数え上がる：<span class="a-count" data-to="400">400</span>（中身は最後の数字のまま書く） */
+.a-count { font-variant-numeric: tabular-nums }
+
+/* ── 止める所：?static・印刷・一覧・動きを減らす設定 ── */
+html.static *, html.static *::before, html.static *::after,
+html.grid-mode .stage *, html.grid-mode .stage *::before, html.grid-mode .stage *::after { animation: none !important; transition: none !important }
+html.static .motion-only, html.grid-mode .motion-only { display: none !important }
+html.static .stage > section { transform: none !important }
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important }
+  .motion-only { display: none !important }
+}
+
+/* ── 印刷・PDF（1 ページ 1920×1080） ── */
+@page { size: 1920px 1080px; margin: 0 }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  *, *::before, *::after { animation: none !important; transition: none !important }
+  html, body { height: auto; overflow: visible; background: none }
+  .ui { display: none !important }
+  .motion-only { display: none !important }
+  .viewport { position: static; overflow: visible }
+  .stage { position: static; transform: none !important; width: auto; height: auto }
+  .stage > section { position: relative !important; visibility: visible !important; opacity: 1 !important; transform: none !important; box-shadow: none !important; border-radius: 0 !important; outline: none !important; break-after: page }
+  .stage > section:last-of-type { break-after: auto }
+}
+
+/* ── 確かめるとき（?check）の印 ── */
+html.no-ui .ui { display: none !important }
+html.check .stage > section { visibility: visible; opacity: 1; transform: none }
+.__bad { outline: 4px solid #E5243B !important; outline-offset: 2px }
+.__badge { position: absolute; left: 48px; top: 8px; z-index: 99; padding: 4px 12px; background: #E5243B; color: #fff; font: 700 22px/1.4 sans-serif; border-radius: 6px; max-width: 1800px }

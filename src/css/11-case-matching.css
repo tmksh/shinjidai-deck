@@ -1,0 +1,72 @@
+/* 11 マッチング・アプリ：左は落とし物の投稿が両側から条件を通って重なり、アプリ内チャットへ。右は利用者が一つの基盤に集まり、成り立ったサービスが光る */
+#matching .mt-stage { position: relative; height: 196px; margin: 10px 0 24px }
+#matching .mt-svg { position: absolute; left: 0; top: 0 }
+#matching .mt-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .16) }
+#matching .mt-dot-s { width: 10px; height: 10px; box-shadow: none; background: #6F93F3 }
+#matching .mt-go { opacity: 0 }
+#matching.is-active .mt-go { animation: matching-go .6s linear both; animation-delay: calc(var(--at) * 1ms) }
+@keyframes matching-go { 0% { offset-distance: 0%; opacity: 0 } 15%, 85% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+
+/* ── 左：落とし物 ── */
+#matching .mt-post { position: absolute; left: 0; box-sizing: border-box; width: 206px; height: 90px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 10px }
+#matching .mt-thumb { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: #E4EBFD; border-radius: 8px }
+#matching .mt-thumb-ic { width: 28px; height: 28px; color: #164EEC }
+#matching .mt-thumb-ic svg, #matching .mt-pick-ic svg { stroke-width: 2.4 }
+#matching .mt-post-text { font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
+/* 条件（場所・日時・カテゴリ）の箱。投稿はこの後ろを通って出てくる */
+#matching .mt-gate { position: absolute; left: 256px; top: 20px; z-index: 2; box-sizing: border-box; width: 128px; height: 156px; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0 8px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 12px }
+#matching .mt-cond { height: 40px; display: grid; place-items: center; background: #EEF3FE; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #164EEC }
+#matching.is-active .mt-cond { animation: matching-cond .5s ease both; animation-delay: calc(1180ms + var(--k) * 110ms) }
+@keyframes matching-cond { 40% { background: #164EEC; color: #FAFBFF } }
+/* 重なった 2 枚（同じ鍵）と、成立の印 */
+#matching .mt-pick { position: absolute; z-index: 1; box-sizing: border-box; width: 56px; height: 56px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 10px }
+#matching .mt-pick-a { left: 408px; top: 48px; transform: rotate(-8deg) }
+#matching .mt-pick-b { left: 428px; top: 90px; transform: rotate(7deg); border-color: #164EEC }
+#matching .mt-pick-ic { width: 30px; height: 30px; color: #164EEC }
+#matching.is-active .mt-pick-a { animation: matching-pick-a .55s var(--ease) 1.42s both }
+#matching.is-active .mt-pick-b { animation: matching-pick-b .55s var(--ease) 1.5s both }
+@keyframes matching-pick-a { 0% { transform: translate(-58px, -33px) rotate(0); opacity: 0 } 18% { opacity: 1 } }
+@keyframes matching-pick-b { 0% { transform: translate(-78px, 35px) rotate(0); opacity: 0 } 18% { opacity: 1 } }
+#matching .mt-ok { position: absolute; left: 466px; top: 30px; z-index: 3; width: 38px; height: 38px; display: grid; place-items: center; background: #164EEC; border-radius: 50% }
+#matching .mt-ok-ic { width: 22px; height: 22px; color: #FAFBFF }
+#matching .mt-ok-ic svg { stroke-width: 3 }
+#matching .mt-ring { position: absolute; left: 466px; top: 30px; box-sizing: border-box; width: 38px; height: 38px; border: 3px solid #164EEC; border-radius: 50% }
+#matching .mt-arw { position: absolute; left: 508px; top: 89px }
+/* アプリ内のチャット（鍵の印 = 連絡先を明かさない） */
+#matching .mt-phone { position: absolute; left: 556px; top: 0; box-sizing: border-box; width: 124px; height: 196px; background: #FFFFFF; border: 4px solid #141B3A; border-radius: 20px }
+#matching .mt-notch { position: absolute; left: 41px; top: 6px; width: 34px; height: 6px; border-radius: 3px; background: #141B3A }
+#matching .mt-bub { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 10px; border-radius: 12px }
+#matching .mt-bub span { display: block; height: 6px; border-radius: 3px }
+#matching .mt-bub-l { left: 8px; background: #E4EBFD; border-bottom-left-radius: 4px }
+#matching .mt-bub-l span { background: #AFC3F9 }
+#matching .mt-bub-r { right: 8px; background: #164EEC; border-bottom-right-radius: 4px }
+#matching .mt-bub-r span { background: #FAFBFF; opacity: .85 }
+#matching .mt-bub span:last-child { width: 64% }
+#matching .mt-bub:nth-of-type(1) { top: 24px; width: 76px; height: 36px }
+#matching .mt-bub:nth-of-type(2) { top: 70px; width: 72px; height: 36px }
+#matching .mt-typing { top: 116px; width: 54px; height: 28px; flex-direction: row; align-items: center; justify-content: center; gap: 5px }
+#matching .mt-typing i { display: block; width: 7px; height: 7px; border-radius: 50%; background: #7A8095 }
+#matching.is-active .mt-typing i { animation: matching-typing 1.2s ease-in-out 2.7s infinite }
+#matching.is-active .mt-typing i:nth-child(2) { animation-delay: 2.85s }
+#matching.is-active .mt-typing i:nth-child(3) { animation-delay: 3s }
+@keyframes matching-typing { 0%, 60%, 100% { transform: translateY(0) } 30% { transform: translateY(-5px) } }
+#matching .mt-input { position: absolute; left: 8px; right: 8px; bottom: 10px; height: 18px; border-radius: 9px; background: #EEF3FE }
+#matching .mt-bub-l.a-pop { transform-origin: left bottom }
+#matching .mt-bub-r.a-pop { transform-origin: right bottom }
+#matching .mt-lock { position: absolute; left: 660px; top: -8px; z-index: 3; box-sizing: border-box; width: 40px; height: 40px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #164EEC; border-radius: 50% }
+#matching .mt-lock-ic { width: 20px; height: 20px; color: #164EEC }
+#matching .mt-lock-ic svg { stroke-width: 2.6 }
+
+/* ── 右：スポーツキャリア ── */
+#matching .mt-user { position: absolute; box-sizing: border-box; width: 140px; height: 48px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 10px; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#matching .mt-base { position: absolute; left: 224px; top: 8px; z-index: 1; box-sizing: border-box; width: 260px; height: 180px; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; border: 2px solid #164EEC; border-radius: 12px }
+#matching .mt-base-head { flex: none; height: 50px; display: flex; align-items: center; justify-content: center; gap: 10px; background: #164EEC }
+#matching .mt-base-ic { width: 28px; height: 28px; color: #FAFBFF }
+#matching .mt-base-name { font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#matching .mt-svc { flex: 1; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 8px; padding: 0 12px }
+#matching .mt-svc-i { box-sizing: border-box; padding: 4px 10px; background: #FFFFFF; border: 2px solid #164EEC; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC }
+#matching.is-active .mt-svc-i { animation: matching-lit .6s var(--ease) both; animation-delay: var(--lit) }
+@keyframes matching-lit {
+  0% { background: #EEF3FE; border-color: #EEF3FE; color: #7A8095; box-shadow: 0 0 0 0 rgba(22, 78, 236, .35) }
+  45% { background: #164EEC; border-color: #164EEC; color: #FAFBFF; box-shadow: 0 0 0 8px rgba(22, 78, 236, 0) }
+}

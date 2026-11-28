@@ -1,0 +1,34 @@
+{
+  "title": "株式会社SHINJIDAI 会社紹介｜SHINJIDAIが貢献できること",
+  "description": "システム・アプリ開発、AI・DX、Web・マーケティングを支援する株式会社SHINJIDAIのご紹介です。課題の整理から開発・運用まで、現場に入り込んで伴走します。",
+  "pdf": "SHINJIDAI_company-profile.pdf",
+  "og_image": "https://tmksh.github.io/shinjidai-deck/og.png",
+  "chapters": {
+    "01": "SHINJIDAIとは",
+    "02": "支援内容",
+    "03": "進め方",
+    "04": "開発事例",
+    "05": "プロダクト",
+    "06": "Web・集客",
+    "07": "会社概要"
+  },
+  "slides": [
+    "00-cover",
+    "01-about",
+    "02-services",
+    "03-ai",
+    "04-design",
+    "05-speed",
+    "06-timing",
+    "07-cases",
+    "08-case-logistics",
+    "09-case-business",
+    "10-case-platform",
+    "11-case-matching",
+    "12-signai",
+    "13-products",
+    "14-web",
+    "15-reputation",
+    "16-company"
+  ]
+}

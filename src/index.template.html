@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:type" content="website">
+{{OG_IMAGE}}
+<meta name="theme-color" content="#164EEC">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body>
+<p class="rotate-hint">画面を横向きにすると、1ページずつ大きく表示できます</p>
+<main class="viewport" id="viewport" aria-roledescription="スライド">
+<div class="stage" id="stage">
+
+{{SLIDES}}
+
+</div>
+</main>
+
+<div class="ui" id="ui" aria-label="ページの操作">
+  <div class="ui-progress" aria-hidden="true"><span id="ui-bar"></span></div>
+  <div class="ui-ctrl">
+    <button type="button" class="ui-btn" id="ui-prev" aria-label="前のページ" title="前のページ（←）"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    <span class="ui-count" id="ui-count">1 / {{COUNT}}</span>
+    <button type="button" class="ui-btn" id="ui-next" aria-label="次のページ" title="次のページ（→）"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+    <span class="ui-sep"></span>
+    <button type="button" class="ui-btn" id="ui-grid" aria-label="ページの一覧" title="ページの一覧（G）"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+    <button type="button" class="ui-btn" id="ui-full" aria-label="全画面" title="全画面（F）"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+    <button type="button" class="ui-btn" id="ui-print" data-pdf="{{PDF}}" aria-label="PDFをダウンロード" title="PDFをダウンロード（P）"><svg viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg></button>
+  </div>
+</div>
+
+<script src="assets/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+/* 04 開発事例｜物流・廃棄物処理：車両管理システム（トラック → スマホ → 台帳 → 期限）と、ドラレコ映像のAI解析（映像 → AIの解析 → 一覧 → 指導）。2 枚の図は同じ高さ */
+#logistics .lg-fig { position: relative; height: 220px; margin-top: 10px }
+#logistics .lg-svg { position: absolute; left: 0; top: 0; overflow: visible }
+#logistics .lg-lab { position: absolute; top: 150px; font-size: 24px; font-weight: 700; line-height: 1.45; text-align: center; color: #141B3A; white-space: nowrap }
+
+/* 台帳：見出しのアイコンと行の名前 */
+#logistics .lg-db { position: absolute; left: 331px; top: 5px; width: 21px; height: 21px; color: #FAFBFF }
+#logistics .lg-row { position: absolute; left: 332px; width: 78px; font-size: 24px; line-height: 36px; color: #141B3A; white-space: nowrap }
+
+/* 期限の知らせ（カレンダーの角）・AI の印・指導の丸 */
+#logistics .lg-bell { position: absolute; left: 670px; top: 2px; box-sizing: border-box; width: 36px; height: 36px; display: grid; place-items: center; background: #FFFFFF; border: 2.5px solid #164EEC; border-radius: 50% }
+#logistics .lg-bell-ic { width: 19px; height: 19px; color: #164EEC }
+#logistics .lg-ai { position: absolute; left: 158px; top: -6px; width: 40px; height: 40px; display: grid; place-items: center; background: #164EEC; border-radius: 50%; box-shadow: 0 0 0 4px #EEF3FE }
+#logistics .lg-ai-ic { width: 22px; height: 22px; color: #FAFBFF }
+#logistics .lg-guide { position: absolute; left: 624px; top: 32px; box-sizing: border-box; width: 80px; height: 80px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 50% }
+#logistics .lg-guide-ic { width: 40px; height: 40px; color: #164EEC }
+#logistics .lg-ok { position: absolute; left: 678px; top: 24px; box-sizing: border-box; width: 30px; height: 30px; display: grid; place-items: center; background: #FFFFFF; border: 2.5px solid #164EEC; border-radius: 50% }
+#logistics .lg-ok-ic { width: 17px; height: 17px; color: #164EEC }
+#logistics .lg-ok-ic svg { stroke-width: 3 }
+
+/* 流れる点（データが送られる向き）。親の左上 (0,0) に置き、線の上を進む */
+#logistics .lg-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .16); opacity: 0; offset-rotate: 0deg }
+#logistics .lg-dot-a { offset-path: path('M92 72H319') }
+#logistics .lg-dot-b { offset-path: path('M128 72H441') }
+
+/* ── 動き ── */
+/* トラックが左から走ってきて止まる */
+#logistics.is-active .lg-truck { animation: logistics-drive .8s cubic-bezier(.25, .8, .3, 1) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes logistics-drive { from { opacity: 0; transform: translateX(-44px) } }
+/* 台帳の行が左から埋まる */
+#logistics.is-active .lg-cell { transform-box: fill-box; transform-origin: left center; animation: logistics-fill .36s var(--ease) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes logistics-fill { from { transform: scaleX(0) } }
+/* 期限の日に印が付き、角に知らせがぽんと出て、一度だけ揺れる */
+#logistics.is-active .lg-due { transform-box: fill-box; transform-origin: center; animation: logistics-due .5s var(--ease-back) 2400ms both }
+@keyframes logistics-due { from { opacity: 0; transform: scale(.4) } }
+#logistics.is-active .lg-bell { animation: logistics-pop .45s var(--ease-back) 2520ms both }
+#logistics.is-active .lg-bell-ic { transform-origin: 50% 12%; animation: logistics-ring .7s ease-in-out 2850ms both }
+@keyframes logistics-pop { from { opacity: 0; transform: scale(.3) } }
+@keyframes logistics-ring { 0%, 100% { transform: rotate(0) } 20% { transform: rotate(16deg) } 45% { transform: rotate(-13deg) } 70% { transform: rotate(7deg) } }
+/* 映像が左から重なって入る */
+#logistics.is-active .lg-clip { animation: logistics-slide .6s var(--ease) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes logistics-slide { from { opacity: 0; transform: translateX(-24px) } }
+/* 走査の線：はじめに一度上から下へ通り、そのあとはゆっくりくり返す */
+#logistics.is-active .lg-scan { animation: logistics-scan .8s linear 1080ms both, logistics-scan-loop 4s linear 3400ms infinite }
+@keyframes logistics-scan { 0% { transform: translateY(0); opacity: 0 } 8%, 90% { opacity: 1 } 100% { transform: translateY(120px); opacity: 0 } }
+@keyframes logistics-scan-loop { 0%, 18% { transform: translateY(0); opacity: 0 } 22%, 56% { opacity: 1 } 60% { transform: translateY(120px); opacity: 0 } 100% { transform: translateY(120px); opacity: 0 } }
+/* 検知の枠：走査の線が通ったところでぽんと付く */
+#logistics.is-active .lg-box { transform-box: fill-box; transform-origin: center; animation: logistics-box .45s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes logistics-box { from { opacity: 0; transform: scale(1.35) } }
+/* 一覧に検知した場面が 1 行ずつ入る */
+#logistics.is-active .lg-item { animation: logistics-slide .5s var(--ease) both; animation-delay: calc(var(--t) * 1ms) }
+/* 指導のチェック */
+#logistics.is-active .lg-ok { animation: logistics-pop .45s var(--ease-back) 2600ms both }
+/* 点：はじめの 1 回で図の順番どおりに進み、そのあとは間をあけてくり返す（機械の中を通る間は見えない） */
+#logistics.is-active .lg-dot-a { animation: logistics-run-a 1.2s linear 800ms both, logistics-run-a 3.6s linear 3300ms infinite }
+@keyframes logistics-run-a { 0% { offset-distance: 0%; opacity: 0 } 5%, 37% { opacity: 1 } 40%, 72% { opacity: 0 } 75%, 95% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+#logistics.is-active .lg-dot-b { animation: logistics-run-b 1.3s linear 850ms both, logistics-run-b 4s linear 3400ms infinite }
+@keyframes logistics-run-b { 0% { offset-distance: 0%; opacity: 0 } 4%, 13% { opacity: 1 } 16%, 84% { opacity: 0 } 87%, 96% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }

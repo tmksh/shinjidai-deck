@@ -1,0 +1,835 @@
+/* SHINJIDAI の資料（Slides）の共通スタイル。色はサイト（shinjidai.co.jp）にそろえる：青 #164EEC、紺 #141B3A。攻め = 橙 #C4501A、守り = 青。
+   ページの型：方眼の背景・左の青い帯（斜めの線とロゴのマーク）・段のついた線・右上のロゴ・小見出し（章｜話題）・一部を青くした見出し・線で囲んだ札・青い枠のまとめ帯・右下の SHINJIDAIくん・下の章のナビ
+   決まりごとは .claude/skills/shinjidai-deck/SKILL.md と references/ にある。 */
+body {
+  font-family: 'Noto Sans JP', 'Hiragino Sans', Arial, sans-serif;
+  color: #141B3A;
+}
+
+section {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 92px 128px 140px;
+  background: #F7F9FE;
+}
+
+/* ── 共通の部品 ── */
+.band {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 1080px;
+}
+
+.logo {
+  position: absolute;
+  left: 1552px;
+  top: 92px;
+  width: 240px;
+  height: 46px;
+  object-fit: contain;
+}
+
+/* 方眼の背景（サイトの FV と同じ方眼。いちばん下に敷く） */
+.grid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+/* 右下の SHINJIDAIくん（表紙と同じ絵を小さく） */
+.mate {
+  position: absolute;
+  left: 1642px;
+  top: 944px;
+  width: 150px;
+  height: 120px;
+}
+
+/* 段のついた線（サイトの各段の入口と同じ形） */
+.joint {
+  position: absolute;
+  left: 128px;
+  top: 48px;
+  width: 1664px;
+  height: 27px;
+}
+
+.eyebrow {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #164EEC;
+}
+
+.eb-sep {
+  color: #B4B9C8;
+}
+
+.title {
+  margin-top: 8px;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #141B3A;
+}
+
+.hl {
+  color: #164EEC;
+}
+
+.lead {
+  margin-top: 14px;
+  font-size: 28px;
+  line-height: 1.6;
+  color: #444B60;
+}
+
+.nav {
+  position: absolute;
+  left: 128px;
+  bottom: 52px;
+  width: 1664px;
+  font-size: 24px;
+  color: #B4B9C8;
+}
+
+.nav-on {
+  color: #164EEC;
+}
+
+/* まとめの帯（白地に青の枠。左を太くする。POINT の札＋ひとこと） */
+.bar {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 20px 40px;
+  background: #FFFFFF;
+  border: 2px solid #164EEC;
+  border-left: 14px solid #164EEC;
+  border-radius: 8px;
+}
+
+.bar-gap {
+  margin-top: 48px;
+}
+
+.bar-point {
+  padding: 2px 14px;
+  background: #164EEC;
+  border-radius: 4px;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #FAFBFF;
+}
+
+.bar-text {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #141B3A;
+}
+
+.bar-hl {
+  color: #164EEC;
+}
+
+/* 線で囲んだ札・アイコンのタイル・札（影は付けない） */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 32px 30px;
+  background: #FFFFFF;
+  border: 2px solid #D5DEF5;
+  border-radius: 10px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.tile {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #164EEC;
+  border-radius: 8px;
+}
+
+.tile-off {
+  background: #C4501A;
+}
+
+.tile-ic {
+  width: 36px;
+  height: 36px;
+  color: #FAFBFF;
+}
+
+.head-text {
+  flex: 1;
+}
+
+.card-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #141B3A;
+}
+
+.card-sub {
+  margin-top: 2px;
+  font-size: 24px;
+  color: #7A8095;
+}
+
+.tag {
+  flex: none;
+  padding: 4px 18px;
+  border-radius: 999px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #FAFBFF;
+  background: #164EEC;
+}
+
+.tag-off {
+  background: #C4501A;
+}
+
+.dots {
+  margin-top: 12px;
+  padding-left: 34px;
+  font-size: 26px;
+  line-height: 1.6;
+  color: #141B3A;
+}
+
+.sep {
+  margin-top: 12px;
+  border-top: 2px dotted #C9D4F2;
+}
+
+.chips {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.chips-key {
+  font-size: 24px;
+  color: #7A8095;
+}
+
+.chip-t {
+  padding: 2px 14px;
+  background: #EEF3FE;
+  border-radius: 8px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #164EEC;
+}
+
+/* ── 表紙 ── */
+.cover {
+  padding: 112px 128px 128px;
+  background: #164EEC;
+  justify-content: space-between;
+}
+
+.cover-main {
+  width: 860px;
+}
+
+.cover-logo {
+  width: 300px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.cover-eyebrow {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #C9D7FF;
+}
+
+.cover-title {
+  margin-top: 24px;
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #FAFBFF;
+}
+
+.cover-catch {
+  margin-top: 36px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #FAFBFF;
+}
+
+.cover-org {
+  font-size: 28px;
+  font-weight: 700;
+  color: #FAFBFF;
+}
+
+.cover-url {
+  margin-top: 4px;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 24px;
+  color: #C9D7FF;
+}
+
+.cover-art {
+  position: absolute;
+  left: 1032px;
+  top: 128px;
+  width: 760px;
+  height: 824px;
+}
+
+/* ── 01 FDEとは：受託開発との比較（行ごとに「受託 → FDE」） ── */
+.cmp {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 170px 1fr 56px 1fr;
+  gap: 18px 16px;
+  align-items: center;
+}
+
+.cmp-head-a {
+  justify-self: start;
+  padding: 4px 20px;
+  background: #E4E8F2;
+  border-radius: 999px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #444B60;
+}
+
+.cmp-head-b {
+  justify-self: start;
+  padding: 4px 20px;
+  background: #164EEC;
+  border-radius: 999px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #FAFBFF;
+}
+
+.cmp-key {
+  font-size: 26px;
+  font-weight: 700;
+  color: #7A8095;
+}
+
+.cmp-a {
+  padding: 16px 24px;
+  background: #EDEFF5;
+  border-radius: 8px;
+  font-size: 28px;
+  line-height: 1.5;
+  color: #444B60;
+}
+
+.cmp-b {
+  padding: 16px 24px;
+  background: #FFFFFF;
+  border: 2px solid #164EEC;
+  border-radius: 8px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #141B3A;
+}
+
+.cmp-arw {
+  justify-self: center;
+  width: 40px;
+  height: 22px;
+  background: #164EEC;
+}
+
+/* ── 02 AI活用の段階：段ごとに高くなる 5 枚の札 ── */
+.lv {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  gap: 24px;
+  align-items: end;
+}
+
+.lv-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.lv-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 20px 22px;
+  background: #FFFFFF;
+  border: 2px solid #D5DEF5;
+  border-radius: 10px;
+}
+
+.lv-pill {
+  margin-top: -24px;
+  padding: 4px 22px;
+  background: #164EEC;
+  border-radius: 999px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #FAFBFF;
+}
+
+.lv-pill-top {
+  background: #C4501A;
+}
+
+.lv-title {
+  margin-top: 16px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  color: #141B3A;
+}
+
+.lv-ic {
+  margin-top: 12px;
+  width: 64px;
+  height: 64px;
+  color: #164EEC;
+}
+
+.lv-ic-top {
+  color: #C4501A;
+}
+
+.lv-desc {
+  margin-top: 10px;
+  font-size: 24px;
+  line-height: 1.55;
+  text-align: center;
+  color: #444B60;
+}
+
+.lv-ex {
+  margin-top: 14px;
+  align-self: stretch;
+  padding: 10px 12px 12px;
+  background: #EEF3FE;
+  border-radius: 6px;
+}
+
+.lv-ex-top {
+  background: #FBEEE6;
+}
+
+.lv-ex-key {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  color: #164EEC;
+}
+
+.lv-ex-key-top {
+  color: #A8461A;
+}
+
+.lv-ex-text {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  color: #141B3A;
+}
+
+.lv-base {
+  margin-top: 12px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #DCE5FD, rgba(220, 229, 253, 0));
+}
+
+.lv-base-top {
+  background: linear-gradient(180deg, #F7DCCB, rgba(247, 220, 203, 0));
+}
+
+/* ── 03 できること：2 × 2 の札 ── */
+.grid4 {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 32px;
+}
+
+/* ── 04・05 攻め・守りの詳しい札（流れ図入り） ── */
+.pair {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.when {
+  margin-top: 16px;
+  font-size: 24px;
+  line-height: 1.6;
+  color: #444B60;
+}
+
+.when-key {
+  color: #164EEC;
+}
+
+.label {
+  margin-top: 18px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #164EEC;
+}
+
+.do {
+  margin-top: 4px;
+  padding-left: 34px;
+  font-size: 26px;
+  line-height: 1.6;
+  color: #141B3A;
+}
+
+.dg {
+  margin-top: 16px;
+  padding: 14px 20px 20px;
+  background: #EEF3FE;
+  border-radius: 8px;
+}
+
+.dg-label {
+  font-size: 24px;
+  font-weight: 700;
+  color: #164EEC;
+}
+
+.dg-flow {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.node {
+  width: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.node-wide {
+  width: 170px;
+}
+
+.node-ic {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border: 2px solid #AFC3F9;
+  border-radius: 50%;
+}
+
+.node-ic-main {
+  background: #164EEC;
+  border: 2px solid #164EEC;
+}
+
+.node-ic-off {
+  background: #C4501A;
+  border: 2px solid #C4501A;
+}
+
+.ic-s {
+  width: 34px;
+  height: 34px;
+  color: #164EEC;
+}
+
+.ic-w {
+  color: #FAFBFF;
+}
+
+.node-text {
+  margin-top: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+  color: #141B3A;
+}
+
+.arw {
+  flex: none;
+  width: 34px;
+  height: 18px;
+  background: #164EEC;
+}
+
+.stack {
+  width: 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chip {
+  padding: 4px 12px;
+  background: #FFFFFF;
+  border: 2px solid #AFC3F9;
+  border-radius: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  color: #141B3A;
+}
+
+.talk {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.talk-q {
+  align-self: flex-start;
+  padding: 8px 16px;
+  background: #FFFFFF;
+  border: 2px solid #AFC3F9;
+  border-radius: 14px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #141B3A;
+}
+
+.talk-a {
+  align-self: flex-end;
+  padding: 8px 16px;
+  background: #164EEC;
+  border-radius: 14px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #FAFBFF;
+}
+
+/* ── 06 進め方と役割分担 ── */
+.steps {
+  margin-top: 30px;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.step {
+  flex: 1;
+  padding: 24px 26px 28px;
+  background: #FFFFFF;
+  border: 2px solid #D5DEF5;
+  border-radius: 10px;
+}
+
+.step-arw {
+  flex: none;
+  align-self: center;
+  width: 30px;
+  height: 18px;
+  background: #AFC3F9;
+}
+
+.step-num {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #164EEC;
+}
+
+.step-title {
+  margin-top: 8px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #141B3A;
+}
+
+.step-text {
+  margin-top: 10px;
+  font-size: 24px;
+  line-height: 1.6;
+  color: #444B60;
+}
+
+.roles {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.role {
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 2px solid #D5DEF5;
+  border-radius: 10px;
+}
+
+.role-head {
+  padding: 14px 28px;
+  background: #164EEC;
+  font-size: 26px;
+  font-weight: 700;
+  color: #FAFBFF;
+}
+
+.role-head-c {
+  background: #E4EBFD;
+  color: #141B3A;
+}
+
+.role-list {
+  padding: 14px 28px 18px 62px;
+  font-size: 26px;
+  line-height: 1.6;
+  color: #141B3A;
+}
+
+/* ── 07 会社紹介 ── */
+.co {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: 780px 1fr;
+  gap: 56px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.stat {
+  padding: 22px 28px 24px;
+  background: #164EEC;
+  border-radius: 10px;
+}
+
+.stat-num {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #FAFBFF;
+}
+
+.stat-label {
+  margin-top: 8px;
+  font-size: 24px;
+  line-height: 1.5;
+  color: #DCE5FF;
+}
+
+.profile {
+  margin-top: 24px;
+  width: 780px;
+  font-size: 24px;
+  color: #141B3A;
+}
+
+.profile-key {
+  color: #7A8095;
+}
+
+.co-h {
+  font-size: 30px;
+  font-weight: 700;
+  color: #141B3A;
+}
+
+.co-h-next {
+  margin-top: 28px;
+}
+
+.co-text {
+  margin-top: 8px;
+  font-size: 26px;
+  line-height: 1.6;
+  color: #444B60;
+}
+
+.flow {
+  margin-top: 8px;
+  padding-left: 44px;
+  font-size: 26px;
+  line-height: 1.6;
+  color: #141B3A;
+}
+
+/* ── 汎用：3 列の札（03 の 2 × 2 に収まらない並びに） ── */
+.grid3 {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px 32px;
+}
+
+/* ── 汎用：表（罫線は Slides が引く。塗りは行に） ── */
+.tbl {
+  margin-top: 28px;
+  font-size: 24px;
+  line-height: 1.5;
+  color: #141B3A;
+}
+
+.tbl-head {
+  background: #164EEC;
+}
+
+.tbl-head th {
+  color: #FAFBFF;
+}
+
+.tbl-band {
+  background: #F2F5FD;
+}
+
+/* ── 汎用：注記・出典（24px、補助グレー） ── */
+.note {
+  margin-top: 16px;
+  font-size: 24px;
+  line-height: 1.5;
+  color: #7A8095;
+}
+

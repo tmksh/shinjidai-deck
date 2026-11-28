@@ -1,0 +1,49 @@
+/* 09 開発事例（広告・営業）：土地代と広告費が契約で結ばれて利益の棒が伸びる図と、空き枠が光って予定が入るカレンダー */
+#business .bz-fig { position: relative; height: 210px; margin: 10px 0 10px }
+#business .bz-svg { position: absolute; left: 0; top: 0 }
+#business .bz-arw { position: absolute }
+/* 箇条書きの点（engine.css が ul の点を消すため戻す。11 マッチングと同じ青い点） */
+
+/* ── 札 A：看板広告 ── */
+#business .bz-chip { position: absolute; left: 0; box-sizing: border-box; width: 232px; height: 96px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 10px }
+#business .bz-chip-ic { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: #EEF3FE; border-radius: 50%; color: #164EEC }
+#business .bz-chip-svg { width: 26px; height: 26px }
+#business .bz-chip-name { font-size: 24px; font-weight: 700; line-height: 1.35; color: #141B3A }
+#business .bz-chip-sub { display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 1.35; color: #444B60 }
+#business .bz-pill { padding: 0 10px; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 30px }
+#business .bz-pill-out { background: #EDEFF5; color: #444B60 }
+#business .bz-pill-in { background: #E4EBFD; color: #164EEC }
+#business .bz-coin { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .16) }
+#business .bz-link { position: absolute; left: 274px; top: 76px; width: 120px; display: flex; flex-direction: column; align-items: center }
+#business .bz-link-ic { box-sizing: border-box; width: 64px; height: 64px; display: grid; place-items: center; background: #164EEC; border-radius: 50% }
+#business .bz-link-text { margin-top: 10px; font-size: 24px; font-weight: 700; line-height: 30px; text-align: center; color: #141B3A }
+#business .bz-board { position: absolute; left: 420px; top: 0; box-sizing: border-box; width: 288px; height: 210px; padding: 14px 18px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 10px }
+#business .bz-board-head { display: flex; align-items: center; gap: 8px }
+#business .bz-board-title { font-size: 24px; font-weight: 700; line-height: 34px; color: #141B3A }
+#business .bz-board-ic { width: 28px; height: 28px; color: #164EEC }
+#business .bz-rows { margin-top: 14px; display: flex; flex-direction: column; gap: 16px }
+#business .bz-row { height: 30px; display: flex; align-items: center; gap: 10px }
+#business .bz-row-ic { flex: none; width: 26px; height: 26px; color: #AFC3F9 }
+#business .bz-track { flex: 1; height: 18px; background: #EEF3FE; border-radius: 999px; overflow: hidden }
+#business .bz-bar { display: block; height: 100%; background: #164EEC; border-radius: 999px }
+
+/* ── 札 B：日程管理 ── */
+#business .bz-node { position: absolute; top: 35px; width: 150px; display: flex; flex-direction: column; align-items: center }
+#business .bz-node-ic { box-sizing: border-box; width: 64px; height: 64px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 50% }
+#business .bz-node-text { margin-top: 10px; font-size: 24px; font-weight: 700; line-height: 1.4; text-align: center; color: #141B3A }
+#business .bz-week { position: absolute; left: 200px; top: 0; box-sizing: border-box; width: 320px; height: 210px; padding: 10px 14px 0; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 10px }
+#business .bz-week-head { font-size: 24px; font-weight: 700; line-height: 34px; text-align: center; color: #141B3A }
+#business .bz-grid { margin-top: 8px; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 32px; gap: 8px 10px }
+#business .bz-av { display: grid; place-items: center }
+#business .bz-busy { background: #E4E8F2; border-radius: 6px }
+#business .bz-free { box-sizing: border-box; background: #FFFFFF; border: 2px dashed #AFC3F9; border-radius: 6px }
+#business .bz-target { grid-column: 3; grid-row: 3 }
+#business .bz-appt { grid-column: 3; grid-row: 3; display: grid; place-items: center; background: #164EEC; border-radius: 6px }
+#business .bz-appt-ic { width: 22px; height: 22px; color: #FAFBFF }
+#business .bz-appt-ic svg { stroke-width: 3 }
+
+/* 動き：空き枠が順に光る → 予定がすっと入る */
+#business.is-active .bz-free { animation: business-glow .8s ease both; animation-delay: calc(var(--at, 1200) * 1ms) }
+@keyframes business-glow { 45% { background: #E4EBFD; border-color: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .14) } }
+#business.is-active .bz-appt { animation: business-drop .55s var(--ease) 1.75s both }
+@keyframes business-drop { from { opacity: 0; transform: translateY(-12px) } }

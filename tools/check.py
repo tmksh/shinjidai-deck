@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""headless Chrome でページを確かめる（Python 3 の標準ライブラリと Chrome だけで動く）。
+
+  python3 tools/check.py check [--only a,b]
+      はみ出し・重なり・24px 未満の文字・本文の下端（920px まで）・見出しの行数を調べる。NG があれば終了コード 1。
+  python3 tools/check.py shot --out-dir DIR [--only a,b] [--at 900]
+      1 ページずつ 1920×1080 の PNG にする。--at を付けないと動き終わった姿（?static）、
+      付けるとページを開いてから約 --at ミリ秒後の姿（動きの途中を見るとき。複数なら 300,900,2500）。
+  python3 tools/check.py pdf [--out FILE.pdf]
+      1 ページ 1920×1080 の PDF にする。
+
+毎回 一時フォルダに build するので、何人かが同時に動かしても docs/ はこわれない。
+"""
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build  # noqa: E402
+
+CHROME_CANDIDATES = [
+    os.environ.get('CHROME_PATH', ''),
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
+    '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+]
+
+
+def find_chrome():
+    for c in CHROME_CANDIDATES:
+        if c and os.path.exists(c):
+            return c
+    sys.exit('Chrome が見つかりません（CHROME_PATH で指定できます）')
+
+
+def run_chrome(args, budget=8000, timeout=90):
+    prof = tempfile.mkdtemp(prefix='deck-chrome-')
+    cmd = [find_chrome(), '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run',
+           '--no-default-browser-check', '--force-device-scale-factor=1', f'--user-data-dir={prof}',
+           f'--virtual-time-budget={budget}'] + args
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    finally:
+        shutil.rmtree(prof, ignore_errors=True)
+
+
+def temp_build(only):
+    d = tempfile.mkdtemp(prefix='deck-build-')
+    path, n = build.build(d, only)
+    return d, path, n
+
+
+def ids_in(path):
+    with open(path, encoding='utf-8') as f:
+        return re.findall(r'<section\b[^>]*\bid="([^"]+)"', f.read())
+
+
+def cmd_check(a):
+    d, path, n = temp_build(a.only)
+    r = run_chrome(['--window-size=1920,1080', '--dump-dom', f'file://{path}?check'], budget=9000)
+    m = re.search(r'data-report="([^"]*)"', r.stdout)
+    if not m:
+        sys.exit('調べた結果を読めませんでした: ' + (r.stderr.strip()[-400:] or 'Chrome の出力なし'))
+    import html as h
+    rep = json.loads(h.unescape(m.group(1)))
+    bad = 0
+    for p in rep:
+        mark = 'NG' if p['issues'] else ('△ ' if p['notes'] else 'OK')
+        print(f"{mark:3} {p['id']:<16} 下端 {p['maxBottom']}px")
+        for i in p['issues']:
+            print('      ✗ ' + i)
+        for i in p['notes']:
+            print('      △ ' + i)
+        bad += bool(p['issues'])
+    shutil.rmtree(d, ignore_errors=True)
+    print(f'\n{len(rep)} 枚中 NG {bad} 枚')
+    sys.exit(1 if bad else 0)
+
+
+def cmd_shot(a):
+    d, path, n = temp_build(a.only)
+    os.makedirs(a.out_dir, exist_ok=True)
+    ats = [int(x) for x in a.at.split(',')] if a.at else [None]
+    for sid in ids_in(path):
+        for at in ats:
+            if at is None:
+                png = os.path.join(a.out_dir, f'{sid}.png')
+                url = f'file://{path}?static&shot#{sid}'
+                budget = 6000
+            else:
+                png = os.path.join(a.out_dir, f'{sid}@{at}.png')
+                url = f'file://{path}?shot&t={at}#{sid}'
+                budget = 7000
+            run_chrome(['--window-size=1920,1080', f'--screenshot={png}', url], budget=budget)
+            print(png if os.path.exists(png) else f'失敗: {sid}')
+    shutil.rmtree(d, ignore_errors=True)
+
+
+def cmd_pdf(a):
+    d, path, n = temp_build(a.only)
+    out = os.path.abspath(a.out)
+    r = run_chrome(['--no-pdf-header-footer', f'--print-to-pdf={out}', f'file://{path}?static'], budget=10000, timeout=180)
+    shutil.rmtree(d, ignore_errors=True)
+    if not os.path.exists(out):
+        sys.exit('PDF を書き出せませんでした: ' + r.stderr.strip()[-300:])
+    print(f'pdf: {out}（{n} 枚）')
+
+
+def cmd_release(a):
+    """公開の前に: docs/ をつくり、PDF（ダウンロード用）と共有用の画像（og.png）を書き出して、もう一度 docs/ をつくる。"""
+    out = os.path.join(build.ROOT, 'docs')
+    deck = json.loads(build.read(os.path.join(build.SRC, 'deck.json')))
+    path, n = build.build(out)
+    pdf = deck.get('pdf')
+    if pdf:
+        dst = os.path.join(out, pdf)
+        r = run_chrome(['--no-pdf-header-footer', f'--print-to-pdf={dst}', f'file://{path}?static'], budget=12000, timeout=240)
+        print(f'pdf: {dst}' if os.path.exists(dst) else 'PDF を書き出せませんでした: ' + r.stderr.strip()[-300:])
+    og = os.path.join(out, 'og.png')
+    run_chrome(['--window-size=1200,675', f'--screenshot={og}', f'file://{path}?static&shot#cover'], budget=6000)
+    print(f'og: {og}' if os.path.exists(og) else 'og.png を書き出せませんでした')
+    path, n = build.build(out)
+    print(f'built: {path}（{n} 枚）')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    c = sub.add_parser('check'); c.add_argument('--only', default='')
+    s = sub.add_parser('shot'); s.add_argument('--out-dir', required=True); s.add_argument('--only', default=''); s.add_argument('--at', default='')
+    p = sub.add_parser('pdf'); p.add_argument('--out', default=os.path.join(build.ROOT, 'SHINJIDAI会社紹介.pdf')); p.add_argument('--only', default='')
+    sub.add_parser('release')
+    a = ap.parse_args()
+    if a.cmd == 'release':
+        return cmd_release(a)
+    a.only = [x.strip() for x in a.only.split(',') if x.strip()] or None
+    {'check': cmd_check, 'shot': cmd_shot, 'pdf': cmd_pdf}[a.cmd](a)
+
+
+if __name__ == '__main__':
+    main()

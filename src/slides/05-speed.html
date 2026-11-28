@@ -1,0 +1,92 @@
+<section id="speed" data-ch="03" data-topic="期間と費用を抑える進め方">
+<h2 class="title a-rise" style="--at:120">デザインと開発を<span class="hl">同時に進め</span>、早く形にします</h2>
+<div class="sp-gantt a-fade" style="--at:220;--dur:.5s">
+  <p class="sp-label sp-label-a a-left" style="--at:300">従来の進め方</p>
+  <p class="sp-label sp-label-b a-left" style="--at:380">SHINJIDAIの進め方</p>
+  <span class="sp-divide"></span>
+  <div class="sp-chart">
+    <svg class="sp-scale" width="1320" height="296" viewBox="0 0 1320 296" aria-hidden="true">
+      <path d="M0 40V284M124 40V284M248 40V284M372 40V284M496 40V284M620 40V284M744 40V284M868 40V284M992 40V284M1116 40V284M1240 40V284" stroke="#E4EBFD" stroke-width="2" stroke-dasharray="4 6" fill="none"/>
+      <path d="M0 30H1240" stroke="#D5DEF5" stroke-width="2" fill="none"/>
+      <path d="M0 24V36M124 24V36M248 24V36M372 24V36M496 24V36M620 24V36M744 24V36M868 24V36M992 24V36M1116 24V36M1240 24V36" stroke="#B4B9C8" stroke-width="2" fill="none"/>
+    </svg>
+    <div class="sp-gap"></div>
+    <!-- 従来の進め方：一つずつ順番に -->
+    <p class="sp-bar sp-bar-a" style="--s:0;--w:154">要件定義</p>
+    <p class="sp-bar sp-bar-a" style="--s:160;--w:190">システム設計</p>
+    <p class="sp-bar sp-bar-a" style="--s:356;--w:190">デザイン</p>
+    <p class="sp-bar sp-bar-a" style="--s:552;--w:306">開発</p>
+    <p class="sp-bar sp-bar-a" style="--s:864;--w:174">動作テスト</p>
+    <p class="sp-bar sp-bar-a" style="--s:1044;--w:190">修正・リリース</p>
+    <!-- SHINJIDAIの進め方：デザインと開発を並べて -->
+    <p class="sp-bar sp-bar-b" style="--s:0;--w:310">要件定義と設計</p>
+    <p class="sp-bar sp-bar-b sp-bar-main sp-bar-up" style="--s:316;--w:254">デザイン</p>
+    <p class="sp-bar sp-bar-b sp-bar-main sp-bar-down" style="--s:316;--w:334">開発</p>
+    <p class="sp-bar sp-bar-b" style="--s:656;--w:174">動作テスト</p>
+    <p class="sp-bar sp-bar-b" style="--s:836;--w:190">修正・リリース</p>
+    <svg class="sp-diff" width="1320" height="296" viewBox="0 0 1320 296" aria-hidden="true">
+      <path class="a-draw" style="--at:2050;--dur:.5s" pathLength="1" d="M1046 148H1226" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:2300;--dur:.2s" d="M1034 148l14 -9v18zM1238 148l-14 -9v18z" fill="#164EEC"/>
+    </svg>
+    <div class="sp-flag sp-flag-a a-pop" style="--at:1960"><x-icon name="Flag" class="sp-flag-ic"></x-icon></div>
+    <div class="sp-flag sp-flag-b a-pop" style="--at:1700"><x-icon name="Flag" class="sp-flag-ic"></x-icon></div>
+    <span class="sp-cursor motion-only"></span>
+  </div>
+</div>
+<div class="grid3 sp-cards">
+  <div class="card sp-card a-rise" style="--at:1000">
+    <div class="card-head"><div class="tile"><x-icon name="Monitor" class="tile-ic"></x-icon></div><div class="head-text"><h3 class="card-title">動く画面で仕様を確認</h3></div></div>
+    <p class="sp-text">デザインの確定を待たずに実装を始め、<br>実際に操作しながら細部を詰めます。</p>
+    <div class="sp-viz sp-viz-screen">
+      <svg class="sp-viz-svg" width="473" height="110" viewBox="0 0 473 110" aria-hidden="true">
+        <path class="a-draw" style="--at:1450;--dur:.6s" pathLength="1" d="M58 30H138C168 30 170 55 200 55" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+        <path class="a-draw" style="--at:1450;--dur:.6s" pathLength="1" d="M58 80H138C168 80 170 55 200 55" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+        <path class="a-draw" style="--at:1950;--dur:.2s" pathLength="1" d="M198 55H212" stroke="#164EEC" stroke-width="3" fill="none"/>
+        <path class="a-fade" style="--at:2050;--dur:.2s" d="M211 48l11 7-11 7z" fill="#164EEC"/>
+        <rect x="228" y="8" width="228" height="94" rx="8" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+        <path d="M229 26H455" stroke="#D5DEF5" stroke-width="2"/>
+        <circle cx="241" cy="17" r="3" fill="#D5DEF5"/><circle cx="252" cy="17" r="3" fill="#D5DEF5"/><circle cx="263" cy="17" r="3" fill="#D5DEF5"/>
+        <rect class="sp-ui sp-ui-1" x="244" y="38" width="76" height="10" rx="3" fill="#164EEC"/>
+        <rect class="sp-ui sp-ui-2" x="244" y="56" width="152" height="8" rx="3" fill="#D5DEF5"/>
+        <rect class="sp-ui sp-ui-3" x="244" y="70" width="112" height="8" rx="3" fill="#D5DEF5"/>
+        <rect class="sp-btn" x="372" y="76" width="70" height="18" rx="5" fill="#164EEC"/>
+        <path class="sp-pointer" d="M412 84V104L417.5 99L421.5 107.5L425 106L421 97.5H428.5Z" fill="#141B3A" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+        <g class="sp-ok">
+          <circle cx="452" cy="14" r="12" fill="#164EEC" stroke="#EEF3FE" stroke-width="3"/>
+          <path d="M446.5 14l4 4 7-8" stroke="#FAFBFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </g>
+      </svg>
+      <div class="sp-src" style="top:10px"><x-icon name="Pencil" class="sp-src-ic"></x-icon></div>
+      <div class="sp-src" style="top:60px"><x-icon name="Code" class="sp-src-ic"></x-icon></div>
+      <span class="sp-flow a-travel motion-only" style="--dur:2.4s;--at:2100;offset-path:path('M58 30H138C168 30 170 55 200 55H214')"></span>
+      <span class="sp-flow a-travel motion-only" style="--dur:2.4s;--at:2100;offset-path:path('M58 80H138C168 80 170 55 200 55H214')"></span>
+    </div>
+  </div>
+  <div class="card sp-card a-rise" style="--at:1110">
+    <div class="card-head"><div class="tile"><x-icon name="Layers" class="tile-ic"></x-icon></div><div class="head-text"><h3 class="card-title">よく使う機能は部品から</h3></div></div>
+    <p class="sp-text">実案件で磨いてきた部品を組み合わせ、<br>品質を保ったまま期間と費用を抑えます。</p>
+    <div class="sp-viz sp-viz-parts">
+      <div class="sp-row sp-row-top">
+        <p class="sp-part" style="--at:1900">認証</p>
+        <p class="sp-part" style="--at:1990">権限管理</p>
+        <p class="sp-part" style="--at:2080">管理画面</p>
+      </div>
+      <div class="sp-row">
+        <p class="sp-part" style="--at:1550">データ処理</p>
+        <p class="sp-part" style="--at:1640">通知</p>
+        <p class="sp-part" style="--at:1730">ログ</p>
+      </div>
+    </div>
+  </div>
+  <div class="card sp-card a-rise" style="--at:1220">
+    <div class="card-head"><div class="tile"><x-icon name="FileText" class="tile-ic"></x-icon></div><div class="head-text"><h3 class="card-title">決めたことを資料で共有</h3></div></div>
+    <p class="sp-text">やり取りの内容を見える形にそろえ、<br>認識のずれによる手戻りを防ぎます。</p>
+    <div class="sp-viz sp-viz-docs">
+      <div class="sp-doc" style="--at:1600;--x:-26px;--y:-18px;--r:-7deg"><span class="sp-ck" style="--at:2080"><x-icon name="Check" class="sp-ck-ic"></x-icon></span><p class="sp-doc-t">資料</p></div>
+      <div class="sp-doc" style="--at:1680;--x:30px;--y:-14px;--r:6deg"><span class="sp-ck" style="--at:2170"><x-icon name="Check" class="sp-ck-ic"></x-icon></span><p class="sp-doc-t">議事録</p></div>
+      <div class="sp-doc" style="--at:1760;--x:-18px;--y:20px;--r:5deg"><span class="sp-ck" style="--at:2260"><x-icon name="Check" class="sp-ck-ic"></x-icon></span><p class="sp-doc-t">仕様書</p></div>
+      <div class="sp-doc" style="--at:1840;--x:24px;--y:18px;--r:-6deg"><span class="sp-ck" style="--at:2350"><x-icon name="Check" class="sp-ck-ic"></x-icon></span><p class="sp-doc-t">操作方法</p></div>
+    </div>
+  </div>
+</div>
+</section>

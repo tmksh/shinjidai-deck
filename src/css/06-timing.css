@@ -1,0 +1,32 @@
+/* 05 決めることとタイミング：6 つの段階の横のタイムライン。進捗の線が伸び、段階の丸に順にチェックが付き、その段階で決めることの札が出る */
+#timing .tm-body { position: relative; margin-top: 40px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px }
+#timing .tm-col { display: flex; flex-direction: column; align-items: center; min-width: 0 }
+
+/* 進捗の線（丸の中心を通る）。col の幅 264px：中心は 132px と 1532px */
+#timing .tm-track { position: absolute; left: 132px; right: 132px; top: 42px; height: 4px; background: #D5DEF5; border-radius: 2px }
+#timing .tm-fill { position: absolute; inset: 0; background: #164EEC; border-radius: 2px; transform-origin: left center }
+#timing .tm-head { position: absolute; left: 123px; top: 35px; width: 18px; height: 18px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 6px rgba(22, 78, 236, .18) }
+
+#timing .tm-node { position: relative; width: 88px; height: 88px; flex: none }
+#timing .tm-ic { position: relative; width: 88px; height: 88px; box-sizing: border-box; display: grid; place-items: center; background: #FFFFFF; border: 3px solid #164EEC; border-radius: 50%; color: #164EEC }
+#timing .tm-ic-svg { width: 40px; height: 40px }
+#timing .tm-col-goal .tm-ic { background: #164EEC; color: #FAFBFF }
+#timing .tm-ring { position: absolute; left: 0; top: 0; width: 88px; height: 88px; box-sizing: border-box; border: 3px solid #164EEC; border-radius: 50% }
+#timing .tm-check { position: absolute; right: -8px; top: -6px; width: 36px; height: 36px; box-sizing: border-box; display: grid; place-items: center; background: #164EEC; border: 3px solid #F7F9FE; border-radius: 50%; color: #FAFBFF }
+#timing .tm-check-ic { width: 18px; height: 18px }
+#timing .tm-check-ic svg { stroke-width: 3.4 }
+#timing .tm-step { margin-top: 14px; font-family: 'Inter', Arial, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.4; letter-spacing: 0.1em; color: #164EEC }
+#timing .tm-name { margin-top: 2px; font-size: 26px; font-weight: 700; line-height: 1.4; color: #141B3A; white-space: nowrap }
+#timing .tm-lane { align-self: stretch; flex: none; margin-top: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: #EEF3FE; border-radius: 8px }
+#timing .tm-card { padding: 12px 10px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px; font-size: 24px; font-weight: 700; line-height: 1.4; text-align: center; color: #141B3A; white-space: nowrap }
+
+/* 動き：線は 350ms から 1.4 秒で右端へ。各段階は --t（ms）に線が届く */
+#timing.is-active .tm-fill { animation: a-grow-x 1400ms linear 350ms both }
+#timing.is-active .tm-head { animation: timing-head 1700ms linear 350ms both }
+@keyframes timing-head { 0% { transform: translateX(0); opacity: 1 } 82.4% { transform: translateX(1400px); opacity: 1 } 100% { transform: translateX(1400px); opacity: 0 } }
+#timing.is-active .tm-ic { animation: timing-on .45s ease both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes timing-on { 0% { border-color: #AFC3F9; color: #AFC3F9; transform: scale(1) } 40% { transform: scale(1.1) } }
+#timing.is-active .tm-col-goal .tm-ic { animation-name: timing-goal; animation-duration: .55s }
+@keyframes timing-goal { 0% { background: #FFFFFF; border-color: #AFC3F9; color: #AFC3F9; transform: scale(1) } 30% { background: #FFFFFF } 45% { transform: scale(1.14) } }
+#timing.is-active .tm-check { animation: a-pop .45s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms + 120ms) }
+#timing.is-active .tm-card { animation: a-pop .45s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms + 180ms + var(--j) * 70ms) }

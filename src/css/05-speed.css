@@ -1,0 +1,94 @@
+/* 04 従来の開発との違い：上に 2 行のガントチャート（時刻のカーソルに合わせて棒が伸びる）、下に 3 つの札（小さな図つき） */
+#speed .sp-gantt { position: relative; flex: none; margin-top: 30px; height: 300px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#speed .sp-label { position: absolute; left: 32px; font-size: 26px; font-weight: 700; line-height: 36px; white-space: nowrap }
+#speed .sp-label-a { top: 72px; color: #7A8095 }
+#speed .sp-label-b { top: 204px; color: #164EEC }
+#speed .sp-divide { position: absolute; left: 24px; right: 24px; top: 147px; border-top: 2px dotted #C9D4F2 }
+
+/* チャート（左端 = 時刻 0。棒の位置と長さは --s・--w の px） */
+#speed .sp-chart { position: absolute; left: 300px; top: 0; width: 1320px; height: 296px }
+#speed .sp-scale, #speed .sp-diff { position: absolute; left: 0; top: 0 }
+#speed .sp-gap { position: absolute; left: 1032px; top: 40px; width: 208px; height: 244px; box-sizing: border-box; background: rgba(22, 78, 236, .07); border: 2px dashed rgba(22, 78, 236, .4); border-width: 0 2px }
+#speed .sp-bar {
+  position: absolute; left: calc(var(--s) * 1px); width: calc(var(--w) * 1px); box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; white-space: nowrap;
+}
+#speed .sp-bar-a { top: 62px; height: 56px; background: #EDEFF5; border-color: #B4B9C8; color: #444B60 }
+#speed .sp-bar-b { top: 194px; height: 56px; background: #E4EBFD; border-color: #AFC3F9; color: #164EEC }
+#speed .sp-bar-main { background: #164EEC; border-color: #164EEC; color: #FAFBFF }
+#speed .sp-bar-up { top: 168px; height: 50px }
+#speed .sp-bar-down { top: 226px; height: 50px }
+#speed .sp-flag { position: absolute; width: 48px; height: 48px; box-sizing: border-box; display: grid; place-items: center; border-radius: 50% }
+#speed .sp-flag-a { left: 1254px; top: 66px; background: #FFFFFF; border: 2px solid #B4B9C8; color: #7A8095 }
+#speed .sp-flag-b { left: 1046px; top: 198px; background: #164EEC; color: #FAFBFF }
+#speed .sp-flag-ic { width: 26px; height: 26px }
+#speed .sp-cursor { position: absolute; left: -1.5px; top: 20px; width: 3px; height: 266px; background: #164EEC; border-radius: 2px }
+#speed .sp-cursor::before { content: ''; position: absolute; left: -6.5px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .18) }
+
+/* 動き：カーソルが 1240px を 1.5 秒で進む（1px = 1.2097ms）。棒はカーソルが通る時刻に合わせて左から現れる */
+#speed.is-active .sp-cursor { animation: speed-cursor 1800ms linear 450ms both }
+@keyframes speed-cursor { 0% { transform: translateX(0); opacity: 1 } 83.3% { transform: translateX(1240px); opacity: 1 } 100% { transform: translateX(1240px); opacity: 0 } }
+#speed.is-active .sp-bar { animation: speed-reveal linear both; animation-duration: calc(var(--w) * 1.2097ms); animation-delay: calc(450ms + var(--s) * 1.2097ms) }
+@keyframes speed-reveal { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
+#speed.is-active .sp-gap { animation: speed-glow 1.1s ease-out 1980ms both }
+@keyframes speed-glow { 0% { opacity: 0 } 35% { opacity: 1; background: rgba(22, 78, 236, .2) } 100% { opacity: 1 } }
+
+/* 下の 3 つの札 */
+#speed .sp-cards { margin-top: 24px }
+#speed .sp-card { padding: 24px 28px 26px }
+#speed .sp-text { margin-top: 12px; font-size: 24px; line-height: 1.55; color: #444B60 }
+#speed .sp-viz { position: relative; margin-top: 16px; height: 110px; background: #EEF3FE; border-radius: 8px; overflow: hidden }
+
+/* 札 1：デザインと実装の 2 本の線が、動く画面に合流する */
+#speed .sp-viz-svg { position: absolute; left: 0; top: 0 }
+#speed .sp-src { position: absolute; left: 16px; width: 40px; height: 40px; box-sizing: border-box; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 50%; color: #164EEC }
+#speed .sp-src-ic { width: 22px; height: 22px }
+#speed .sp-flow { position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%; background: #164EEC }
+#speed.is-active .sp-src { animation: a-pop .5s var(--ease-back) 1350ms both }
+#speed.is-active .sp-ui { transform-box: fill-box; transform-origin: left center; animation: a-grow-x .4s var(--ease) both }
+#speed.is-active .sp-ui-1 { animation-delay: 1850ms }
+#speed.is-active .sp-ui-2 { animation-delay: 1930ms }
+#speed.is-active .sp-ui-3 { animation-delay: 2010ms }
+#speed.is-active .sp-btn { transform-box: fill-box; transform-origin: center; animation: speed-btn .85s ease both 2050ms }
+@keyframes speed-btn { 0% { opacity: 0; transform: scale(.6) } 25% { opacity: 1; transform: scale(1) } 62% { transform: scale(1) } 72% { transform: scale(.9) } 84%, 100% { transform: scale(1) } }
+#speed.is-active .sp-pointer { animation: speed-pointer .75s var(--ease) both 2100ms }
+@keyframes speed-pointer { 0% { opacity: 0; transform: translate(34px, 22px) } 25% { opacity: 1 } 62% { transform: translate(0, 0) } 72% { transform: translate(0, 1.5px) } 84%, 100% { transform: none } }
+#speed.is-active .sp-ok { transform-box: fill-box; transform-origin: center; animation: a-pop .35s var(--ease-back) both 2580ms }
+
+/* 札 2：よく使う機能の部品が、下の段から積み上がる */
+#speed .sp-viz-parts { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; padding-bottom: 12px; box-sizing: border-box }
+#speed .sp-row { display: flex; gap: 6px }
+#speed .sp-row-top { position: relative; z-index: 1 }
+#speed .sp-part {
+  position: relative; height: 40px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center;
+  background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 6px;
+  font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap;
+}
+#speed .sp-part::before, #speed .sp-part::after { content: ''; position: absolute; top: -8px; width: 14px; height: 6px; background: #AFC3F9; border-radius: 3px 3px 0 0 }
+#speed .sp-part::before { left: 16px }
+#speed .sp-part::after { right: 16px }
+#speed.is-active .sp-part { animation: speed-drop .6s both; animation-delay: calc(var(--at) * 1ms) }
+@keyframes speed-drop {
+  0% { opacity: 0; transform: translateY(-96px); animation-timing-function: cubic-bezier(.55, 0, 1, .45) }
+  12% { opacity: 1 }
+  66% { transform: translateY(0); animation-timing-function: ease-out }
+  82% { transform: translateY(-6px); animation-timing-function: ease-in }
+  100% { opacity: 1; transform: none }
+}
+
+/* 札 3：ばらばらの資料がそろい、順にチェックが付く */
+#speed .sp-viz-docs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 11px 14px; box-sizing: border-box }
+#speed .sp-doc {
+  display: flex; align-items: center; gap: 10px; height: 40px; box-sizing: border-box; padding: 0 12px;
+  background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 8px;
+}
+#speed .sp-ck { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #164EEC; color: #FAFBFF }
+#speed .sp-ck-ic { width: 16px; height: 16px }
+#speed .sp-ck-ic svg { stroke-width: 3.2 }
+#speed .sp-doc-t { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#speed.is-active .sp-doc { animation: speed-align .7s var(--ease) both; animation-delay: calc(var(--at) * 1ms) }
+@keyframes speed-align { from { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) } 40% { opacity: 1 } }
+#speed.is-active .sp-ck { animation: speed-ck .3s ease both; animation-delay: calc(var(--at) * 1ms) }
+@keyframes speed-ck { from { background: #FFFFFF; box-shadow: inset 0 0 0 2px #AFC3F9 } }
+#speed.is-active .sp-ck-ic { animation: a-pop .4s var(--ease-back) both; animation-delay: calc(var(--at) * 1ms + 80ms) }

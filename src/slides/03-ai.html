@@ -1,0 +1,98 @@
+<section id="ai" data-ch="02" data-topic="社内AIの活用の例">
+<h2 class="title a-rise" style="--at:120">社内の知識を、<span class="hl">根拠つきで答えるAI</span>にします</h2>
+<p class="lead a-rise" style="--at:220">資料を探してから回答する仕組み（RAG）で、経営者やベテランの判断の背景まで対話で引き出せます。</p>
+<div class="ai-body">
+  <div class="ai-flow a-fade" style="--at:200;--dur:.6s">
+    <svg class="ai-svg" width="1236" height="496" viewBox="0 0 1236 496" aria-hidden="true">
+      <!-- 事前の準備：資料・講演・聞き取り → 本人側が承認 → 知識の保管庫 -->
+      <path class="a-draw" style="--at:420;--dur:.35s" pathLength="1" d="M196 140H284" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:700;--dur:.2s" d="M282 132l12 8-12 8z" fill="#164EEC"/>
+      <path class="a-draw" style="--at:600;--dur:.35s" pathLength="1" d="M392 140H458" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:880;--dur:.2s" d="M458 132l12 8-12 8z" fill="#164EEC"/>
+      <!-- 保管庫から、許可した資料を探す -->
+      <path class="a-draw" style="--at:850;--dur:.4s" pathLength="1" d="M589 180V298" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:1180;--dur:.2s" d="M581 298l8 12 8-12z" fill="#164EEC"/>
+      <!-- 使うとき：質問 → 本人・権限の確認 → 検索 → AIが説明 → 回答 -->
+      <path class="a-draw" style="--at:400;--dur:.35s" pathLength="1" d="M154 352H284" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:680;--dur:.2s" d="M282 344l12 8-12 8z" fill="#164EEC"/>
+      <path class="a-draw" style="--at:500;--dur:.35s" pathLength="1" d="M392 352H533" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:780;--dur:.2s" d="M531 344l12 8-12 8z" fill="#164EEC"/>
+      <path class="a-draw" style="--at:600;--dur:.35s" pathLength="1" d="M641 352H782" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:880;--dur:.2s" d="M780 344l12 8-12 8z" fill="#164EEC"/>
+      <path class="a-draw" style="--at:700;--dur:.3s" pathLength="1" d="M890 352H962" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:950;--dur:.2s" d="M962 344l12 8-12 8z" fill="#164EEC"/>
+      <!-- 回答から保管庫へ：担当者の確認後に更新 -->
+      <g class="a-fade" style="--at:1100">
+        <path class="a-dash" style="--dash:-30;--dur:1.6s" d="M1095 232V156Q1095 140 1079 140H724" stroke="#AFC3F9" stroke-width="3" stroke-dasharray="6 9" stroke-linecap="round" fill="none"/>
+        <path d="M724 132l-12 8 12 8z" fill="#AFC3F9"/>
+      </g>
+    </svg>
+    <p class="ai-back a-fade" style="--at:1200">担当者の確認後に更新</p>
+
+    <!-- 動いているときだけ：質問の点・保管庫から下りてくる資料・通るときに光る輪 -->
+    <span class="ai-dot ai-loop motion-only" style="offset-path:path('M142 352H978')"></span>
+    <div class="ai-doc ai-doc1 ai-loop motion-only"><svg width="30" height="38" viewBox="0 0 30 38"><rect x="1" y="1" width="28" height="36" rx="4" fill="#FFFFFF" stroke="#164EEC" stroke-width="2"/><path d="M7 10H23M7 17H21M7 24H23M7 31H16" stroke="#AFC3F9" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="ai-doc ai-doc2 ai-loop motion-only"><svg width="30" height="38" viewBox="0 0 30 38"><rect x="1" y="1" width="28" height="36" rx="4" fill="#FFFFFF" stroke="#164EEC" stroke-width="2"/><path d="M7 10H23M7 17H19M7 24H23M7 31H14" stroke="#AFC3F9" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <span class="ai-ring ai-ring-shield ai-loop motion-only"></span>
+    <span class="ai-ring ai-ring-search ai-loop motion-only"></span>
+    <span class="ai-ring ai-ring-ai ai-loop motion-only"></span>
+
+    <p class="ai-tag ai-tag-prep a-fade" style="--at:280">事前の準備</p>
+    <div class="ai-src">
+      <div class="ai-chip a-left" style="--at:250;--dur:.5s"><x-icon name="FileText" class="ai-chip-ic"></x-icon><p>資料</p></div>
+      <div class="ai-chip a-left" style="--at:310;--dur:.5s"><x-icon name="Megaphone" class="ai-chip-ic"></x-icon><p>講演</p></div>
+      <div class="ai-chip a-left" style="--at:370;--dur:.5s"><x-icon name="Chat" class="ai-chip-ic"></x-icon><p>聞き取り</p></div>
+    </div>
+    <div class="ai-node ai-n-approve a-pop" style="--at:480"><x-icon name="UserCheck" class="ai-ic"></x-icon></div>
+    <p class="ai-label ai-l-approve a-fade" style="--at:560">知識の<br>持ち主が承認</p>
+    <div class="ai-vault a-pop" style="--at:650"><x-icon name="Database" class="ai-vault-ic"></x-icon><p class="ai-vault-t">知識の保管庫</p></div>
+
+    <p class="ai-tag ai-tag-use a-fade" style="--at:380">使うとき</p>
+    <div class="ai-phone a-pop" style="--at:320">
+      <svg width="68" height="100" viewBox="0 0 68 100" aria-hidden="true">
+        <rect x="2" y="2" width="64" height="96" rx="12" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5"/>
+        <path d="M27 10H41" stroke="#C9D4F2" stroke-width="3" stroke-linecap="round"/>
+        <g class="ai-q ai-loop">
+          <path d="M18 21H51Q56 21 56 26V41Q56 46 51 46H48L52 53L41 46H18Q13 46 13 41V26Q13 21 18 21Z" fill="#164EEC"/>
+          <path d="M20 30H48M20 38H40" stroke="#FAFBFF" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <rect x="10" y="80" width="48" height="11" rx="5.5" fill="#EEF3FE"/>
+        <path class="ai-type ai-loop motion-only" d="M16 85.5H42" stroke="#6F93F3" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="ai-node ai-n-shield a-pop" style="--at:420"><x-icon name="Shield" class="ai-ic"></x-icon></div>
+    <span class="ai-badge ai-loop"><x-icon name="Check" class="ai-badge-ic"></x-icon></span>
+    <div class="ai-node ai-n-search a-pop" style="--at:520"><x-icon name="Search" class="ai-ic"></x-icon></div>
+    <div class="ai-node ai-node-main ai-n-ai a-pop" style="--at:620"><x-icon name="Bot" class="ai-ic ai-ic-w"></x-icon></div>
+    <p class="ai-label ai-l-phone a-fade" style="--at:400">利用者が<br>質問</p>
+    <p class="ai-label ai-l-shield a-fade" style="--at:500">利用者と<br>権限を確認</p>
+    <p class="ai-label ai-l-search a-fade" style="--at:600">許可した<br>資料を検索</p>
+    <p class="ai-label ai-l-ai a-fade" style="--at:700">AIが資料を<br>読んで説明</p>
+    <div class="ai-ans a-rise" style="--at:700">
+      <span class="ai-ans-ring ai-loop motion-only"></span>
+      <div class="ai-ans-h"><x-icon name="Chat" class="ai-ans-ic"></x-icon><p>回答</p></div>
+      <div class="ai-ans-lines"><span class="ai-loop"></span><span class="ai-loop"></span></div>
+      <div class="ai-ans-list">
+        <div class="ai-item"><span class="ai-ck ai-ck1 ai-loop"><x-icon name="Check" class="ai-ck-ic"></x-icon></span><p class="ai-li1 ai-loop">判断の理由</p></div>
+        <div class="ai-item"><span class="ai-ck ai-ck2 ai-loop"><x-icon name="Check" class="ai-ck-ic"></x-icon></span><p class="ai-li2 ai-loop">条件・例外</p></div>
+        <div class="ai-item"><span class="ai-ck ai-ck3 ai-loop"><x-icon name="Check" class="ai-ck-ic"></x-icon></span><p class="ai-li3 ai-loop">出典・日付</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="ai-ideas">
+    <div class="ai-idea a-rise" style="--at:900">
+      <div class="tile"><x-icon name="Book" class="tile-ic"></x-icon></div>
+      <div><h3 class="ai-idea-t">知識の引き継ぎ</h3><p class="ai-idea-d">判断の理由まで、<br>次の世代へ残します。</p></div>
+    </div>
+    <div class="ai-idea a-rise" style="--at:1000">
+      <div class="tile"><x-icon name="Lock" class="tile-ic"></x-icon></div>
+      <div><h3 class="ai-idea-t">見せる範囲の管理</h3><p class="ai-idea-d">資料の区分ごとに、<br>閲覧の範囲を決めます。</p></div>
+    </div>
+    <div class="ai-idea a-rise" style="--at:1100">
+      <div class="tile"><x-icon name="Refresh" class="tile-ic"></x-icon></div>
+      <div><h3 class="ai-idea-t">承認を経た更新</h3><p class="ai-idea-d">不足や修正点をもとに、<br>資料を育てます。</p></div>
+    </div>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2300"><p class="bar-point">POINT</p><p class="bar-text">まずは<span class="bar-hl"><u>利用者とテーマを絞って試作</u></span>し、実際の質問で確かめてから広げます</p></div>
+</section>

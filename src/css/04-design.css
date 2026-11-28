@@ -1,0 +1,46 @@
+/* 06 現場起点の要件整理：左に仕分けの図（現場の方の声がふせんになり、ヒアリングの机を通って 3 つの箱へ）、右に比べる表 */
+#design .ds-body { margin-top: 32px; display: flex; gap: 32px; height: 530px }
+#design .ds-sort { position: relative; width: 880px; flex: none; background: #EEF3FE; border-radius: 8px; overflow: hidden }
+#design .ds-art { position: absolute; left: 0; top: 0 }
+#design .ds-tray { position: absolute; top: 326px; width: 268px; height: 178px; box-sizing: border-box; padding: 12px 16px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#design .ds-tray-later { background: #EDEFF5; border-color: #E4E8F2 }
+#design .ds-tray-t { font-size: 24px; font-weight: 700; line-height: 34px; color: #164EEC }
+#design .ds-tray-later .ds-tray-t { color: #7A8095 }
+/* ふせん：左の帯が糊の部分 */
+#design .ds-note {
+  position: absolute; width: 244px; height: 48px; box-sizing: border-box; padding-left: 4px;
+  display: flex; align-items: center; justify-content: center;
+  background: #FFFFFF; border: 2px solid #AFC3F9; border-left: 10px solid #164EEC; border-radius: 6px;
+  font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap;
+}
+#design .ds-note-later { border-color: #D5DEF5; border-left-color: #B4B9C8; color: #444B60 }
+
+/* 右の比べる表（幅 752px に収める） */
+#design .ds-cmp { flex: 1; margin-top: 0; grid-template-columns: 92px 1fr 34px 1.3fr; gap: 14px 10px; align-content: center }
+#design .ds-cmp .cmp-key { font-size: 26px }
+#design .ds-cmp .cmp-a, #design .ds-cmp .cmp-b { padding: 12px 18px; font-size: 26px; line-height: 1.45; align-self: stretch; display: flex; align-items: center }
+#design .ds-cmp .cmp-arw { width: 34px; height: 20px }
+
+/* 動き：ふせんは 吹き出し（--b）→ 点線の道（--w1・--w2）→ 机にすべり込む（--d）→ 箱（ふだんの位置）。
+   1 枚 0.95 秒、320ms ずつずらす（机の上で重ならない）。遠い吹き出しでは小さく、手前の机で元の大きさに */
+#design.is-active .ds-note { animation: design-note 950ms both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes design-note {
+  0% { opacity: 0; transform: translate(var(--bx), var(--by)) scale(.3); animation-timing-function: var(--ease-back) }
+  10% { opacity: 1; transform: translate(var(--bx), var(--by)) scale(.55) rotate(var(--r)); animation-timing-function: ease-in }
+  24% { transform: translate(var(--w1x), var(--w1y)) scale(.62) rotate(var(--r)); animation-timing-function: linear }
+  36% { transform: translate(var(--w2x), var(--w2y)) scale(.7) rotate(var(--r)); animation-timing-function: ease-out }
+  48% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(0deg) }
+  58% { transform: translate(var(--dx), var(--dy)) scale(1); animation-timing-function: cubic-bezier(.45, 0, .25, 1) }
+  100% { opacity: 1; transform: none }
+}
+#design.is-active .ds-tray { animation: a-rise .6s var(--ease) both 420ms }
+/* 現場の方が話す（口・手・吹き出しの点）。ふせんが出ている間だけ */
+#design.is-active .ds-talk { transform-box: fill-box; transform-origin: center; animation: design-talk .6s ease-in-out 3 both; animation-delay: calc(620ms + var(--k, 0) * 120ms) }
+@keyframes design-talk { 0%, 100% { transform: none } 40% { transform: translateY(-6px) } }
+#design.is-active .ds-mouth { transform-box: fill-box; transform-origin: center; animation: design-mouth .3s ease-in-out 600ms 6 }
+@keyframes design-mouth { 50% { transform: scaleY(.4) } }
+#design.is-active .ds-arm { transform-box: view-box; transform-origin: 178px 170px; animation: design-arm .9s ease-in-out 600ms 2 }
+@keyframes design-arm { 0%, 100% { transform: none } 50% { transform: rotate(-12deg) } }
+/* マネージャーは、ふせんが机に届くたびにうなずく（1106ms から 320ms ごと） */
+#design.is-active .ds-nod { transform-box: view-box; transform-origin: 620px 176px; animation: design-nod 320ms ease-in-out 1106ms 5 }
+@keyframes design-nod { 0%, 100% { transform: none } 45% { transform: translateY(2px) rotate(4deg) } }

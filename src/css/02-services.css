@@ -1,0 +1,50 @@
+/* 02 支援内容：SHINJIDAI のマークから 3 つの領域へ線が伸び、札が開き、支援メニューが順に出る。
+   札の上の小さな図：01 ばらばらの書類が一つの台帳に／02 画面の部品が組み上がる／03 棒グラフが伸びて問い合わせが届く */
+#services .sv-hub { position: relative; z-index: 1; width: 1664px; height: 124px; margin-top: 12px; flex: none }
+#services .sv-lines { position: absolute; left: 0; top: 0; overflow: visible }
+#services .sv-joint { transform-box: fill-box; transform-origin: center }
+#services .sv-mark { position: absolute; left: 794px; top: 2px; width: 76px; height: 76px; border-radius: 50%; background: #164EEC }
+#services .sv-mark svg { display: block }
+#services .sv-ring { position: absolute; left: 794px; top: 2px; width: 76px; height: 76px; box-sizing: border-box; border: 3px solid #164EEC; border-radius: 50% }
+#services .sv-run { position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .16) }
+
+#services .sv-cards { display: grid; grid-template-columns: 672px 464px 464px; gap: 32px; flex: none }
+#services .sv-card { box-sizing: border-box; display: flex; flex-direction: column; padding: 24px 28px 24px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#services .sv-fig { height: 88px; overflow: hidden; background: #EEF3FE; border-radius: 8px }
+#services .sv-fig svg { display: block; overflow: hidden }
+#services .sv-area { margin-top: 16px; display: flex; align-items: baseline; gap: 14px; font-size: 24px; font-weight: 700; line-height: 1.5; color: #164EEC }
+#services .sv-area-t { font-size: 24px; font-weight: 700; line-height: 1.5 }
+#services .sv-num { font-family: 'Inter', Arial, sans-serif; letter-spacing: .06em }
+#services .sv-title { margin-top: 2px; font-size: 32px; font-weight: 700; line-height: 1.35; color: #141B3A }
+#services .sv-menu { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px }
+#services .sv-chip { --dur: .45s; padding: 3px 14px; background: #EEF3FE; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC }
+
+/* ── 動き ── */
+/* 札が線の先から下へ開く */
+#services.is-active .sv-card { animation: services-open .65s var(--ease) both; animation-delay: calc(var(--at) * 1ms) }
+@keyframes services-open { from { clip-path: inset(0 0 100% 0 round 10px) } to { clip-path: inset(0 0 0 0 round 10px) } }
+
+/* 01：散らばった書類が寄ってそろい、矢印の先の台帳に行が入る */
+#services.is-active .sv-pa, #services.is-active .sv-pb, #services.is-active .sv-pc { transform-box: fill-box; transform-origin: center; animation-duration: 1.05s; animation-timing-function: var(--ease); animation-fill-mode: both; animation-delay: .95s }
+#services.is-active .sv-pa { animation-name: services-pa }
+#services.is-active .sv-pb { animation-name: services-pb; animation-delay: 1.02s }
+#services.is-active .sv-pc { animation-name: services-pc; animation-delay: 1.09s }
+@keyframes services-pa { 0%, 35% { transform: translate(-86px, 14px) rotate(-24deg) } }
+@keyframes services-pb { 0%, 35% { transform: translate(-4px, 16px) rotate(-16deg) } }
+@keyframes services-pc { 0%, 35% { transform: translate(-118px, -14px) rotate(22deg) } }
+#services.is-active .sv-f1-arw { stroke-dasharray: 1; animation: a-draw .4s var(--ease) 1.85s both }
+#services.is-active .sv-f1-tip { animation: a-fade .2s ease 2.15s both }
+#services.is-active .sv-row { transform-box: fill-box; transform-origin: left center; animation: a-grow-x .45s var(--ease) both; animation-delay: calc(2000ms + var(--r) * 130ms) }
+
+/* 02：画面の部品が置かれていく */
+#services.is-active .sv-grow { transform-box: fill-box; transform-origin: left center; animation: a-grow-x .5s var(--ease) both; animation-delay: calc(1450ms + var(--p) * 140ms) }
+#services.is-active .sv-place { transform-box: fill-box; transform-origin: center; animation: services-place .5s var(--ease-back) both; animation-delay: calc(1450ms + var(--p) * 140ms) }
+@keyframes services-place { from { opacity: 0; transform: scale(1.35) } }
+
+/* 03：棒グラフが伸び、右から問い合わせのメールが届く */
+#services.is-active .sv-bar { transform-box: fill-box; transform-origin: center bottom; animation: a-grow-y .6s var(--ease) both; animation-delay: calc(1450ms + var(--b) * 120ms) }
+#services.is-active .sv-f3-dash { animation: a-fade .3s ease 1.85s both }
+#services.is-active .sv-mail { animation: services-mail .6s var(--ease) 1.9s both }
+@keyframes services-mail { from { opacity: 0; transform: translateX(110px) } 35% { opacity: 1 } }
+#services.is-active .sv-badge { transform-box: fill-box; transform-origin: center; animation: services-badge .45s var(--ease-back) 2.35s both }
+@keyframes services-badge { from { transform: scale(0) } }
