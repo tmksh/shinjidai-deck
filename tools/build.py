@@ -10,6 +10,7 @@ src/deck.json の slides の順にページを並べる。各ページ src/slide
 方眼・左の帯・段の線・小見出し・SHINJIDAIくん・ロゴ・章のナビは、ここで自動で入る。
 """
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -124,6 +125,9 @@ def build(out, only=None):
     pdf_ok = bool(pdf) and os.path.exists(os.path.join(out, pdf))  # release が docs/ に書き出した PDF があるときだけ、ボタンをダウンロードにする
     og = deck.get('og_image', '')
     og_tag = f'<meta property="og:image" content="{html.escape(og)}">\n<meta name="twitter:card" content="summary_large_image">' if og else ''
+    # 更新のたびに CSS・JS の URL を変え、ブラウザに残った古いものを読まないようにする
+    ver = lambda f: hashlib.sha1(open(os.path.join(adir, f), 'rb').read()).hexdigest()[:8]
+    page = page.replace('href="assets/deck.css"', f'href="assets/deck.css?v={ver("deck.css")}"').replace('src="assets/deck.js"', f'src="assets/deck.js?v={ver("deck.js")}"')
     page = (page.replace('{{TITLE}}', title).replace('{{DESCRIPTION}}', desc)
             .replace('{{PDF}}', html.escape(pdf) if pdf_ok else '').replace('{{OG_IMAGE}}', og_tag)
             .replace('{{SLIDES}}', '\n\n'.join(slides)).replace('{{COUNT}}', str(len(slides))))
