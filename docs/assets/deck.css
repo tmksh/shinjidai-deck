@@ -1082,7 +1082,23 @@ section {
 #about .ab-rank-sub { margin-top: 8px; font-size: 24px; line-height: 1.5; color: #444B60 }
 
 
-/* ── 02-services ── */
+/* ── 02-clients ── */
+/* 02 ご支援先と技術：ご支援先のロゴを白い札に並べ、下に開発で使う技術のロゴを一列に */
+#clients .cl-head { margin-top: 28px; display: flex; align-items: baseline; justify-content: space-between }
+#clients .cl-label { padding-left: 16px; border-left: 6px solid #164EEC; font-size: 28px; font-weight: 700; line-height: 1.2; color: #141B3A }
+#clients .cl-note { font-size: 24px; color: #7A8095 }
+#clients .cl-wall { margin-top: 16px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px }
+#clients .cl-tile { box-sizing: border-box; height: 100px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#clients .cl-tile img { display: block; object-fit: contain }
+#clients .cl-more { background: #EEF3FE; border-color: #EEF3FE }
+#clients .cl-more-t { font-size: 26px; font-weight: 700; color: #164EEC }
+#clients .tc-head { margin-top: 34px }
+#clients .tc-row { margin-top: 16px; display: flex; justify-content: space-between }
+#clients .tc-ic { box-sizing: border-box; width: 72px; height: 72px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#clients .tc-ic svg { width: 42px; height: 42px }
+
+
+/* ── 03-services ── */
 /* 02 支援内容：SHINJIDAI のマークから 3 つの領域へ線が伸び、札が開き、支援メニューが順に出る。
    札の上の小さな図：01 ばらばらの書類が一つの台帳に／02 画面の部品が組み上がる／03 棒グラフが伸びて問い合わせが届く */
 #services .sv-hub { position: relative; z-index: 1; width: 1664px; height: 124px; margin-top: 12px; flex: none }
@@ -1135,7 +1151,7 @@ section {
 @keyframes services-badge { from { transform: scale(0) } }
 
 
-/* ── 03-ai ── */
+/* ── 04-ai ── */
 /* 02 支援内容：社内AI（RAG）の活用の例。上の段で知識を保管庫に入れ、下の段で質問が確認・検索・AIを通って、根拠つきの回答になる。
    回答から保管庫へは点線（担当者の確認後に更新）。下の段は 5 秒ごとにくり返す */
 #ai .ai-body { margin-top: 24px; display: flex; gap: 28px; height: 496px; flex: none }
@@ -1261,7 +1277,7 @@ section {
 #ai.is-active .ai-q, #ai.is-active .ai-badge, #ai.is-active .ai-ans-lines span, #ai.is-active .ai-ck1, #ai.is-active .ai-ck2, #ai.is-active .ai-ck3, #ai.is-active .ai-li1, #ai.is-active .ai-li2, #ai.is-active .ai-li3 { animation-iteration-count: 1 }
 
 
-/* ── 04-design ── */
+/* ── 05-design ── */
 /* 06 現場起点の要件整理：左に仕分けの図（現場の方の声がふせんになり、ヒアリングの机を通って 3 つの箱へ）、右に比べる表 */
 #design .ds-body { margin-top: 32px; display: flex; gap: 32px; height: 530px }
 #design .ds-sort { position: relative; width: 880px; flex: none; background: #EEF3FE; border-radius: 8px; overflow: hidden }
@@ -1310,7 +1326,7 @@ section {
 @keyframes design-nod { 0%, 100% { transform: none } 45% { transform: translateY(2px) rotate(4deg) } }
 
 
-/* ── 05-speed ── */
+/* ── 06-speed ── */
 /* 04 従来の開発との違い：上に 2 行のガントチャート（時刻のカーソルに合わせて棒が伸びる）、下に 3 つの札（小さな図つき） */
 #speed .sp-gantt { position: relative; flex: none; margin-top: 30px; height: 300px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
 #speed .sp-label { position: absolute; left: 32px; font-size: 26px; font-weight: 700; line-height: 36px; white-space: nowrap }
@@ -1407,7 +1423,7 @@ section {
 #speed.is-active .sp-ck-ic { animation: a-pop .4s var(--ease-back) both; animation-delay: calc(var(--at) * 1ms + 80ms) }
 
 
-/* ── 06-timing ── */
+/* ── 07-timing ── */
 /* 05 決めることとタイミング：6 つの段階の横のタイムライン。進捗の線が伸び、段階の丸に順にチェックが付き、その段階で決めることの札が出る */
 #timing .tm-body { position: relative; margin-top: 40px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px }
 #timing .tm-col { display: flex; flex-direction: column; align-items: center; min-width: 0 }
@@ -1442,7 +1458,7 @@ section {
 #timing.is-active .tm-card { animation: a-pop .45s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms + 180ms + var(--j) * 70ms) }
 
 
-/* ── 07-cases ── */
+/* ── 08-cases ── */
 /* 04 開発事例｜開発実績の一覧：12 件の事例を 3 行 × 4 列のタイルで。左上から右下へ波のように出て、アイコンが一度だけ弾む */
 #cases .cs-grid { margin-top: 30px; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 18px 24px }
 #cases .cs-tile { box-sizing: border-box; display: flex; align-items: center; gap: 18px; padding: 16px 20px 16px 22px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
@@ -1460,7 +1476,7 @@ section {
 @keyframes cases-hop { 0%, 100% { transform: none } 35% { transform: translateY(-9px) } 62% { transform: translateY(1px) } 80% { transform: translateY(-2px) } }
 
 
-/* ── 08-case-logistics ── */
+/* ── 09-case-logistics ── */
 /* 04 開発事例｜物流・廃棄物処理：車両管理システム（トラック → スマホ → 台帳 → 期限）と、ドラレコ映像のAI解析（映像 → AIの解析 → 一覧 → 指導）。2 枚の図は同じ高さ */
 #logistics .lg-fig { position: relative; height: 220px; margin-top: 10px }
 #logistics .lg-svg { position: absolute; left: 0; top: 0; overflow: visible }
@@ -1521,7 +1537,7 @@ section {
 @keyframes logistics-run-b { 0% { offset-distance: 0%; opacity: 0 } 4%, 13% { opacity: 1 } 16%, 84% { opacity: 0 } 87%, 96% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
 
 
-/* ── 09-case-business ── */
+/* ── 10-case-business ── */
 /* 09 開発事例（広告・営業）：土地代と広告費が契約で結ばれて利益の棒が伸びる図と、空き枠が光って予定が入るカレンダー */
 #business .bz-fig { position: relative; height: 210px; margin: 10px 0 10px }
 #business .bz-svg { position: absolute; left: 0; top: 0 }
@@ -1573,7 +1589,7 @@ section {
 @keyframes business-drop { from { opacity: 0; transform: translateY(-12px) } }
 
 
-/* ── 10-case-platform ── */
+/* ── 11-case-platform ── */
 /* 10 開発事例（医療・人材）：3 つの画面の間を点が行き来して薬の箱が届く図と、候補者の札が右の列へ進むかんばん */
 /* 箇条書きの点（engine.css が ul の点を消すため戻す。11 マッチングと同じ青い点） */
 #platform .pf-fig { position: relative; height: 210px; margin: 10px 0 10px }
@@ -1624,7 +1640,7 @@ section {
 #platform.is-active .pf-hired-ic { animation: a-pop .45s var(--ease-back) 2s both }
 
 
-/* ── 11-case-matching ── */
+/* ── 12-case-matching ── */
 /* 11 マッチング・アプリ：左は落とし物の投稿が両側から条件を通って重なり、アプリ内チャットへ。右は利用者が一つの基盤に集まり、成り立ったサービスが光る */
 #matching .mt-stage { position: relative; height: 196px; margin: 10px 0 24px }
 #matching .mt-svg { position: absolute; left: 0; top: 0 }
@@ -1699,7 +1715,7 @@ section {
 }
 
 
-/* ── 12-signai ── */
+/* ── 13-signai ── */
 /* 12 Sign AI：左に導入企業の数と 4 つの機能。右は対話の画面で、質問が打たれ、社内資料から合う 1 件が光り、出典つきの回答が出る。下に仕組みの 3 段 */
 #signai .sg-body { margin-top: 28px; display: flex; gap: 32px; height: 500px }
 #signai .sg-side { width: 520px; flex: none; display: flex; flex-direction: column; gap: 18px }
@@ -1781,7 +1797,7 @@ section {
 #signai .sg-steps .arw { flex: none }
 
 
-/* ── 13-products ── */
+/* ── 14-products ── */
 /* 05 自社・共同のサービス：4 枚の札（上に画面の写真、AED はドラレコの映像を解析する小さな図） */
 #products .pr-grid { margin-top: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px }
 #products .pr-card { display: flex; flex-direction: column; padding: 16px 16px 22px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
@@ -1829,7 +1845,7 @@ section {
 @keyframes products-alert { from { opacity: 0; transform: scale(0) } }
 
 
-/* ── 14-web ── */
+/* ── 15-web ── */
 /* 06 制作・集客・補助金：左に集客の輪（広告・SEO → サイト・LP → お問い合わせ → 数字を見て改善 → はじめへ）、右に 3 つの支援 */
 #web .wb-body { margin-top: 32px; display: flex; gap: 32px }
 
@@ -1877,7 +1893,7 @@ section {
 @keyframes web-bar { from { transform: scaleY(0) } }
 
 
-/* ── 15-reputation ── */
+/* ── 16-reputation ── */
 /* 15 外部からの評価：左に BeaTRIBES Fit（灰色の一覧の中で SHINJIDAI の行が一番上へ上がり、冠と 3 つの印が付く）、右に比較ビズの紹介記事 */
 #reputation .rp-body { margin-top: 26px; display: grid; grid-template-columns: 1020px 1fr; gap: 32px; height: 558px }
 #reputation .rp-main, #reputation .rp-side { box-sizing: border-box; padding: 26px 32px 28px }
@@ -1966,7 +1982,7 @@ section {
 #reputation.is-active .rp-badge { transform-origin: center }
 
 
-/* ── 16-company ── */
+/* ── 17-company ── */
 /* 16 SHINJIDAIについて：左に会社概要の表、中に 一貫対応と費用の考え方、右にご相談の流れ。最後に CONTACT の帯 */
 #company .co-body { margin-top: 26px; display: grid; grid-template-columns: 630px 540px 1fr; gap: 32px; height: 558px }
 #company .co-h { font-size: 28px; font-weight: 700; line-height: 1.4; color: #141B3A }
