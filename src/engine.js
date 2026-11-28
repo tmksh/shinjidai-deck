@@ -14,6 +14,28 @@
 
   const stage = document.getElementById('stage');
   const slides = [...stage.querySelectorAll(':scope > section')];
+  /* ── 右下の SHINJIDAIくん：くんの上に余白があるページだけ出す ──
+     くんと同じ列（x 1560〜1792）で本文がどこまで下りているかを測り、MATE_ROOM より上で終わっていれば出す。 */
+  const MATE_ROOM = 840;
+  function mateColumnBottom(sec) {
+    const o = sec.getBoundingClientRect();
+    const k = o.width / W || 1;
+    let b = 0;
+    for (const el of sec.querySelectorAll('*')) {
+      if (el.closest('.grid, .band, .joint, .mate, .logo, .nav, .__badge') || el.closest('svg') && el.tagName !== 'svg') continue;
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      const l = (r.left - o.left) / k, rt = (r.right - o.left) / k, t = (r.top - o.top) / k, bt = (r.bottom - o.top) / k;
+      if (bt > H || t > 940) continue;
+      if (rt > 1560 && l < 1792) b = Math.max(b, bt);
+    }
+    return b;
+  }
+  function markMateRoom() {
+    for (const sec of slides) if (sec.querySelector(':scope > .mate')) sec.classList.toggle('mate-room', mateColumnBottom(sec) <= MATE_ROOM);
+  }
+  markMateRoom();
+  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 5000))]).then(markMateRoom);
   const ui = document.getElementById('ui');
   const bar = document.getElementById('ui-bar');
   const count = document.getElementById('ui-count');
@@ -319,6 +341,8 @@
             if (cr.width && (cr.right > pr.right + 2 || cr.bottom > pr.bottom + 2 || cr.left < pr.left - 2)) { issues.push(`枠からはみ出す: ${(c.textContent || c.tagName).trim().slice(0, 16)}`); c.classList.add('__bad'); break; }
           }
         }
+        const colBottom = mateColumnBottom(sec);
+        if (!isCover && sec.classList.contains('mate-room') !== (colBottom <= MATE_ROOM)) issues.push('SHINJIDAIくんの出し分けが測った余白と合っていない');
         const nav = sec.querySelector(':scope > .nav');
         if (nav) {
           const range = document.createRange(); range.selectNodeContents(nav);
@@ -337,7 +361,7 @@
           const b = document.createElement('div'); b.className = '__badge'; b.textContent = '要確認: ' + issues.join(' ／ ');
           sec.appendChild(b);
         }
-        report.push({ id: sec.id, maxBottom: Math.round(maxBottom), issues: [...new Set(issues)], notes: [...new Set(notes)] });
+        report.push({ id: sec.id, maxBottom: Math.round(maxBottom), colBottom: Math.round(colBottom), issues: [...new Set(issues)], notes: [...new Set(notes)] });
       }
       window.__deckReport = report;
       document.body.setAttribute('data-report', JSON.stringify(report));

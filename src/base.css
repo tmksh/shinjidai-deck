@@ -41,7 +41,8 @@ section {
   height: 1080px;
 }
 
-/* 右下の SHINJIDAIくん（表紙と同じ絵を小さく） */
+/* 右下の SHINJIDAIくん（表紙と同じ絵を小さく）。くんの上に余白があるページだけ出す（engine.js が .mate-room を付ける） */
+.slide:not(.mate-room) > .mate { display: none }
 .mate {
   position: absolute;
   left: 1642px;

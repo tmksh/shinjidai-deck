@@ -71,7 +71,8 @@ def cmd_check(a):
     bad = 0
     for p in rep:
         mark = 'NG' if p['issues'] else ('△ ' if p['notes'] else 'OK')
-        print(f"{mark:3} {p['id']:<16} 下端 {p['maxBottom']}px")
+        mate = '' if p['id'] == 'cover' else ('  SHINJIDAIくんあり' if p.get('colBottom', 0) <= 840 else '')
+        print(f"{mark:3} {p['id']:<16} 下端 {p['maxBottom']}px{mate}")
         for i in p['issues']:
             print('      ✗ ' + i)
         for i in p['notes']:
