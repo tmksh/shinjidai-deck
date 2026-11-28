@@ -16,6 +16,8 @@ h1 { font-size: 96px; font-weight: 600 }
 h2 { font-size: 64px; font-weight: 600 }
 h3 { font-size: 44px; font-weight: 600 }
 p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; word-break: auto-phrase }
+/* 改行を <br> で決めた文は、それ以上折り返さない（Safari は幅を狭く見積もって細かく折り返すため） */
+.stage p:has(> br), .stage li:has(> br), .stage h3:has(> br), .stage span:has(> br) { white-space: nowrap }
 ul { padding: 0; list-style: none }
 /* base.css の箇条書きの部品は、FDE 資料（Slides）と同じく点を付ける */
 .do li, .dots li, .role-list li { list-style: disc }
