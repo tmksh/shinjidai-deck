@@ -53,16 +53,25 @@
   }
 
   /* ── ページの動きを始める・止める ── */
-  // 動きは各ページで最初に開いたとき 1 回だけ。一度出た図や文字は、ページを移っても戻っても出たまま（is-active を外さない）
+  // 動きは各ページで最初に開いたとき 1 回だけ。2 回目からは、出てくる動きを終わりまで飛ばし、出きった姿で見せる
+  // （くり返す飾りの動きだけ続ける）。見えていないページは is-active を外して動きを止める。
+  // 外した姿も出きった姿なので（既定の CSS が出きった姿）、ページを移っても文字や図は消えない。
+  // 見ていないページの動きまで回し続けると、スマホでは重くなりページが落ちる。
   function activate(sec) {
-    if (sec.dataset.seen) { sec.classList.add('is-active'); return; }
+    const again = !!sec.dataset.seen;
     sec.dataset.seen = '1';
     sec.classList.remove('is-active');
     void sec.offsetWidth; // 動きを頭から
     sec.classList.add('is-active');
+    if (again) {
+      for (const a of sec.getAnimations?.({ subtree: true }) || []) {
+        if (isFinite(a.effect?.getComputedTiming?.().endTime)) { try { a.finish(); } catch (e) {} }
+      }
+      return;
+    }
     countUp(sec);
   }
-  function deactivate(sec) { if (!sec.dataset.seen) sec.classList.remove('is-active') }
+  function deactivate(sec) { sec.classList.remove('is-active') }
 
   /* ── 縮めて置く ── */
   function layout() {
@@ -130,7 +139,7 @@
     else if (m === 'grid') { slides[cur]?.scrollIntoView({ block: 'center' }); }
     else if (m === 'scroll') {
       io = new IntersectionObserver(es => {
-        for (const e of es) if (e.isIntersecting) activate(e.target);
+        for (const e of es) { if (e.isIntersecting) { if (!e.target.classList.contains('is-active')) activate(e.target); } else deactivate(e.target); }
       }, { threshold: .45 });
       slides.forEach(s => io.observe(s));
     }
