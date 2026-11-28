@@ -53,13 +53,16 @@
   }
 
   /* ── ページの動きを始める・止める ── */
+  // 動きは各ページで最初に開いたとき 1 回だけ。一度出た図や文字は、ページを移っても戻っても出たまま（is-active を外さない）
   function activate(sec) {
+    if (sec.dataset.seen) { sec.classList.add('is-active'); return; }
+    sec.dataset.seen = '1';
     sec.classList.remove('is-active');
     void sec.offsetWidth; // 動きを頭から
     sec.classList.add('is-active');
     countUp(sec);
   }
-  function deactivate(sec) { sec.classList.remove('is-active') }
+  function deactivate(sec) { if (!sec.dataset.seen) sec.classList.remove('is-active') }
 
   /* ── 縮めて置く ── */
   function layout() {
@@ -127,7 +130,7 @@
     else if (m === 'grid') { slides[cur]?.scrollIntoView({ block: 'center' }); }
     else if (m === 'scroll') {
       io = new IntersectionObserver(es => {
-        for (const e of es) { if (e.isIntersecting) { if (!e.target.classList.contains('is-active')) activate(e.target); } else deactivate(e.target); }
+        for (const e of es) if (e.isIntersecting) activate(e.target);
       }, { threshold: .45 });
       slides.forEach(s => io.observe(s));
     }

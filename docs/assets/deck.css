@@ -144,6 +144,8 @@ html.grid-mode .stage > section.is-current { outline: 10px solid #5C86FF; outlin
 
 /* 右下の SHINJIDAIくん：ページを開くとぴょこっと出て、ときどき瞬きする */
 .slide.is-active > .mate { animation: mate-in .8s var(--ease-back) .5s both }
+/* 見ていないページ（発表の形で裏にあるページ）の動きは止めておく。戻ると続きから動く */
+html:not(.scroll-mode):not(.grid-mode) .stage > section.is-active:not(.is-current) * { animation-play-state: paused }
 @keyframes mate-in { from { opacity: 0; transform: translateY(16px) } }
 
 /* 数字が数え上がる：<span class="a-count" data-to="400">400</span>（中身は最後の数字のまま書く） */
