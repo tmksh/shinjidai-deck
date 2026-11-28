@@ -1899,92 +1899,30 @@ section {
 
 
 /* ── 16-reputation ── */
-/* 15 外部からの評価：左に BeaTRIBES Fit（灰色の一覧の中で SHINJIDAI の行が一番上へ上がり、冠と 3 つの印が付く）、右に比較ビズの紹介記事 */
-#reputation .rp-body { margin-top: 26px; display: grid; grid-template-columns: 1020px 1fr; gap: 32px; height: 558px }
-#reputation .rp-main, #reputation .rp-side { box-sizing: border-box; padding: 26px 32px 28px }
-#reputation .rp-sep { height: 0; margin-top: 10px; border: 0; border-top: 2px dotted #C9D4F2 }
+/* 16 外部からの評価：比較サイトの実際の画面（撮った画像）を、ブラウザの枠に入れて見せる。掲載の箇所を青い枠で囲む */
+#reputation .rp-body { margin-top: 26px; display: grid; grid-template-columns: 980px 1fr; gap: 32px; align-items: stretch }
+#reputation .rp-main, #reputation .rp-side { box-sizing: border-box; padding: 24px 32px 26px }
 
-/* ── BeaTRIBES Fit ── */
-#reputation .rp-hero { margin-top: 20px; display: flex; gap: 44px; height: 296px }
-#reputation .rp-list { position: relative; flex: none; width: 420px; height: 296px; background: #EEF3FE; border-radius: 8px; overflow: hidden }
-#reputation .rp-row { position: absolute; left: 18px; right: 18px; height: 40px }
-#reputation .rp-in { box-sizing: border-box; height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 8px; background: #FFFFFF; border-radius: 8px }
-#reputation .rp-logo { flex: none; display: block; width: 24px; height: 24px; border-radius: 6px; background: #E4E8F2 }
-#reputation .rp-lines { flex: 1; display: flex; flex-direction: column; gap: 6px }
-#reputation .rp-name { display: block; height: 9px; border-radius: 5px; background: #B4B9C8; opacity: .55 }
-#reputation .rp-desc { display: block; height: 7px; border-radius: 4px; background: #E4E8F2 }
-#reputation .rp-tags { flex: none; display: flex; align-items: center; gap: 6px }
-#reputation .rp-tags i { display: block; width: 30px; height: 14px; border-radius: 999px; background: #EDEFF5 }
-#reputation .rp-e { opacity: .7 }
-/* SHINJIDAI の行 */
-#reputation .rp-me { z-index: 2 }
-#reputation .rp-me .rp-in { border: 2px solid #164EEC; padding-left: 6px }
-#reputation .rp-mark { flex: none; width: 28px; height: 28px }
-#reputation .rp-me .rp-name { background: #164EEC; opacity: 1 }
-#reputation .rp-me .rp-desc { background: #AFC3F9 }
-#reputation .rp-badge { display: block; flex: none }
-#reputation .rp-crown { position: absolute; left: 20px; top: -1px; z-index: 3; width: 36px; height: 36px; color: #164EEC; transform: rotate(-14deg) }
-#reputation .rp-crown svg { fill: #164EEC; stroke-width: 2 }
+/* ブラウザの枠 */
+#reputation .rp-win { margin-top: 18px; border: 2px solid #D5DEF5; border-radius: 10px; overflow: hidden; background: #FFFFFF }
+#reputation .rp-url { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; background: #EEF3FE; border-bottom: 2px solid #D5DEF5 }
+#reputation .rp-url i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #C9D4F2 }
+#reputation .rp-url span { margin-left: 10px; font-family: 'Inter', sans-serif; font-size: 24px; line-height: 1; color: #5A6178; white-space: nowrap }
+#reputation .rp-shot { position: relative }
+#reputation .rp-win img { display: block; width: 100%; height: auto }
 
-/* 件数と順番 */
-#reputation .rp-num { flex: 1; display: flex; flex-direction: column; justify-content: center }
-#reputation .rp-num-key { font-size: 26px; font-weight: 700; line-height: 1.4; color: #444B60 }
-#reputation .rp-num-all { margin-top: 8px; display: flex; align-items: baseline; gap: 8px; color: #141B3A }
-#reputation .rp-n { font-family: 'Inter', sans-serif; font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -0.01em }
-#reputation .rp-unit { font-size: 32px; font-weight: 700; line-height: 1.2 }
-#reputation .rp-num-top { margin-top: 6px; display: flex; align-items: baseline; gap: 10px; color: #164EEC; transform-origin: left center }
-#reputation .rp-one { font-family: 'Inter', sans-serif; font-size: 128px; font-weight: 700; line-height: 1; letter-spacing: -0.02em }
-#reputation .rp-unit-l { font-size: 44px; font-weight: 700; line-height: 1.2 }
-#reputation .rp-num-date { margin-top: 10px; font-size: 24px; line-height: 1.4; color: #7A8095 }
+/* 掲載の箇所を囲む枠と、1番目の札 */
+#reputation .rp-ring { position: absolute; box-sizing: border-box; border: 4px solid #164EEC; border-radius: 12px; box-shadow: 0 0 0 4px rgba(22, 78, 236, .16) }
+#reputation .rp-ring-count { left: 0.4%; top: 11%; width: 11.6%; height: 12.5% }
+#reputation .rp-ring-me { left: 3.2%; top: 28.5%; width: 93.4%; height: 26.5% }
+#reputation .rp-ring-biz { left: 0.6%; top: 4%; width: 98.8%; height: 92% }
+#reputation .rp-tag { position: absolute; right: 4.6%; top: 20%; display: flex; align-items: center; gap: 8px; padding: 6px 18px; background: #C4501A; border-radius: 999px; font-size: 26px; font-weight: 700; line-height: 1.3; color: #FAFBFF }
+#reputation .rp-tag-ic { width: 28px; height: 28px }
 
-/* 評価された 3 点 */
-#reputation .rp-eval-key { margin-top: 14px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC }
-#reputation .rp-eval { margin-top: 8px; display: flex; gap: 28px }
-#reputation .rp-ev { display: flex; align-items: center; gap: 10px }
-#reputation .rp-ev p { font-size: 26px; font-weight: 700; line-height: 1.4; color: #141B3A; white-space: nowrap }
-#reputation .rp-ck { flex: none; display: block }
-#reputation .rp-ck-c { fill: #164EEC; stroke: #164EEC; stroke-width: 2 }
+/* 比較ビズ：記事の題・SHINJIDAI の見出し・紹介文を縦に（あいだは省いたしるし） */
+#reputation .rp-gap { height: 26px; font-size: 24px; line-height: 26px; text-align: center; color: #AFB6CB; border-top: 2px dashed #E4E8F2; border-bottom: 2px dashed #E4E8F2 }
 
-/* ── 比較ビズ ── */
-#reputation .rp-art-key { margin-top: 10px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC }
-#reputation .rp-art { position: relative; margin-top: 8px; height: 236px; padding: 16px 16px 0; background: #EEF3FE; border-radius: 8px; overflow: hidden; box-sizing: border-box }
-#reputation .rp-art-title { font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
-#reputation .rp-art-line { display: block; margin-top: 8px; width: 82%; height: 8px; border-radius: 4px; background: #C9D4F2; transform-origin: left center }
-#reputation .rp-entry { margin-top: 14px; padding: 12px 12px 14px; background: #FFFFFF; border: 2px solid #164EEC; border-radius: 8px }
-#reputation .rp-entry-head { display: flex; align-items: center; gap: 12px }
-#reputation .rp-entry-mark { flex: none; width: 30px; height: 30px }
-#reputation .rp-entry .rp-name { background: #164EEC; opacity: 1 }
-#reputation .rp-entry .rp-desc { background: #AFC3F9 }
-#reputation .rp-chips { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px }
-#reputation .rp-chip { padding: 2px 12px; background: #EEF3FE; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC; white-space: nowrap }
-#reputation .rp-ghost { margin-top: 12px; height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: #FFFFFF; border-radius: 8px; opacity: .7 }
-#reputation .rp-more-key { margin-top: 12px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC }
-#reputation .rp-more { margin-top: 4px }
-#reputation .rp-more li { position: relative; padding-left: 24px; font-size: 24px; line-height: 1.6; color: #141B3A }
-#reputation .rp-more li::before { content: ''; position: absolute; left: 4px; top: 16px; width: 8px; height: 8px; border-radius: 50%; background: #164EEC }
-
-/* ── 動き ── */
-/* SHINJIDAI の行：少し持ち上がって、一覧の 5 番目から一番上へ。ほかの行は通り過ぎるときに 1 段ずつ下がる */
-#reputation.is-active .rp-me { animation: reputation-rise 1s linear 1s both }
-@keyframes reputation-rise {
-  0% { transform: translate(0, 200px) scale(1); animation-timing-function: cubic-bezier(.2, .7, .2, 1) }
-  15% { transform: translate(10px, 200px) scale(1.04); animation-timing-function: linear }
-  85% { transform: translate(10px, 0) scale(1.04); animation-timing-function: cubic-bezier(.2, .7, .2, 1) }
-  100% { transform: translate(0, 0) scale(1) }
-}
-#reputation.is-active .rp-a, #reputation.is-active .rp-b, #reputation.is-active .rp-c, #reputation.is-active .rp-d { animation: reputation-down .22s cubic-bezier(.4, 0, .2, 1) both }
-#reputation.is-active .rp-d { animation-delay: 1.12s }
-#reputation.is-active .rp-c { animation-delay: 1.295s }
-#reputation.is-active .rp-b { animation-delay: 1.47s }
-#reputation.is-active .rp-a { animation-delay: 1.645s }
-@keyframes reputation-down { from { transform: translateY(-50px) } }
-/* 一番上に着いたら冠が乗る */
-#reputation.is-active .rp-crown { animation: reputation-crown .55s var(--ease-back) 1.92s both }
-@keyframes reputation-crown { from { opacity: 0; transform: translateY(-18px) rotate(-14deg) scale(.6) } }
-/* 評価の印：白い丸が青く塗られ、チェックが付く */
-#reputation.is-active .rp-ck-c { animation: reputation-fill .3s ease both; animation-delay: calc(var(--at) * 1ms) }
-@keyframes reputation-fill { from { fill: #FFFFFF; stroke: #AFC3F9 } }
-#reputation.is-active .rp-badge { transform-origin: center }
+#reputation .rp-cap { margin-top: 14px; font-size: 24px; line-height: 1.5; color: #444B60 }
 
 
 /* ── 17-company ── */
