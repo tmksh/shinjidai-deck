@@ -1,0 +1,28 @@
+/* 03 失敗しにくい進め方：4 つの段階ごとに、よくあるつまずき（灰）→ SHINJIDAIの進め方（青）を縦に並べる */
+#safe .sf-body { position: relative; margin-top: 44px; display: grid; grid-template-columns: 184px repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto 76px auto; column-gap: 20px }
+
+/* 段階の丸をつなぐ線（丸の中心を通る）。列の幅 (1664-184-80)/4 = 350：中心は 204+175 と右から 175 */
+#safe .sf-track { position: absolute; left: 379px; right: 175px; top: 40px; height: 4px; background: #AFC3F9; border-radius: 2px; transform-origin: left center }
+#safe .sf-phase { position: relative; display: flex; flex-direction: column; align-items: center }
+#safe .sf-node { width: 84px; height: 84px; box-sizing: border-box; display: grid; place-items: center; background: #FFFFFF; border: 3px solid #164EEC; border-radius: 50%; color: #164EEC }
+#safe .sf-node-ic { width: 38px; height: 38px }
+#safe .sf-name { margin-top: 10px; font-size: 28px; font-weight: 700; line-height: 1.4; color: #141B3A }
+
+/* 左の見出し（行の名前） */
+#safe .sf-key { align-self: center; font-size: 26px; font-weight: 700; line-height: 1.45; color: #7A8095 }
+#safe .sf-key-good { color: #164EEC }
+
+/* よくあるつまずき（灰の札） */
+#safe .sf-bad { margin-top: 26px; display: flex; align-items: flex-start; gap: 12px; padding: 26px 22px 28px; background: #F1F3F8; border: 2px dashed #C9D0E0; border-radius: 10px }
+#safe .sf-bad-ic { flex: none; width: 30px; height: 30px; margin-top: 3px; color: #7A8095 }
+#safe .sf-bad-t { font-size: 24px; font-weight: 700; line-height: 1.55; color: #444B60 }
+
+/* 下向きの矢印 */
+#safe .sf-arw { justify-self: center; align-self: center; width: 44px; height: 50px; background: #164EEC; transform-origin: center top }
+
+/* SHINJIDAIの進め方（白地に青の線の札。左上にチェック） */
+#safe .sf-good { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 26px 22px 30px; background: #FFFFFF; border: 2px solid #164EEC; border-radius: 10px }
+#safe .sf-ck { flex: none; width: 32px; height: 32px; margin-top: 3px; display: grid; place-items: center; background: #164EEC; border-radius: 50%; color: #FAFBFF }
+#safe .sf-ck-ic { width: 18px; height: 18px }
+#safe .sf-ck-ic svg { stroke-width: 3.4 }
+#safe .sf-good-t { font-size: 24px; font-weight: 700; line-height: 1.55; color: #141B3A }
