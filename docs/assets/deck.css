@@ -1824,85 +1824,99 @@ section {
 
 
 /* ── 14-signai ── */
-/* 12 Sign AI：左に導入企業の数と 4 つの機能。右は対話の画面で、質問が打たれ、社内資料から合う 1 件が光り、出典つきの回答が出る。下に仕組みの 3 段 */
-#signai .sg-body { margin-top: 28px; display: flex; gap: 32px; height: 500px }
-#signai .sg-side { width: 520px; flex: none; display: flex; flex-direction: column; gap: 18px }
+/* 12 Sign AI 導入実績：元の資料（会社概要 2 ページ目）と同じ組み方。上に橙のリリース・導入企業数と 4 つの機能、下に実サービスの画面 3 枚 */
+#signai .lead { margin-top: 8px }
+#signai .sa-rule { display: block; margin-top: 18px; height: 4px; background: #164EEC; border-radius: 2px; transform-origin: left center }
 
-/* 導入企業の数 */
-#signai .sg-stat { box-sizing: border-box; height: 200px; padding: 26px 36px 0; background: #164EEC; border-radius: 10px; color: #FAFBFF }
-#signai .sg-stat-top { display: flex; align-items: center; justify-content: space-between }
-#signai .sg-stat-key { font-size: 28px; font-weight: 700; line-height: 1.4 }
-#signai .sg-rel { padding: 2px 16px; background: #FAFBFF; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.5; color: #164EEC }
-#signai .sg-stat-num { margin-top: 10px; display: flex; align-items: baseline; gap: 10px; font-family: 'Inter', sans-serif; font-size: 112px; font-weight: 700; line-height: 1; letter-spacing: -0.02em }
-#signai .sg-stat-unit { font-family: 'Noto Sans JP', sans-serif; font-size: 44px; letter-spacing: 0 }
-#signai .sg-stat-row { margin-top: 10px; display: flex; align-items: flex-end; justify-content: space-between }
-#signai .sg-stat-row .sg-stat-num { margin-top: 0 }
-/* 導入企業 16 社を 16 個の印で（数え上がるのに合わせて埋まる） */
-#signai .sg-co { display: grid; grid-template-columns: repeat(8, 22px); gap: 8px; margin-bottom: 8px }
-#signai .sg-co i { display: block; width: 22px; height: 22px; box-sizing: border-box; border-radius: 5px; background: #FAFBFF }
-#signai.is-active .sg-co i { animation: signai-co .3s var(--ease-back) both; animation-delay: var(--t) }
-@keyframes signai-co { from { background: transparent; border: 2px solid rgba(250, 251, 255, .45); transform: scale(.8) } }
+#signai .sa-top { margin-top: 20px; display: grid; grid-template-columns: 600px minmax(0, 1fr); gap: 24px; height: 140px }
+#signai .sa-stat { display: flex; align-items: center; padding: 0 40px; background: #FDF1E6; border-radius: 16px }
+#signai .sa-rel { width: 230px }
+#signai .sa-rel-d { font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 40px; font-weight: 700; line-height: 1.2; color: #C4501A }
+#signai .sa-rel-t { margin-top: 10px; font-size: 28px; font-weight: 700; line-height: 1.3; color: #141B3A }
+#signai .sa-sep { width: 2px; height: 92px; margin-right: 44px; background: #F2C9A5 }
+#signai .sa-num-k { font-size: 26px; font-weight: 700; line-height: 1.2; color: #C4501A }
+#signai .sa-num-v { display: flex; align-items: baseline; gap: 12px; font-family: 'Inter', sans-serif; font-size: 92px; font-weight: 800; line-height: .95; color: #C4501A; letter-spacing: .02em }
+#signai .sa-num-u { font-family: 'Noto Sans JP', sans-serif; font-size: 38px; font-weight: 700; color: #141B3A; letter-spacing: 0 }
 
-/* 4 つの機能 */
-#signai .sg-fn { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px }
-#signai .sg-fn-i { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
-#signai .sg-fn-ic { width: 56px; height: 56px; display: grid; place-items: center; background: #EEF3FE; border-radius: 50% }
-#signai .sg-fn-svg { width: 30px; height: 30px; color: #164EEC }
-#signai .sg-fn-name { font-size: 26px; font-weight: 700; line-height: 1.3; color: #141B3A }
+#signai .sa-fn { padding: 18px 36px 0; background: #F3F5FA; border-radius: 16px }
+#signai .sa-fn-h { font-size: 28px; font-weight: 700; line-height: 1.3; color: #164EEC }
+#signai .sa-fn-row { margin-top: 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+#signai .sa-fn-i { display: flex; flex-direction: column; align-items: center; gap: 4px }
+#signai .sa-fn-ic { width: 44px; height: 44px; color: #164EEC }
+#signai .sa-fn-t { font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
 
-/* 右の囲み */
-#signai .sg-panel { position: relative; flex: 1; background: #EEF3FE; border-radius: 8px; overflow: hidden }
-#signai .sg-svg { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none }
-#signai .sg-dot { position: absolute; left: 0; top: 0; z-index: 3; width: 14px; height: 14px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .16) }
+#signai .sa-sec { margin-top: 20px; display: flex; align-items: baseline; justify-content: space-between }
+#signai .sa-sec-h { font-size: 30px; font-weight: 700; line-height: 1.3; color: #164EEC }
+#signai .sa-sec-s { font-size: 24px; line-height: 1.3; color: #444B60 }
+
+#signai .sa-cards { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px }
+#signai .sa-card { box-sizing: border-box; padding: 20px 24px 18px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 16px }
+#signai .sa-card-h { display: flex; align-items: center; gap: 14px }
+#signai .sa-no { padding: 2px 10px; background: #EEF3FE; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.3; color: #164EEC }
+#signai .sa-card-t { font-size: 28px; font-weight: 700; line-height: 1.3; color: #164EEC }
+#signai .sa-shot { margin-top: 14px; height: 166px; overflow: hidden; border-bottom: 2px solid #E4E8F2 }
+#signai .sa-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center }
+#signai .sa-card-d { margin-top: 14px; font-size: 24px; line-height: 1.45; color: #141B3A }
+#signai .note { margin-top: 12px }
+
+
+/* ── 15-signrag ── */
+/* 12 Sign AI の RAG：社内資料から合う 1 件が光り、出典つきの回答が出る対話画面。下に元の資料と同じ 3 段の箱 */
+/* 対話の囲み */
+#signrag .sg-panel { position: relative; margin-top: 30px; height: 360px; background: #F3F5FA; border-radius: 8px; overflow: hidden }
+#signrag .sg-svg { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none }
+#signrag .sg-dot { position: absolute; left: 0; top: 0; z-index: 3; width: 14px; height: 14px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .16) }
 
 /* 社内資料 */
-#signai .sg-lib { position: absolute; left: 28px; top: 24px; box-sizing: border-box; width: 360px; height: 312px; display: flex; flex-direction: column; gap: 16px; padding: 18px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
-#signai .sg-doc { box-sizing: border-box; height: 56px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 8px }
-#signai .sg-doc-ic { width: 28px; height: 28px; flex: none; color: #164EEC }
-#signai .sg-doc-name { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
-#signai .sg-hit { background: #E4EBFD; border-color: #164EEC }
-#signai .sg-hit .sg-doc-name { color: #164EEC }
-#signai.is-active .sg-hit { animation: a-rise .7s var(--ease) .78s both, signai-hit .5s var(--ease) 1.98s both }
-@keyframes signai-hit { 0% { background: #FFFFFF; border-color: #AFC3F9; box-shadow: 0 0 0 0 rgba(22, 78, 236, .4) } 60% { box-shadow: 0 0 0 10px rgba(22, 78, 236, 0) } }
-#signai.is-active .sg-hit .sg-doc-name { animation: signai-hit-t .5s ease 1.98s both }
-@keyframes signai-hit-t { from { color: #141B3A } }
+#signrag .sg-lib { position: absolute; left: 28px; top: 24px; box-sizing: border-box; width: 520px; height: 312px; display: flex; flex-direction: column; gap: 16px; padding: 18px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#signrag .sg-doc { box-sizing: border-box; height: 56px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 8px }
+#signrag .sg-doc-ic { width: 28px; height: 28px; flex: none; color: #164EEC }
+#signrag .sg-doc-name { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#signrag .sg-hit { background: #E4EBFD; border-color: #164EEC }
+#signrag .sg-hit .sg-doc-name { color: #164EEC }
+#signrag.is-active .sg-hit { animation: a-rise .7s var(--ease) .78s both, signrag-hit .5s var(--ease) 1.98s both }
+@keyframes signrag-hit { 0% { background: #FFFFFF; border-color: #AFC3F9; box-shadow: 0 0 0 0 rgba(22, 78, 236, .4) } 60% { box-shadow: 0 0 0 10px rgba(22, 78, 236, 0) } }
+#signrag.is-active .sg-hit .sg-doc-name { animation: signrag-hit-t .5s ease 1.98s both }
+@keyframes signrag-hit-t { from { color: #141B3A } }
 /* 検索：資料の上を上から順になぞり、合う 1 件で止まる */
-#signai .sg-scan { position: absolute; left: 18px; top: 18px; width: 320px; height: 56px; border-radius: 8px; background: rgba(22, 78, 236, .14); opacity: 0; pointer-events: none }
-#signai.is-active .sg-scan { animation: signai-scan .6s ease-in-out 1.5s both }
-@keyframes signai-scan { 0% { transform: translateY(0); opacity: 0 } 12% { opacity: 1 } 62% { transform: translateY(216px); opacity: 1 } 88% { transform: translateY(72px); opacity: 1 } 100% { transform: translateY(72px); opacity: 0 } }
+#signrag .sg-scan { position: absolute; left: 18px; top: 18px; width: 480px; height: 56px; border-radius: 8px; background: rgba(22, 78, 236, .14); opacity: 0; pointer-events: none }
+#signrag.is-active .sg-scan { animation: signrag-scan .6s ease-in-out 1.5s both }
+@keyframes signrag-scan { 0% { transform: translateY(0); opacity: 0 } 12% { opacity: 1 } 62% { transform: translateY(216px); opacity: 1 } 88% { transform: translateY(72px); opacity: 1 } 100% { transform: translateY(72px); opacity: 0 } }
 
 /* 対話の画面 */
-#signai .sg-chat { position: absolute; left: 420px; top: 24px; box-sizing: border-box; width: 664px; height: 312px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
-#signai .sg-tabs { position: absolute; left: 20px; top: 18px; display: flex; gap: 4px; padding: 4px; background: #EDEFF5; border-radius: 999px }
-#signai .sg-tab { padding: 2px 16px; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #7A8095 }
-#signai .sg-tab-on { background: #FFFFFF; color: #164EEC }
-#signai .sg-q { position: absolute; right: 20px; top: 80px; display: flex; align-items: center; padding: 8px 18px; background: #164EEC; border-radius: 16px; border-bottom-right-radius: 4px; font-size: 24px; font-weight: 700; line-height: 1.45; color: #FAFBFF; transform-origin: right center }
-#signai .sg-q-text { display: inline-block; width: 12em; white-space: nowrap; overflow: hidden }
-#signai.is-active .sg-q-text { animation: signai-type .5s steps(12, end) 1.08s both }
-@keyframes signai-type { from { width: 0 } to { width: 12em } }
-#signai .sg-caret { width: 2px; height: 28px; margin-left: 3px; background: #FAFBFF; opacity: 0 }
-#signai.is-active .sg-caret { animation: signai-caret .8s linear 1s both }
-@keyframes signai-caret { 0%, 30%, 60%, 85% { opacity: 1 } 15%, 45%, 75% { opacity: .15 } 100% { opacity: 0 } }
-#signai .sg-ai { position: absolute; left: 20px; top: 150px; width: 44px; height: 44px; display: grid; place-items: center; background: #164EEC; border-radius: 50% }
-#signai .sg-ai-ic { width: 24px; height: 24px; color: #FAFBFF }
-#signai .sg-ans { position: absolute; left: 76px; right: 20px; top: 150px; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 20px; background: #EEF3FE; border-radius: 16px; border-top-left-radius: 4px }
-#signai .sg-line { display: block; height: 12px; width: 100%; border-radius: 6px; background: #AFC3F9 }
-#signai .sg-line + .sg-line { width: 72% }
-#signai.is-active .sg-line { transform-origin: left center; animation: a-grow-x .5s var(--ease) 2.2s both }
-#signai.is-active .sg-line + .sg-line { animation-delay: 2.28s }
-#signai .sg-cite { margin-top: 4px; display: flex; align-items: center; gap: 8px; padding: 4px 14px; background: #FFFFFF; border: 2px solid #164EEC; border-radius: 8px; color: #164EEC; transform-origin: left center }
-#signai .sg-cite-ic { width: 24px; height: 24px; flex: none }
-#signai .sg-cite-t { font-size: 24px; font-weight: 700; line-height: 1.4 }
+#signrag .sg-chat { position: absolute; left: 580px; top: 24px; box-sizing: border-box; width: 1056px; height: 312px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#signrag .sg-tabs { position: absolute; left: 20px; top: 18px; display: flex; gap: 4px; padding: 4px; background: #EDEFF5; border-radius: 999px }
+#signrag .sg-tab { padding: 2px 16px; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #7A8095 }
+#signrag .sg-tab-on { background: #FFFFFF; color: #164EEC }
+#signrag .sg-q { position: absolute; right: 20px; top: 80px; display: flex; align-items: center; padding: 8px 18px; background: #164EEC; border-radius: 16px; border-bottom-right-radius: 4px; font-size: 24px; font-weight: 700; line-height: 1.45; color: #FAFBFF; transform-origin: right center }
+#signrag .sg-q-text { display: inline-block; width: 12em; white-space: nowrap; overflow: hidden }
+#signrag.is-active .sg-q-text { animation: signrag-type .5s steps(12, end) 1.08s both }
+@keyframes signrag-type { from { width: 0 } to { width: 12em } }
+#signrag .sg-caret { width: 2px; height: 28px; margin-left: 3px; background: #FAFBFF; opacity: 0 }
+#signrag.is-active .sg-caret { animation: signrag-caret .8s linear 1s both }
+@keyframes signrag-caret { 0%, 30%, 60%, 85% { opacity: 1 } 15%, 45%, 75% { opacity: .15 } 100% { opacity: 0 } }
+#signrag .sg-ai { position: absolute; left: 20px; top: 150px; width: 44px; height: 44px; display: grid; place-items: center; background: #164EEC; border-radius: 50% }
+#signrag .sg-ai-ic { width: 24px; height: 24px; color: #FAFBFF }
+#signrag .sg-ans { position: absolute; left: 76px; right: 20px; top: 150px; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 20px; background: #EEF3FE; border-radius: 16px; border-top-left-radius: 4px }
+#signrag .sg-line { display: block; height: 12px; width: 100%; border-radius: 6px; background: #AFC3F9 }
+#signrag .sg-line + .sg-line { width: 72% }
+#signrag.is-active .sg-line { transform-origin: left center; animation: a-grow-x .5s var(--ease) 2.2s both }
+#signrag.is-active .sg-line + .sg-line { animation-delay: 2.28s }
+#signrag .sg-cite { margin-top: 4px; display: flex; align-items: center; gap: 8px; padding: 4px 14px; background: #FFFFFF; border: 2px solid #164EEC; border-radius: 8px; color: #164EEC; transform-origin: left center }
+#signrag .sg-cite-ic { width: 24px; height: 24px; flex: none }
+#signrag .sg-cite-t { font-size: 24px; font-weight: 700; line-height: 1.4 }
 
-/* 仕組みの 3 段 */
-#signai .sg-steps { position: absolute; left: 20px; right: 20px; top: 360px; height: 116px; display: flex; align-items: center; justify-content: center; gap: 18px }
-#signai .sg-step { display: flex; align-items: center; gap: 12px }
-#signai .sg-step-ic { flex: none; box-sizing: border-box; width: 56px; height: 56px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 50% }
-#signai .sg-step-ic.node-ic-main { background: #164EEC; border-color: #164EEC }
-#signai .sg-step-ic .ic-s { width: 30px; height: 30px }
-#signai .sg-step-t { font-size: 24px; font-weight: 700; line-height: 1.45; color: #141B3A; white-space: nowrap }
-#signai .sg-step-s { font-size: 24px; line-height: 1.45; color: #444B60; white-space: nowrap }
-#signai .sg-steps .arw { flex: none }
+
+/* 仕組みの 3 段（元の資料と同じ、淡い色の箱とアイコン） */
+#signrag .sr-steps { margin-top: 28px; display: flex; align-items: center; gap: 16px }
+#signrag .sr-step { flex: 1; min-width: 0; box-sizing: border-box; height: 116px; display: flex; align-items: center; gap: 22px; padding: 0 28px; background: #EEF3FE; border-radius: 12px }
+#signrag .sr-step-g { background: #E9F5F2 }
+#signrag .sr-step-g .sr-ic { color: #1F8A78 }
+#signrag .sr-ic { width: 52px; height: 52px; flex: none; color: #164EEC }
+#signrag .sr-t { font-size: 28px; font-weight: 700; line-height: 1.35; color: #141B3A }
+#signrag .sr-s { margin-top: 4px; font-size: 24px; line-height: 1.4; color: #444B60; white-space: nowrap }
+#signrag .sr-steps .arw { flex: none }
+#signrag .sr-end { margin-top: 26px; font-size: 28px; font-weight: 700; line-height: 1.5; color: #141B3A }
 
 
 /* ── 15-web ── */
