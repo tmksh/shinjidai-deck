@@ -1752,7 +1752,78 @@ section {
 }
 
 
-/* ── 13-signai ── */
+/* ── 13-products ── */
+/* 05 自社サービス：3 枚の札（上に HP のプロダクト一覧と同じ、ブランドの色の画面） */
+#products .pr-grid { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px }
+#products .pr-card { display: flex; flex-direction: column; padding: 14px 14px 22px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+
+/* 画面（16:9 に少し切る。HP のサムネイルを書き出したもの） */
+#products .pr-shot { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #EEF3FE }
+#products .pr-zoom { position: absolute; inset: 0; transform: scale(1.04); transform-origin: 50% 50% }
+#products .pr-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30% }
+
+/* 業種・状態の札、名前、ひとこと、説明、公式サイト */
+#products .pr-head { margin-top: 18px; padding: 0 10px; display: flex; align-items: center; gap: 10px }
+#products .pr-ind { padding: 2px 12px; background: #EEF3FE; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.45; color: #164EEC }
+#products .pr-soon { box-sizing: border-box; padding: 0 10px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.45; color: #444B60 }
+#products .pr-name { margin-right: 6px; font-size: 34px; font-weight: 700; line-height: 1.3; color: #141B3A }
+#products .pr-catch { margin-top: 4px; padding: 0 10px; font-size: 26px; font-weight: 700; line-height: 1.5; color: #164EEC }
+#products .pr-desc { flex: 1; margin-top: 6px; padding: 0 10px; font-size: 24px; line-height: 1.55; color: #444B60 }
+#products .pr-foot { margin: 14px 10px 0; padding-top: 12px; border-top: 2px dotted #C9D4F2; display: flex; align-items: center; gap: 10px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; line-height: 1.5; color: #7A8095; white-space: nowrap }
+#products .pr-foot-ic { flex: none; width: 26px; height: 26px; color: #164EEC }
+
+/* 画面がゆっくり少し寄る（1 回だけ） */
+#products.is-active .pr-zoom { animation: products-zoom 3.2s cubic-bezier(.3, .1, .3, 1) var(--zat, 400ms) both }
+@keyframes products-zoom { from { transform: scale(1) } }
+
+
+/* ── 14-joint ── */
+/* 05 共同プロダクト：左に 2 つのサービスの横長の札、右に次の共同プロダクトの考え方（強みを合わせる図） */
+#joint .jt-body { margin-top: 30px; display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 28px; align-items: stretch }
+#joint .jt-list { display: flex; flex-direction: column; gap: 20px }
+
+/* 横長の札：左に画面、右に文 */
+#joint .jt-card { flex: 1; display: flex; gap: 26px; padding: 16px 26px 16px 16px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#joint .jt-shot { position: relative; flex: none; width: 400px; aspect-ratio: 16 / 10; align-self: center; overflow: hidden; border-radius: 8px; background: #EEF3FE }
+#joint .jt-shot-light::after { content: ""; position: absolute; inset: 0; border: 2px solid #D5DEF5; border-radius: 8px }
+#joint .jt-zoom { position: absolute; inset: 0; transform: scale(1.04); transform-origin: 50% 50% }
+#joint .jt-img { display: block; width: 100%; height: 100%; object-fit: cover }
+#joint .jt-text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center }
+#joint .jt-head { display: flex; align-items: center; gap: 10px }
+#joint .jt-name { margin-right: 6px; font-size: 34px; font-weight: 700; line-height: 1.3; color: #141B3A }
+#joint .jt-ind { padding: 2px 12px; background: #EEF3FE; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.45; color: #164EEC }
+#joint .jt-soon { box-sizing: border-box; padding: 0 10px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.45; color: #444B60 }
+#joint .jt-catch { margin-top: 8px; font-size: 26px; font-weight: 700; line-height: 1.5; color: #164EEC }
+#joint .jt-desc { margin-top: 6px; font-size: 24px; line-height: 1.55; color: #444B60 }
+#joint .jt-foot { margin-top: 14px; padding-top: 12px; border-top: 2px dotted #C9D4F2; display: flex; align-items: center; gap: 28px }
+#joint .jt-partner { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; line-height: 1.5; color: #141B3A; white-space: nowrap }
+#joint .jt-key { flex: none; box-sizing: border-box; padding: 0 8px; border: 2px solid #164EEC; border-radius: 6px; font-weight: 700; line-height: 1.35; color: #164EEC }
+#joint .jt-url { display: flex; align-items: center; gap: 8px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; line-height: 1.5; color: #7A8095; white-space: nowrap }
+#joint .jt-url-ic { width: 24px; height: 24px; color: #164EEC }
+
+/* 右：次の共同プロダクト */
+#joint .jt-invite { display: flex; flex-direction: column; align-items: center; padding: 30px 30px 32px; background: #EEF3FE; border-radius: 10px }
+#joint .jt-kicker { font-size: 24px; font-weight: 700; line-height: 1.5; color: #164EEC }
+#joint .jt-inv-t { margin-top: 4px; font-size: 34px; font-weight: 700; line-height: 1.4; text-align: center; color: #141B3A }
+#joint .jt-fig { margin-top: 22px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; column-gap: 8px; width: 100% }
+#joint .jt-side { display: flex; flex-direction: column; align-items: center; padding: 18px 8px 16px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#joint .jt-ic { width: 64px; height: 64px; box-sizing: border-box; display: grid; place-items: center; background: #FFFFFF; border: 3px solid #164EEC; border-radius: 50%; color: #164EEC }
+#joint .jt-ic-svg { width: 30px; height: 30px }
+#joint .jt-who { margin-top: 10px; font-size: 24px; font-weight: 700; line-height: 1.4; text-align: center; color: #141B3A }
+#joint .jt-has { margin-top: 4px; font-size: 24px; line-height: 1.4; text-align: center; color: #444B60 }
+#joint .jt-plus { align-self: center; font-size: 36px; font-weight: 700; color: #164EEC }
+#joint .jt-arw { grid-column: 1 / -1; justify-self: center; margin: 14px 0; width: 40px; height: 44px; background: #164EEC; transform-origin: center top }
+#joint .jt-goal { grid-column: 1 / -1; justify-self: center; display: flex; align-items: center; gap: 12px; padding: 14px 30px; background: #164EEC; border-radius: 10px; color: #FAFBFF }
+#joint .jt-goal-ic { width: 32px; height: 32px }
+#joint .jt-goal-t { font-size: 28px; font-weight: 700; line-height: 1.4 }
+#joint .jt-inv-d { margin-top: 18px; font-size: 24px; line-height: 1.6; text-align: center; color: #444B60 }
+
+/* 画面がゆっくり少し寄る（1 回だけ） */
+#joint.is-active .jt-zoom { animation: joint-zoom 3.2s cubic-bezier(.3, .1, .3, 1) var(--zat, 400ms) both }
+@keyframes joint-zoom { from { transform: scale(1) } }
+
+
+/* ── 14-signai ── */
 /* 12 Sign AI：左に導入企業の数と 4 つの機能。右は対話の画面で、質問が打たれ、社内資料から合う 1 件が光り、出典つきの回答が出る。下に仕組みの 3 段 */
 #signai .sg-body { margin-top: 28px; display: flex; gap: 32px; height: 500px }
 #signai .sg-side { width: 520px; flex: none; display: flex; flex-direction: column; gap: 18px }
@@ -1832,33 +1903,6 @@ section {
 #signai .sg-step-t { font-size: 24px; font-weight: 700; line-height: 1.45; color: #141B3A; white-space: nowrap }
 #signai .sg-step-s { font-size: 24px; line-height: 1.45; color: #444B60; white-space: nowrap }
 #signai .sg-steps .arw { flex: none }
-
-
-/* ── 14-products ── */
-/* 05 自社・共同のサービス：5 枚の札（上に HP のプロダクト一覧と同じ、ブランドの色の画面） */
-#products .pr-grid { margin-top: 32px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px }
-#products .pr-card { display: flex; flex-direction: column; padding: 12px 12px 20px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
-
-/* 画面（16:10。HP のサムネイルを書き出したもの） */
-#products .pr-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; background: #EEF3FE }
-#products .pr-zoom { position: absolute; inset: 0; transform: scale(1.05); transform-origin: 50% 50% }
-#products .pr-img { display: block; width: 100%; height: 100%; object-fit: cover }
-
-/* 業種・状態の札、名前、ひとこと、説明、自社／共同 */
-#products .pr-tags { margin-top: 16px; padding: 0 6px; display: flex; gap: 8px }
-#products .pr-ind { padding: 2px 12px; background: #EEF3FE; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.45; color: #164EEC }
-#products .pr-soon { box-sizing: border-box; padding: 0 10px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.45; color: #444B60 }
-#products .pr-name { margin-top: 8px; padding: 0 6px; font-size: 32px; font-weight: 700; line-height: 1.35; color: #141B3A }
-#products .pr-catch { margin-top: 2px; padding: 0 6px; font-size: 24px; font-weight: 700; line-height: 1.5; color: #164EEC }
-#products .pr-desc { flex: 1; margin-top: 6px; padding: 0 6px; font-size: 24px; line-height: 1.55; color: #444B60 }
-#products .pr-own { margin: 14px 6px 0; padding-top: 12px; border-top: 2px dotted #C9D4F2; display: flex; align-items: center; gap: 10px; font-size: 24px; line-height: 1.5; color: #7A8095; white-space: nowrap }
-#products .pr-key { flex: none; box-sizing: border-box; padding: 0 8px; border: 2px solid #164EEC; border-radius: 6px; font-weight: 700; line-height: 1.35; color: #164EEC }
-
-/* 画面がゆっくり少し寄る（1 回だけ） */
-#products.is-active .pr-zoom { animation: products-zoom 3.2s cubic-bezier(.3, .1, .3, 1) var(--zat, 400ms) both }
-@keyframes products-zoom { from { transform: scale(1) } }
-/* AED の図は背景が白いので、上に線を重ねて囲む */
-#products .pr-shot-light::after { content: ""; position: absolute; inset: 0; border: 2px solid #D5DEF5; border-radius: 8px }
 
 
 /* ── 15-web ── */
