@@ -1,14 +1,14 @@
-/* 04 従来の開発との違い：上に 2 行のガントチャート（時刻のカーソルに合わせて棒が伸びる）、下に 3 つの札（小さな図つき） */
-#speed .sp-gantt { position: relative; flex: none; margin-top: 30px; height: 300px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+/* 04 従来の開発との違い：上に従来の 1 行、下に SHINJIDAI の 3 段（設計・デザイン・開発が重なる）のガントチャート（時刻のカーソルに合わせて棒が伸びる）、下に 3 つの札（小さな図つき） */
+#speed .sp-gantt { position: relative; flex: none; margin-top: 30px; height: 320px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
 #speed .sp-label { position: absolute; left: 32px; font-size: 26px; font-weight: 700; line-height: 36px; white-space: nowrap }
 #speed .sp-label-a { top: 72px; color: #7A8095 }
-#speed .sp-label-b { top: 204px; color: #164EEC }
+#speed .sp-label-b { top: 214px; color: #164EEC }
 #speed .sp-divide { position: absolute; left: 24px; right: 24px; top: 147px; border-top: 2px dotted #C9D4F2 }
 
 /* チャート（左端 = 時刻 0。棒の位置と長さは --s・--w の px） */
-#speed .sp-chart { position: absolute; left: 300px; top: 0; width: 1320px; height: 296px }
+#speed .sp-chart { position: absolute; left: 300px; top: 0; width: 1320px; height: 316px }
 #speed .sp-scale, #speed .sp-diff { position: absolute; left: 0; top: 0 }
-#speed .sp-gap { position: absolute; left: 1032px; top: 40px; width: 208px; height: 244px; box-sizing: border-box; background: rgba(22, 78, 236, .07); border: 2px dashed rgba(22, 78, 236, .4); border-width: 0 2px }
+#speed .sp-gap { position: absolute; left: 1090px; top: 40px; width: 150px; height: 264px; box-sizing: border-box; background: rgba(22, 78, 236, .07); border: 2px dashed rgba(22, 78, 236, .4); border-width: 0 2px }
 #speed .sp-bar {
   position: absolute; left: calc(var(--s) * 1px); width: calc(var(--w) * 1px); box-sizing: border-box;
   display: flex; align-items: center; justify-content: center;
@@ -17,13 +17,15 @@
 #speed .sp-bar-a { top: 62px; height: 56px; background: #EDEFF5; border-color: #B4B9C8; color: #444B60 }
 #speed .sp-bar-b { top: 194px; height: 56px; background: #E4EBFD; border-color: #AFC3F9; color: #164EEC }
 #speed .sp-bar-main { background: #164EEC; border-color: #164EEC; color: #FAFBFF }
-#speed .sp-bar-up { top: 168px; height: 50px }
-#speed .sp-bar-down { top: 226px; height: 50px }
+#speed .sp-r1, #speed .sp-r2, #speed .sp-r3 { height: 40px }
+#speed .sp-r1 { top: 164px }
+#speed .sp-r2 { top: 212px }
+#speed .sp-r3 { top: 260px }
 #speed .sp-flag { position: absolute; width: 48px; height: 48px; box-sizing: border-box; display: grid; place-items: center; border-radius: 50% }
 #speed .sp-flag-a { left: 1254px; top: 66px; background: #FFFFFF; border: 2px solid #B4B9C8; color: #7A8095 }
-#speed .sp-flag-b { left: 1046px; top: 198px; background: #164EEC; color: #FAFBFF }
+#speed .sp-flag-b { left: 1098px; top: 256px; background: #164EEC; color: #FAFBFF }
 #speed .sp-flag-ic { width: 26px; height: 26px }
-#speed .sp-cursor { position: absolute; left: -1.5px; top: 20px; width: 3px; height: 266px; background: #164EEC; border-radius: 2px }
+#speed .sp-cursor { position: absolute; left: -1.5px; top: 20px; width: 3px; height: 286px; background: #164EEC; border-radius: 2px }
 #speed .sp-cursor::before { content: ''; position: absolute; left: -6.5px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .18) }
 
 /* 動き：カーソルが 1240px を 1.5 秒で進む（1px = 1.2097ms）。棒はカーソルが通る時刻に合わせて左から現れる */
@@ -35,7 +37,7 @@
 @keyframes speed-glow { 0% { opacity: 0 } 35% { opacity: 1; background: rgba(22, 78, 236, .2) } 100% { opacity: 1 } }
 
 /* 下の 3 つの札 */
-#speed .sp-cards { margin-top: 24px }
+#speed .sp-cards { margin-top: 16px }
 #speed .sp-card { padding: 24px 28px 26px }
 #speed .sp-text { margin-top: 12px; font-size: 24px; line-height: 1.55; color: #444B60 }
 #speed .sp-viz { position: relative; margin-top: 16px; height: 110px; background: #EEF3FE; border-radius: 8px; overflow: hidden }

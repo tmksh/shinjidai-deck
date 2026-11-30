@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>株式会社SHINJIDAI AI活用事例集</title>
+<meta name="description" content="社内でのAIの使い方から、システムへのAIの組み込みまで、SHINJIDAIの事例をまとめました。">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="株式会社SHINJIDAI AI活用事例集">
+<meta property="og:description" content="社内でのAIの使い方から、システムへのAIの組み込みまで、SHINJIDAIの事例をまとめました。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tmksh.github.io/shinjidai-deck/ai/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#164EEC">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/deck.css?v=1b45991d">
+</head>
+<body>
+<p class="rotate-hint">画面を横向きにすると、1ページずつ大きく表示できます</p>
+<main class="viewport" id="viewport" aria-roledescription="スライド">
+<div class="stage" id="stage" data-shots="[&quot;shots/01.webp?v=abd2e756&quot;, &quot;shots/02.webp?v=03461143&quot;, &quot;shots/03.webp?v=b4e392c0&quot;, &quot;shots/04.webp?v=37b8b4dc&quot;, &quot;shots/05.webp?v=dc67ae10&quot;, &quot;shots/06.webp?v=66f3cd22&quot;, &quot;shots/07.webp?v=2c2139a6&quot;, &quot;shots/08.webp?v=2308d7aa&quot;, &quot;shots/09.webp?v=05df70e2&quot;, &quot;shots/10.webp?v=3f44e6a7&quot;]">
+
+<section id="cover" class="slide cover">
+<svg class="cover-art cv-art a-blur" style="--at:150;--dur:1s" width="760" height="824" viewBox="0 0 760 824" role="img" aria-label="SHINJIDAIくんが、売上のグラフ・メール・資料・AIの吹き出しに囲まれて手を振っている図">
+<defs><clipPath id="cv-panel"><rect x="0" y="0" width="760" height="824" rx="40"/></clipPath></defs>
+<rect x="0" y="0" width="760" height="824" rx="40" fill="#F3F6FE"/>
+<g clip-path="url(#cv-panel)"><path d="M0 -8L760 372M0 -8L760 -388M0 48L760 428M0 48L760 -332M0 104L760 484M0 104L760 -276M0 160L760 540M0 160L760 -220M0 216L760 596M0 216L760 -164M0 272L760 652M0 272L760 -108M0 328L760 708M0 328L760 -52M0 384L760 764M0 384L760 4M0 440L760 820M0 440L760 60M0 496L760 876M0 496L760 116M0 552L760 932M0 552L760 172M0 608L760 988M0 608L760 228M0 664L760 1044M0 664L760 284M0 720L760 1100M0 720L760 340M0 776L760 1156M0 776L760 396M0 832L760 1212M0 832L760 452M0 888L760 508M0 944L760 564M0 1000L760 620M0 1056L760 676M0 1112L760 732M0 1168L760 788M0 1224L760 844M0 -64L760 316M0 -120L760 260M0 -176L760 204M0 -232L760 148M0 -288L760 92M0 -344L760 36" stroke="#164EEC" stroke-opacity="0.08" stroke-width="2" fill="none"/></g>
+<!-- 札から SHINJIDAIくんへ向かって流れる点線 -->
+<path class="a-dash" style="--dash:-30;--dur:1.4s" d="M250 165Q300 230 300 300M500 160Q470 230 462 300M232 372Q262 420 292 448M540 350Q505 400 470 448" stroke="#AFC3F9" stroke-width="3" stroke-dasharray="6 9" stroke-linecap="round" fill="none"/>
+<!-- 台 -->
+<polygon points="130,628 380,753 380,771 130,646" fill="#E3EAFD"/>
+<polygon points="380,753 630,628 630,646 380,771" fill="#D3DEFC"/>
+<polygon points="130,628 380,503 630,628 380,753" fill="#FDFDFF" stroke="#AFC3F9" stroke-width="2"/>
+<!-- 売上のグラフ -->
+<g class="a-float" style="--d:0">
+<rect x="500" y="70" width="200" height="160" rx="18" fill="#FDFDFF" stroke="#AFC3F9" stroke-width="2"/>
+<rect class="cv-b1" x="530" y="165" width="28" height="40" rx="4" fill="#AFC3F9"/>
+<rect class="cv-b2" x="572" y="143" width="28" height="62" rx="4" fill="#6F93F3"/>
+<rect class="cv-b3" x="614" y="119" width="28" height="86" rx="4" fill="#164EEC"/>
+<path class="cv-trend" pathLength="1" d="M526 150L590 124L650 100" stroke="#FF9A62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon class="cv-tip" points="672,91 657,108 648,93" fill="#FF9A62"/>
+</g>
+<!-- メール -->
+<g class="a-float" style="--d:1">
+<rect x="60" y="90" width="190" height="130" rx="18" fill="#FDFDFF" stroke="#AFC3F9" stroke-width="2"/>
+<rect x="100" y="120" width="110" height="72" rx="8" fill="#F3F6FE" stroke="#164EEC" stroke-width="4"/>
+<path d="M102 123L155 162L208 123" stroke="#164EEC" stroke-width="4" stroke-linejoin="round" fill="none"/>
+<circle class="cv-badge" cx="212" cy="120" r="12" fill="#FF9A62"/>
+</g>
+<!-- 資料 -->
+<g class="a-float" style="--d:2">
+<rect x="40" y="300" width="192" height="124" rx="18" fill="#FDFDFF" stroke="#AFC3F9" stroke-width="2"/>
+<path class="cv-l1" d="M72 336H200" stroke="#164EEC" stroke-width="8" stroke-linecap="round"/>
+<path class="cv-l2" d="M72 362H176" stroke="#AFC3F9" stroke-width="8" stroke-linecap="round"/>
+<path class="cv-l3" d="M72 388H190" stroke="#AFC3F9" stroke-width="8" stroke-linecap="round"/>
+</g>
+<!-- AI の吹き出し -->
+<g class="a-float" style="--d:3">
+<rect x="540" y="290" width="190" height="110" rx="22" fill="#FDFDFF" stroke="#164EEC" stroke-width="3"/>
+<polygon points="566,398 560,424 590,400" fill="#FDFDFF" stroke="#164EEC" stroke-width="3" stroke-linejoin="round"/>
+<path d="M568 401H592" stroke="#FDFDFF" stroke-width="5"/>
+<path class="a-twinkle" style="--d:1" d="M590 322Q594 341 612 345Q594 349 590 368Q586 349 568 345Q586 341 590 322Z" fill="#FFCF5C"/>
+<path class="cv-t1" d="M628 334H702" stroke="#AFC3F9" stroke-width="8" stroke-linecap="round"/>
+<path class="cv-t2" d="M628 358H684" stroke="#AFC3F9" stroke-width="8" stroke-linecap="round"/>
+</g>
+<path class="a-twinkle" style="--d:0" d="M660 40Q662 52 674 54Q662 56 660 68Q658 56 646 54Q658 52 660 40Z" fill="#FFCF5C"/>
+<path class="a-twinkle" style="--d:2" d="M300 72Q301 80 309 81Q301 82 300 90Q299 82 291 81Q299 80 300 72Z" fill="#FFCF5C"/>
+<!-- SHINJIDAIくん -->
+<g transform="translate(380 640) scale(3)">
+<ellipse cx="0" cy="1" rx="32" ry="9.5" fill="#164EEC" fill-opacity="0.14"/>
+<g class="cv-bob">
+<path d="M0 -78V-90" stroke="#141B3A" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+<path d="M-5 -100L5 -90M-5 -90L5 -100" stroke="#164EEC" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M-20 -24L-31 -11" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<circle cx="-32" cy="-10" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/>
+<g class="cv-arm">
+<path d="M20 -24L33 -38" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<circle cx="34" cy="-40" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/>
+</g>
+<rect x="-20" y="-32" width="40" height="26" rx="10" fill="#164EEC"/>
+<path d="M-7 -12L1 -24M0 -12L8 -24" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<rect x="-38" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/>
+<rect x="31" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/>
+<rect x="-33" y="-80" width="66" height="48" rx="17" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.6"/>
+<rect x="-26" y="-73" width="52" height="34" rx="12" fill="#164EEC"/>
+<g class="cv-eyes">
+<ellipse cx="-10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/>
+<ellipse cx="10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/>
+</g>
+<path d="M-6 -47q6 6 12 0" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<ellipse cx="-18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/>
+<ellipse cx="18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/>
+</g>
+</g>
+</svg>
+<div class="cover-main">
+<img class="cover-logo a-fade" style="--at:100" src="assets/logo-white.svg" alt="SHINJIDAI">
+</div>
+<div class="cover-main">
+<p class="cover-kind a-rise" style="--at:400">AI活用事例集</p>
+<h1 class="cover-title a-rise" style="--at:500">AIを業務の<br>力にする</h1>
+<p class="cover-catch a-rise" style="--at:760">社内での活用から、システムへの<br>組み込みまでの事例</p>
+</div>
+<div class="cover-main cover-foot a-fade" style="--at:1000">
+<p class="cover-date">2026年11月</p>
+<p class="cover-org">株式会社SHINJIDAI</p>
+<p class="cover-url">https://shinjidai.co.jp</p>
+</div>
+</section>
+
+<section id="ai-map" data-ch="ai1" data-topic="2つの使い方と事例" class="slide">
+<svg class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label=""><path d="M88 0V1080M136 0V1080M184 0V1080M232 0V1080M280 0V1080M328 0V1080M376 0V1080M424 0V1080M472 0V1080M520 0V1080M568 0V1080M616 0V1080M664 0V1080M712 0V1080M760 0V1080M808 0V1080M856 0V1080M904 0V1080M952 0V1080M1000 0V1080M1048 0V1080M1096 0V1080M1144 0V1080M1192 0V1080M1240 0V1080M1288 0V1080M1336 0V1080M1384 0V1080M1432 0V1080M1480 0V1080M1528 0V1080M1576 0V1080M1624 0V1080M1672 0V1080M1720 0V1080M1768 0V1080M1816 0V1080M1864 0V1080M1912 0V1080M40 48H1920M40 96H1920M40 144H1920M40 192H1920M40 240H1920M40 288H1920M40 336H1920M40 384H1920M40 432H1920M40 480H1920M40 528H1920M40 576H1920M40 624H1920M40 672H1920M40 720H1920M40 768H1920M40 816H1920M40 864H1920M40 912H1920M40 960H1920M40 1008H1920M40 1056H1920" stroke="#164EEC" stroke-opacity="0.055" stroke-width="2" fill="none"/></svg>
+<svg class="band" width="40" height="1080" viewBox="0 0 40 1080" aria-label=""><defs><linearGradient id="bandfade-ai-map" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="960"><stop offset="0" stop-color="#FAFBFF" stop-opacity="0"/><stop offset="1" stop-color="#FAFBFF" stop-opacity="0.38"/></linearGradient></defs><rect width="40" height="1080" fill="#164EEC"/><path d="M0 40l40 -40M0 62l40 -40M0 84l40 -40M0 106l40 -40M0 128l40 -40M0 150l40 -40M0 172l40 -40M0 194l40 -40M0 216l40 -40M0 238l40 -40M0 260l40 -40M0 282l40 -40M0 304l40 -40M0 326l40 -40M0 348l40 -40M0 370l40 -40M0 392l40 -40M0 414l40 -40M0 436l40 -40M0 458l40 -40M0 480l40 -40M0 502l40 -40M0 524l40 -40M0 546l40 -40M0 568l40 -40M0 590l40 -40M0 612l40 -40M0 634l40 -40M0 656l40 -40M0 678l40 -40M0 700l40 -40M0 722l40 -40M0 744l40 -40M0 766l40 -40M0 788l40 -40M0 810l40 -40M0 832l40 -40M0 854l40 -40M0 876l40 -40M0 898l40 -40M0 920l40 -40M0 942l40 -40" stroke="url(#bandfade-ai-map)" stroke-width="4" fill="none"/><rect y="968" width="40" height="112" fill="#164EEC"/><path transform="translate(7.83 999.60) scale(0.1965)" fill="#FAFBFF" d="M57.50 2.15L56.17 3.11L35.48 24.33L35.53 25.17L37.17 27.11L41.83 31.43L42.50 31.47L44.50 29.55L58.29 15.33L66.83 6.80L70.50 2.83L70.55 2.33L70.17 2.14ZM89.83 2.16L87.50 2.36L85.17 4.29L78.83 10.91L73.17 16.28L70.50 19.29L67.26 22.33L61.50 28.34L56.33 33.26L53.53 36.50L50.66 39.17L44.52 45.50L43.83 45.75L43.28 45.50L38.33 40.56L29.42 31.33L4.50 6.25L1.83 3.71L1.50 3.55L1.15 3.67L0.91 4.33L0.91 16.00L1.03 16.67L1.44 17.33L46.13 62.67L49.74 66.00L51.69 68.00L51.88 68.50L51.65 69.00L45.00 75.73L44.50 76.00L43.91 75.83L9.72 41.17L5.06 36.67L1.83 33.23L1.50 33.02L1.08 33.17L0.89 33.83L0.97 45.67L1.17 46.56L6.00 51.77L10.67 56.18L15.00 60.92L18.67 64.32L22.82 68.67L23.11 69.33L22.94 69.83L22.17 70.63L19.15 74.83L14.16 82.50L10.07 90.00L8.17 94.02L4.12 104.17L2.08 111.17L0.98 116.00L1.19 116.83L1.83 117.05L9.50 117.06L10.17 116.96L10.61 116.67L12.12 111.17L14.17 105.47L17.13 98.33L19.17 94.18L21.16 90.33L25.12 83.83L29.89 77.17L30.50 76.83L31.16 77.17L36.76 82.83L37.42 83.67L37.59 84.33L35.67 87.20L33.17 90.28L30.17 94.77L26.17 101.89L23.16 108.50L22.13 111.17L20.53 116.33L20.79 116.83L21.50 117.03L29.50 117.07L30.50 116.81L34.14 108.33L39.03 99.00L42.18 94.50L46.12 89.33L52.31 82.33L64.17 70.05L68.67 65.70L76.17 57.85L77.17 57.25L77.67 57.48L84.25 65.17L84.50 65.67L84.30 66.33L60.00 90.99L54.17 97.45L50.17 102.41L46.17 107.86L41.46 116.17L41.50 116.76L42.33 117.02L48.33 117.07L52.00 117.06L52.67 116.81L56.17 111.41L59.17 107.22L65.05 100.17L71.54 93.50L74.33 90.34L77.50 87.35L90.12 74.50L90.50 74.31L91.50 75.08L95.70 81.00L100.75 89.33L103.67 94.72L108.73 106.17L110.68 111.33L112.25 116.50L112.83 116.90L113.67 117.02L122.17 117.06L122.82 116.67L122.88 115.83L121.67 111.33L120.67 108.14L118.67 102.95L116.69 98.33L115.17 95.47L113.67 91.84L109.67 84.38L103.67 74.55L98.67 67.43L91.67 58.25L85.01 50.50L84.65 49.67L84.93 49.00L122.71 10.50L123.04 9.17L122.98 3.17L122.66 2.33L122.17 2.09L117.50 2.13L116.83 2.32L116.00 2.91L108.67 10.67L106.00 13.15L99.83 19.67L97.17 22.11L91.76 27.83L89.17 30.20L82.89 36.83L66.50 53.59L63.83 56.07L59.50 60.70L58.83 60.93L58.21 60.67L51.15 53.50L51.12 53.17L51.38 52.67L55.86 48.00L60.50 43.64L64.68 39.17L69.50 34.50L73.33 30.33L85.83 17.96L90.17 13.32L93.91 9.83L100.56 2.83L100.66 2.33L100.17 2.05ZM122.33 26.96L102.14 47.17L98.90 50.67L98.71 51.33L98.89 51.83L104.33 58.55L104.83 58.51L105.50 57.98L122.75 40.50L122.94 39.67L122.98 36.67L122.91 27.67L122.78 27.17ZM86.33 90.42L80.21 96.50L79.93 97.00L80.00 97.71L80.67 98.51L85.74 107.00L90.33 116.59L90.83 116.90L91.67 117.03L100.00 117.07L100.67 116.93L100.95 116.50L100.85 115.83L100.17 114.67L96.67 106.35L94.67 102.38L90.67 95.59L88.67 92.56L87.17 90.67L86.67 90.38Z"/></svg>
+<svg class="joint" width="1664" height="27" viewBox="0 0 1664 27" aria-label=""><path d="M132 1H1664" stroke="#D5DEF5" stroke-width="2" fill="none"/><path d="M0 25h72l24-24h36" stroke="#164EEC" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>
+<p class="eyebrow">01 AIの使い方<span class="eb-sep">　｜　</span>2つの使い方と事例</p>
+<h2 class="title a-rise" style="--at:120">社内で使うAIと、<span class="hl">システムに組み込むAI</span></h2>
+<div class="mp-body">
+  <!-- ① 社内での活用 -->
+  <div class="mp-group mp-g1 a-rise" style="--at:260">
+    <div class="mp-head">
+      <p class="mp-no">02</p>
+      <div><h3 class="mp-h">社内での活用</h3><p class="mp-sub">開発・営業・記事づくりを速く</p></div>
+    </div>
+    <div class="mp-items">
+      <a class="mp-item" href="#ai-agent">
+        <div class="mp-thumb a-pop" style="--at:480">
+          <svg width="228" height="280" viewBox="0 0 228 280" aria-hidden="true">
+            <!-- 窓口のAI → 役割ごとのAI → 担当者の承認 -->
+            <path class="a-draw" style="--at:900;--dur:.45s" pathLength="1" d="M100 100C78 112 52 112 52 134M114 104V134M128 100C150 112 176 112 176 134" stroke="#164EEC" stroke-width="3" fill="none"/>
+            <path class="a-draw" style="--at:1350;--dur:.45s" pathLength="1" d="M52 182C52 204 92 204 106 214M114 182V212M176 182C176 204 136 204 122 214" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+            <g class="mp-pop" style="--t:620">
+              <circle cx="114" cy="70" r="36" fill="#164EEC"/>
+              <path d="M114 44V36" stroke="#FAFBFF" stroke-width="3" stroke-linecap="round"/><circle cx="114" cy="34" r="3.5" fill="#FAFBFF"/>
+              <rect x="93" y="50" width="42" height="34" rx="11" fill="#FAFBFF"/>
+              <circle cx="105" cy="66" r="3.6" fill="#141B3A"/><circle cx="123" cy="66" r="3.6" fill="#141B3A"/>
+              <path d="M109 75Q114 79 119 75" stroke="#141B3A" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            </g>
+            <g class="mp-pop" style="--t:1000">
+              <circle cx="52" cy="158" r="24" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5"/>
+              <rect x="40" y="149" width="24" height="18" rx="3" fill="none" stroke="#164EEC" stroke-width="2.4"/><path d="M40 154.5H64" stroke="#164EEC" stroke-width="2.4"/>
+            </g>
+            <g class="mp-pop" style="--t:1080">
+              <circle cx="114" cy="158" r="24" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5"/>
+              <rect x="105" y="146" width="18" height="24" rx="3" fill="none" stroke="#164EEC" stroke-width="2.4"/><path d="M109 153H119M109 158H119M109 163H115" stroke="#164EEC" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+            <g class="mp-pop" style="--t:1160">
+              <circle cx="176" cy="158" r="24" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5"/>
+              <rect x="164" y="150" width="24" height="17" rx="3" fill="none" stroke="#164EEC" stroke-width="2.4"/><path d="M164.5 151.5L176 160L187.5 151.5" stroke="#164EEC" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+            </g>
+            <g class="mp-pop" style="--t:1600">
+              <circle cx="114" cy="238" r="26" fill="#FFFFFF" stroke="#164EEC" stroke-width="2.5"/>
+              <circle cx="114" cy="231" r="7" fill="#164EEC"/><path d="M101 251C101 243 106.5 240 114 240S127 243 127 251Z" fill="#164EEC"/>
+            </g>
+            <g class="mp-pop" style="--t:1800">
+              <circle cx="136" cy="218" r="11" fill="#164EEC" stroke="#EEF3FE" stroke-width="3"/>
+              <path d="M131 218l3.5 3.5 6-6.5" stroke="#FAFBFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </g>
+          </svg>
+          <p class="mp-pg">P.3</p>
+        </div>
+        <p class="mp-name a-fade" style="--at:620">AIエージェントで<br>仕事を分担</p>
+      </a>
+      <a class="mp-item" href="#ai-sales">
+        <div class="mp-thumb a-pop" style="--at:570">
+          <svg width="228" height="280" viewBox="0 0 228 280" aria-hidden="true">
+            <!-- 文面 → 送信 → 反応 → 次の文面（くり返す）。返信は担当者へ -->
+            <path class="a-draw" style="--at:950;--dur:.9s" pathLength="1" d="M114 62A66 66 0 1 1 114 194A66 66 0 1 1 114 62" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+            <path class="a-fade" style="--at:1500;--dur:.3s" d="M174.7 101.1L163.5 93.7L173.9 87.7Z" fill="#164EEC"/>
+            <path class="a-fade" style="--at:1500;--dur:.3s" d="M107 194L119 188L119 200Z" fill="#164EEC"/>
+            <path class="a-fade" style="--at:1500;--dur:.3s" d="M60.3 88.9L59.5 102.3L49.1 96.3Z" fill="#164EEC"/>
+            <g class="mp-pop" style="--t:1050">
+              <circle cx="114" cy="62" r="24" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5"/>
+              <rect x="102" y="54" width="24" height="17" rx="3" fill="none" stroke="#164EEC" stroke-width="2.4"/><path d="M102.5 55.5L114 64L125.5 55.5" stroke="#164EEC" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+            </g>
+            <g class="mp-pop" style="--t:1130">
+              <circle cx="171" cy="161" r="24" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5"/>
+              <path d="M161 171V160M168 171V152M175 171V156M182 171V148" stroke="#164EEC" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g class="mp-pop" style="--t:1210">
+              <circle cx="57" cy="161" r="24" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5"/>
+              <path d="M49 170L51 162L65 148L71 154L57 168Z" fill="none" stroke="#164EEC" stroke-width="2.4" stroke-linejoin="round"/>
+            </g>
+            <g class="mp-pop" style="--t:1300">
+              <circle cx="114" cy="128" r="22" fill="#164EEC"/>
+              <path d="M114 114Q116 126 128 128Q116 130 114 142Q112 130 100 128Q112 126 114 114Z" fill="#FFCF5C"/>
+            </g>
+            <path class="a-draw" style="--at:1700;--dur:.4s" pathLength="1" d="M184 182C192 200 192 214 184 224" stroke="#C4501A" stroke-width="3" fill="none"/>
+            <g class="mp-pop" style="--t:1950">
+              <path d="M150 226H200Q208 226 208 234V252Q208 260 200 260H170L160 268V260H150Q142 260 142 252V234Q142 226 150 226Z" fill="#C4501A"/>
+              <path d="M154 238H196M154 248H184" stroke="#FAFBFF" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <p class="mp-pg">P.4</p>
+        </div>
+        <p class="mp-name a-fade" style="--at:710">営業メールの<br>自動化</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- 社内で得た知見を、組み込みに活かす -->
+  <div class="mp-link">
+    <div class="mp-wire">
+      <svg width="128" height="40" viewBox="0 0 128 40" aria-hidden="true">
+        <path class="a-draw" style="--at:1300;--dur:.5s" pathLength="1" d="M0 20H112" stroke="#164EEC" stroke-width="3" fill="none"/>
+        <path class="a-fade" style="--at:1700;--dur:.25s" d="M108 10l16 10-16 10z" fill="#164EEC"/>
+      </svg>
+      <span class="mp-dot a-travel motion-only" style="--at:2200;--dur:2.4s;offset-path:path('M0 20H108')"></span>
+    </div>
+    <div class="mp-bulb a-pop" style="--at:1400"><x-icon name="Lightbulb" class="mp-bulb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></x-icon></div>
+    <p class="mp-link-t a-fade" style="--at:1500">知見を<br>活かす</p>
+  </div>
+
+  <!-- ② システムへの組み込み -->
+  <div class="mp-group mp-g2 a-rise" style="--at:360">
+    <div class="mp-head">
+      <p class="mp-no">03</p>
+      <div><h3 class="mp-h">システムへの組み込み</h3><p class="mp-sub">お客さまの業務と自社サービスに、AIを</p></div>
+    </div>
+    <div class="mp-items">
+      <a class="mp-item" href="#ai">
+        <div class="mp-thumb a-pop" style="--at:660">
+          <svg width="228" height="280" viewBox="0 0 228 280" aria-hidden="true">
+            <!-- 質問 → 資料を根拠にした回答（出典つき） -->
+            <rect x="20" y="56" width="188" height="204" rx="14" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5"/>
+            <g class="mp-pop" style="--t:1000">
+              <path d="M84 70H184Q192 70 192 78V96Q192 104 184 104H178L182 114L168 104H84Q76 104 76 96V78Q76 70 84 70Z" fill="#164EEC"/>
+              <path d="M90 82H176M90 93H150" stroke="#FAFBFF" stroke-width="3.4" stroke-linecap="round"/>
+            </g>
+            <g class="mp-pop" style="--t:1250">
+              <circle cx="44" cy="136" r="14" fill="#164EEC"/>
+              <rect x="36" y="130" width="16" height="12" rx="4" fill="#FAFBFF"/><circle cx="41" cy="136" r="1.6" fill="#141B3A"/><circle cx="47" cy="136" r="1.6" fill="#141B3A"/>
+              <rect x="66" y="124" width="126" height="80" rx="10" fill="#EEF3FE"/>
+            </g>
+            <path class="mp-line" style="--t:1450" d="M78 140H178" stroke="#AFC3F9" stroke-width="3.4" stroke-linecap="round"/>
+            <path class="mp-line" style="--t:1550" d="M78 153H170" stroke="#AFC3F9" stroke-width="3.4" stroke-linecap="round"/>
+            <path class="mp-line" style="--t:1650" d="M78 166H150" stroke="#AFC3F9" stroke-width="3.4" stroke-linecap="round"/>
+            <g class="mp-pop" style="--t:1850">
+              <rect x="78" y="178" width="94" height="18" rx="9" fill="#FFFFFF" stroke="#164EEC" stroke-width="2"/>
+              <rect x="86" y="182.5" width="7" height="9" rx="1.5" fill="none" stroke="#164EEC" stroke-width="1.8"/><path d="M99 187H162" stroke="#164EEC" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <!-- もとの資料 -->
+            <g class="a-fade" style="--at:900">
+              <rect x="30" y="212" width="26" height="32" rx="4" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+              <rect x="38" y="216" width="26" height="32" rx="4" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+              <rect x="46" y="220" width="26" height="32" rx="4" fill="#FFFFFF" stroke="#164EEC" stroke-width="2"/>
+              <path d="M51 229H67M51 235H67M51 241H62" stroke="#AFC3F9" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <path class="a-draw" style="--at:2000;--dur:.4s" pathLength="1" d="M100 196V230Q100 236 94 236H74" stroke="#164EEC" stroke-width="2.4" fill="none"/>
+          </svg>
+          <p class="mp-pg">P.5</p>
+        </div>
+        <p class="mp-name a-fade" style="--at:800">社内の知識を<br>答えるAI</p>
+      </a>
+      <a class="mp-item" href="#signai">
+        <div class="mp-thumb a-pop" style="--at:750">
+          <svg width="228" height="280" viewBox="0 0 228 280" aria-hidden="true">
+            <!-- 看板と寸法、AI の印 -->
+            <path d="M28 250H200" stroke="#D5DEF5" stroke-width="4" stroke-linecap="round"/>
+            <path d="M74 176V250M154 176V250" stroke="#7A8095" stroke-width="6" stroke-linecap="round"/>
+            <g class="mp-pop" style="--t:950">
+              <rect x="30" y="90" width="168" height="92" rx="8" fill="#FFFFFF" stroke="#164EEC" stroke-width="3"/>
+              <rect x="44" y="104" width="140" height="64" rx="4" fill="#E4EBFD"/>
+              <circle cx="72" cy="136" r="16" fill="#164EEC"/>
+              <path d="M98 126H168M98 140H156M98 154H142" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <!-- 寸法の線 -->
+            <path class="a-draw" style="--at:1400;--dur:.45s" pathLength="1" d="M30 68H198" stroke="#C4501A" stroke-width="2.4" fill="none"/>
+            <path class="a-fade" style="--at:1400;--dur:.2s" d="M30 60V76M198 60V76" stroke="#C4501A" stroke-width="2.4"/>
+            <path class="a-draw" style="--at:1650;--dur:.35s" pathLength="1" d="M212 90V182" stroke="#C4501A" stroke-width="2.4" fill="none"/>
+            <path class="a-fade" style="--at:1650;--dur:.2s" d="M204 90H220M204 182H220" stroke="#C4501A" stroke-width="2.4"/>
+            <g class="mp-pop" style="--t:1900">
+              <circle cx="36" cy="214" r="22" fill="#164EEC" stroke="#EEF3FE" stroke-width="4"/>
+              <path d="M36 201Q38 212 49 214Q38 216 36 227Q34 216 23 214Q34 212 36 201Z" fill="#FFCF5C"/>
+            </g>
+          </svg>
+          <p class="mp-pg">P.6</p>
+        </div>
+        <p class="mp-name a-fade" style="--at:890">看板業務のAI<br>Sign AI</p>
+      </a>
+      <a class="mp-item" href="#ai-video">
+        <div class="mp-thumb a-pop" style="--at:840">
+          <svg width="228" height="280" viewBox="0 0 228 280" aria-hidden="true">
+            <defs><clipPath id="ai-map-cam"><rect x="14" y="52" width="200" height="140" rx="10"/></clipPath></defs>
+            <!-- ドラレコの映像：危険な場面に枠が付き、時間の帯に印が付く -->
+            <g clip-path="url(#ai-map-cam)">
+              <rect x="14" y="52" width="200" height="70" fill="#F7F9FE"/>
+              <rect x="14" y="122" width="200" height="70" fill="#E4EBFD"/>
+              <rect x="26" y="96" width="16" height="26" rx="2" fill="#D5DEF5"/><rect x="44" y="106" width="12" height="16" rx="2" fill="#D5DEF5"/>
+              <rect x="172" y="100" width="14" height="22" rx="2" fill="#D5DEF5"/>
+              <path d="M30 192H198L124 122H104Z" fill="#AFC3F9"/>
+              <path d="M113 128H115L115.6 138H112.4ZM112 150H116L117 166H111ZM110 178H118L119.4 192H108.6Z" fill="#FFFFFF"/>
+              <path d="M103 134L106 128H122L125 134Z" fill="#164EEC"/><rect x="99" y="133" width="30" height="13" rx="4" fill="#164EEC"/>
+              <rect x="101" y="145" width="6" height="4" rx="1" fill="#141B3A"/><rect x="121" y="145" width="6" height="4" rx="1" fill="#141B3A"/>
+              <path d="M196 192V74H180" stroke="#7A8095" stroke-width="3" fill="none"/>
+              <rect x="150" y="66" width="38" height="15" rx="7.5" fill="#141B3A"/>
+              <circle cx="159" cy="73.5" r="4.5" fill="#444B60"/><circle cx="169" cy="73.5" r="4.5" fill="#444B60"/><circle cx="179" cy="73.5" r="4.5" fill="#C4501A"/>
+            </g>
+            <rect x="14" y="52" width="200" height="140" rx="10" fill="none" stroke="#164EEC" stroke-width="3"/>
+            <path class="mp-box" style="--t:1300" d="M144 70V62H152M186 62H194V70M194 78V86H186M152 86H144V78" stroke="#C4501A" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            <!-- 時間の帯 -->
+            <rect x="14" y="214" width="200" height="12" rx="6" fill="#D5DEF5"/>
+            <rect class="mp-mark" style="--t:1500" x="52" y="208" width="8" height="24" rx="3" fill="#C4501A"/>
+            <rect class="mp-mark" style="--t:1650" x="118" y="208" width="8" height="24" rx="3" fill="#C4501A"/>
+            <rect class="mp-mark" style="--t:1800" x="172" y="208" width="8" height="24" rx="3" fill="#C4501A"/>
+            <g class="mp-pop" style="--t:2000">
+              <path d="M196 30L214 60H178Z" fill="#C4501A" stroke="#EEF3FE" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M196 41V50" stroke="#FAFBFF" stroke-width="3" stroke-linecap="round"/><circle cx="196" cy="55" r="1.8" fill="#FAFBFF"/>
+            </g>
+          </svg>
+          <p class="mp-pg">P.8</p>
+        </div>
+        <p class="mp-name a-fade" style="--at:980">ドラレコ映像の<br>AI解析</p>
+      </a>
+      <a class="mp-item" href="#ai-analysis">
+        <div class="mp-thumb a-pop" style="--at:930">
+          <svg width="228" height="280" viewBox="0 0 228 280" aria-hidden="true">
+            <!-- ショート動画と再生の棒、AI の気づき -->
+            <rect x="22" y="54" width="78" height="142" rx="14" fill="#141B3A"/>
+            <rect x="28" y="62" width="66" height="126" rx="9" fill="#E4EBFD"/>
+            <circle cx="61" cy="118" r="17" fill="#FFFFFF"/><path d="M56 109.5L69 118L56 126.5Z" fill="#164EEC"/>
+            <path d="M36 170H72M36 178H60" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M118 196H210" stroke="#D5DEF5" stroke-width="2.5" stroke-linecap="round"/>
+            <rect class="mp-bar" style="--t:1100" x="122" y="152" width="16" height="42" rx="3" fill="#AFC3F9"/>
+            <rect class="mp-bar" style="--t:1180" x="144" y="136" width="16" height="58" rx="3" fill="#AFC3F9"/>
+            <rect class="mp-bar" style="--t:1260" x="166" y="78" width="16" height="116" rx="3" fill="#164EEC"/>
+            <rect class="mp-bar" style="--t:1340" x="188" y="144" width="16" height="50" rx="3" fill="#AFC3F9"/>
+            <g class="mp-pop" style="--t:1600">
+              <path d="M38 212H200Q210 212 210 222V252Q210 262 200 262H38Q28 262 28 252V222Q28 212 38 212Z" fill="#FFFFFF" stroke="#164EEC" stroke-width="2.5"/>
+              <path d="M180 212L174 202L188 212" fill="#FFFFFF" stroke="#164EEC" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M178 213.5H188" stroke="#FFFFFF" stroke-width="3"/>
+              <path d="M50 223Q52 235 63 237Q52 239 50 251Q48 239 37 237Q48 235 50 223Z" fill="#FFCF5C"/>
+            </g>
+            <path class="mp-line" style="--t:1850" d="M74 226H192" stroke="#AFC3F9" stroke-width="3.6" stroke-linecap="round"/>
+            <path class="mp-line" style="--t:1950" d="M74 237H178" stroke="#AFC3F9" stroke-width="3.6" stroke-linecap="round"/>
+            <path class="mp-line" style="--t:2050" d="M74 248H158" stroke="#AFC3F9" stroke-width="3.6" stroke-linecap="round"/>
+          </svg>
+          <p class="mp-pg">P.9</p>
+        </div>
+        <p class="mp-name a-fade" style="--at:1070">SNS投稿の<br>AI分析</p>
+      </a>
+    </div>
+  </div>
+</div>
+<svg class="mate" width="150" height="120" viewBox="-105 -105 150 120" aria-label="SHINJIDAIくん"><path d="M-78 -62Q-76 -48 -62 -46Q-76 -44 -78 -30Q-80 -44 -94 -46Q-80 -48 -78 -62Z" fill="#FFCF5C"/><path d="M-56 -92Q-55 -85 -48 -84Q-55 -83 -56 -76Q-57 -83 -64 -84Q-57 -85 -56 -92Z" fill="#FFCF5C"/><ellipse cx="0" cy="1" rx="32" ry="9.5" fill="#164EEC" fill-opacity="0.14"/><path d="M0 -78V-90" stroke="#141B3A" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M-5 -100L5 -90M-5 -90L5 -100" stroke="#164EEC" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M-20 -24L-31 -11" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="-32" cy="-10" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><path d="M20 -24L33 -38" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="34" cy="-40" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><rect x="-20" y="-32" width="40" height="26" rx="10" fill="#164EEC"/><path d="M-7 -12L1 -24M0 -12L8 -24" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="-38" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="31" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="-33" y="-80" width="66" height="48" rx="17" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.6"/><rect x="-26" y="-73" width="52" height="34" rx="12" fill="#164EEC"/><ellipse cx="-10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><ellipse cx="10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><path d="M-6 -47q6 6 12 0" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><ellipse cx="-18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/><ellipse cx="18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/></svg>
+<img class="logo" src="assets/logo-blue.svg" alt="SHINJIDAI">
+<p class="nav"><span class="nav-on">01 AIの使い方</span> ／ 02 社内での活用 ／ 03 システムへの組み込み ／ 04 会社概要</p>
+</section>
+
+<section id="ai-agent" data-ch="ai2" data-topic="AIエージェントの仕組み" class="slide">
+<svg class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label=""><path d="M88 0V1080M136 0V1080M184 0V1080M232 0V1080M280 0V1080M328 0V1080M376 0V1080M424 0V1080M472 0V1080M520 0V1080M568 0V1080M616 0V1080M664 0V1080M712 0V1080M760 0V1080M808 0V1080M856 0V1080M904 0V1080M952 0V1080M1000 0V1080M1048 0V1080M1096 0V1080M1144 0V1080M1192 0V1080M1240 0V1080M1288 0V1080M1336 0V1080M1384 0V1080M1432 0V1080M1480 0V1080M1528 0V1080M1576 0V1080M1624 0V1080M1672 0V1080M1720 0V1080M1768 0V1080M1816 0V1080M1864 0V1080M1912 0V1080M40 48H1920M40 96H1920M40 144H1920M40 192H1920M40 240H1920M40 288H1920M40 336H1920M40 384H1920M40 432H1920M40 480H1920M40 528H1920M40 576H1920M40 624H1920M40 672H1920M40 720H1920M40 768H1920M40 816H1920M40 864H1920M40 912H1920M40 960H1920M40 1008H1920M40 1056H1920" stroke="#164EEC" stroke-opacity="0.055" stroke-width="2" fill="none"/></svg>
+<svg class="band" width="40" height="1080" viewBox="0 0 40 1080" aria-label=""><defs><linearGradient id="bandfade-ai-agent" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="960"><stop offset="0" stop-color="#FAFBFF" stop-opacity="0"/><stop offset="1" stop-color="#FAFBFF" stop-opacity="0.38"/></linearGradient></defs><rect width="40" height="1080" fill="#164EEC"/><path d="M0 40l40 -40M0 62l40 -40M0 84l40 -40M0 106l40 -40M0 128l40 -40M0 150l40 -40M0 172l40 -40M0 194l40 -40M0 216l40 -40M0 238l40 -40M0 260l40 -40M0 282l40 -40M0 304l40 -40M0 326l40 -40M0 348l40 -40M0 370l40 -40M0 392l40 -40M0 414l40 -40M0 436l40 -40M0 458l40 -40M0 480l40 -40M0 502l40 -40M0 524l40 -40M0 546l40 -40M0 568l40 -40M0 590l40 -40M0 612l40 -40M0 634l40 -40M0 656l40 -40M0 678l40 -40M0 700l40 -40M0 722l40 -40M0 744l40 -40M0 766l40 -40M0 788l40 -40M0 810l40 -40M0 832l40 -40M0 854l40 -40M0 876l40 -40M0 898l40 -40M0 920l40 -40M0 942l40 -40" stroke="url(#bandfade-ai-agent)" stroke-width="4" fill="none"/><rect y="968" width="40" height="112" fill="#164EEC"/><path transform="translate(7.83 999.60) scale(0.1965)" fill="#FAFBFF" d="M57.50 2.15L56.17 3.11L35.48 24.33L35.53 25.17L37.17 27.11L41.83 31.43L42.50 31.47L44.50 29.55L58.29 15.33L66.83 6.80L70.50 2.83L70.55 2.33L70.17 2.14ZM89.83 2.16L87.50 2.36L85.17 4.29L78.83 10.91L73.17 16.28L70.50 19.29L67.26 22.33L61.50 28.34L56.33 33.26L53.53 36.50L50.66 39.17L44.52 45.50L43.83 45.75L43.28 45.50L38.33 40.56L29.42 31.33L4.50 6.25L1.83 3.71L1.50 3.55L1.15 3.67L0.91 4.33L0.91 16.00L1.03 16.67L1.44 17.33L46.13 62.67L49.74 66.00L51.69 68.00L51.88 68.50L51.65 69.00L45.00 75.73L44.50 76.00L43.91 75.83L9.72 41.17L5.06 36.67L1.83 33.23L1.50 33.02L1.08 33.17L0.89 33.83L0.97 45.67L1.17 46.56L6.00 51.77L10.67 56.18L15.00 60.92L18.67 64.32L22.82 68.67L23.11 69.33L22.94 69.83L22.17 70.63L19.15 74.83L14.16 82.50L10.07 90.00L8.17 94.02L4.12 104.17L2.08 111.17L0.98 116.00L1.19 116.83L1.83 117.05L9.50 117.06L10.17 116.96L10.61 116.67L12.12 111.17L14.17 105.47L17.13 98.33L19.17 94.18L21.16 90.33L25.12 83.83L29.89 77.17L30.50 76.83L31.16 77.17L36.76 82.83L37.42 83.67L37.59 84.33L35.67 87.20L33.17 90.28L30.17 94.77L26.17 101.89L23.16 108.50L22.13 111.17L20.53 116.33L20.79 116.83L21.50 117.03L29.50 117.07L30.50 116.81L34.14 108.33L39.03 99.00L42.18 94.50L46.12 89.33L52.31 82.33L64.17 70.05L68.67 65.70L76.17 57.85L77.17 57.25L77.67 57.48L84.25 65.17L84.50 65.67L84.30 66.33L60.00 90.99L54.17 97.45L50.17 102.41L46.17 107.86L41.46 116.17L41.50 116.76L42.33 117.02L48.33 117.07L52.00 117.06L52.67 116.81L56.17 111.41L59.17 107.22L65.05 100.17L71.54 93.50L74.33 90.34L77.50 87.35L90.12 74.50L90.50 74.31L91.50 75.08L95.70 81.00L100.75 89.33L103.67 94.72L108.73 106.17L110.68 111.33L112.25 116.50L112.83 116.90L113.67 117.02L122.17 117.06L122.82 116.67L122.88 115.83L121.67 111.33L120.67 108.14L118.67 102.95L116.69 98.33L115.17 95.47L113.67 91.84L109.67 84.38L103.67 74.55L98.67 67.43L91.67 58.25L85.01 50.50L84.65 49.67L84.93 49.00L122.71 10.50L123.04 9.17L122.98 3.17L122.66 2.33L122.17 2.09L117.50 2.13L116.83 2.32L116.00 2.91L108.67 10.67L106.00 13.15L99.83 19.67L97.17 22.11L91.76 27.83L89.17 30.20L82.89 36.83L66.50 53.59L63.83 56.07L59.50 60.70L58.83 60.93L58.21 60.67L51.15 53.50L51.12 53.17L51.38 52.67L55.86 48.00L60.50 43.64L64.68 39.17L69.50 34.50L73.33 30.33L85.83 17.96L90.17 13.32L93.91 9.83L100.56 2.83L100.66 2.33L100.17 2.05ZM122.33 26.96L102.14 47.17L98.90 50.67L98.71 51.33L98.89 51.83L104.33 58.55L104.83 58.51L105.50 57.98L122.75 40.50L122.94 39.67L122.98 36.67L122.91 27.67L122.78 27.17ZM86.33 90.42L80.21 96.50L79.93 97.00L80.00 97.71L80.67 98.51L85.74 107.00L90.33 116.59L90.83 116.90L91.67 117.03L100.00 117.07L100.67 116.93L100.95 116.50L100.85 115.83L100.17 114.67L96.67 106.35L94.67 102.38L90.67 95.59L88.67 92.56L87.17 90.67L86.67 90.38Z"/></svg>
+<svg class="joint" width="1664" height="27" viewBox="0 0 1664 27" aria-label=""><path d="M132 1H1664" stroke="#D5DEF5" stroke-width="2" fill="none"/><path d="M0 25h72l24-24h36" stroke="#164EEC" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>
+<p class="eyebrow">02 社内での活用<span class="eb-sep">　｜　</span>AIエージェントの仕組み</p>
+<h2 class="title a-rise" style="--at:120">窓口のAIへの依頼で、<span class="hl">役割ごとのAI</span>が連携します</h2>
+<div class="ag-fig a-fade" style="--at:220;--dur:.5s">
+  <svg class="ag-svg" width="1664" height="372" viewBox="0 0 1664 372" aria-hidden="true">
+    <!-- 担当者 → 権限の確認 → 窓口のAI -->
+    <path class="a-draw" style="--at:560;--dur:.3s" pathLength="1" d="M158 187H227" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:760;--dur:.3s" pathLength="1" d="M283 187H330" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:960;--dur:.2s" d="M328 179l12 8-12 8z" fill="#164EEC"/>
+    <!-- 窓口のAI → 役割ごとのAI -->
+    <path class="a-draw" style="--at:950;--dur:.4s" pathLength="1" d="M482 187C548 187 540 64 600 64" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:1010;--dur:.4s" pathLength="1" d="M482 187C548 187 540 146 600 146" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:1070;--dur:.4s" pathLength="1" d="M482 187C548 187 540 228 600 228" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:1130;--dur:.4s" pathLength="1" d="M482 187C548 187 540 310 600 310" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <!-- 役割ごとのAI → 情報の確認 → 担当者の承認 → 公開・送信 -->
+    <path class="a-draw" style="--at:2000;--dur:.35s" pathLength="1" d="M1010 64C1086 64 1080 187 1134 187" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:2040;--dur:.35s" pathLength="1" d="M1010 146C1086 146 1080 187 1134 187" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:2080;--dur:.35s" pathLength="1" d="M1010 228C1086 228 1080 187 1134 187" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:2120;--dur:.35s" pathLength="1" d="M1010 310C1086 310 1080 187 1134 187" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:2250;--dur:.25s" pathLength="1" d="M1206 187H1290" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:2400;--dur:.2s" d="M1288 179l12 8-12 8z" fill="#164EEC"/>
+    <path class="a-draw" style="--at:2450;--dur:.25s" pathLength="1" d="M1398 187H1506" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:2600;--dur:.2s" d="M1504 179l12 8-12 8z" fill="#164EEC"/>
+
+    <!-- 役割ごとのAIの札（左にアイコン、右にできあがっていく成果物、終わるとチェック） -->
+    <g class="a-left" style="--at:1050;--dur:.5s">
+      <rect x="600" y="32" width="410" height="64" rx="32" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+      <!-- サイト：ブラウザの枠に部品が並ぶ -->
+      <rect x="852" y="44" width="92" height="40" rx="5" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+      <path d="M853 53H943" stroke="#D5DEF5" stroke-width="2"/>
+      <circle cx="859" cy="48.5" r="1.8" fill="#AFC3F9"/><circle cx="865" cy="48.5" r="1.8" fill="#AFC3F9"/>
+    </g>
+    <rect class="ag-grow" style="--t:1350" x="858" y="59" width="38" height="19" rx="3" fill="#164EEC"/>
+    <rect class="ag-grow" style="--t:1500" x="902" y="60" width="36" height="5" rx="2.5" fill="#AFC3F9"/>
+    <rect class="ag-grow" style="--t:1600" x="902" y="70" width="28" height="5" rx="2.5" fill="#AFC3F9"/>
+
+    <g class="a-left" style="--at:1110;--dur:.5s">
+      <rect x="600" y="114" width="410" height="64" rx="32" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+      <!-- 記事：文書に見出しと本文が書かれる -->
+      <rect x="878" y="122" width="40" height="48" rx="4" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+    </g>
+    <rect class="ag-grow" style="--t:1400" x="885" y="130" width="26" height="6" rx="3" fill="#164EEC"/>
+    <rect class="ag-grow" style="--t:1520" x="885" y="141" width="26" height="4" rx="2" fill="#AFC3F9"/>
+    <rect class="ag-grow" style="--t:1620" x="885" y="149" width="22" height="4" rx="2" fill="#AFC3F9"/>
+    <rect class="ag-grow" style="--t:1720" x="885" y="157" width="26" height="4" rx="2" fill="#AFC3F9"/>
+
+    <g class="a-left" style="--at:1170;--dur:.5s">
+      <rect x="600" y="196" width="410" height="64" rx="32" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+      <!-- メール：封筒に宛名と本文 -->
+      <rect x="866" y="208" width="64" height="40" rx="5" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+      <path d="M867 210L898 230L929 210" stroke="#AFC3F9" stroke-width="2" stroke-linejoin="round" fill="none"/>
+    </g>
+    <rect class="ag-grow" style="--t:1450" x="874" y="236" width="22" height="5" rx="2.5" fill="#164EEC"/>
+    <rect class="ag-grow" style="--t:1560" x="902" y="236" width="20" height="5" rx="2.5" fill="#AFC3F9"/>
+
+    <g class="a-left" style="--at:1230;--dur:.5s">
+      <rect x="600" y="278" width="410" height="64" rx="32" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+      <!-- 開発：字下げしたコードの行 -->
+      <rect x="852" y="290" width="92" height="40" rx="5" fill="#141B3A"/>
+    </g>
+    <rect class="ag-grow" style="--t:1500" x="860" y="297" width="30" height="5" rx="2.5" fill="#6F93F3"/>
+    <rect class="ag-grow" style="--t:1600" x="870" y="306" width="44" height="5" rx="2.5" fill="#FFFFFF"/>
+    <rect class="ag-grow" style="--t:1700" x="870" y="315" width="32" height="5" rx="2.5" fill="#AFC3F9"/>
+    <rect class="ag-grow" style="--t:1800" x="860" y="323" width="16" height="4" rx="2" fill="#6F93F3"/>
+
+    <!-- できあがりのチェック -->
+    <g class="ag-ck" style="--t:1750"><circle cx="976" cy="64" r="15" fill="#164EEC"/><path d="M969.5 64l4.5 4.5 8-8.5" stroke="#FAFBFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    <g class="ag-ck" style="--t:1850"><circle cx="976" cy="146" r="15" fill="#164EEC"/><path d="M969.5 146l4.5 4.5 8-8.5" stroke="#FAFBFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    <g class="ag-ck" style="--t:1800"><circle cx="976" cy="228" r="15" fill="#164EEC"/><path d="M969.5 228l4.5 4.5 8-8.5" stroke="#FAFBFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    <g class="ag-ck" style="--t:1950"><circle cx="976" cy="310" r="15" fill="#164EEC"/><path d="M969.5 310l4.5 4.5 8-8.5" stroke="#FAFBFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+  </svg>
+
+  <!-- 動いているときだけ：窓口のAIから役割ごとのAIへ、仕事が渡っていく点 -->
+  <span class="ag-dot a-travel motion-only" style="--at:2800;--d:0;--dur:3.2s;offset-path:path('M482 187C548 187 540 64 600 64')"></span>
+  <span class="ag-dot a-travel motion-only" style="--at:2800;--d:2;--dur:3.2s;offset-path:path('M482 187C548 187 540 146 600 146')"></span>
+  <span class="ag-dot a-travel motion-only" style="--at:2800;--d:1;--dur:3.2s;offset-path:path('M482 187C548 187 540 228 600 228')"></span>
+  <span class="ag-dot a-travel motion-only" style="--at:2800;--d:3;--dur:3.2s;offset-path:path('M482 187C548 187 540 310 600 310')"></span>
+
+  <p class="ag-tag a-fade" style="--at:350">自社の開発・営業でも使っている仕組み</p>
+
+  <div class="ag-node ag-person a-pop" style="--at:400"><x-icon name="Users" class="ag-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon></div>
+  <p class="ag-lab a-fade" style="--at:480;left:50px;top:245px;width:120px">担当者</p>
+
+  <div class="ag-node ag-key a-pop" style="--at:650"><x-icon name="Key" class="ag-ic-s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></x-icon><span class="ag-num">1</span></div>
+  <p class="ag-lab a-fade" style="--at:720;left:180px;top:225px;width:150px">権限を確認</p>
+
+  <span class="ag-pulse a-pulse motion-only" style="--at:1400"></span>
+  <div class="ag-node ag-main a-pop" style="--at:800"><x-icon name="Bot" class="ag-ic-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></x-icon></div>
+  <p class="ag-lab a-fade" style="--at:880;left:332px;top:267px;width:160px">窓口のAI</p>
+
+  <div class="ag-role" style="top:64px"><div class="ag-role-ic a-pop" style="--at:1150"><x-icon name="Globe" class="ag-ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></x-icon></div><p class="ag-role-t a-fade" style="--at:1200">サイト制作</p></div>
+  <div class="ag-role" style="top:146px"><div class="ag-role-ic a-pop" style="--at:1210"><x-icon name="Pencil" class="ag-ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></x-icon></div><p class="ag-role-t a-fade" style="--at:1260">記事づくり</p></div>
+  <div class="ag-role" style="top:228px"><div class="ag-role-ic a-pop" style="--at:1270"><x-icon name="Mail" class="ag-ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></x-icon></div><p class="ag-role-t a-fade" style="--at:1320">営業メール</p></div>
+  <div class="ag-role" style="top:310px"><div class="ag-role-ic a-pop" style="--at:1330"><x-icon name="Code" class="ag-ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></x-icon></div><p class="ag-role-t a-fade" style="--at:1380">開発</p></div>
+
+  <div class="ag-node ag-shield a-pop" style="--at:2150"><x-icon name="ShieldCheck" class="ag-ic-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></x-icon><span class="ag-num">2</span></div>
+  <p class="ag-lab a-fade" style="--at:2200;left:1095px;top:233px;width:150px">出さない<br>情報を確認</p>
+
+  <div class="ag-node ag-ok a-pop" style="--at:2330"><x-icon name="UserCheck" class="ag-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></x-icon><span class="ag-num">3</span></div>
+  <p class="ag-lab a-fade" style="--at:2400;left:1270px;top:245px;width:160px">担当者が承認</p>
+
+  <div class="ag-node ag-out a-pop" style="--at:2550"><x-icon name="PaperPlane" class="ag-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></x-icon></div>
+  <p class="ag-lab a-fade" style="--at:2600;left:1490px;top:241px;width:140px">公開・送信</p>
+</div>
+<div class="ag-rules">
+  <p class="ag-rules-key a-fade" style="--at:1400">会社ごとに<br>決めること</p>
+  <div class="ag-rule a-rise" style="--at:1500">
+    <div class="ag-rule-ic"><x-icon name="Key" class="ag-rule-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></x-icon><span class="ag-num">1</span></div>
+    <div><h3 class="ag-rule-t">社内の権限</h3><p class="ag-rule-d">部署や役職ごとに、<br>頼める仕事</p></div>
+  </div>
+  <div class="ag-rule a-rise" style="--at:1600">
+    <div class="ag-rule-ic"><x-icon name="ShieldCheck" class="ag-rule-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></x-icon><span class="ag-num">2</span></div>
+    <div><h3 class="ag-rule-t">出さない情報</h3><p class="ag-rule-d">AIに渡す範囲と、<br>社外に出さない情報</p></div>
+  </div>
+  <div class="ag-rule a-rise" style="--at:1700">
+    <div class="ag-rule-ic"><x-icon name="UserCheck" class="ag-rule-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></x-icon><span class="ag-num">3</span></div>
+    <div><h3 class="ag-rule-t">承認の場所</h3><p class="ag-rule-d">公開や送信の前など、<br>確かめる所</p></div>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2500"><p class="bar-point">POINT</p><p class="bar-text">まず自社で試し、<span class="bar-hl"><u>効果のあった仕組み</u></span>をお客さまの業務に合わせてご提案します</p></div>
+<svg class="mate" width="150" height="120" viewBox="-105 -105 150 120" aria-label="SHINJIDAIくん"><path d="M-78 -62Q-76 -48 -62 -46Q-76 -44 -78 -30Q-80 -44 -94 -46Q-80 -48 -78 -62Z" fill="#FFCF5C"/><path d="M-56 -92Q-55 -85 -48 -84Q-55 -83 -56 -76Q-57 -83 -64 -84Q-57 -85 -56 -92Z" fill="#FFCF5C"/><ellipse cx="0" cy="1" rx="32" ry="9.5" fill="#164EEC" fill-opacity="0.14"/><path d="M0 -78V-90" stroke="#141B3A" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M-5 -100L5 -90M-5 -90L5 -100" stroke="#164EEC" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M-20 -24L-31 -11" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="-32" cy="-10" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><path d="M20 -24L33 -38" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="34" cy="-40" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><rect x="-20" y="-32" width="40" height="26" rx="10" fill="#164EEC"/><path d="M-7 -12L1 -24M0 -12L8 -24" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="-38" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="31" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="-33" y="-80" width="66" height="48" rx="17" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.6"/><rect x="-26" y="-73" width="52" height="34" rx="12" fill="#164EEC"/><ellipse cx="-10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><ellipse cx="10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><path d="M-6 -47q6 6 12 0" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><ellipse cx="-18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/><ellipse cx="18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/></svg>
+<img class="logo" src="assets/logo-blue.svg" alt="SHINJIDAI">
+<p class="nav">01 AIの使い方 ／ <span class="nav-on">02 社内での活用</span> ／ 03 システムへの組み込み ／ 04 会社概要</p>
+</section>
+
+<section id="ai-sales" data-ch="ai2" data-topic="営業の自動化" class="slide">
+<svg class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label=""><path d="M88 0V1080M136 0V1080M184 0V1080M232 0V1080M280 0V1080M328 0V1080M376 0V1080M424 0V1080M472 0V1080M520 0V1080M568 0V1080M616 0V1080M664 0V1080M712 0V1080M760 0V1080M808 0V1080M856 0V1080M904 0V1080M952 0V1080M1000 0V1080M1048 0V1080M1096 0V1080M1144 0V1080M1192 0V1080M1240 0V1080M1288 0V1080M1336 0V1080M1384 0V1080M1432 0V1080M1480 0V1080M1528 0V1080M1576 0V1080M1624 0V1080M1672 0V1080M1720 0V1080M1768 0V1080M1816 0V1080M1864 0V1080M1912 0V1080M40 48H1920M40 96H1920M40 144H1920M40 192H1920M40 240H1920M40 288H1920M40 336H1920M40 384H1920M40 432H1920M40 480H1920M40 528H1920M40 576H1920M40 624H1920M40 672H1920M40 720H1920M40 768H1920M40 816H1920M40 864H1920M40 912H1920M40 960H1920M40 1008H1920M40 1056H1920" stroke="#164EEC" stroke-opacity="0.055" stroke-width="2" fill="none"/></svg>
+<svg class="band" width="40" height="1080" viewBox="0 0 40 1080" aria-label=""><defs><linearGradient id="bandfade-ai-sales" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="960"><stop offset="0" stop-color="#FAFBFF" stop-opacity="0"/><stop offset="1" stop-color="#FAFBFF" stop-opacity="0.38"/></linearGradient></defs><rect width="40" height="1080" fill="#164EEC"/><path d="M0 40l40 -40M0 62l40 -40M0 84l40 -40M0 106l40 -40M0 128l40 -40M0 150l40 -40M0 172l40 -40M0 194l40 -40M0 216l40 -40M0 238l40 -40M0 260l40 -40M0 282l40 -40M0 304l40 -40M0 326l40 -40M0 348l40 -40M0 370l40 -40M0 392l40 -40M0 414l40 -40M0 436l40 -40M0 458l40 -40M0 480l40 -40M0 502l40 -40M0 524l40 -40M0 546l40 -40M0 568l40 -40M0 590l40 -40M0 612l40 -40M0 634l40 -40M0 656l40 -40M0 678l40 -40M0 700l40 -40M0 722l40 -40M0 744l40 -40M0 766l40 -40M0 788l40 -40M0 810l40 -40M0 832l40 -40M0 854l40 -40M0 876l40 -40M0 898l40 -40M0 920l40 -40M0 942l40 -40" stroke="url(#bandfade-ai-sales)" stroke-width="4" fill="none"/><rect y="968" width="40" height="112" fill="#164EEC"/><path transform="translate(7.83 999.60) scale(0.1965)" fill="#FAFBFF" d="M57.50 2.15L56.17 3.11L35.48 24.33L35.53 25.17L37.17 27.11L41.83 31.43L42.50 31.47L44.50 29.55L58.29 15.33L66.83 6.80L70.50 2.83L70.55 2.33L70.17 2.14ZM89.83 2.16L87.50 2.36L85.17 4.29L78.83 10.91L73.17 16.28L70.50 19.29L67.26 22.33L61.50 28.34L56.33 33.26L53.53 36.50L50.66 39.17L44.52 45.50L43.83 45.75L43.28 45.50L38.33 40.56L29.42 31.33L4.50 6.25L1.83 3.71L1.50 3.55L1.15 3.67L0.91 4.33L0.91 16.00L1.03 16.67L1.44 17.33L46.13 62.67L49.74 66.00L51.69 68.00L51.88 68.50L51.65 69.00L45.00 75.73L44.50 76.00L43.91 75.83L9.72 41.17L5.06 36.67L1.83 33.23L1.50 33.02L1.08 33.17L0.89 33.83L0.97 45.67L1.17 46.56L6.00 51.77L10.67 56.18L15.00 60.92L18.67 64.32L22.82 68.67L23.11 69.33L22.94 69.83L22.17 70.63L19.15 74.83L14.16 82.50L10.07 90.00L8.17 94.02L4.12 104.17L2.08 111.17L0.98 116.00L1.19 116.83L1.83 117.05L9.50 117.06L10.17 116.96L10.61 116.67L12.12 111.17L14.17 105.47L17.13 98.33L19.17 94.18L21.16 90.33L25.12 83.83L29.89 77.17L30.50 76.83L31.16 77.17L36.76 82.83L37.42 83.67L37.59 84.33L35.67 87.20L33.17 90.28L30.17 94.77L26.17 101.89L23.16 108.50L22.13 111.17L20.53 116.33L20.79 116.83L21.50 117.03L29.50 117.07L30.50 116.81L34.14 108.33L39.03 99.00L42.18 94.50L46.12 89.33L52.31 82.33L64.17 70.05L68.67 65.70L76.17 57.85L77.17 57.25L77.67 57.48L84.25 65.17L84.50 65.67L84.30 66.33L60.00 90.99L54.17 97.45L50.17 102.41L46.17 107.86L41.46 116.17L41.50 116.76L42.33 117.02L48.33 117.07L52.00 117.06L52.67 116.81L56.17 111.41L59.17 107.22L65.05 100.17L71.54 93.50L74.33 90.34L77.50 87.35L90.12 74.50L90.50 74.31L91.50 75.08L95.70 81.00L100.75 89.33L103.67 94.72L108.73 106.17L110.68 111.33L112.25 116.50L112.83 116.90L113.67 117.02L122.17 117.06L122.82 116.67L122.88 115.83L121.67 111.33L120.67 108.14L118.67 102.95L116.69 98.33L115.17 95.47L113.67 91.84L109.67 84.38L103.67 74.55L98.67 67.43L91.67 58.25L85.01 50.50L84.65 49.67L84.93 49.00L122.71 10.50L123.04 9.17L122.98 3.17L122.66 2.33L122.17 2.09L117.50 2.13L116.83 2.32L116.00 2.91L108.67 10.67L106.00 13.15L99.83 19.67L97.17 22.11L91.76 27.83L89.17 30.20L82.89 36.83L66.50 53.59L63.83 56.07L59.50 60.70L58.83 60.93L58.21 60.67L51.15 53.50L51.12 53.17L51.38 52.67L55.86 48.00L60.50 43.64L64.68 39.17L69.50 34.50L73.33 30.33L85.83 17.96L90.17 13.32L93.91 9.83L100.56 2.83L100.66 2.33L100.17 2.05ZM122.33 26.96L102.14 47.17L98.90 50.67L98.71 51.33L98.89 51.83L104.33 58.55L104.83 58.51L105.50 57.98L122.75 40.50L122.94 39.67L122.98 36.67L122.91 27.67L122.78 27.17ZM86.33 90.42L80.21 96.50L79.93 97.00L80.00 97.71L80.67 98.51L85.74 107.00L90.33 116.59L90.83 116.90L91.67 117.03L100.00 117.07L100.67 116.93L100.95 116.50L100.85 115.83L100.17 114.67L96.67 106.35L94.67 102.38L90.67 95.59L88.67 92.56L87.17 90.67L86.67 90.38Z"/></svg>
+<svg class="joint" width="1664" height="27" viewBox="0 0 1664 27" aria-label=""><path d="M132 1H1664" stroke="#D5DEF5" stroke-width="2" fill="none"/><path d="M0 25h72l24-24h36" stroke="#164EEC" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>
+<p class="eyebrow">02 社内での活用<span class="eb-sep">　｜　</span>営業の自動化</p>
+<h2 class="title a-rise" style="--at:120">営業メールを、<span class="hl">反応に合わせて</span>送り分けます</h2>
+<div class="sl-fig a-fade" style="--at:220;--dur:.5s">
+  <svg class="sl-svg" width="1664" height="310" viewBox="0 0 1664 310" aria-hidden="true">
+    <!-- 顧客リスト -->
+    <g class="a-left" style="--at:400;--dur:.5s">
+      <rect x="72" y="148" width="140" height="100" rx="10" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+      <circle cx="94" cy="168" r="7.5" fill="#AFC3F9"/><rect x="110" y="164" width="80" height="8" rx="4" fill="#D5DEF5"/>
+      <circle cx="94" cy="190" r="7.5" fill="#AFC3F9"/><rect x="110" y="186" width="64" height="8" rx="4" fill="#D5DEF5"/>
+      <circle cx="94" cy="212" r="7.5" fill="#AFC3F9"/><rect x="110" y="208" width="74" height="8" rx="4" fill="#D5DEF5"/>
+      <circle cx="94" cy="234" r="7.5" fill="#AFC3F9"/><rect x="110" y="230" width="56" height="8" rx="4" fill="#D5DEF5"/>
+    </g>
+    <!-- リスト → 文面 → 送信 → 反応 -->
+    <path class="a-draw" style="--at:550;--dur:.35s" pathLength="1" d="M212 206H376" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:820;--dur:.2s" d="M374 198l12 8-12 8z" fill="#164EEC"/>
+    <path class="a-draw" style="--at:750;--dur:.35s" pathLength="1" d="M472 206H646" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:1020;--dur:.2s" d="M644 198l12 8-12 8z" fill="#164EEC"/>
+    <path class="a-draw" style="--at:950;--dur:.35s" pathLength="1" d="M742 206H916" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:1220;--dur:.2s" d="M914 198l12 8-12 8z" fill="#164EEC"/>
+    <!-- 反応 → 文面へ戻る（AI が次の内容を選ぶ） -->
+    <path class="a-draw" style="--at:1250;--dur:.7s" pathLength="1" d="M970 164V84Q970 64 950 64H450Q430 64 430 84V150" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:1900;--dur:.2s" d="M422 148l8 12 8-12z" fill="#164EEC"/>
+    <!-- 返信があれば担当者へ → 商談 -->
+    <path class="a-draw" style="--at:1500;--dur:.35s" pathLength="1" d="M1012 206H1216" stroke="#C4501A" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:1780;--dur:.2s" d="M1214 198l12 8-12 8z" fill="#C4501A"/>
+    <path class="a-draw" style="--at:1950;--dur:.3s" pathLength="1" d="M1312 206H1476" stroke="#C4501A" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:2180;--dur:.2s" d="M1474 198l12 8-12 8z" fill="#C4501A"/>
+  </svg>
+
+  <!-- 動いているときだけ：文面 → 送信 → 反応 → 次の内容 と、くり返し回る点 -->
+  <span class="sl-dot a-travel motion-only" style="--at:2400;--dur:4.4s;offset-path:path('M430 206H970V64H430V206')"></span>
+
+  <p class="sl-tag a-fade" style="--at:300">自社で試している仕組み</p>
+  <p class="sl-lab a-fade" style="--at:480;left:62px">顧客リスト</p>
+
+  <div class="sl-node a-pop" style="--at:700;left:388px"><x-icon name="Pencil" class="sl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></x-icon></div>
+  <p class="sl-lab a-fade" style="--at:760;left:350px">文面を作成</p>
+  <div class="sl-node a-pop" style="--at:900;left:658px"><x-icon name="PaperPlane" class="sl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></x-icon></div>
+  <p class="sl-lab a-fade" style="--at:960;left:620px">送信</p>
+  <div class="sl-node a-pop" style="--at:1100;left:928px"><x-icon name="Chart" class="sl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></x-icon></div>
+  <p class="sl-lab a-fade" style="--at:1160;left:890px">反応を確認</p>
+
+  <div class="sl-ai a-pop" style="--at:1500"><x-icon name="Sparkle" class="sl-ai-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></x-icon></div>
+  <p class="sl-ai-t a-fade" style="--at:1600">AIが次の内容を決める</p>
+
+  <p class="sl-reply a-pop" style="--at:1650">返信あり</p>
+  <div class="sl-node sl-node-off a-pop" style="--at:1800;left:1228px"><x-icon name="UserCheck" class="sl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></x-icon></div>
+  <p class="sl-lab a-fade" style="--at:1860;left:1180px;width:180px">担当者が対応</p>
+  <div class="sl-node sl-node-off a-pop" style="--at:2200;left:1488px"><x-icon name="Calendar" class="sl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></x-icon></div>
+  <p class="sl-lab a-fade" style="--at:2260;left:1450px">商談へ</p>
+</div>
+
+<div class="sl-row">
+  <div class="sl-screen a-rise" style="--at:900">
+    <div class="sl-win"><span></span><span></span><span></span><p class="sl-win-t">送り先ごとの反応</p><p class="sl-win-n">画面のイメージ</p></div>
+    <div class="sl-tbl">
+      <p class="sl-th">送り先</p><p class="sl-th">反応</p><span></span><p class="sl-th">次に送る内容</p>
+      <div class="sl-to a-left" style="--at:1250"><span class="sl-av"></span><span class="sl-nm" style="width:120px"></span></div>
+      <p class="sl-pill sl-pill-off a-pop" style="--at:1550">返信あり</p>
+      <x-shape kind="arrow-right" class="sl-arw a-fade" style="--at:1700"></x-shape>
+      <p class="sl-next sl-next-off a-left" style="--at:1900"><x-icon name="UserCheck" class="sl-next-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></x-icon>担当者からご連絡</p>
+      <div class="sl-to a-left" style="--at:1330"><span class="sl-av"></span><span class="sl-nm" style="width:96px"></span></div>
+      <p class="sl-pill sl-pill-b a-pop" style="--at:1640">資料を閲覧</p>
+      <x-shape kind="arrow-right" class="sl-arw a-fade" style="--at:1790"></x-shape>
+      <p class="sl-next a-left" style="--at:2000"><x-icon name="FileText" class="sl-next-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></x-icon>近い事例のご紹介</p>
+      <div class="sl-to a-left" style="--at:1410"><span class="sl-av"></span><span class="sl-nm" style="width:132px"></span></div>
+      <p class="sl-pill sl-pill-l a-pop" style="--at:1730">開封のみ</p>
+      <x-shape kind="arrow-right" class="sl-arw a-fade" style="--at:1880"></x-shape>
+      <p class="sl-next a-left" style="--at:2100"><x-icon name="Pencil" class="sl-next-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></x-icon>別の切り口の文面</p>
+      <div class="sl-to a-left" style="--at:1490"><span class="sl-av"></span><span class="sl-nm" style="width:108px"></span></div>
+      <p class="sl-pill sl-pill-g a-pop" style="--at:1820">反応なし</p>
+      <x-shape kind="arrow-right" class="sl-arw a-fade" style="--at:1970"></x-shape>
+      <p class="sl-next a-left" style="--at:2200"><x-icon name="Clock" class="sl-next-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></x-icon>時期をずらして再送</p>
+    </div>
+  </div>
+  <div class="sl-case a-rise" style="--at:1000">
+    <p class="sl-case-k">開発の事例</p>
+    <div class="sl-case-h">
+      <div class="tile"><x-icon name="Mail" class="tile-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></x-icon></div>
+      <div><h3 class="sl-case-t">営業DMの自動化ツール</h3><p class="sl-case-s">Webアプリ ／ お客さま名は非公開</p></div>
+    </div>
+    <div class="sl-m">
+      <p class="sl-m-k">自動で進む工程</p>
+      <div class="sl-chips"><p class="sl-chip a-pop" style="--at:1500">抽出</p><p class="sl-chip a-pop" style="--at:1580">作成</p><p class="sl-chip a-pop" style="--at:1660">送信</p><p class="sl-chip a-pop" style="--at:1740">記録</p></div>
+    </div>
+    <div class="sl-m">
+      <p class="sl-m-k">担当者さまの工程</p>
+      <div class="sl-chips"><p class="sl-chip sl-chip-off a-pop" style="--at:1900">返信への対応</p><p class="sl-chip sl-chip-off a-pop" style="--at:1980">商談</p></div>
+    </div>
+  </div>
+</div>
+<svg class="mate" width="150" height="120" viewBox="-105 -105 150 120" aria-label="SHINJIDAIくん"><path d="M-78 -62Q-76 -48 -62 -46Q-76 -44 -78 -30Q-80 -44 -94 -46Q-80 -48 -78 -62Z" fill="#FFCF5C"/><path d="M-56 -92Q-55 -85 -48 -84Q-55 -83 -56 -76Q-57 -83 -64 -84Q-57 -85 -56 -92Z" fill="#FFCF5C"/><ellipse cx="0" cy="1" rx="32" ry="9.5" fill="#164EEC" fill-opacity="0.14"/><path d="M0 -78V-90" stroke="#141B3A" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M-5 -100L5 -90M-5 -90L5 -100" stroke="#164EEC" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M-20 -24L-31 -11" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="-32" cy="-10" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><path d="M20 -24L33 -38" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="34" cy="-40" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><rect x="-20" y="-32" width="40" height="26" rx="10" fill="#164EEC"/><path d="M-7 -12L1 -24M0 -12L8 -24" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="-38" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="31" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="-33" y="-80" width="66" height="48" rx="17" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.6"/><rect x="-26" y="-73" width="52" height="34" rx="12" fill="#164EEC"/><ellipse cx="-10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><ellipse cx="10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><path d="M-6 -47q6 6 12 0" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><ellipse cx="-18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/><ellipse cx="18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/></svg>
+<img class="logo" src="assets/logo-blue.svg" alt="SHINJIDAI">
+<p class="nav">01 AIの使い方 ／ <span class="nav-on">02 社内での活用</span> ／ 03 システムへの組み込み ／ 04 会社概要</p>
+</section>
+
+<section id="ai" data-ch="02" data-topic="社内AIの活用の例" class="slide">
+<svg class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label=""><path d="M88 0V1080M136 0V1080M184 0V1080M232 0V1080M280 0V1080M328 0V1080M376 0V1080M424 0V1080M472 0V1080M520 0V1080M568 0V1080M616 0V1080M664 0V1080M712 0V1080M760 0V1080M808 0V1080M856 0V1080M904 0V1080M952 0V1080M1000 0V1080M1048 0V1080M1096 0V1080M1144 0V1080M1192 0V1080M1240 0V1080M1288 0V1080M1336 0V1080M1384 0V1080M1432 0V1080M1480 0V1080M1528 0V1080M1576 0V1080M1624 0V1080M1672 0V1080M1720 0V1080M1768 0V1080M1816 0V1080M1864 0V1080M1912 0V1080M40 48H1920M40 96H1920M40 144H1920M40 192H1920M40 240H1920M40 288H1920M40 336H1920M40 384H1920M40 432H1920M40 480H1920M40 528H1920M40 576H1920M40 624H1920M40 672H1920M40 720H1920M40 768H1920M40 816H1920M40 864H1920M40 912H1920M40 960H1920M40 1008H1920M40 1056H1920" stroke="#164EEC" stroke-opacity="0.055" stroke-width="2" fill="none"/></svg>
+<svg class="band" width="40" height="1080" viewBox="0 0 40 1080" aria-label=""><defs><linearGradient id="bandfade-ai" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="960"><stop offset="0" stop-color="#FAFBFF" stop-opacity="0"/><stop offset="1" stop-color="#FAFBFF" stop-opacity="0.38"/></linearGradient></defs><rect width="40" height="1080" fill="#164EEC"/><path d="M0 40l40 -40M0 62l40 -40M0 84l40 -40M0 106l40 -40M0 128l40 -40M0 150l40 -40M0 172l40 -40M0 194l40 -40M0 216l40 -40M0 238l40 -40M0 260l40 -40M0 282l40 -40M0 304l40 -40M0 326l40 -40M0 348l40 -40M0 370l40 -40M0 392l40 -40M0 414l40 -40M0 436l40 -40M0 458l40 -40M0 480l40 -40M0 502l40 -40M0 524l40 -40M0 546l40 -40M0 568l40 -40M0 590l40 -40M0 612l40 -40M0 634l40 -40M0 656l40 -40M0 678l40 -40M0 700l40 -40M0 722l40 -40M0 744l40 -40M0 766l40 -40M0 788l40 -40M0 810l40 -40M0 832l40 -40M0 854l40 -40M0 876l40 -40M0 898l40 -40M0 920l40 -40M0 942l40 -40" stroke="url(#bandfade-ai)" stroke-width="4" fill="none"/><rect y="968" width="40" height="112" fill="#164EEC"/><path transform="translate(7.83 999.60) scale(0.1965)" fill="#FAFBFF" d="M57.50 2.15L56.17 3.11L35.48 24.33L35.53 25.17L37.17 27.11L41.83 31.43L42.50 31.47L44.50 29.55L58.29 15.33L66.83 6.80L70.50 2.83L70.55 2.33L70.17 2.14ZM89.83 2.16L87.50 2.36L85.17 4.29L78.83 10.91L73.17 16.28L70.50 19.29L67.26 22.33L61.50 28.34L56.33 33.26L53.53 36.50L50.66 39.17L44.52 45.50L43.83 45.75L43.28 45.50L38.33 40.56L29.42 31.33L4.50 6.25L1.83 3.71L1.50 3.55L1.15 3.67L0.91 4.33L0.91 16.00L1.03 16.67L1.44 17.33L46.13 62.67L49.74 66.00L51.69 68.00L51.88 68.50L51.65 69.00L45.00 75.73L44.50 76.00L43.91 75.83L9.72 41.17L5.06 36.67L1.83 33.23L1.50 33.02L1.08 33.17L0.89 33.83L0.97 45.67L1.17 46.56L6.00 51.77L10.67 56.18L15.00 60.92L18.67 64.32L22.82 68.67L23.11 69.33L22.94 69.83L22.17 70.63L19.15 74.83L14.16 82.50L10.07 90.00L8.17 94.02L4.12 104.17L2.08 111.17L0.98 116.00L1.19 116.83L1.83 117.05L9.50 117.06L10.17 116.96L10.61 116.67L12.12 111.17L14.17 105.47L17.13 98.33L19.17 94.18L21.16 90.33L25.12 83.83L29.89 77.17L30.50 76.83L31.16 77.17L36.76 82.83L37.42 83.67L37.59 84.33L35.67 87.20L33.17 90.28L30.17 94.77L26.17 101.89L23.16 108.50L22.13 111.17L20.53 116.33L20.79 116.83L21.50 117.03L29.50 117.07L30.50 116.81L34.14 108.33L39.03 99.00L42.18 94.50L46.12 89.33L52.31 82.33L64.17 70.05L68.67 65.70L76.17 57.85L77.17 57.25L77.67 57.48L84.25 65.17L84.50 65.67L84.30 66.33L60.00 90.99L54.17 97.45L50.17 102.41L46.17 107.86L41.46 116.17L41.50 116.76L42.33 117.02L48.33 117.07L52.00 117.06L52.67 116.81L56.17 111.41L59.17 107.22L65.05 100.17L71.54 93.50L74.33 90.34L77.50 87.35L90.12 74.50L90.50 74.31L91.50 75.08L95.70 81.00L100.75 89.33L103.67 94.72L108.73 106.17L110.68 111.33L112.25 116.50L112.83 116.90L113.67 117.02L122.17 117.06L122.82 116.67L122.88 115.83L121.67 111.33L120.67 108.14L118.67 102.95L116.69 98.33L115.17 95.47L113.67 91.84L109.67 84.38L103.67 74.55L98.67 67.43L91.67 58.25L85.01 50.50L84.65 49.67L84.93 49.00L122.71 10.50L123.04 9.17L122.98 3.17L122.66 2.33L122.17 2.09L117.50 2.13L116.83 2.32L116.00 2.91L108.67 10.67L106.00 13.15L99.83 19.67L97.17 22.11L91.76 27.83L89.17 30.20L82.89 36.83L66.50 53.59L63.83 56.07L59.50 60.70L58.83 60.93L58.21 60.67L51.15 53.50L51.12 53.17L51.38 52.67L55.86 48.00L60.50 43.64L64.68 39.17L69.50 34.50L73.33 30.33L85.83 17.96L90.17 13.32L93.91 9.83L100.56 2.83L100.66 2.33L100.17 2.05ZM122.33 26.96L102.14 47.17L98.90 50.67L98.71 51.33L98.89 51.83L104.33 58.55L104.83 58.51L105.50 57.98L122.75 40.50L122.94 39.67L122.98 36.67L122.91 27.67L122.78 27.17ZM86.33 90.42L80.21 96.50L79.93 97.00L80.00 97.71L80.67 98.51L85.74 107.00L90.33 116.59L90.83 116.90L91.67 117.03L100.00 117.07L100.67 116.93L100.95 116.50L100.85 115.83L100.17 114.67L96.67 106.35L94.67 102.38L90.67 95.59L88.67 92.56L87.17 90.67L86.67 90.38Z"/></svg>
+<svg class="joint" width="1664" height="27" viewBox="0 0 1664 27" aria-label=""><path d="M132 1H1664" stroke="#D5DEF5" stroke-width="2" fill="none"/><path d="M0 25h72l24-24h36" stroke="#164EEC" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>
+<p class="eyebrow">03 システムへの組み込み<span class="eb-sep">　｜　</span>社内AIの活用の例</p>
+<h2 class="title a-rise" style="--at:120">社内の知識を、<span class="hl">根拠つきで答えるAI</span>にします</h2>
+<p class="lead a-rise" style="--at:220">資料を探してから回答する仕組み（RAG）で、経営者やベテランの判断の背景まで対話で引き出せます。</p>
+<div class="ai-body">
+  <div class="ai-flow a-fade" style="--at:200;--dur:.6s">
+    <svg class="ai-svg" width="1236" height="496" viewBox="0 0 1236 496" aria-hidden="true">
+      <!-- 事前の準備：資料・講演・聞き取り → 本人側が承認 → 知識の保管庫 -->
+      <path class="a-draw" style="--at:420;--dur:.35s" pathLength="1" d="M196 140H284" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:700;--dur:.2s" d="M282 132l12 8-12 8z" fill="#164EEC"/>
+      <path class="a-draw" style="--at:600;--dur:.35s" pathLength="1" d="M392 140H458" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:880;--dur:.2s" d="M458 132l12 8-12 8z" fill="#164EEC"/>
+      <!-- 保管庫から、許可した資料を探す -->
+      <path class="a-draw" style="--at:850;--dur:.4s" pathLength="1" d="M589 180V298" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:1180;--dur:.2s" d="M581 298l8 12 8-12z" fill="#164EEC"/>
+      <!-- 使うとき：質問 → 本人・権限の確認 → 検索 → AIが説明 → 回答 -->
+      <path class="a-draw" style="--at:400;--dur:.35s" pathLength="1" d="M154 352H284" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:680;--dur:.2s" d="M282 344l12 8-12 8z" fill="#164EEC"/>
+      <path class="a-draw" style="--at:500;--dur:.35s" pathLength="1" d="M392 352H533" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:780;--dur:.2s" d="M531 344l12 8-12 8z" fill="#164EEC"/>
+      <path class="a-draw" style="--at:600;--dur:.35s" pathLength="1" d="M641 352H782" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:880;--dur:.2s" d="M780 344l12 8-12 8z" fill="#164EEC"/>
+      <path class="a-draw" style="--at:700;--dur:.3s" pathLength="1" d="M890 352H962" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:950;--dur:.2s" d="M962 344l12 8-12 8z" fill="#164EEC"/>
+      <!-- 回答から保管庫へ：担当者の確認後に更新 -->
+      <g class="a-fade" style="--at:1100">
+        <path class="a-dash" style="--dash:-30;--dur:1.6s" d="M1095 232V156Q1095 140 1079 140H724" stroke="#AFC3F9" stroke-width="3" stroke-dasharray="6 9" stroke-linecap="round" fill="none"/>
+        <path d="M724 132l-12 8 12 8z" fill="#AFC3F9"/>
+      </g>
+    </svg>
+    <p class="ai-back a-fade" style="--at:1200">担当者の確認後に更新</p>
+
+    <!-- 動いているときだけ：質問の点・保管庫から下りてくる資料・通るときに光る輪 -->
+    <span class="ai-dot ai-loop motion-only" style="offset-path:path('M142 352H978')"></span>
+    <div class="ai-doc ai-doc1 ai-loop motion-only"><svg width="30" height="38" viewBox="0 0 30 38"><rect x="1" y="1" width="28" height="36" rx="4" fill="#FFFFFF" stroke="#164EEC" stroke-width="2"/><path d="M7 10H23M7 17H21M7 24H23M7 31H16" stroke="#AFC3F9" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="ai-doc ai-doc2 ai-loop motion-only"><svg width="30" height="38" viewBox="0 0 30 38"><rect x="1" y="1" width="28" height="36" rx="4" fill="#FFFFFF" stroke="#164EEC" stroke-width="2"/><path d="M7 10H23M7 17H19M7 24H23M7 31H14" stroke="#AFC3F9" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <span class="ai-ring ai-ring-shield ai-loop motion-only"></span>
+    <span class="ai-ring ai-ring-search ai-loop motion-only"></span>
+    <span class="ai-ring ai-ring-ai ai-loop motion-only"></span>
+
+    <p class="ai-tag ai-tag-prep a-fade" style="--at:280">事前の準備</p>
+    <div class="ai-src">
+      <div class="ai-chip a-left" style="--at:250;--dur:.5s"><x-icon name="FileText" class="ai-chip-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></x-icon><p>資料</p></div>
+      <div class="ai-chip a-left" style="--at:310;--dur:.5s"><x-icon name="Megaphone" class="ai-chip-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></x-icon><p>講演</p></div>
+      <div class="ai-chip a-left" style="--at:370;--dur:.5s"><x-icon name="Chat" class="ai-chip-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg></x-icon><p>聞き取り</p></div>
+    </div>
+    <div class="ai-node ai-n-approve a-pop" style="--at:480"><x-icon name="UserCheck" class="ai-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></x-icon></div>
+    <p class="ai-label ai-l-approve a-fade" style="--at:560">知識の<br>持ち主が承認</p>
+    <div class="ai-vault a-pop" style="--at:650"><x-icon name="Database" class="ai-vault-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></x-icon><p class="ai-vault-t">知識の保管庫</p></div>
+
+    <p class="ai-tag ai-tag-use a-fade" style="--at:380">使うとき</p>
+    <div class="ai-phone a-pop" style="--at:320">
+      <svg width="68" height="100" viewBox="0 0 68 100" aria-hidden="true">
+        <rect x="2" y="2" width="64" height="96" rx="12" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5"/>
+        <path d="M27 10H41" stroke="#C9D4F2" stroke-width="3" stroke-linecap="round"/>
+        <g class="ai-q ai-loop">
+          <path d="M18 21H51Q56 21 56 26V41Q56 46 51 46H48L52 53L41 46H18Q13 46 13 41V26Q13 21 18 21Z" fill="#164EEC"/>
+          <path d="M20 30H48M20 38H40" stroke="#FAFBFF" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <rect x="10" y="80" width="48" height="11" rx="5.5" fill="#EEF3FE"/>
+        <path class="ai-type ai-loop motion-only" d="M16 85.5H42" stroke="#6F93F3" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="ai-node ai-n-shield a-pop" style="--at:420"><x-icon name="Shield" class="ai-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></x-icon></div>
+    <span class="ai-badge ai-loop"><x-icon name="Check" class="ai-badge-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></x-icon></span>
+    <div class="ai-node ai-n-search a-pop" style="--at:520"><x-icon name="Search" class="ai-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></x-icon></div>
+    <div class="ai-node ai-node-main ai-n-ai a-pop" style="--at:620"><x-icon name="Bot" class="ai-ic ai-ic-w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></x-icon></div>
+    <p class="ai-label ai-l-phone a-fade" style="--at:400">利用者が<br>質問</p>
+    <p class="ai-label ai-l-shield a-fade" style="--at:500">利用者と<br>権限を確認</p>
+    <p class="ai-label ai-l-search a-fade" style="--at:600">許可した<br>資料を検索</p>
+    <p class="ai-label ai-l-ai a-fade" style="--at:700">AIが資料を<br>読んで説明</p>
+    <div class="ai-ans a-rise" style="--at:700">
+      <span class="ai-ans-ring ai-loop motion-only"></span>
+      <div class="ai-ans-h"><x-icon name="Chat" class="ai-ans-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg></x-icon><p>回答</p></div>
+      <div class="ai-ans-lines"><span class="ai-loop"></span><span class="ai-loop"></span></div>
+      <div class="ai-ans-list">
+        <div class="ai-item"><span class="ai-ck ai-ck1 ai-loop"><x-icon name="Check" class="ai-ck-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></x-icon></span><p class="ai-li1 ai-loop">判断の理由</p></div>
+        <div class="ai-item"><span class="ai-ck ai-ck2 ai-loop"><x-icon name="Check" class="ai-ck-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></x-icon></span><p class="ai-li2 ai-loop">条件・例外</p></div>
+        <div class="ai-item"><span class="ai-ck ai-ck3 ai-loop"><x-icon name="Check" class="ai-ck-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></x-icon></span><p class="ai-li3 ai-loop">出典・日付</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="ai-ideas">
+    <div class="ai-idea a-rise" style="--at:900">
+      <div class="tile"><x-icon name="Book" class="tile-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></x-icon></div>
+      <div><h3 class="ai-idea-t">知識の引き継ぎ</h3><p class="ai-idea-d">判断の理由まで、<br>次の世代へ残します。</p></div>
+    </div>
+    <div class="ai-idea a-rise" style="--at:1000">
+      <div class="tile"><x-icon name="Lock" class="tile-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></x-icon></div>
+      <div><h3 class="ai-idea-t">見せる範囲の管理</h3><p class="ai-idea-d">資料の区分ごとに、<br>閲覧の範囲を決めます。</p></div>
+    </div>
+    <div class="ai-idea a-rise" style="--at:1100">
+      <div class="tile"><x-icon name="Refresh" class="tile-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></x-icon></div>
+      <div><h3 class="ai-idea-t">承認を経た更新</h3><p class="ai-idea-d">不足や修正点をもとに、<br>資料を育てます。</p></div>
+    </div>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2300"><p class="bar-point">POINT</p><p class="bar-text">まずは<span class="bar-hl"><u>利用者とテーマを絞って試作</u></span>し、実際の質問で確かめてから広げます</p></div>
+<svg class="mate" width="150" height="120" viewBox="-105 -105 150 120" aria-label="SHINJIDAIくん"><path d="M-78 -62Q-76 -48 -62 -46Q-76 -44 -78 -30Q-80 -44 -94 -46Q-80 -48 -78 -62Z" fill="#FFCF5C"/><path d="M-56 -92Q-55 -85 -48 -84Q-55 -83 -56 -76Q-57 -83 -64 -84Q-57 -85 -56 -92Z" fill="#FFCF5C"/><ellipse cx="0" cy="1" rx="32" ry="9.5" fill="#164EEC" fill-opacity="0.14"/><path d="M0 -78V-90" stroke="#141B3A" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M-5 -100L5 -90M-5 -90L5 -100" stroke="#164EEC" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M-20 -24L-31 -11" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="-32" cy="-10" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><path d="M20 -24L33 -38" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="34" cy="-40" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><rect x="-20" y="-32" width="40" height="26" rx="10" fill="#164EEC"/><path d="M-7 -12L1 -24M0 -12L8 -24" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="-38" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="31" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="-33" y="-80" width="66" height="48" rx="17" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.6"/><rect x="-26" y="-73" width="52" height="34" rx="12" fill="#164EEC"/><ellipse cx="-10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><ellipse cx="10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><path d="M-6 -47q6 6 12 0" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><ellipse cx="-18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/><ellipse cx="18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/></svg>
+<img class="logo" src="assets/logo-blue.svg" alt="SHINJIDAI">
+<p class="nav">01 AIの使い方 ／ 02 社内での活用 ／ <span class="nav-on">03 システムへの組み込み</span> ／ 04 会社概要</p>
+</section>
+
+<section id="signai" data-ch="05" data-topic="自社AIサービス Sign AI 導入実績" class="slide">
+<svg class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label=""><path d="M88 0V1080M136 0V1080M184 0V1080M232 0V1080M280 0V1080M328 0V1080M376 0V1080M424 0V1080M472 0V1080M520 0V1080M568 0V1080M616 0V1080M664 0V1080M712 0V1080M760 0V1080M808 0V1080M856 0V1080M904 0V1080M952 0V1080M1000 0V1080M1048 0V1080M1096 0V1080M1144 0V1080M1192 0V1080M1240 0V1080M1288 0V1080M1336 0V1080M1384 0V1080M1432 0V1080M1480 0V1080M1528 0V1080M1576 0V1080M1624 0V1080M1672 0V1080M1720 0V1080M1768 0V1080M1816 0V1080M1864 0V1080M1912 0V1080M40 48H1920M40 96H1920M40 144H1920M40 192H1920M40 240H1920M40 288H1920M40 336H1920M40 384H1920M40 432H1920M40 480H1920M40 528H1920M40 576H1920M40 624H1920M40 672H1920M40 720H1920M40 768H1920M40 816H1920M40 864H1920M40 912H1920M40 960H1920M40 1008H1920M40 1056H1920" stroke="#164EEC" stroke-opacity="0.055" stroke-width="2" fill="none"/></svg>
+<svg class="band" width="40" height="1080" viewBox="0 0 40 1080" aria-label=""><defs><linearGradient id="bandfade-signai" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="960"><stop offset="0" stop-color="#FAFBFF" stop-opacity="0"/><stop offset="1" stop-color="#FAFBFF" stop-opacity="0.38"/></linearGradient></defs><rect width="40" height="1080" fill="#164EEC"/><path d="M0 40l40 -40M0 62l40 -40M0 84l40 -40M0 106l40 -40M0 128l40 -40M0 150l40 -40M0 172l40 -40M0 194l40 -40M0 216l40 -40M0 238l40 -40M0 260l40 -40M0 282l40 -40M0 304l40 -40M0 326l40 -40M0 348l40 -40M0 370l40 -40M0 392l40 -40M0 414l40 -40M0 436l40 -40M0 458l40 -40M0 480l40 -40M0 502l40 -40M0 524l40 -40M0 546l40 -40M0 568l40 -40M0 590l40 -40M0 612l40 -40M0 634l40 -40M0 656l40 -40M0 678l40 -40M0 700l40 -40M0 722l40 -40M0 744l40 -40M0 766l40 -40M0 788l40 -40M0 810l40 -40M0 832l40 -40M0 854l40 -40M0 876l40 -40M0 898l40 -40M0 920l40 -40M0 942l40 -40" stroke="url(#bandfade-signai)" stroke-width="4" fill="none"/><rect y="968" width="40" height="112" fill="#164EEC"/><path transform="translate(7.83 999.60) scale(0.1965)" fill="#FAFBFF" d="M57.50 2.15L56.17 3.11L35.48 24.33L35.53 25.17L37.17 27.11L41.83 31.43L42.50 31.47L44.50 29.55L58.29 15.33L66.83 6.80L70.50 2.83L70.55 2.33L70.17 2.14ZM89.83 2.16L87.50 2.36L85.17 4.29L78.83 10.91L73.17 16.28L70.50 19.29L67.26 22.33L61.50 28.34L56.33 33.26L53.53 36.50L50.66 39.17L44.52 45.50L43.83 45.75L43.28 45.50L38.33 40.56L29.42 31.33L4.50 6.25L1.83 3.71L1.50 3.55L1.15 3.67L0.91 4.33L0.91 16.00L1.03 16.67L1.44 17.33L46.13 62.67L49.74 66.00L51.69 68.00L51.88 68.50L51.65 69.00L45.00 75.73L44.50 76.00L43.91 75.83L9.72 41.17L5.06 36.67L1.83 33.23L1.50 33.02L1.08 33.17L0.89 33.83L0.97 45.67L1.17 46.56L6.00 51.77L10.67 56.18L15.00 60.92L18.67 64.32L22.82 68.67L23.11 69.33L22.94 69.83L22.17 70.63L19.15 74.83L14.16 82.50L10.07 90.00L8.17 94.02L4.12 104.17L2.08 111.17L0.98 116.00L1.19 116.83L1.83 117.05L9.50 117.06L10.17 116.96L10.61 116.67L12.12 111.17L14.17 105.47L17.13 98.33L19.17 94.18L21.16 90.33L25.12 83.83L29.89 77.17L30.50 76.83L31.16 77.17L36.76 82.83L37.42 83.67L37.59 84.33L35.67 87.20L33.17 90.28L30.17 94.77L26.17 101.89L23.16 108.50L22.13 111.17L20.53 116.33L20.79 116.83L21.50 117.03L29.50 117.07L30.50 116.81L34.14 108.33L39.03 99.00L42.18 94.50L46.12 89.33L52.31 82.33L64.17 70.05L68.67 65.70L76.17 57.85L77.17 57.25L77.67 57.48L84.25 65.17L84.50 65.67L84.30 66.33L60.00 90.99L54.17 97.45L50.17 102.41L46.17 107.86L41.46 116.17L41.50 116.76L42.33 117.02L48.33 117.07L52.00 117.06L52.67 116.81L56.17 111.41L59.17 107.22L65.05 100.17L71.54 93.50L74.33 90.34L77.50 87.35L90.12 74.50L90.50 74.31L91.50 75.08L95.70 81.00L100.75 89.33L103.67 94.72L108.73 106.17L110.68 111.33L112.25 116.50L112.83 116.90L113.67 117.02L122.17 117.06L122.82 116.67L122.88 115.83L121.67 111.33L120.67 108.14L118.67 102.95L116.69 98.33L115.17 95.47L113.67 91.84L109.67 84.38L103.67 74.55L98.67 67.43L91.67 58.25L85.01 50.50L84.65 49.67L84.93 49.00L122.71 10.50L123.04 9.17L122.98 3.17L122.66 2.33L122.17 2.09L117.50 2.13L116.83 2.32L116.00 2.91L108.67 10.67L106.00 13.15L99.83 19.67L97.17 22.11L91.76 27.83L89.17 30.20L82.89 36.83L66.50 53.59L63.83 56.07L59.50 60.70L58.83 60.93L58.21 60.67L51.15 53.50L51.12 53.17L51.38 52.67L55.86 48.00L60.50 43.64L64.68 39.17L69.50 34.50L73.33 30.33L85.83 17.96L90.17 13.32L93.91 9.83L100.56 2.83L100.66 2.33L100.17 2.05ZM122.33 26.96L102.14 47.17L98.90 50.67L98.71 51.33L98.89 51.83L104.33 58.55L104.83 58.51L105.50 57.98L122.75 40.50L122.94 39.67L122.98 36.67L122.91 27.67L122.78 27.17ZM86.33 90.42L80.21 96.50L79.93 97.00L80.00 97.71L80.67 98.51L85.74 107.00L90.33 116.59L90.83 116.90L91.67 117.03L100.00 117.07L100.67 116.93L100.95 116.50L100.85 115.83L100.17 114.67L96.67 106.35L94.67 102.38L90.67 95.59L88.67 92.56L87.17 90.67L86.67 90.38Z"/></svg>
+<svg class="joint" width="1664" height="27" viewBox="0 0 1664 27" aria-label=""><path d="M132 1H1664" stroke="#D5DEF5" stroke-width="2" fill="none"/><path d="M0 25h72l24-24h36" stroke="#164EEC" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>
+<p class="eyebrow">03 システムへの組み込み<span class="eb-sep">　｜　</span>自社AIサービス Sign AI 導入実績</p>
+<h2 class="title a-rise" style="--at:120">看板業務に特化したAIアシスタント</h2>
+<p class="lead a-rise" style="--at:200">自社サービス「Sign AI」を提供。条例確認・図面認識／積算・ノウハウ共有を、一つの環境で支援。</p>
+<span class="sa-rule a-grow-x" style="--at:300"></span>
+<div class="sa-top">
+  <div class="sa-stat a-rise" style="--at:380">
+    <div class="sa-rel"><p class="sa-rel-d">2026年9月</p><p class="sa-rel-t">リリース</p></div>
+    <span class="sa-sep"></span>
+    <div class="sa-num"><p class="sa-num-k">導入企業</p><p class="sa-num-v"><span class="a-count" data-to="16" data-at="600" data-dur="1100">16</span><span class="sa-num-u">社</span></p></div>
+  </div>
+  <div class="sa-fn a-rise" style="--at:460">
+    <p class="sa-fn-h">専門業務を支える機能を、ひとつに。</p>
+    <div class="sa-fn-row">
+      <div class="sa-fn-i a-pop" style="--at:620"><x-icon name="Search" class="sa-fn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></x-icon><p class="sa-fn-t">条例確認</p></div>
+      <div class="sa-fn-i a-pop" style="--at:700"><x-icon name="FileText" class="sa-fn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></x-icon><p class="sa-fn-t">図面認識・積算</p></div>
+      <div class="sa-fn-i a-pop" style="--at:780"><x-icon name="Book" class="sa-fn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></x-icon><p class="sa-fn-t">社内ノウハウ</p></div>
+      <div class="sa-fn-i a-pop" style="--at:860"><x-icon name="Database" class="sa-fn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></x-icon><p class="sa-fn-t">工程・材料管理</p></div>
+    </div>
+  </div>
+</div>
+<div class="sa-sec a-fade" style="--at:900"><p class="sa-sec-h">開発・提供している実サービスの画面</p><p class="sa-sec-s">看板業務向けAIサービス</p></div>
+<div class="sa-cards">
+  <div class="sa-card a-rise" style="--at:1000">
+    <div class="sa-card-h"><p class="sa-no">01</p><h3 class="sa-card-t">サービスの全体像</h3></div>
+    <div class="sa-shot"><img src="assets/img/sg-top.webp" alt="Sign AIのサイト。看板の条例確認と積算をAIでまとめて支援、という見出しと、対話画面の入ったパソコンの絵" width="1100" height="570"></div>
+    <p class="sa-card-d">条例確認・図面積算・ノウハウ共有を、<br>一つのサービスで支援。</p>
+  </div>
+  <div class="sa-card a-rise" style="--at:1120">
+    <div class="sa-card-h"><p class="sa-no">02</p><h3 class="sa-card-t">知識を使う対話画面</h3></div>
+    <div class="sa-shot"><img src="assets/img/sg-chat.webp" alt="Sign AIの対話画面。点検管理についての質問に、AIが手順を説明している" width="1100" height="582"></div>
+    <p class="sa-card-d">質問に応じて、知識や手順を説明。<br>一般・社内ノウハウのモードを切替。</p>
+  </div>
+  <div class="sa-card a-rise" style="--at:1240">
+    <div class="sa-card-h"><p class="sa-no">03</p><h3 class="sa-card-t">知識を育てる管理画面</h3></div>
+    <div class="sa-shot"><img src="assets/img/sg-admin.webp" alt="Sign AIの管理画面。プロセスレシピ管理の一覧" width="1100" height="578"></div>
+    <p class="sa-card-d">製造プロセス・材料を登録し、<br>レシピや工程を管理。</p>
+  </div>
+</div>
+<p class="note a-fade" style="--at:1400">※ Sign AIは、株式会社Tak-Meとの共同プロジェクトです。導入企業数は2026年11月時点。</p>
+<svg class="mate" width="150" height="120" viewBox="-105 -105 150 120" aria-label="SHINJIDAIくん"><path d="M-78 -62Q-76 -48 -62 -46Q-76 -44 -78 -30Q-80 -44 -94 -46Q-80 -48 -78 -62Z" fill="#FFCF5C"/><path d="M-56 -92Q-55 -85 -48 -84Q-55 -83 -56 -76Q-57 -83 -64 -84Q-57 -85 -56 -92Z" fill="#FFCF5C"/><ellipse cx="0" cy="1" rx="32" ry="9.5" fill="#164EEC" fill-opacity="0.14"/><path d="M0 -78V-90" stroke="#141B3A" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M-5 -100L5 -90M-5 -90L5 -100" stroke="#164EEC" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M-20 -24L-31 -11" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="-32" cy="-10" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><path d="M20 -24L33 -38" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="34" cy="-40" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><rect x="-20" y="-32" width="40" height="26" rx="10" fill="#164EEC"/><path d="M-7 -12L1 -24M0 -12L8 -24" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="-38" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="31" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="-33" y="-80" width="66" height="48" rx="17" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.6"/><rect x="-26" y="-73" width="52" height="34" rx="12" fill="#164EEC"/><ellipse cx="-10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><ellipse cx="10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><path d="M-6 -47q6 6 12 0" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><ellipse cx="-18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/><ellipse cx="18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/></svg>
+<img class="logo" src="assets/logo-blue.svg" alt="SHINJIDAI">
+<p class="nav">01 AIの使い方 ／ 02 社内での活用 ／ <span class="nav-on">03 システムへの組み込み</span> ／ 04 会社概要</p>
+</section>
+
+<section id="signrag" data-ch="05" data-topic="Sign AIの社内ノウハウ機能" class="slide">
+<svg class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label=""><path d="M88 0V1080M136 0V1080M184 0V1080M232 0V1080M280 0V1080M328 0V1080M376 0V1080M424 0V1080M472 0V1080M520 0V1080M568 0V1080M616 0V1080M664 0V1080M712 0V1080M760 0V1080M808 0V1080M856 0V1080M904 0V1080M952 0V1080M1000 0V1080M1048 0V1080M1096 0V1080M1144 0V1080M1192 0V1080M1240 0V1080M1288 0V1080M1336 0V1080M1384 0V1080M1432 0V1080M1480 0V1080M1528 0V1080M1576 0V1080M1624 0V1080M1672 0V1080M1720 0V1080M1768 0V1080M1816 0V1080M1864 0V1080M1912 0V1080M40 48H1920M40 96H1920M40 144H1920M40 192H1920M40 240H1920M40 288H1920M40 336H1920M40 384H1920M40 432H1920M40 480H1920M40 528H1920M40 576H1920M40 624H1920M40 672H1920M40 720H1920M40 768H1920M40 816H1920M40 864H1920M40 912H1920M40 960H1920M40 1008H1920M40 1056H1920" stroke="#164EEC" stroke-opacity="0.055" stroke-width="2" fill="none"/></svg>
+<svg class="band" width="40" height="1080" viewBox="0 0 40 1080" aria-label=""><defs><linearGradient id="bandfade-signrag" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="960"><stop offset="0" stop-color="#FAFBFF" stop-opacity="0"/><stop offset="1" stop-color="#FAFBFF" stop-opacity="0.38"/></linearGradient></defs><rect width="40" height="1080" fill="#164EEC"/><path d="M0 40l40 -40M0 62l40 -40M0 84l40 -40M0 106l40 -40M0 128l40 -40M0 150l40 -40M0 172l40 -40M0 194l40 -40M0 216l40 -40M0 238l40 -40M0 260l40 -40M0 282l40 -40M0 304l40 -40M0 326l40 -40M0 348l40 -40M0 370l40 -40M0 392l40 -40M0 414l40 -40M0 436l40 -40M0 458l40 -40M0 480l40 -40M0 502l40 -40M0 524l40 -40M0 546l40 -40M0 568l40 -40M0 590l40 -40M0 612l40 -40M0 634l40 -40M0 656l40 -40M0 678l40 -40M0 700l40 -40M0 722l40 -40M0 744l40 -40M0 766l40 -40M0 788l40 -40M0 810l40 -40M0 832l40 -40M0 854l40 -40M0 876l40 -40M0 898l40 -40M0 920l40 -40M0 942l40 -40" stroke="url(#bandfade-signrag)" stroke-width="4" fill="none"/><rect y="968" width="40" height="112" fill="#164EEC"/><path transform="translate(7.83 999.60) scale(0.1965)" fill="#FAFBFF" d="M57.50 2.15L56.17 3.11L35.48 24.33L35.53 25.17L37.17 27.11L41.83 31.43L42.50 31.47L44.50 29.55L58.29 15.33L66.83 6.80L70.50 2.83L70.55 2.33L70.17 2.14ZM89.83 2.16L87.50 2.36L85.17 4.29L78.83 10.91L73.17 16.28L70.50 19.29L67.26 22.33L61.50 28.34L56.33 33.26L53.53 36.50L50.66 39.17L44.52 45.50L43.83 45.75L43.28 45.50L38.33 40.56L29.42 31.33L4.50 6.25L1.83 3.71L1.50 3.55L1.15 3.67L0.91 4.33L0.91 16.00L1.03 16.67L1.44 17.33L46.13 62.67L49.74 66.00L51.69 68.00L51.88 68.50L51.65 69.00L45.00 75.73L44.50 76.00L43.91 75.83L9.72 41.17L5.06 36.67L1.83 33.23L1.50 33.02L1.08 33.17L0.89 33.83L0.97 45.67L1.17 46.56L6.00 51.77L10.67 56.18L15.00 60.92L18.67 64.32L22.82 68.67L23.11 69.33L22.94 69.83L22.17 70.63L19.15 74.83L14.16 82.50L10.07 90.00L8.17 94.02L4.12 104.17L2.08 111.17L0.98 116.00L1.19 116.83L1.83 117.05L9.50 117.06L10.17 116.96L10.61 116.67L12.12 111.17L14.17 105.47L17.13 98.33L19.17 94.18L21.16 90.33L25.12 83.83L29.89 77.17L30.50 76.83L31.16 77.17L36.76 82.83L37.42 83.67L37.59 84.33L35.67 87.20L33.17 90.28L30.17 94.77L26.17 101.89L23.16 108.50L22.13 111.17L20.53 116.33L20.79 116.83L21.50 117.03L29.50 117.07L30.50 116.81L34.14 108.33L39.03 99.00L42.18 94.50L46.12 89.33L52.31 82.33L64.17 70.05L68.67 65.70L76.17 57.85L77.17 57.25L77.67 57.48L84.25 65.17L84.50 65.67L84.30 66.33L60.00 90.99L54.17 97.45L50.17 102.41L46.17 107.86L41.46 116.17L41.50 116.76L42.33 117.02L48.33 117.07L52.00 117.06L52.67 116.81L56.17 111.41L59.17 107.22L65.05 100.17L71.54 93.50L74.33 90.34L77.50 87.35L90.12 74.50L90.50 74.31L91.50 75.08L95.70 81.00L100.75 89.33L103.67 94.72L108.73 106.17L110.68 111.33L112.25 116.50L112.83 116.90L113.67 117.02L122.17 117.06L122.82 116.67L122.88 115.83L121.67 111.33L120.67 108.14L118.67 102.95L116.69 98.33L115.17 95.47L113.67 91.84L109.67 84.38L103.67 74.55L98.67 67.43L91.67 58.25L85.01 50.50L84.65 49.67L84.93 49.00L122.71 10.50L123.04 9.17L122.98 3.17L122.66 2.33L122.17 2.09L117.50 2.13L116.83 2.32L116.00 2.91L108.67 10.67L106.00 13.15L99.83 19.67L97.17 22.11L91.76 27.83L89.17 30.20L82.89 36.83L66.50 53.59L63.83 56.07L59.50 60.70L58.83 60.93L58.21 60.67L51.15 53.50L51.12 53.17L51.38 52.67L55.86 48.00L60.50 43.64L64.68 39.17L69.50 34.50L73.33 30.33L85.83 17.96L90.17 13.32L93.91 9.83L100.56 2.83L100.66 2.33L100.17 2.05ZM122.33 26.96L102.14 47.17L98.90 50.67L98.71 51.33L98.89 51.83L104.33 58.55L104.83 58.51L105.50 57.98L122.75 40.50L122.94 39.67L122.98 36.67L122.91 27.67L122.78 27.17ZM86.33 90.42L80.21 96.50L79.93 97.00L80.00 97.71L80.67 98.51L85.74 107.00L90.33 116.59L90.83 116.90L91.67 117.03L100.00 117.07L100.67 116.93L100.95 116.50L100.85 115.83L100.17 114.67L96.67 106.35L94.67 102.38L90.67 95.59L88.67 92.56L87.17 90.67L86.67 90.38Z"/></svg>
+<svg class="joint" width="1664" height="27" viewBox="0 0 1664 27" aria-label=""><path d="M132 1H1664" stroke="#D5DEF5" stroke-width="2" fill="none"/><path d="M0 25h72l24-24h36" stroke="#164EEC" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>
+<p class="eyebrow">03 システムへの組み込み<span class="eb-sep">　｜　</span>Sign AIの社内ノウハウ機能</p>
+<h2 class="title a-rise" style="--at:120">社内資料を探してから答える<span class="hl">RAG</span>を実装</h2>
+  <div class="sg-panel a-fade" style="--at:300">
+    <!-- 社内資料（登録すると並び、質問に合う 1 件が光る） -->
+    <div class="sg-lib a-fade" style="--at:420">
+      <div class="sg-doc a-rise" style="--at:700"><x-icon name="FileText" class="sg-doc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></x-icon><p class="sg-doc-name">条例のまとめ</p></div>
+      <div class="sg-doc sg-hit a-rise" style="--at:780"><x-icon name="FileText" class="sg-doc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></x-icon><p class="sg-doc-name">製作の手順書</p></div>
+      <div class="sg-doc a-rise" style="--at:860"><x-icon name="FileText" class="sg-doc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></x-icon><p class="sg-doc-name">材料の一覧</p></div>
+      <div class="sg-doc a-rise" style="--at:940"><x-icon name="FileText" class="sg-doc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></x-icon><p class="sg-doc-name">過去の図面</p></div>
+      <span class="sg-scan motion-only"></span>
+    </div>
+    <!-- 対話の画面 -->
+    <div class="sg-chat a-fade" style="--at:420">
+      <div class="sg-tabs a-fade" style="--at:900"><p class="sg-tab">一般</p><p class="sg-tab sg-tab-on">社内ノウハウ</p></div>
+      <p class="sg-q a-pop" style="--at:1000;--dur:.4s"><span class="sg-q-text">内照式看板の製作手順は？</span><span class="sg-caret motion-only"></span></p>
+      <div class="sg-ai a-pop" style="--at:2080"><x-icon name="Sparkle" class="sg-ai-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></x-icon></div>
+      <div class="sg-ans a-rise" style="--at:2140;--dur:.5s">
+        <span class="sg-line"></span><span class="sg-line"></span>
+        <div class="sg-cite a-pop" style="--at:2340"><x-icon name="FileText" class="sg-cite-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></x-icon><p class="sg-cite-t">製作の手順書</p></div>
+      </div>
+    </div>
+    <!-- 回答の出典と、もとの資料を結ぶ線 -->
+    <svg class="sg-svg" width="1664" height="360" viewBox="0 0 1664 360" aria-hidden="true">
+      <path class="a-draw" style="--at:2420;--dur:.45s" pathLength="1" d="M678 267H574Q564 267 564 257V154Q564 144 554 144H528" stroke="#164EEC" stroke-width="3" fill="none"/>
+    </svg>
+    <span class="sg-dot a-travel motion-only" style="--at:3000;--dur:2.6s;offset-path:path('M528 144H554Q564 144 564 154V257Q564 267 574 267H678')"></span>
+  </div>
+<div class="sr-steps">
+  <div class="sr-step a-rise" style="--at:600"><x-icon name="FileText" class="sr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></x-icon><div><p class="sr-t">社内資料を登録</p><p class="sr-s">検索できる形に整理</p></div></div>
+  <x-shape kind="arrow-right" class="arw a-fade" style="--at:1400"></x-shape>
+  <div class="sr-step sr-step-g a-rise" style="--at:1500"><x-icon name="Search" class="sr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></x-icon><div><p class="sr-t">質問に合う資料を検索</p><p class="sr-s">意味＋キーワードで必要部分を取得</p></div></div>
+  <x-shape kind="arrow-right" class="arw a-fade" style="--at:1950"></x-shape>
+  <div class="sr-step a-rise" style="--at:2050"><x-icon name="Bot" class="sr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></x-icon><div><p class="sr-t">資料をもとにAIが回答</p><p class="sr-s">取り出した情報をAIに渡して説明</p></div></div>
+</div>
+<p class="sr-end a-fade" style="--at:2300">このRAGの実装経験を、お客さまの社内AIの設計・運用に活かせます。</p>
+<svg class="mate" width="150" height="120" viewBox="-105 -105 150 120" aria-label="SHINJIDAIくん"><path d="M-78 -62Q-76 -48 -62 -46Q-76 -44 -78 -30Q-80 -44 -94 -46Q-80 -48 -78 -62Z" fill="#FFCF5C"/><path d="M-56 -92Q-55 -85 -48 -84Q-55 -83 -56 -76Q-57 -83 -64 -84Q-57 -85 -56 -92Z" fill="#FFCF5C"/><ellipse cx="0" cy="1" rx="32" ry="9.5" fill="#164EEC" fill-opacity="0.14"/><path d="M0 -78V-90" stroke="#141B3A" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M-5 -100L5 -90M-5 -90L5 -100" stroke="#164EEC" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M-20 -24L-31 -11" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="-32" cy="-10" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><path d="M20 -24L33 -38" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="34" cy="-40" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><rect x="-20" y="-32" width="40" height="26" rx="10" fill="#164EEC"/><path d="M-7 -12L1 -24M0 -12L8 -24" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="-38" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="31" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="-33" y="-80" width="66" height="48" rx="17" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.6"/><rect x="-26" y="-73" width="52" height="34" rx="12" fill="#164EEC"/><ellipse cx="-10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><ellipse cx="10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><path d="M-6 -47q6 6 12 0" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><ellipse cx="-18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/><ellipse cx="18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/></svg>
+<img class="logo" src="assets/logo-blue.svg" alt="SHINJIDAI">
+<p class="nav">01 AIの使い方 ／ 02 社内での活用 ／ <span class="nav-on">03 システムへの組み込み</span> ／ 04 会社概要</p>
+</section>
+
+<section id="ai-video" data-ch="ai3" data-topic="物流・廃棄物処理" class="slide">
+<svg class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label=""><path d="M88 0V1080M136 0V1080M184 0V1080M232 0V1080M280 0V1080M328 0V1080M376 0V1080M424 0V1080M472 0V1080M520 0V1080M568 0V1080M616 0V1080M664 0V1080M712 0V1080M760 0V1080M808 0V1080M856 0V1080M904 0V1080M952 0V1080M1000 0V1080M1048 0V1080M1096 0V1080M1144 0V1080M1192 0V1080M1240 0V1080M1288 0V1080M1336 0V1080M1384 0V1080M1432 0V1080M1480 0V1080M1528 0V1080M1576 0V1080M1624 0V1080M1672 0V1080M1720 0V1080M1768 0V1080M1816 0V1080M1864 0V1080M1912 0V1080M40 48H1920M40 96H1920M40 144H1920M40 192H1920M40 240H1920M40 288H1920M40 336H1920M40 384H1920M40 432H1920M40 480H1920M40 528H1920M40 576H1920M40 624H1920M40 672H1920M40 720H1920M40 768H1920M40 816H1920M40 864H1920M40 912H1920M40 960H1920M40 1008H1920M40 1056H1920" stroke="#164EEC" stroke-opacity="0.055" stroke-width="2" fill="none"/></svg>
+<svg class="band" width="40" height="1080" viewBox="0 0 40 1080" aria-label=""><defs><linearGradient id="bandfade-ai-video" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="960"><stop offset="0" stop-color="#FAFBFF" stop-opacity="0"/><stop offset="1" stop-color="#FAFBFF" stop-opacity="0.38"/></linearGradient></defs><rect width="40" height="1080" fill="#164EEC"/><path d="M0 40l40 -40M0 62l40 -40M0 84l40 -40M0 106l40 -40M0 128l40 -40M0 150l40 -40M0 172l40 -40M0 194l40 -40M0 216l40 -40M0 238l40 -40M0 260l40 -40M0 282l40 -40M0 304l40 -40M0 326l40 -40M0 348l40 -40M0 370l40 -40M0 392l40 -40M0 414l40 -40M0 436l40 -40M0 458l40 -40M0 480l40 -40M0 502l40 -40M0 524l40 -40M0 546l40 -40M0 568l40 -40M0 590l40 -40M0 612l40 -40M0 634l40 -40M0 656l40 -40M0 678l40 -40M0 700l40 -40M0 722l40 -40M0 744l40 -40M0 766l40 -40M0 788l40 -40M0 810l40 -40M0 832l40 -40M0 854l40 -40M0 876l40 -40M0 898l40 -40M0 920l40 -40M0 942l40 -40" stroke="url(#bandfade-ai-video)" stroke-width="4" fill="none"/><rect y="968" width="40" height="112" fill="#164EEC"/><path transform="translate(7.83 999.60) scale(0.1965)" fill="#FAFBFF" d="M57.50 2.15L56.17 3.11L35.48 24.33L35.53 25.17L37.17 27.11L41.83 31.43L42.50 31.47L44.50 29.55L58.29 15.33L66.83 6.80L70.50 2.83L70.55 2.33L70.17 2.14ZM89.83 2.16L87.50 2.36L85.17 4.29L78.83 10.91L73.17 16.28L70.50 19.29L67.26 22.33L61.50 28.34L56.33 33.26L53.53 36.50L50.66 39.17L44.52 45.50L43.83 45.75L43.28 45.50L38.33 40.56L29.42 31.33L4.50 6.25L1.83 3.71L1.50 3.55L1.15 3.67L0.91 4.33L0.91 16.00L1.03 16.67L1.44 17.33L46.13 62.67L49.74 66.00L51.69 68.00L51.88 68.50L51.65 69.00L45.00 75.73L44.50 76.00L43.91 75.83L9.72 41.17L5.06 36.67L1.83 33.23L1.50 33.02L1.08 33.17L0.89 33.83L0.97 45.67L1.17 46.56L6.00 51.77L10.67 56.18L15.00 60.92L18.67 64.32L22.82 68.67L23.11 69.33L22.94 69.83L22.17 70.63L19.15 74.83L14.16 82.50L10.07 90.00L8.17 94.02L4.12 104.17L2.08 111.17L0.98 116.00L1.19 116.83L1.83 117.05L9.50 117.06L10.17 116.96L10.61 116.67L12.12 111.17L14.17 105.47L17.13 98.33L19.17 94.18L21.16 90.33L25.12 83.83L29.89 77.17L30.50 76.83L31.16 77.17L36.76 82.83L37.42 83.67L37.59 84.33L35.67 87.20L33.17 90.28L30.17 94.77L26.17 101.89L23.16 108.50L22.13 111.17L20.53 116.33L20.79 116.83L21.50 117.03L29.50 117.07L30.50 116.81L34.14 108.33L39.03 99.00L42.18 94.50L46.12 89.33L52.31 82.33L64.17 70.05L68.67 65.70L76.17 57.85L77.17 57.25L77.67 57.48L84.25 65.17L84.50 65.67L84.30 66.33L60.00 90.99L54.17 97.45L50.17 102.41L46.17 107.86L41.46 116.17L41.50 116.76L42.33 117.02L48.33 117.07L52.00 117.06L52.67 116.81L56.17 111.41L59.17 107.22L65.05 100.17L71.54 93.50L74.33 90.34L77.50 87.35L90.12 74.50L90.50 74.31L91.50 75.08L95.70 81.00L100.75 89.33L103.67 94.72L108.73 106.17L110.68 111.33L112.25 116.50L112.83 116.90L113.67 117.02L122.17 117.06L122.82 116.67L122.88 115.83L121.67 111.33L120.67 108.14L118.67 102.95L116.69 98.33L115.17 95.47L113.67 91.84L109.67 84.38L103.67 74.55L98.67 67.43L91.67 58.25L85.01 50.50L84.65 49.67L84.93 49.00L122.71 10.50L123.04 9.17L122.98 3.17L122.66 2.33L122.17 2.09L117.50 2.13L116.83 2.32L116.00 2.91L108.67 10.67L106.00 13.15L99.83 19.67L97.17 22.11L91.76 27.83L89.17 30.20L82.89 36.83L66.50 53.59L63.83 56.07L59.50 60.70L58.83 60.93L58.21 60.67L51.15 53.50L51.12 53.17L51.38 52.67L55.86 48.00L60.50 43.64L64.68 39.17L69.50 34.50L73.33 30.33L85.83 17.96L90.17 13.32L93.91 9.83L100.56 2.83L100.66 2.33L100.17 2.05ZM122.33 26.96L102.14 47.17L98.90 50.67L98.71 51.33L98.89 51.83L104.33 58.55L104.83 58.51L105.50 57.98L122.75 40.50L122.94 39.67L122.98 36.67L122.91 27.67L122.78 27.17ZM86.33 90.42L80.21 96.50L79.93 97.00L80.00 97.71L80.67 98.51L85.74 107.00L90.33 116.59L90.83 116.90L91.67 117.03L100.00 117.07L100.67 116.93L100.95 116.50L100.85 115.83L100.17 114.67L96.67 106.35L94.67 102.38L90.67 95.59L88.67 92.56L87.17 90.67L86.67 90.38Z"/></svg>
+<svg class="joint" width="1664" height="27" viewBox="0 0 1664 27" aria-label=""><path d="M132 1H1664" stroke="#D5DEF5" stroke-width="2" fill="none"/><path d="M0 25h72l24-24h36" stroke="#164EEC" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>
+<p class="eyebrow">03 システムへの組み込み<span class="eb-sep">　｜　</span>物流・廃棄物処理</p>
+<h2 class="title a-rise" style="--at:120">ドラレコの映像から、<span class="hl">危険な場面</span>をAIが見つけます</h2>
+<p class="lead a-rise" style="--at:220">物流・廃棄物処理業の会社さま向けに、ドラレコ映像のAI解析と、結果を確かめる管理画面を開発しました。</p>
+<div class="vd-body">
+  <div class="vd-win a-rise" style="--at:320">
+    <div class="vd-bar"><span></span><span></span><span></span><p class="vd-bar-t">危険な場面の確認</p><p class="vd-bar-n">画面のイメージ</p></div>
+    <div class="vd-main">
+      <!-- 映像：一時停止の標識の手前で止まらずに進む場面。走査の線が通り、標識に検出の枠が付く -->
+      <div class="vd-player">
+        <svg width="600" height="338" viewBox="0 0 600 338" aria-hidden="true">
+          <defs>
+            <clipPath id="ai-video-clip"><rect x="0" y="0" width="600" height="338" rx="8"/></clipPath>
+            <linearGradient id="ai-video-scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#164EEC" stop-opacity="0"/><stop offset="1" stop-color="#164EEC" stop-opacity=".22"/></linearGradient>
+          </defs>
+          <g clip-path="url(#ai-video-clip)">
+            <rect x="0" y="0" width="600" height="186" fill="#F7F9FE"/>
+            <rect x="0" y="186" width="600" height="152" fill="#EEF3FE"/>
+            <!-- 町並み -->
+            <rect x="18" y="96" width="54" height="90" rx="3" fill="#E4EBFD"/><rect x="78" y="124" width="40" height="62" rx="3" fill="#E4EBFD"/>
+            <rect x="196" y="150" width="34" height="36" rx="3" fill="#E4EBFD"/>
+            <rect x="372" y="146" width="40" height="40" rx="3" fill="#E4EBFD"/><rect x="470" y="110" width="46" height="76" rx="3" fill="#E4EBFD"/><rect x="522" y="84" width="62" height="102" rx="3" fill="#E4EBFD"/>
+            <path d="M30 112H60M30 128H60M30 144H60M534 102H572M534 120H572M534 138H572" stroke="#F7F9FE" stroke-width="5"/>
+            <!-- 交差する道と、手前の道 -->
+            <path d="M96 338H504L320 186H280Z" fill="#D5DEF5"/>
+            <path d="M0 200H600V222H0Z" fill="#D5DEF5"/>
+            <path d="M296 232H304L306 256H294ZM292 290H308L311 330H289Z" fill="#FFFFFF"/>
+            <!-- 止まれの線 -->
+            <path d="M204 246H298V256H196Z" fill="#FFFFFF"/>
+            <!-- 交差する道を走る車 -->
+            <g class="vd-cross">
+              <rect x="430" y="196" width="58" height="20" rx="6" fill="#164EEC"/>
+              <path d="M440 196L446 188H472L478 196Z" fill="#164EEC"/><path d="M448 195L451 191H469L472 195Z" fill="#E4EBFD"/>
+              <circle cx="442" cy="217" r="5" fill="#141B3A"/><circle cx="476" cy="217" r="5" fill="#141B3A"/>
+            </g>
+            <!-- 一時停止の標識（逆三角） -->
+            <path d="M150 168V262" stroke="#7A8095" stroke-width="5" stroke-linecap="round"/>
+            <path d="M118 120H182L150 172Z" fill="#FFFFFF"/>
+            <path d="M125 124H175L150 165Z" fill="#C4501A"/>
+            <path d="M138 134H162" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            <!-- ボンネット -->
+            <path d="M0 338V318Q300 288 600 318V338Z" fill="#444B60"/>
+            <!-- 記録中の印 -->
+            <circle cx="24" cy="22" r="7" fill="#C4501A"/><rect x="38" y="17" width="64" height="10" rx="5" fill="#B4B9C8"/>
+            <!-- 走査の線 -->
+            <g class="vd-scan motion-only">
+              <rect x="0" y="-26" width="600" height="26" fill="url(#ai-video-scan)"/>
+              <rect x="0" y="-1.5" width="600" height="3" fill="#164EEC"/>
+            </g>
+          </g>
+          <path class="vd-box" style="--t:1250" d="M104 124V108H120M180 108H196V124M196 166V182H180M120 182H104V166" stroke="#C4501A" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>
+        <p class="vd-hit">一時停止無視</p>
+        <div class="vd-ai a-pop" style="--at:900"><x-icon name="Lightning" class="vd-ai-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></x-icon></div>
+      </div>
+      <!-- 時間の帯：検出した場面に印。再生の位置は 1 つめの印 -->
+      <div class="vd-time">
+        <svg width="600" height="40" viewBox="0 0 600 40" aria-hidden="true">
+          <rect x="0" y="15" width="600" height="10" rx="5" fill="#E4EBFD"/>
+          <rect class="vd-prog" x="0" y="15" width="132" height="10" rx="5" fill="#AFC3F9"/>
+          <rect class="vd-mark" style="--t:1500" x="126" y="6" width="12" height="28" rx="4" fill="#C4501A"/>
+          <rect class="vd-mark" style="--t:1650" x="262" y="10" width="10" height="20" rx="3.5" fill="#C4501A"/>
+          <rect class="vd-mark" style="--t:1800" x="398" y="10" width="10" height="20" rx="3.5" fill="#C4501A"/>
+          <rect class="vd-mark" style="--t:1950" x="520" y="10" width="10" height="20" rx="3.5" fill="#C4501A"/>
+        </svg>
+      </div>
+      <!-- 一覧 -->
+      <div class="vd-list">
+        <p class="vd-list-h a-fade" style="--at:1100">検出した場面</p>
+        <div class="vd-item vd-item-on a-left" style="--at:1550">
+          <svg class="vd-th" width="96" height="56" viewBox="0 0 96 56" aria-hidden="true"><rect width="96" height="56" rx="6" fill="#EEF3FE"/><path d="M14 56H82L52 24H44Z" fill="#D5DEF5"/><path d="M20 10H34L27 22Z" fill="#C4501A"/><path d="M16 6V8M16 6H19M38 6H35M38 6V8M38 26V24M38 26H35M16 26H19M16 26V24" stroke="#C4501A" stroke-width="2" stroke-linecap="round"/></svg>
+          <div><p class="vd-type">一時停止無視</p><span class="vd-meta" style="width:120px"></span></div>
+        </div>
+        <div class="vd-item a-left" style="--at:1700">
+          <svg class="vd-th" width="96" height="56" viewBox="0 0 96 56" aria-hidden="true"><rect width="96" height="56" rx="6" fill="#EEF3FE"/><path d="M14 56H82L52 24H44Z" fill="#D5DEF5"/><rect x="62" y="8" width="22" height="9" rx="4.5" fill="#141B3A"/><circle cx="66.5" cy="12.5" r="2.5" fill="#444B60"/><circle cx="73" cy="12.5" r="2.5" fill="#444B60"/><circle cx="79.5" cy="12.5" r="2.5" fill="#C4501A"/></svg>
+          <div><p class="vd-type">信号無視</p><span class="vd-meta" style="width:96px"></span></div>
+        </div>
+        <div class="vd-item a-left" style="--at:1850">
+          <svg class="vd-th" width="96" height="56" viewBox="0 0 96 56" aria-hidden="true"><rect width="96" height="56" rx="6" fill="#E4EBFD"/><circle cx="48" cy="24" r="10" fill="#AFC3F9"/><path d="M30 56C30 42 38 36 48 36S66 42 66 56Z" fill="#AFC3F9"/><path d="M38 23H58" stroke="#141B3A" stroke-width="3" stroke-linecap="round"/><path d="M60 14l10-4" stroke="#C4501A" stroke-width="3" stroke-linecap="round"/></svg>
+          <div><p class="vd-type">脇見</p><span class="vd-meta" style="width:132px"></span></div>
+        </div>
+        <div class="vd-item a-left" style="--at:2000">
+          <svg class="vd-th" width="96" height="56" viewBox="0 0 96 56" aria-hidden="true"><rect width="96" height="56" rx="6" fill="#E4EBFD"/><circle cx="48" cy="24" r="10" fill="#AFC3F9"/><path d="M30 56C30 42 38 36 48 36S66 42 66 56Z" fill="#AFC3F9"/><path d="M41 24Q44 27 47 24M49 24Q52 27 55 24" stroke="#141B3A" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M64 8H72L64 16H72" stroke="#C4501A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <div><p class="vd-type">居眠り</p><span class="vd-meta" style="width:108px"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="vd-steps">
+    <span class="vd-rail a-grow-y" style="--at:600;--dur:1.6s"></span>
+    <div class="vd-step a-rise" style="--at:500">
+      <div class="vd-ic a-pop" style="--at:560"><x-icon name="Video" class="vd-ic-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></x-icon></div>
+      <div><h3 class="vd-st">映像をアップロード</h3><p class="vd-sd">数百台規模の車両の映像を登録</p></div>
+    </div>
+    <div class="vd-step a-rise" style="--at:900">
+      <div class="vd-ic vd-ic-main a-pop" style="--at:960"><x-icon name="Lightning" class="vd-ic-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></x-icon></div>
+      <div><h3 class="vd-st">AIが解析・検出</h3><p class="vd-sd">脇見・居眠り・一時停止無視・信号無視</p></div>
+    </div>
+    <div class="vd-step a-rise" style="--at:1300">
+      <div class="vd-ic a-pop" style="--at:1360"><x-icon name="Clipboard" class="vd-ic-s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></x-icon></div>
+      <div><h3 class="vd-st">一覧で確認</h3><p class="vd-sd">検出された場面から、映像を再生</p></div>
+    </div>
+    <div class="vd-step a-rise" style="--at:1700">
+      <div class="vd-ic a-pop" style="--at:1760"><x-icon name="Users" class="vd-ic-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon></div>
+      <div><h3 class="vd-st">安全指導に活用</h3><p class="vd-sd">データと映像に基づく、客観的な指導に</p></div>
+    </div>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2300"><p class="bar-point">POINT</p><p class="bar-text">映像を一本ずつ見なくても、<span class="bar-hl"><u>AIが見つけた場面</u></span>から見られます</p></div>
+<svg class="mate" width="150" height="120" viewBox="-105 -105 150 120" aria-label="SHINJIDAIくん"><path d="M-78 -62Q-76 -48 -62 -46Q-76 -44 -78 -30Q-80 -44 -94 -46Q-80 -48 -78 -62Z" fill="#FFCF5C"/><path d="M-56 -92Q-55 -85 -48 -84Q-55 -83 -56 -76Q-57 -83 -64 -84Q-57 -85 -56 -92Z" fill="#FFCF5C"/><ellipse cx="0" cy="1" rx="32" ry="9.5" fill="#164EEC" fill-opacity="0.14"/><path d="M0 -78V-90" stroke="#141B3A" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M-5 -100L5 -90M-5 -90L5 -100" stroke="#164EEC" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M-20 -24L-31 -11" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="-32" cy="-10" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><path d="M20 -24L33 -38" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="34" cy="-40" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><rect x="-20" y="-32" width="40" height="26" rx="10" fill="#164EEC"/><path d="M-7 -12L1 -24M0 -12L8 -24" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="-38" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="31" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="-33" y="-80" width="66" height="48" rx="17" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.6"/><rect x="-26" y="-73" width="52" height="34" rx="12" fill="#164EEC"/><ellipse cx="-10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><ellipse cx="10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><path d="M-6 -47q6 6 12 0" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><ellipse cx="-18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/><ellipse cx="18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/></svg>
+<img class="logo" src="assets/logo-blue.svg" alt="SHINJIDAI">
+<p class="nav">01 AIの使い方 ／ 02 社内での活用 ／ <span class="nav-on">03 システムへの組み込み</span> ／ 04 会社概要</p>
+</section>
+
+<section id="ai-analysis" data-ch="ai3" data-topic="SNS動画の制作会社" class="slide">
+<svg class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label=""><path d="M88 0V1080M136 0V1080M184 0V1080M232 0V1080M280 0V1080M328 0V1080M376 0V1080M424 0V1080M472 0V1080M520 0V1080M568 0V1080M616 0V1080M664 0V1080M712 0V1080M760 0V1080M808 0V1080M856 0V1080M904 0V1080M952 0V1080M1000 0V1080M1048 0V1080M1096 0V1080M1144 0V1080M1192 0V1080M1240 0V1080M1288 0V1080M1336 0V1080M1384 0V1080M1432 0V1080M1480 0V1080M1528 0V1080M1576 0V1080M1624 0V1080M1672 0V1080M1720 0V1080M1768 0V1080M1816 0V1080M1864 0V1080M1912 0V1080M40 48H1920M40 96H1920M40 144H1920M40 192H1920M40 240H1920M40 288H1920M40 336H1920M40 384H1920M40 432H1920M40 480H1920M40 528H1920M40 576H1920M40 624H1920M40 672H1920M40 720H1920M40 768H1920M40 816H1920M40 864H1920M40 912H1920M40 960H1920M40 1008H1920M40 1056H1920" stroke="#164EEC" stroke-opacity="0.055" stroke-width="2" fill="none"/></svg>
+<svg class="band" width="40" height="1080" viewBox="0 0 40 1080" aria-label=""><defs><linearGradient id="bandfade-ai-analysis" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="960"><stop offset="0" stop-color="#FAFBFF" stop-opacity="0"/><stop offset="1" stop-color="#FAFBFF" stop-opacity="0.38"/></linearGradient></defs><rect width="40" height="1080" fill="#164EEC"/><path d="M0 40l40 -40M0 62l40 -40M0 84l40 -40M0 106l40 -40M0 128l40 -40M0 150l40 -40M0 172l40 -40M0 194l40 -40M0 216l40 -40M0 238l40 -40M0 260l40 -40M0 282l40 -40M0 304l40 -40M0 326l40 -40M0 348l40 -40M0 370l40 -40M0 392l40 -40M0 414l40 -40M0 436l40 -40M0 458l40 -40M0 480l40 -40M0 502l40 -40M0 524l40 -40M0 546l40 -40M0 568l40 -40M0 590l40 -40M0 612l40 -40M0 634l40 -40M0 656l40 -40M0 678l40 -40M0 700l40 -40M0 722l40 -40M0 744l40 -40M0 766l40 -40M0 788l40 -40M0 810l40 -40M0 832l40 -40M0 854l40 -40M0 876l40 -40M0 898l40 -40M0 920l40 -40M0 942l40 -40" stroke="url(#bandfade-ai-analysis)" stroke-width="4" fill="none"/><rect y="968" width="40" height="112" fill="#164EEC"/><path transform="translate(7.83 999.60) scale(0.1965)" fill="#FAFBFF" d="M57.50 2.15L56.17 3.11L35.48 24.33L35.53 25.17L37.17 27.11L41.83 31.43L42.50 31.47L44.50 29.55L58.29 15.33L66.83 6.80L70.50 2.83L70.55 2.33L70.17 2.14ZM89.83 2.16L87.50 2.36L85.17 4.29L78.83 10.91L73.17 16.28L70.50 19.29L67.26 22.33L61.50 28.34L56.33 33.26L53.53 36.50L50.66 39.17L44.52 45.50L43.83 45.75L43.28 45.50L38.33 40.56L29.42 31.33L4.50 6.25L1.83 3.71L1.50 3.55L1.15 3.67L0.91 4.33L0.91 16.00L1.03 16.67L1.44 17.33L46.13 62.67L49.74 66.00L51.69 68.00L51.88 68.50L51.65 69.00L45.00 75.73L44.50 76.00L43.91 75.83L9.72 41.17L5.06 36.67L1.83 33.23L1.50 33.02L1.08 33.17L0.89 33.83L0.97 45.67L1.17 46.56L6.00 51.77L10.67 56.18L15.00 60.92L18.67 64.32L22.82 68.67L23.11 69.33L22.94 69.83L22.17 70.63L19.15 74.83L14.16 82.50L10.07 90.00L8.17 94.02L4.12 104.17L2.08 111.17L0.98 116.00L1.19 116.83L1.83 117.05L9.50 117.06L10.17 116.96L10.61 116.67L12.12 111.17L14.17 105.47L17.13 98.33L19.17 94.18L21.16 90.33L25.12 83.83L29.89 77.17L30.50 76.83L31.16 77.17L36.76 82.83L37.42 83.67L37.59 84.33L35.67 87.20L33.17 90.28L30.17 94.77L26.17 101.89L23.16 108.50L22.13 111.17L20.53 116.33L20.79 116.83L21.50 117.03L29.50 117.07L30.50 116.81L34.14 108.33L39.03 99.00L42.18 94.50L46.12 89.33L52.31 82.33L64.17 70.05L68.67 65.70L76.17 57.85L77.17 57.25L77.67 57.48L84.25 65.17L84.50 65.67L84.30 66.33L60.00 90.99L54.17 97.45L50.17 102.41L46.17 107.86L41.46 116.17L41.50 116.76L42.33 117.02L48.33 117.07L52.00 117.06L52.67 116.81L56.17 111.41L59.17 107.22L65.05 100.17L71.54 93.50L74.33 90.34L77.50 87.35L90.12 74.50L90.50 74.31L91.50 75.08L95.70 81.00L100.75 89.33L103.67 94.72L108.73 106.17L110.68 111.33L112.25 116.50L112.83 116.90L113.67 117.02L122.17 117.06L122.82 116.67L122.88 115.83L121.67 111.33L120.67 108.14L118.67 102.95L116.69 98.33L115.17 95.47L113.67 91.84L109.67 84.38L103.67 74.55L98.67 67.43L91.67 58.25L85.01 50.50L84.65 49.67L84.93 49.00L122.71 10.50L123.04 9.17L122.98 3.17L122.66 2.33L122.17 2.09L117.50 2.13L116.83 2.32L116.00 2.91L108.67 10.67L106.00 13.15L99.83 19.67L97.17 22.11L91.76 27.83L89.17 30.20L82.89 36.83L66.50 53.59L63.83 56.07L59.50 60.70L58.83 60.93L58.21 60.67L51.15 53.50L51.12 53.17L51.38 52.67L55.86 48.00L60.50 43.64L64.68 39.17L69.50 34.50L73.33 30.33L85.83 17.96L90.17 13.32L93.91 9.83L100.56 2.83L100.66 2.33L100.17 2.05ZM122.33 26.96L102.14 47.17L98.90 50.67L98.71 51.33L98.89 51.83L104.33 58.55L104.83 58.51L105.50 57.98L122.75 40.50L122.94 39.67L122.98 36.67L122.91 27.67L122.78 27.17ZM86.33 90.42L80.21 96.50L79.93 97.00L80.00 97.71L80.67 98.51L85.74 107.00L90.33 116.59L90.83 116.90L91.67 117.03L100.00 117.07L100.67 116.93L100.95 116.50L100.85 115.83L100.17 114.67L96.67 106.35L94.67 102.38L90.67 95.59L88.67 92.56L87.17 90.67L86.67 90.38Z"/></svg>
+<svg class="joint" width="1664" height="27" viewBox="0 0 1664 27" aria-label=""><path d="M132 1H1664" stroke="#D5DEF5" stroke-width="2" fill="none"/><path d="M0 25h72l24-24h36" stroke="#164EEC" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>
+<p class="eyebrow">03 システムへの組み込み<span class="eb-sep">　｜　</span>SNS動画の制作会社</p>
+<h2 class="title a-rise" style="--at:120">伸びた投稿の理由を、<span class="hl">管理画面でAIが分析</span>します</h2>
+<p class="lead a-rise" style="--at:220">SNSのショート動画を制作する会社さまの、稼働・売上・顧客の管理システムにAIの分析を組み込みました。</p>
+<div class="an-win a-rise" style="--at:320">
+  <div class="an-bar"><span></span><span></span><span></span><p class="an-bar-t">管理システム</p><p class="an-bar-n">画面のイメージ</p></div>
+  <div class="an-body">
+    <!-- いまある管理の画面に、投稿の分析が加わる -->
+    <div class="an-side">
+      <div class="an-brand"><span class="an-brand-m"></span><span class="an-brand-t"></span></div>
+      <p class="an-nav a-fade" style="--at:450"><x-icon name="Clock" class="an-nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></x-icon>稼働管理</p>
+      <p class="an-nav a-fade" style="--at:520"><x-icon name="Yen" class="an-nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9.5V21m0-11.5L6 3m6 6.5L18 3"/><path d="M6 15h12"/><path d="M6 11h12"/></svg></x-icon>売上管理</p>
+      <p class="an-nav a-fade" style="--at:590"><x-icon name="Users" class="an-nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon>顧客管理</p>
+      <p class="an-nav an-nav-on a-pop" style="--at:720"><x-icon name="Chart" class="an-nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></x-icon>投稿の分析<x-icon name="Sparkle" class="an-nav-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></x-icon></p>
+    </div>
+
+    <!-- 投稿ごとの再生：よく再生された投稿が目立つ -->
+    <div class="an-main">
+      <p class="an-main-h a-fade" style="--at:700">投稿ごとの再生</p>
+      <svg class="an-chart" width="724" height="352" viewBox="0 0 724 352" aria-hidden="true">
+        <path d="M0 60H724M0 120H724M0 180H724" stroke="#E4EBFD" stroke-width="2" stroke-dasharray="6 8" fill="none"/>
+        <path d="M0 238H724" stroke="#D5DEF5" stroke-width="2.5" fill="none"/>
+        <rect class="an-col" style="--t:850" x="30" y="144" width="60" height="92" rx="6" fill="#AFC3F9"/>
+        <rect class="an-col" style="--t:930" x="151" y="104" width="60" height="132" rx="6" fill="#AFC3F9"/>
+        <rect class="an-col" style="--t:1010" x="272" y="16" width="60" height="220" rx="6" fill="#164EEC"/>
+        <rect class="an-col" style="--t:1090" x="392" y="124" width="60" height="112" rx="6" fill="#AFC3F9"/>
+        <rect class="an-col" style="--t:1170" x="513" y="80" width="60" height="156" rx="6" fill="#AFC3F9"/>
+        <rect class="an-col" style="--t:1250" x="634" y="162" width="60" height="74" rx="6" fill="#AFC3F9"/>
+        <!-- ショート動画のサムネイル -->
+        <g class="a-fade" style="--at:800">
+          <rect x="30" y="250" width="60" height="100" rx="10" fill="#E4EBFD"/><circle cx="60" cy="300" r="12" fill="#FFFFFF"/><path d="M56 293.5L66 300L56 306.5Z" fill="#AFC3F9"/>
+          <rect x="151" y="250" width="60" height="100" rx="10" fill="#D5DEF5"/><circle cx="181" cy="300" r="12" fill="#FFFFFF"/><path d="M177 293.5L187 300L177 306.5Z" fill="#AFC3F9"/>
+          <rect x="392" y="250" width="60" height="100" rx="10" fill="#D5DEF5"/><circle cx="422" cy="300" r="12" fill="#FFFFFF"/><path d="M418 293.5L428 300L418 306.5Z" fill="#AFC3F9"/>
+          <rect x="513" y="250" width="60" height="100" rx="10" fill="#E4EBFD"/><circle cx="543" cy="300" r="12" fill="#FFFFFF"/><path d="M539 293.5L549 300L539 306.5Z" fill="#AFC3F9"/>
+          <rect x="634" y="250" width="60" height="100" rx="10" fill="#D5DEF5"/><circle cx="664" cy="300" r="12" fill="#FFFFFF"/><path d="M660 293.5L670 300L660 306.5Z" fill="#AFC3F9"/>
+        </g>
+        <g class="an-hit">
+          <rect x="270.5" y="248.5" width="63" height="103" rx="11" fill="#E4EBFD" stroke="#164EEC" stroke-width="3"/>
+          <circle cx="302" cy="300" r="13" fill="#164EEC"/><path d="M298 293L309 300L298 307Z" fill="#FFFFFF"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- AI の分析 -->
+    <div class="an-ai">
+      <div class="an-ai-h a-fade" style="--at:1200"><span class="an-spark"><x-icon name="Sparkle" class="an-spark-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></x-icon></span><p class="an-ai-t">AIの分析</p></div>
+      <div class="an-sec a-rise" style="--at:1450">
+        <p class="an-k"><x-icon name="TrendingUp" class="an-k-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></x-icon>よく再生された理由</p>
+        <p class="an-t an-type" style="--t:1700">冒頭で、結論を先に見せている</p>
+      </div>
+      <div class="an-sec an-sec-off a-rise" style="--at:1600">
+        <p class="an-k"><x-icon name="Warning" class="an-k-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></x-icon>会社全体で気をつけたい点</p>
+        <p class="an-t an-type" style="--t:2000">似た構成の投稿が続いている</p>
+      </div>
+      <div class="an-sec a-rise" style="--at:1750">
+        <p class="an-k"><x-icon name="Lightbulb" class="an-k-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></x-icon>改善の案</p>
+        <p class="an-t an-type" style="--t:2300">冒頭の形は残し、構成に変化をつける</p>
+      </div>
+    </div>
+
+    <!-- よく再生された投稿から、AI の分析へ -->
+    <svg class="an-link" width="1660" height="442" viewBox="0 0 1660 442" aria-hidden="true">
+      <path class="a-draw" style="--at:1250;--dur:.5s" pathLength="1" d="M598 84C770 60 910 130 1044 130" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:1700;--dur:.2s" d="M1042 122l12 8-12 8z" fill="#164EEC"/>
+    </svg>
+    <span class="an-dot a-travel motion-only" style="--at:2600;--dur:2.6s;offset-path:path('M598 84C770 60 910 130 1044 130')"></span>
+    <div class="an-up a-pop" style="--at:1150"><x-icon name="TrendingUp" class="an-up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></x-icon></div>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2500"><p class="bar-point">POINT</p><p class="bar-text">再生の数字と一緒に、<span class="bar-hl"><u>次に変えること</u></span>まで画面で分かります</p></div>
+<svg class="mate" width="150" height="120" viewBox="-105 -105 150 120" aria-label="SHINJIDAIくん"><path d="M-78 -62Q-76 -48 -62 -46Q-76 -44 -78 -30Q-80 -44 -94 -46Q-80 -48 -78 -62Z" fill="#FFCF5C"/><path d="M-56 -92Q-55 -85 -48 -84Q-55 -83 -56 -76Q-57 -83 -64 -84Q-57 -85 -56 -92Z" fill="#FFCF5C"/><ellipse cx="0" cy="1" rx="32" ry="9.5" fill="#164EEC" fill-opacity="0.14"/><path d="M0 -78V-90" stroke="#141B3A" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M-5 -100L5 -90M-5 -90L5 -100" stroke="#164EEC" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M-20 -24L-31 -11" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="-32" cy="-10" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><path d="M20 -24L33 -38" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="34" cy="-40" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><rect x="-20" y="-32" width="40" height="26" rx="10" fill="#164EEC"/><path d="M-7 -12L1 -24M0 -12L8 -24" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="-38" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="31" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="-33" y="-80" width="66" height="48" rx="17" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.6"/><rect x="-26" y="-73" width="52" height="34" rx="12" fill="#164EEC"/><ellipse cx="-10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><ellipse cx="10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><path d="M-6 -47q6 6 12 0" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><ellipse cx="-18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/><ellipse cx="18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/></svg>
+<img class="logo" src="assets/logo-blue.svg" alt="SHINJIDAI">
+<p class="nav">01 AIの使い方 ／ 02 社内での活用 ／ <span class="nav-on">03 システムへの組み込み</span> ／ 04 会社概要</p>
+</section>
+
+<section id="company" data-ch="07" data-topic="SHINJIDAIについて" class="slide">
+<svg class="grid" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label=""><path d="M88 0V1080M136 0V1080M184 0V1080M232 0V1080M280 0V1080M328 0V1080M376 0V1080M424 0V1080M472 0V1080M520 0V1080M568 0V1080M616 0V1080M664 0V1080M712 0V1080M760 0V1080M808 0V1080M856 0V1080M904 0V1080M952 0V1080M1000 0V1080M1048 0V1080M1096 0V1080M1144 0V1080M1192 0V1080M1240 0V1080M1288 0V1080M1336 0V1080M1384 0V1080M1432 0V1080M1480 0V1080M1528 0V1080M1576 0V1080M1624 0V1080M1672 0V1080M1720 0V1080M1768 0V1080M1816 0V1080M1864 0V1080M1912 0V1080M40 48H1920M40 96H1920M40 144H1920M40 192H1920M40 240H1920M40 288H1920M40 336H1920M40 384H1920M40 432H1920M40 480H1920M40 528H1920M40 576H1920M40 624H1920M40 672H1920M40 720H1920M40 768H1920M40 816H1920M40 864H1920M40 912H1920M40 960H1920M40 1008H1920M40 1056H1920" stroke="#164EEC" stroke-opacity="0.055" stroke-width="2" fill="none"/></svg>
+<svg class="band" width="40" height="1080" viewBox="0 0 40 1080" aria-label=""><defs><linearGradient id="bandfade-company" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="960"><stop offset="0" stop-color="#FAFBFF" stop-opacity="0"/><stop offset="1" stop-color="#FAFBFF" stop-opacity="0.38"/></linearGradient></defs><rect width="40" height="1080" fill="#164EEC"/><path d="M0 40l40 -40M0 62l40 -40M0 84l40 -40M0 106l40 -40M0 128l40 -40M0 150l40 -40M0 172l40 -40M0 194l40 -40M0 216l40 -40M0 238l40 -40M0 260l40 -40M0 282l40 -40M0 304l40 -40M0 326l40 -40M0 348l40 -40M0 370l40 -40M0 392l40 -40M0 414l40 -40M0 436l40 -40M0 458l40 -40M0 480l40 -40M0 502l40 -40M0 524l40 -40M0 546l40 -40M0 568l40 -40M0 590l40 -40M0 612l40 -40M0 634l40 -40M0 656l40 -40M0 678l40 -40M0 700l40 -40M0 722l40 -40M0 744l40 -40M0 766l40 -40M0 788l40 -40M0 810l40 -40M0 832l40 -40M0 854l40 -40M0 876l40 -40M0 898l40 -40M0 920l40 -40M0 942l40 -40" stroke="url(#bandfade-company)" stroke-width="4" fill="none"/><rect y="968" width="40" height="112" fill="#164EEC"/><path transform="translate(7.83 999.60) scale(0.1965)" fill="#FAFBFF" d="M57.50 2.15L56.17 3.11L35.48 24.33L35.53 25.17L37.17 27.11L41.83 31.43L42.50 31.47L44.50 29.55L58.29 15.33L66.83 6.80L70.50 2.83L70.55 2.33L70.17 2.14ZM89.83 2.16L87.50 2.36L85.17 4.29L78.83 10.91L73.17 16.28L70.50 19.29L67.26 22.33L61.50 28.34L56.33 33.26L53.53 36.50L50.66 39.17L44.52 45.50L43.83 45.75L43.28 45.50L38.33 40.56L29.42 31.33L4.50 6.25L1.83 3.71L1.50 3.55L1.15 3.67L0.91 4.33L0.91 16.00L1.03 16.67L1.44 17.33L46.13 62.67L49.74 66.00L51.69 68.00L51.88 68.50L51.65 69.00L45.00 75.73L44.50 76.00L43.91 75.83L9.72 41.17L5.06 36.67L1.83 33.23L1.50 33.02L1.08 33.17L0.89 33.83L0.97 45.67L1.17 46.56L6.00 51.77L10.67 56.18L15.00 60.92L18.67 64.32L22.82 68.67L23.11 69.33L22.94 69.83L22.17 70.63L19.15 74.83L14.16 82.50L10.07 90.00L8.17 94.02L4.12 104.17L2.08 111.17L0.98 116.00L1.19 116.83L1.83 117.05L9.50 117.06L10.17 116.96L10.61 116.67L12.12 111.17L14.17 105.47L17.13 98.33L19.17 94.18L21.16 90.33L25.12 83.83L29.89 77.17L30.50 76.83L31.16 77.17L36.76 82.83L37.42 83.67L37.59 84.33L35.67 87.20L33.17 90.28L30.17 94.77L26.17 101.89L23.16 108.50L22.13 111.17L20.53 116.33L20.79 116.83L21.50 117.03L29.50 117.07L30.50 116.81L34.14 108.33L39.03 99.00L42.18 94.50L46.12 89.33L52.31 82.33L64.17 70.05L68.67 65.70L76.17 57.85L77.17 57.25L77.67 57.48L84.25 65.17L84.50 65.67L84.30 66.33L60.00 90.99L54.17 97.45L50.17 102.41L46.17 107.86L41.46 116.17L41.50 116.76L42.33 117.02L48.33 117.07L52.00 117.06L52.67 116.81L56.17 111.41L59.17 107.22L65.05 100.17L71.54 93.50L74.33 90.34L77.50 87.35L90.12 74.50L90.50 74.31L91.50 75.08L95.70 81.00L100.75 89.33L103.67 94.72L108.73 106.17L110.68 111.33L112.25 116.50L112.83 116.90L113.67 117.02L122.17 117.06L122.82 116.67L122.88 115.83L121.67 111.33L120.67 108.14L118.67 102.95L116.69 98.33L115.17 95.47L113.67 91.84L109.67 84.38L103.67 74.55L98.67 67.43L91.67 58.25L85.01 50.50L84.65 49.67L84.93 49.00L122.71 10.50L123.04 9.17L122.98 3.17L122.66 2.33L122.17 2.09L117.50 2.13L116.83 2.32L116.00 2.91L108.67 10.67L106.00 13.15L99.83 19.67L97.17 22.11L91.76 27.83L89.17 30.20L82.89 36.83L66.50 53.59L63.83 56.07L59.50 60.70L58.83 60.93L58.21 60.67L51.15 53.50L51.12 53.17L51.38 52.67L55.86 48.00L60.50 43.64L64.68 39.17L69.50 34.50L73.33 30.33L85.83 17.96L90.17 13.32L93.91 9.83L100.56 2.83L100.66 2.33L100.17 2.05ZM122.33 26.96L102.14 47.17L98.90 50.67L98.71 51.33L98.89 51.83L104.33 58.55L104.83 58.51L105.50 57.98L122.75 40.50L122.94 39.67L122.98 36.67L122.91 27.67L122.78 27.17ZM86.33 90.42L80.21 96.50L79.93 97.00L80.00 97.71L80.67 98.51L85.74 107.00L90.33 116.59L90.83 116.90L91.67 117.03L100.00 117.07L100.67 116.93L100.95 116.50L100.85 115.83L100.17 114.67L96.67 106.35L94.67 102.38L90.67 95.59L88.67 92.56L87.17 90.67L86.67 90.38Z"/></svg>
+<svg class="joint" width="1664" height="27" viewBox="0 0 1664 27" aria-label=""><path d="M132 1H1664" stroke="#D5DEF5" stroke-width="2" fill="none"/><path d="M0 25h72l24-24h36" stroke="#164EEC" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>
+<p class="eyebrow">04 会社概要<span class="eb-sep">　｜　</span>SHINJIDAIについて</p>
+<h2 class="title a-rise" style="--at:120">ご支援の<span class="hl">実績と体制</span></h2>
+<div class="co-body">
+  <div class="card co-prof a-rise" style="--at:280">
+    <div class="co-row a-rise" style="--at:360"><p class="co-key">会社名</p><p class="co-val">株式会社SHINJIDAI</p></div>
+    <div class="co-row a-rise" style="--at:420"><p class="co-key">設立</p><p class="co-val">2023年4月18日</p></div>
+    <div class="co-row a-rise" style="--at:480"><p class="co-key">代表取締役</p><p class="co-val">加藤 環</p></div>
+    <div class="co-row a-rise" style="--at:540"><p class="co-key">取締役副社長</p><p class="co-val">村上 佳汰</p></div>
+    <div class="co-row a-rise" style="--at:600"><p class="co-key">最高技術責任者</p><p class="co-val">藤原 寿暉斗</p></div>
+    <div class="co-row a-rise" style="--at:660"><p class="co-key">資本金</p><p class="co-val">1,000万円</p></div>
+    <div class="co-row a-rise" style="--at:720"><p class="co-key">従業員数</p><p class="co-val">18名<span class="co-note">（業務委託・契約社員含む）</span></p></div>
+    <div class="co-row a-rise" style="--at:780"><p class="co-key">支援実績</p><p class="co-val"><b class="co-em"><span class="a-count" data-to="400" data-at="880" data-dur="1200">400</span>件以上</b>のプロジェクト</p></div>
+    <div class="co-row a-rise" style="--at:840"><p class="co-key">拠点</p><div class="co-vals"><p class="co-val">島根支店<span class="co-note">（島根県松江市）</span></p><p class="co-val">池尻営業所<span class="co-note">（東京都世田谷区）</span></p></div></div>
+  </div>
+  <div class="co-mid">
+    <div class="card co-one a-rise" style="--at:400">
+      <h3 class="co-h">企画から運用までの一貫対応</h3>
+      <p class="co-text">システムとWebの両方を、一つの窓口で<br>ご相談いただけます。</p>
+      <div class="co-roles">
+        <p class="co-role">要件の整理</p><p class="co-role">デザイン</p><p class="co-role">開発</p>
+        <p class="co-role">保守・運用</p><p class="co-role">セキュリティ</p><p class="co-role">Web集客</p>
+      </div>
+    </div>
+    <div class="card co-cost a-rise" style="--at:520">
+      <h3 class="co-h">費用の考え方</h3>
+      <p class="co-text">最初に取り組む範囲を決めたうえで、<br>お見積りします。</p>
+      <div class="co-scope">
+        <div class="co-blocks">
+          <i class="co-frame"></i>
+          <span class="co-blk-wrap a-pop" style="--at:900"><span class="co-blk co-blk-in"><x-icon name="Truck" class="co-blk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></x-icon></span></span>
+          <span class="co-blk-wrap a-pop" style="--at:960"><span class="co-blk co-blk-in"><x-icon name="Calendar" class="co-blk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></x-icon></span></span>
+          <span class="co-blk-wrap a-pop" style="--at:1020"><span class="co-blk"><x-icon name="Users" class="co-blk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon></span></span>
+          <span class="co-blk-wrap a-pop" style="--at:1080"><span class="co-blk"><x-icon name="Database" class="co-blk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></x-icon></span></span>
+          <span class="co-blk-wrap a-pop" style="--at:1140"><span class="co-blk"><x-icon name="Chart" class="co-blk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></x-icon></span></span>
+          <span class="co-blk-wrap a-pop" style="--at:1200"><span class="co-blk"><x-icon name="FileText" class="co-blk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></x-icon></span></span>
+        </div>
+        <x-shape kind="arrow-right" class="co-arw a-fade" style="--at:1750"></x-shape>
+        <span class="co-yen a-pop" style="--at:1900"><x-icon name="Yen" class="co-yen-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9.5V21m0-11.5L6 3m6 6.5L18 3"/><path d="M6 15h12"/><path d="M6 11h12"/></svg></x-icon></span>
+      </div>
+    </div>
+  </div>
+  <div class="card co-flow a-rise" style="--at:640">
+    <h3 class="co-h">ご相談の流れ</h3>
+    <div class="co-steps">
+      <i class="co-rail"></i>
+      <span class="co-step-dot a-travel motion-only" style="--dur:3s;--at:2300;offset-path:path('M28 39V411')"></span>
+      <div class="co-step"><span class="co-ic co-ic-main a-pop" style="--at:760"><x-icon name="Mail" class="co-ic-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></x-icon></span><p class="co-step-text a-rise" style="--at:820">お問い合わせフォーム<br>からご連絡</p></div>
+      <div class="co-step"><span class="co-ic a-pop" style="--at:1090"><x-icon name="Chat" class="co-ic-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg></x-icon></span><p class="co-step-text a-rise" style="--at:1150">初回のご相談で、<br>業務とお困りごとを伺う</p></div>
+      <div class="co-step"><span class="co-ic a-pop" style="--at:1420"><x-icon name="FileText" class="co-ic-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></x-icon></span><p class="co-step-text a-rise" style="--at:1480">取り組む範囲・進め方・<br>お見積りのご提案</p></div>
+      <div class="co-step"><span class="co-ic a-pop" style="--at:1750"><x-icon name="Rocket" class="co-ic-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></x-icon></span><p class="co-step-text a-rise" style="--at:1810">ご契約のうえ開始</p></div>
+    </div>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2000"><p class="bar-point">CONTACT</p><p class="bar-text">ご相談は <a class="bar-hl co-link" href="https://shinjidai.co.jp/contact" target="_blank" rel="noopener"><u>https://shinjidai.co.jp/contact</u></a> から承ります</p></div>
+<svg class="mate" width="150" height="120" viewBox="-105 -105 150 120" aria-label="SHINJIDAIくん"><path d="M-78 -62Q-76 -48 -62 -46Q-76 -44 -78 -30Q-80 -44 -94 -46Q-80 -48 -78 -62Z" fill="#FFCF5C"/><path d="M-56 -92Q-55 -85 -48 -84Q-55 -83 -56 -76Q-57 -83 -64 -84Q-57 -85 -56 -92Z" fill="#FFCF5C"/><ellipse cx="0" cy="1" rx="32" ry="9.5" fill="#164EEC" fill-opacity="0.14"/><path d="M0 -78V-90" stroke="#141B3A" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M-5 -100L5 -90M-5 -90L5 -100" stroke="#164EEC" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M-20 -24L-31 -11" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="-32" cy="-10" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><path d="M20 -24L33 -38" stroke="#141B3A" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="34" cy="-40" r="4.5" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.4"/><rect x="-20" y="-32" width="40" height="26" rx="10" fill="#164EEC"/><path d="M-7 -12L1 -24M0 -12L8 -24" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="-38" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="31" y="-66" width="7" height="16" rx="3.5" fill="#164EEC"/><rect x="-33" y="-80" width="66" height="48" rx="17" fill="#FDFDFF" stroke="#141B3A" stroke-width="2.6"/><rect x="-26" y="-73" width="52" height="34" rx="12" fill="#164EEC"/><ellipse cx="-10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><ellipse cx="10" cy="-58" rx="3.6" ry="5" fill="#FDFDFF"/><path d="M-6 -47q6 6 12 0" stroke="#FDFDFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><ellipse cx="-18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/><ellipse cx="18" cy="-47" rx="3.5" ry="2.2" fill="#FFB3C4"/></svg>
+<img class="logo" src="assets/logo-blue.svg" alt="SHINJIDAI">
+<p class="nav">01 AIの使い方 ／ 02 社内での活用 ／ 03 システムへの組み込み ／ <span class="nav-on">04 会社概要</span></p>
+</section>
+
+</div>
+</main>
+
+<div class="ui" id="ui" aria-label="ページの操作">
+  <div class="ui-progress" aria-hidden="true"><span id="ui-bar"></span></div>
+  <div class="ui-ctrl">
+    <button type="button" class="ui-btn" id="ui-prev" aria-label="前のページ" title="前のページ（←）"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    <span class="ui-count" id="ui-count">1 / 10</span>
+    <button type="button" class="ui-btn" id="ui-next" aria-label="次のページ" title="次のページ（→）"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+    <span class="ui-sep"></span>
+    <button type="button" class="ui-btn" id="ui-grid" aria-label="ページの一覧" title="ページの一覧（G）"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+    <button type="button" class="ui-btn" id="ui-full" aria-label="全画面" title="全画面（F）"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+    <button type="button" class="ui-btn" id="ui-print" data-pdf="SHINJIDAI_ai-cases.pdf" data-pdf-name="SHINJIDAI_AI活用事例集.pdf" aria-label="PDFをダウンロード" title="PDFをダウンロード（P）"><svg viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg></button>
+  </div>
+</div>
+
+<script src="assets/deck.js?v=109f435d"></script>
+</body>
+</html>

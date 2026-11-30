@@ -1,0 +1,42 @@
+{
+  "title": "運送・産廃業のみなさまへ｜株式会社SHINJIDAI",
+  "description": "配車・書類・請求・経営の数字まで、運送・産廃の業務に合わせた仕組みづくりをご紹介します。",
+  "pdf": "SHINJIDAI_logistics.pdf",
+  "pdf_name": "SHINJIDAI_運送・産廃業のみなさまへ.pdf",
+  "cover": {
+    "kind": "運送・産廃業のみなさまへ",
+    "title": "現場の手間を<br>仕組みで減らす",
+    "catch": "配車・書類・請求まで、<br>運送・産廃の業務に合わせてつくります"
+  },
+  "chapters": {
+    "01": "現場の課題",
+    "02": "できること",
+    "03": "導入の事例",
+    "04": "進め方",
+    "05": "SHINJIDAIについて"
+  },
+  "ch_map": {
+    "lg1": "01",
+    "lg2": "02",
+    "04": "03",
+    "03": "04",
+    "01": "05",
+    "07": "05"
+  },
+  "slides": [
+    "00-cover",
+    "lg-issues",
+    "lg-map",
+    "lg-dispatch",
+    "lg-docs",
+    "lg-board",
+    "lg-subsidy",
+    "09-case-logistics",
+    "06-speed",
+    "05-safe",
+    "01-about",
+    "02-clients",
+    "17-company"
+  ],
+  "og_image": "https://tmksh.github.io/shinjidai-deck/logistics/og.png"
+}

@@ -1,0 +1,98 @@
+<section id="lg-dispatch" data-ch="lg2" data-topic="配車・空き状況の確認">
+<h2 class="title a-rise" style="--at:120">電話口で、<span class="hl">車両とドライバーの空き</span>を確認できます</h2>
+<div class="dp-body">
+  <!-- 左：使い方の例（お電話 → 検索 → お返事） -->
+  <div class="dp-use">
+    <p class="dp-label a-fade" style="--at:260">使い方の例</p>
+    <svg class="dp-line" width="72" height="420" viewBox="0 0 72 420" aria-hidden="true">
+      <path class="a-draw" style="--at:500;--dur:1.6s" pathLength="1" d="M36 92V364" stroke="#AFC3F9" stroke-width="3" stroke-dasharray="1" fill="none"/>
+    </svg>
+    <div class="dp-step" style="top:56px">
+      <div class="dp-node a-pop" style="--at:340"><x-icon name="Phone" class="dp-node-ic"></x-icon></div>
+      <div class="dp-say">
+        <p class="dp-who a-fade" style="--at:400">お客さまからのお電話</p>
+        <p class="dp-q a-rise" style="--at:480">「明日の午前、4t車は<br>空いていますか？」</p>
+      </div>
+    </div>
+    <div class="dp-step" style="top:228px">
+      <div class="dp-node dp-node-main a-pop" style="--at:700"><x-icon name="Search" class="dp-node-ic"></x-icon></div>
+      <div class="dp-say">
+        <p class="dp-who dp-who-b a-fade" style="--at:760">通話中にその場で検索</p>
+        <p class="dp-how a-fade" style="--at:820">日時・車種・免許の条件で、<br>車両とドライバーを探します</p>
+      </div>
+    </div>
+    <div class="dp-step" style="top:368px">
+      <div class="dp-node a-pop" style="--at:2250"><x-icon name="Chat" class="dp-node-ic"></x-icon></div>
+      <div class="dp-say">
+        <p class="dp-who a-fade" style="--at:2300">お電話のうちにお返事</p>
+        <p class="dp-a a-rise" style="--at:2350">「明日の午前で<br>ご用意できます」</p>
+      </div>
+    </div>
+    <x-shape kind="arrow-right" class="dp-go a-left" style="--at:950"></x-shape>
+  </div>
+
+  <!-- 右：空き状況の検索の画面（画面のイメージ） -->
+  <div class="dp-app a-fade" style="--at:420;--dur:.6s">
+    <div class="dp-bar">
+      <x-icon name="Truck" class="dp-bar-ic"></x-icon><p class="dp-bar-t">空き状況の検索</p>
+      <p class="dp-img">画面のイメージ</p>
+    </div>
+    <div class="dp-cond">
+      <p class="dp-chip" style="--at:900"><x-icon name="Calendar" class="dp-chip-ic"></x-icon>12月2日（水）</p>
+      <p class="dp-chip" style="--at:980"><x-icon name="Clock" class="dp-chip-ic"></x-icon>午前</p>
+      <p class="dp-chip" style="--at:1060"><x-icon name="Truck" class="dp-chip-ic"></x-icon>4t・平ボディ</p>
+      <p class="dp-chip" style="--at:1140"><x-icon name="UserCheck" class="dp-chip-ic"></x-icon>中型免許</p>
+      <p class="dp-btn"><x-icon name="Search" class="dp-btn-ic"></x-icon>検索</p>
+    </div>
+    <div class="dp-head">
+      <p class="dp-h" style="left:24px">車両</p>
+      <p class="dp-h" style="left:184px">ドライバー</p>
+      <p class="dp-tick" style="left:344px">6</p><p class="dp-tick" style="left:484px">9</p><p class="dp-tick" style="left:624px">12</p><p class="dp-tick" style="left:764px">15</p><p class="dp-tick" style="left:904px">18</p>
+    </div>
+    <div class="dp-rows">
+      <!-- 検索した時間帯（午前 8〜12 時） -->
+      <span class="dp-win"></span>
+      <div class="dp-row">
+        <p class="dp-car"><svg class="dp-tk" width="40" height="22" viewBox="0 0 34 19" aria-hidden="true"><use href="#lg-dispatch-tk"/></svg>4t-01</p>
+        <p class="dp-drv"><span class="dp-av">佐</span>佐藤</p>
+        <div class="dp-track"><span class="dp-busy" style="--s:1;--e:6.5"></span><span class="dp-busy" style="--s:7.5;--e:11"></span></div>
+        <p class="dp-tag dp-tag-off" style="--at:1500">空きなし</p>
+      </div>
+      <div class="dp-row dp-row-hit">
+        <p class="dp-car"><svg class="dp-tk" width="40" height="22" viewBox="0 0 34 19" aria-hidden="true"><use href="#lg-dispatch-tk"/></svg>4t-02</p>
+        <p class="dp-drv"><span class="dp-av">鈴</span>鈴木</p>
+        <div class="dp-track"><span class="dp-free" style="--s:2;--e:6"></span><span class="dp-busy" style="--s:7;--e:11.5"></span><span class="dp-book" style="--s:2;--e:6"><span class="dp-book-t">仮押さえ</span></span></div>
+        <p class="dp-pick"><x-icon name="Check" class="dp-pick-ic"></x-icon>空きあり</p>
+      </div>
+      <div class="dp-row dp-row-out" style="--at:1450">
+        <p class="dp-car"><svg class="dp-tk" width="40" height="22" viewBox="0 0 34 19" aria-hidden="true"><use href="#lg-dispatch-tk"/></svg>4t-03</p>
+        <p class="dp-drv"><span class="dp-av">田</span>田中</p>
+        <div class="dp-track"><span class="dp-off"></span></div>
+        <p class="dp-tag dp-tag-off" style="--at:1450"><x-icon name="Calendar" class="dp-tag-ic"></x-icon>休み</p>
+      </div>
+      <div class="dp-row dp-row-out" style="--at:1550">
+        <p class="dp-car"><svg class="dp-tk" width="40" height="22" viewBox="0 0 34 19" aria-hidden="true"><use href="#lg-dispatch-tk"/></svg>4t-05</p>
+        <p class="dp-drv"><span class="dp-av">高</span>高橋</p>
+        <div class="dp-track"><span class="dp-off"></span></div>
+        <p class="dp-tag dp-tag-off" style="--at:1550"><x-icon name="Wrench" class="dp-tag-ic"></x-icon>整備中</p>
+      </div>
+      <div class="dp-row">
+        <p class="dp-car"><svg class="dp-tk" width="40" height="22" viewBox="0 0 34 19" aria-hidden="true"><use href="#lg-dispatch-tk"/></svg>4t-06</p>
+        <p class="dp-drv"><span class="dp-av">伊</span>伊藤</p>
+        <div class="dp-track"><span class="dp-busy" style="--s:0;--e:4"></span><span class="dp-free" style="--s:4;--e:6"></span><span class="dp-busy" style="--s:8;--e:12"></span></div>
+        <p class="dp-tag dp-tag-b" style="--at:1650">10時から</p>
+      </div>
+    </div>
+    <svg class="dp-defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        <g id="lg-dispatch-tk">
+          <rect x="0" y="1" width="21" height="13" rx="2" fill="#AFC3F9"/>
+          <path d="M22 14V5Q22 3.5 23.5 3.5H27.5L32.5 9V14Z" fill="#164EEC"/>
+          <circle cx="6" cy="15.5" r="3" fill="#141B3A"/><circle cx="26" cy="15.5" r="3" fill="#141B3A"/>
+        </g>
+      </defs>
+    </svg>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2600"><p class="bar-point">POINT</p><p class="bar-text">仮押さえした予定は<span class="bar-hl"><u>配車表にそのまま入る</u></span>ので、二重の手配を防げます</p></div>
+</section>

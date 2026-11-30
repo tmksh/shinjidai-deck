@@ -1,0 +1,29 @@
+/* 運送・産廃 01 現場の課題：真ん中に事務所（配車のホワイトボード・カレンダー・電話・紙の山・パソコン・ファイル・電卓）、左右に 4 つの困りごとの札。札から事務所へ矢印が集まる */
+#lg-issues .is-body { position: relative; flex: none; margin-top: 30px; height: 540px }
+#lg-issues .is-card { position: absolute; box-sizing: border-box; width: 476px; height: 256px; padding: 26px 28px 24px }
+#lg-issues .is-card .tile { width: 56px; height: 56px }
+#lg-issues .is-card .tile-ic { width: 32px; height: 32px }
+#lg-issues .is-card .card-title { font-size: 30px }
+#lg-issues .is-text { margin-top: 14px; font-size: 24px; line-height: 1.6; color: #444B60 }
+#lg-issues .is-arw { position: absolute; width: 48px; height: 26px; background: #164EEC }
+#lg-issues .is-room { position: absolute; left: 548px; top: 0; width: 568px; height: 540px }
+#lg-issues .is-svg { display: block }
+
+/* ── 動き ── */
+/* ホワイトボードに予定が順に貼られていく */
+#lg-issues.is-active .is-stick { transform-box: fill-box; transform-origin: left center; animation: lg-issues-stick .45s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes lg-issues-stick { from { opacity: 0; transform: scale(.6) } }
+/* 紙が上から落ちて山が高くなる */
+#lg-issues.is-active .is-sheet { animation: lg-issues-drop .5s cubic-bezier(.5, 0, .75, 0) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes lg-issues-drop { 0% { opacity: 0; transform: translateY(-46px) } 30% { opacity: 1 } 100% { transform: none } }
+/* 電卓の記録紙が下から伸びる */
+#lg-issues.is-active .is-tape { transform-box: fill-box; transform-origin: center bottom; animation: lg-issues-tape 1s var(--ease) 1500ms both }
+@keyframes lg-issues-tape { from { transform: scaleY(0) } }
+/* 月末の日に印が付く */
+#lg-issues.is-active .is-end { transform-box: fill-box; transform-origin: center; animation: lg-issues-pop .45s var(--ease-back) 2000ms both }
+@keyframes lg-issues-pop { from { opacity: 0; transform: scale(.3) } }
+/* 電話が鳴り続ける（揺れと音の線。間をあけてくり返す） */
+#lg-issues.is-active .is-phone { transform-box: fill-box; transform-origin: 50% 100%; animation: lg-issues-ring 3.6s ease-in-out 800ms infinite }
+@keyframes lg-issues-ring { 0%, 30%, 100% { transform: rotate(0) } 4% { transform: rotate(-7deg) } 8% { transform: rotate(6deg) } 12% { transform: rotate(-6deg) } 16% { transform: rotate(5deg) } 20% { transform: rotate(-3deg) } 24% { transform: rotate(2deg) } }
+#lg-issues.is-active .is-wave { animation: lg-issues-wave 3.6s ease-in-out 800ms infinite both }
+@keyframes lg-issues-wave { 0% { opacity: 0 } 4%, 26% { opacity: 1 } 34%, 100% { opacity: 0 } }

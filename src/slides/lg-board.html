@@ -1,0 +1,83 @@
+<section id="lg-board" data-ch="lg2" data-topic="経営の数字の見える化">
+<h2 class="title a-rise" style="--at:120">経営の数字を、<span class="hl">月末の締めを待たずに</span>確認できます</h2>
+<div class="bd-body">
+  <!-- 左：数字のもとになる毎日の業務データ -->
+  <div class="bd-src">
+    <p class="bd-src-h a-fade" style="--at:300">毎日の業務データ</p>
+    <div class="bd-chip a-left" style="top:56px;--at:360"><span class="bd-chip-ic"><x-icon name="Truck" class="bd-chip-svg"></x-icon></span><p>配車・運行</p></div>
+    <div class="bd-chip a-left" style="top:138px;--at:430"><span class="bd-chip-ic"><x-icon name="UserCheck" class="bd-chip-svg"></x-icon></span><p>勤怠・点呼</p></div>
+    <div class="bd-chip a-left" style="top:220px;--at:500"><span class="bd-chip-ic"><x-icon name="Smartphone" class="bd-chip-svg"></x-icon></span><p>日報</p></div>
+    <div class="bd-chip a-left" style="top:302px;--at:570"><span class="bd-chip-ic"><x-icon name="Yen" class="bd-chip-svg"></x-icon></span><p>請求</p></div>
+    <svg class="bd-lines" width="80" height="400" viewBox="0 0 80 400" aria-hidden="true">
+      <path class="a-draw" style="--at:700;--dur:.5s" pathLength="1" d="M0 88C40 88 40 222 68 222" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+      <path class="a-draw" style="--at:760;--dur:.5s" pathLength="1" d="M0 170C40 170 40 222 68 222" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+      <path class="a-draw" style="--at:820;--dur:.5s" pathLength="1" d="M0 252C40 252 40 222 68 222" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+      <path class="a-draw" style="--at:880;--dur:.5s" pathLength="1" d="M0 334C40 334 40 222 68 222" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:1100;--dur:.3s" d="M66 214l12 8-12 8z" fill="#164EEC"/>
+    </svg>
+    <span class="bd-dot a-travel motion-only" style="--dur:2.8s;--at:1400;--d:0;offset-path:path('M260 88C300 88 300 222 328 222')"></span>
+    <span class="bd-dot a-travel motion-only" style="--dur:2.8s;--at:1400;--d:1;offset-path:path('M260 170C300 170 300 222 328 222')"></span>
+    <span class="bd-dot a-travel motion-only" style="--dur:2.8s;--at:1400;--d:2;offset-path:path('M260 252C300 252 300 222 328 222')"></span>
+    <span class="bd-dot a-travel motion-only" style="--dur:2.8s;--at:1400;--d:3;offset-path:path('M260 334C300 334 300 222 328 222')"></span>
+  </div>
+
+  <!-- 右：経営ホームの画面（画面のイメージ） -->
+  <div class="bd-app a-fade" style="--at:240;--dur:.6s">
+    <div class="bd-side">
+      <p class="bd-app-name">経営管理</p>
+      <p class="bd-menu bd-menu-on"><x-icon name="Dashboard" class="bd-menu-ic"></x-icon>経営ホーム</p>
+      <p class="bd-menu"><x-icon name="Building" class="bd-menu-ic"></x-icon>拠点別</p>
+      <p class="bd-menu"><x-icon name="Truck" class="bd-menu-ic"></x-icon>車両別</p>
+      <p class="bd-menu"><x-icon name="Briefcase" class="bd-menu-ic"></x-icon>案件別</p>
+      <p class="bd-menu"><x-icon name="Bell" class="bd-menu-ic"></x-icon>アラート<span class="bd-badge">2</span></p>
+    </div>
+    <div class="bd-main">
+      <div class="bd-top">
+        <p class="bd-page">経営ホーム</p>
+        <p class="bd-date"><span class="bd-live"></span>11月19日 時点</p>
+        <p class="bd-img">画面のイメージ</p>
+      </div>
+      <div class="bd-kpis">
+        <div class="bd-kpi a-rise" style="--at:500"><p class="bd-k">売上（今月）</p><p class="bd-v"><span class="a-count" data-at="600" data-to="1860">1,860</span><span class="bd-u">万円</span></p></div>
+        <div class="bd-kpi a-rise" style="--at:580"><p class="bd-k">粗利率</p><p class="bd-v"><span class="a-count" data-at="680" data-to="27">27.6</span><span class="bd-u">%</span></p></div>
+        <div class="bd-kpi a-rise" style="--at:660"><p class="bd-k">車両稼働率</p><p class="bd-v"><span class="a-count" data-at="760" data-to="84">84.2</span><span class="bd-u">%</span></p></div>
+        <div class="bd-kpi a-rise" style="--at:740"><p class="bd-k">人件費率</p><p class="bd-v"><span class="a-count" data-at="840" data-to="35">35.8</span><span class="bd-u">%</span></p></div>
+      </div>
+      <div class="bd-panels">
+        <div class="bd-panel bd-chart a-rise" style="--at:820">
+          <div class="bd-ph"><p class="bd-pt">今月の売上</p>
+            <div class="bd-legend">
+              <p class="bd-lg"><span class="bd-sw bd-sw-act"></span>実績</p>
+              <p class="bd-lg"><span class="bd-sw bd-sw-proj"></span>見込み</p>
+              <p class="bd-lg"><span class="bd-sw bd-sw-goal"></span>目標</p>
+            </div>
+          </div>
+          <svg class="bd-svg" width="542" height="262" viewBox="0 0 542 262" aria-hidden="true">
+            <defs><linearGradient id="lg-board-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#164EEC" stop-opacity=".2"/><stop offset="1" stop-color="#164EEC" stop-opacity="0"/></linearGradient></defs>
+            <path d="M12 244H530" stroke="#D5DEF5" stroke-width="2"/>
+            <path d="M12 150H530" stroke="#EEF3FE" stroke-width="2"/>
+            <path class="a-fade" style="--at:1000" d="M12 56H530" stroke="#7A8095" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round" fill="none"/>
+            <path class="bd-area" d="M12 244L12 242.3L29.8 234.6L47.6 226.9L65.4 219.2L83.2 211.5L101 203.8L118.8 202.1L136.6 200.4L154.3 192.7L172.1 185L189.9 177.3L207.7 169.6L225.5 161.8L243.3 160.2L261.1 158.5L278.9 150.8L296.7 143L314.5 135.3L332.3 127.6L332.3 244Z" fill="url(#lg-board-area)"/>
+            <path class="a-draw" style="--at:1100;--dur:1s" pathLength="1" d="M12 242.3L29.8 234.6L47.6 226.9L65.4 219.2L83.2 211.5L101 203.8L118.8 202.1L136.6 200.4L154.3 192.7L172.1 185L189.9 177.3L207.7 169.6L225.5 161.8L243.3 160.2L261.1 158.5L278.9 150.8L296.7 143L314.5 135.3L332.3 127.6" stroke="#164EEC" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+            <path class="bd-proj" d="M332.3 127.6L350.1 119.9L367.9 118.2L385.7 116.5L403.4 108.8L421.2 101.1L439 93.4L456.8 85.7L474.6 78L492.4 76.3L510.2 74.6L528 66.9" stroke="#164EEC" stroke-width="3" stroke-dasharray="7 7" stroke-linejoin="round" fill="none"/>
+            <path class="a-fade" style="--at:2050" d="M332.3 40V244" stroke="#AFC3F9" stroke-width="2" stroke-dasharray="4 5"/>
+            <circle class="bd-now-ring a-pulse motion-only" style="--at:2200" cx="332.3" cy="127.6" r="12" fill="#164EEC"/>
+            <circle class="a-pop" style="--at:2050" cx="332.3" cy="127.6" r="7" fill="#164EEC" stroke="#FFFFFF" stroke-width="3"/>
+            <circle class="a-pop" style="--at:2400" cx="528" cy="66.9" r="7" fill="#FFFFFF" stroke="#164EEC" stroke-width="3"/>
+          </svg>
+          <p class="bd-today a-pop" style="--at:2100">今日</p>
+          <p class="bd-ax" style="left:24px">11/1</p><p class="bd-ax" style="right:24px">11/30</p>
+        </div>
+        <div class="bd-panel bd-table a-rise" style="--at:900">
+          <div class="bd-ph"><p class="bd-pt">車両ごとの粗利率</p></div>
+          <div class="bd-tr"><p class="bd-car">4t-01</p><span class="bd-track"><span class="bd-bar a-grow-x" style="width:92%;--at:1200"></span></span><p class="bd-num">32.4%</p></div>
+          <div class="bd-tr"><p class="bd-car">4t-02</p><span class="bd-track"><span class="bd-bar a-grow-x" style="width:83%;--at:1280"></span></span><p class="bd-num">29.1%</p></div>
+          <div class="bd-tr"><p class="bd-car">10t-01</p><span class="bd-track"><span class="bd-bar a-grow-x" style="width:74%;--at:1360"></span></span><p class="bd-num">25.8%</p></div>
+          <div class="bd-tr"><p class="bd-car">4t-05</p><span class="bd-track"><span class="bd-bar a-grow-x" style="width:61%;--at:1440"></span></span><p class="bd-num">21.3%</p></div>
+          <div class="bd-tr bd-tr-low"><p class="bd-car">2t-03</p><span class="bd-track"><span class="bd-bar a-grow-x" style="width:25%;--at:1520"></span></span><p class="bd-num">8.7%</p><span class="bd-warn"><x-icon name="Warning" class="bd-warn-ic"></x-icon></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>

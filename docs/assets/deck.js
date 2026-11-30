@@ -199,7 +199,7 @@
     const pdf = document.getElementById('ui-print').dataset.pdf;
     if (pdf && !params.has('date')) { // 日付を入れたときは、その表紙のまま印刷（PDF に保存）する
       const a = document.createElement('a');
-      a.href = pdf; a.download = 'SHINJIDAI_会社紹介.pdf';
+      a.href = pdf; a.download = document.getElementById('ui-print').dataset.pdfName || 'SHINJIDAI_会社紹介.pdf';
       document.body.appendChild(a); a.click(); a.remove();
       return;
     }

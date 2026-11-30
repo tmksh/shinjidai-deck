@@ -1,0 +1,67 @@
+/* 運送・産廃 02 できること（手書き書類の読み取り）：上に 4 つの流れ（撮影 → 読み取り → 確認 → 登録）、
+   下の左に読み取り結果の確認の画面のイメージ（写真の手書きの項目に枠が付き、右の欄に文字が入る。数量だけ要確認）、右に使い方の例 2 つ */
+#lg-docs .dc-flow { flex: none; margin-top: 28px; height: 100px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: #EEF3FE; border-radius: 10px }
+#lg-docs .dc-step { display: flex; align-items: center; gap: 16px }
+#lg-docs .dc-ic { flex: none; box-sizing: border-box; width: 64px; height: 64px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 50% }
+#lg-docs .dc-ic-main { background: #164EEC; border-color: #164EEC }
+#lg-docs .dc-ic-svg { width: 32px; height: 32px; color: #164EEC }
+#lg-docs .dc-ic-main .dc-ic-svg { color: #FAFBFF }
+#lg-docs .dc-name { font-size: 26px; font-weight: 700; line-height: 1.4; color: #141B3A; white-space: nowrap }
+
+#lg-docs .dc-main { flex: none; margin-top: 24px; height: 500px; display: flex; gap: 28px }
+
+/* 画面 */
+#lg-docs .dc-app { position: relative; flex: none; width: 1030px; box-sizing: border-box; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#lg-docs .dc-bar { height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #141B3A }
+#lg-docs .dc-bar-ic { width: 28px; height: 28px; color: #AFC3F9 }
+#lg-docs .dc-bar-t { flex: 1; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#lg-docs .dc-img { padding: 4px 14px; background: rgba(255, 255, 255, .14); border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #DCE5FF }
+#lg-docs .dc-photo { position: absolute; left: 20px; top: 76px; width: 440px; height: 402px }
+#lg-docs .dc-svg { display: block }
+#lg-docs .dc-fields { position: absolute; left: 482px; top: 72px; width: 524px; display: flex; flex-direction: column }
+#lg-docs .dc-fh { font-size: 24px; font-weight: 700; line-height: 1.5; color: #7A8095 }
+#lg-docs .dc-row { margin-top: 8px; height: 52px; display: flex; align-items: center; gap: 12px }
+#lg-docs .dc-k { flex: none; width: 148px; font-size: 24px; line-height: 1.3; color: #7A8095; white-space: nowrap }
+#lg-docs .dc-v { flex: none; width: 250px; height: 50px; box-sizing: border-box; display: flex; align-items: center; padding: 0 14px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 6px; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#lg-docs .dc-ok { flex: none; width: 34px; height: 34px; display: grid; place-items: center; background: #164EEC; border-radius: 50% }
+#lg-docs .dc-ok-ic { width: 20px; height: 20px; color: #FAFBFF }
+#lg-docs .dc-ok-ic svg { stroke-width: 3.2 }
+#lg-docs .dc-row-warn .dc-v { background: #FBEEE6; border-color: #C4501A }
+#lg-docs .dc-warn { flex: none; padding: 0 12px; height: 38px; box-sizing: border-box; display: flex; align-items: center; background: #FFFFFF; border: 2px solid #C4501A; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1; color: #A8461A; white-space: nowrap }
+#lg-docs .dc-save { align-self: flex-end; margin-top: 18px; margin-right: 6px; height: 52px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 24px 0 18px; background: #164EEC; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF; white-space: nowrap }
+#lg-docs .dc-save-ic { width: 24px; height: 24px; color: #FAFBFF }
+
+/* 使い方の例 */
+#lg-docs .dc-uses { flex: 1; display: flex; flex-direction: column; gap: 20px }
+#lg-docs .dc-card { flex: 1; justify-content: center; padding: 22px 28px }
+#lg-docs .dc-card .tile { width: 56px; height: 56px }
+#lg-docs .dc-card .tile-ic { width: 32px; height: 32px }
+#lg-docs .dc-card .card-title { font-size: 30px }
+#lg-docs .dc-text { margin-top: 12px; font-size: 24px; line-height: 1.6; color: #444B60 }
+#lg-docs .dc-kinds { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px }
+#lg-docs .dc-sort { position: relative; margin-top: 12px; height: 62px; display: flex; align-items: center; gap: 14px }
+#lg-docs .dc-meishi svg { display: block }
+#lg-docs .dc-sort-arw { flex: none; width: 30px; height: 18px; background: #164EEC }
+#lg-docs .dc-bins { display: flex; gap: 10px }
+#lg-docs .dc-bin { box-sizing: border-box; height: 48px; display: flex; align-items: center; padding: 0 14px; background: #FFFFFF; border: 2px dashed #AFC3F9; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #444B60; white-space: nowrap }
+#lg-docs .dc-bin-on { background: #E4EBFD; border: 2px solid #164EEC; color: #164EEC }
+#lg-docs .dc-fly { position: absolute; left: 30px; top: 19px; width: 34px; height: 22px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #164EEC; border-radius: 3px; opacity: 0 }
+
+/* ── 動き ── */
+/* 読み取りの線が上から下へ一度通る */
+#lg-docs.is-active .dc-scan { animation: lg-docs-scan 1.1s linear 1000ms both }
+@keyframes lg-docs-scan { 0% { transform: translateY(40px); opacity: 0 } 8%, 88% { opacity: 1 } 100% { transform: translateY(330px); opacity: 0 } }
+/* 線が通ったところで枠が付き、右の欄に文字が入る */
+#lg-docs.is-active .dc-box { transform-box: fill-box; transform-origin: center; animation: lg-docs-box .4s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes lg-docs-box { from { opacity: 0; transform: scale(1.25) } }
+#lg-docs.is-active .dc-v { animation: lg-docs-type .5s steps(8, end) both; animation-delay: calc(var(--t) * 1ms + 120ms) }
+@keyframes lg-docs-type { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
+#lg-docs.is-active .dc-ok { animation: a-pop .4s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms + 380ms) }
+#lg-docs.is-active .dc-warn { animation: lg-docs-warn .9s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms + 380ms) }
+@keyframes lg-docs-warn { 0% { opacity: 0; transform: scale(.4) } 30% { opacity: 1; transform: scale(1.12) } 45% { transform: none } 60% { transform: scale(1.08) } 75%, 100% { transform: none } }
+/* 名刺の区分の箱が順に出て、名刺が荷主の箱へ入る */
+#lg-docs.is-active .dc-bin { animation: a-pop .4s var(--ease-back) both; animation-delay: calc(var(--at) * 1ms) }
+#lg-docs.is-active .dc-bin-on { animation: a-pop .4s var(--ease-back) 1250ms both, lg-docs-catch .5s ease 2200ms both }
+@keyframes lg-docs-catch { from { background: #FFFFFF; border-color: #AFC3F9; border-style: dashed; color: #444B60 } }
+#lg-docs.is-active .dc-fly { animation: lg-docs-fly .75s cubic-bezier(.4, 0, .6, 1) 1500ms both }
+@keyframes lg-docs-fly { 0% { opacity: 0; transform: translate(0, 0) scale(.9) } 15% { opacity: 1 } 55% { transform: translate(78px, -34px) scale(.8) } 90% { opacity: 1 } 100% { opacity: 0; transform: translate(150px, 0) scale(.6) } }

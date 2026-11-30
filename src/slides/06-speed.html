@@ -1,12 +1,12 @@
 <section id="speed" data-ch="03" data-topic="期間と費用を抑える進め方">
-<h2 class="title a-rise" style="--at:120">デザインと開発を<span class="hl">同時に進め</span>、早く形にします</h2>
+<h2 class="title a-rise" style="--at:120">設計・デザイン・開発を<span class="hl">重ねて</span>、早く形にします</h2>
 <div class="sp-gantt a-fade" style="--at:220;--dur:.5s">
   <p class="sp-label sp-label-a a-left" style="--at:300">従来の進め方</p>
   <p class="sp-label sp-label-b a-left" style="--at:380">SHINJIDAIの進め方</p>
   <span class="sp-divide"></span>
   <div class="sp-chart">
-    <svg class="sp-scale" width="1320" height="296" viewBox="0 0 1320 296" aria-hidden="true">
-      <path d="M0 40V284M124 40V284M248 40V284M372 40V284M496 40V284M620 40V284M744 40V284M868 40V284M992 40V284M1116 40V284M1240 40V284" stroke="#E4EBFD" stroke-width="2" stroke-dasharray="4 6" fill="none"/>
+    <svg class="sp-scale" width="1320" height="316" viewBox="0 0 1320 316" aria-hidden="true">
+      <path d="M0 40V304M124 40V304M248 40V304M372 40V304M496 40V304M620 40V304M744 40V304M868 40V304M992 40V304M1116 40V304M1240 40V304" stroke="#E4EBFD" stroke-width="2" stroke-dasharray="4 6" fill="none"/>
       <path d="M0 30H1240" stroke="#D5DEF5" stroke-width="2" fill="none"/>
       <path d="M0 24V36M124 24V36M248 24V36M372 24V36M496 24V36M620 24V36M744 24V36M868 24V36M992 24V36M1116 24V36M1240 24V36" stroke="#B4B9C8" stroke-width="2" fill="none"/>
     </svg>
@@ -18,18 +18,19 @@
     <p class="sp-bar sp-bar-a" style="--s:552;--w:306">開発</p>
     <p class="sp-bar sp-bar-a" style="--s:864;--w:174">動作テスト</p>
     <p class="sp-bar sp-bar-a" style="--s:1044;--w:190">修正・リリース</p>
-    <!-- SHINJIDAIの進め方：デザインと開発を並べて -->
-    <p class="sp-bar sp-bar-b" style="--s:0;--w:310">要件定義と設計</p>
-    <p class="sp-bar sp-bar-b sp-bar-main sp-bar-up" style="--s:316;--w:254">デザイン</p>
-    <p class="sp-bar sp-bar-b sp-bar-main sp-bar-down" style="--s:316;--w:334">開発</p>
-    <p class="sp-bar sp-bar-b" style="--s:656;--w:174">動作テスト</p>
-    <p class="sp-bar sp-bar-b" style="--s:836;--w:190">修正・リリース</p>
+    <!-- SHINJIDAIの進め方：設計・デザイン・開発を重ねる（フロントエンドは設計と重なり、バックエンドがそのあとに伸びる） -->
+    <p class="sp-bar sp-bar-b sp-r1" style="--s:0;--w:330">要件定義・設計</p>
+    <p class="sp-bar sp-bar-b sp-bar-main sp-r2" style="--s:110;--w:300">デザイン・モック</p>
+    <p class="sp-bar sp-bar-b sp-bar-main sp-r3" style="--s:200;--w:230">フロントエンド</p>
+    <p class="sp-bar sp-bar-b sp-bar-main sp-r3" style="--s:436;--w:300">バックエンド</p>
+    <p class="sp-bar sp-bar-b sp-r3" style="--s:742;--w:150">動作テスト</p>
+    <p class="sp-bar sp-bar-b sp-r3" style="--s:898;--w:192">修正・リリース</p>
     <svg class="sp-diff" width="1320" height="296" viewBox="0 0 1320 296" aria-hidden="true">
-      <path class="a-draw" style="--at:2050;--dur:.5s" pathLength="1" d="M1046 148H1226" stroke="#164EEC" stroke-width="3" fill="none"/>
-      <path class="a-fade" style="--at:2300;--dur:.2s" d="M1034 148l14 -9v18zM1238 148l-14 -9v18z" fill="#164EEC"/>
+      <path class="a-draw" style="--at:2050;--dur:.5s" pathLength="1" d="M1102 148H1226" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:2300;--dur:.2s" d="M1090 148l14 -9v18zM1238 148l-14 -9v18z" fill="#164EEC"/>
     </svg>
     <div class="sp-flag sp-flag-a a-pop" style="--at:1960"><x-icon name="Flag" class="sp-flag-ic"></x-icon></div>
-    <div class="sp-flag sp-flag-b a-pop" style="--at:1700"><x-icon name="Flag" class="sp-flag-ic"></x-icon></div>
+    <div class="sp-flag sp-flag-b a-pop" style="--at:1800"><x-icon name="Flag" class="sp-flag-ic"></x-icon></div>
     <span class="sp-cursor motion-only"></span>
   </div>
 </div>
@@ -80,9 +81,9 @@
   </div>
   <div class="card sp-card a-rise" style="--at:1220">
     <div class="card-head"><div class="tile"><x-icon name="FileText" class="tile-ic"></x-icon></div><div class="head-text"><h3 class="card-title">決めたことを資料で共有</h3></div></div>
-    <p class="sp-text">やり取りの内容を見える形にそろえ、<br>認識のずれによる手戻りを防ぎます。</p>
+    <p class="sp-text">仕様や決めたことを書面に残し、<br>認識のずれによる手戻りを防ぎます。</p>
     <div class="sp-viz sp-viz-docs">
-      <div class="sp-doc" style="--at:1600;--x:-26px;--y:-18px;--r:-7deg"><span class="sp-ck" style="--at:2080"><x-icon name="Check" class="sp-ck-ic"></x-icon></span><p class="sp-doc-t">資料</p></div>
+      <div class="sp-doc" style="--at:1600;--x:-26px;--y:-18px;--r:-7deg"><span class="sp-ck" style="--at:2080"><x-icon name="Check" class="sp-ck-ic"></x-icon></span><p class="sp-doc-t">画面一覧</p></div>
       <div class="sp-doc" style="--at:1680;--x:30px;--y:-14px;--r:6deg"><span class="sp-ck" style="--at:2170"><x-icon name="Check" class="sp-ck-ic"></x-icon></span><p class="sp-doc-t">議事録</p></div>
       <div class="sp-doc" style="--at:1760;--x:-18px;--y:20px;--r:5deg"><span class="sp-ck" style="--at:2260"><x-icon name="Check" class="sp-ck-ic"></x-icon></span><p class="sp-doc-t">仕様書</p></div>
       <div class="sp-doc" style="--at:1840;--x:24px;--y:18px;--r:-6deg"><span class="sp-ck" style="--at:2350"><x-icon name="Check" class="sp-ck-ic"></x-icon></span><p class="sp-doc-t">操作方法</p></div>

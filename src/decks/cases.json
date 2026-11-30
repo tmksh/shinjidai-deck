@@ -1,0 +1,43 @@
+{
+  "title": "株式会社SHINJIDAI 開発事例集",
+  "description": "物流・医療・広告・スポーツなど、業種ごとの開発事例をまとめました。",
+  "pdf": "SHINJIDAI_cases.pdf",
+  "pdf_name": "SHINJIDAI_開発事例集.pdf",
+  "cover": {
+    "kind": "開発事例集",
+    "title": "業種ごとの<br>開発事例",
+    "catch": "物流・医療・広告・スポーツまで、<br>現場に合わせてつくった仕組み"
+  },
+  "chapters": {
+    "01": "開発事例",
+    "02": "プロダクト",
+    "03": "Web・集客",
+    "04": "会社概要"
+  },
+  "ch_map": {
+    "04": "01",
+    "cs": "01",
+    "05": "02",
+    "06": "03",
+    "07": "04"
+  },
+  "slides": [
+    "00-cover",
+    "08-cases",
+    "09-case-logistics",
+    "10-case-business",
+    "11-case-platform",
+    "12-case-matching",
+    "c-dm",
+    "c-ec",
+    "c-app",
+    "13-products",
+    "14-joint",
+    "14-signai",
+    "15-signrag",
+    "15-web",
+    "16-reputation",
+    "17-company"
+  ],
+  "og_image": "https://tmksh.github.io/shinjidai-deck/cases/og.png"
+}

@@ -1,0 +1,49 @@
+/* 運送・産廃 02 できること（全体像）：業務の順に 6 つの機能の札 → 下の共通のデータの帯に書き込み、経営の数字だけが帯から読み出す。下にパッケージの考え方（よく使う機能 ＋ 作り込む所） */
+#lg-map .mp-flow { position: relative; flex: none; margin-top: 28px; height: 350px }
+#lg-map .mp-card { position: absolute; top: 0; box-sizing: border-box; width: 248px; height: 240px; display: flex; flex-direction: column; align-items: center; padding: 22px 12px 0; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#lg-map .mp-ic { box-sizing: border-box; width: 72px; height: 72px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 50% }
+#lg-map .mp-ic-svg { width: 38px; height: 38px; color: #164EEC }
+#lg-map .mp-name { margin-top: 12px; font-size: 26px; font-weight: 700; line-height: 1.4; color: #141B3A; white-space: nowrap }
+#lg-map .mp-sub { margin-top: 6px; font-size: 24px; line-height: 1.5; text-align: center; color: #444B60 }
+#lg-map .mp-card-main { background: #164EEC; border-color: #164EEC }
+#lg-map .mp-card-main .mp-ic { border-color: #FFFFFF }
+#lg-map .mp-card-main .mp-name { color: #FAFBFF }
+#lg-map .mp-card-main .mp-sub { color: #DCE5FF }
+#lg-map .mp-chev { position: absolute; top: 46px; width: 22px; height: 18px; background: #AFC3F9 }
+#lg-map .mp-svg { position: absolute; left: 0; top: 0; overflow: visible }
+#lg-map .mp-band { position: absolute; left: 0; top: 276px; box-sizing: border-box; width: 1664px; height: 72px; display: flex; align-items: center; justify-content: center; background: #EEF3FE; border: 2px solid #AFC3F9; border-radius: 10px }
+#lg-map .mp-band-in { display: flex; align-items: center; gap: 14px }
+#lg-map .mp-band-ic { width: 34px; height: 34px; color: #164EEC }
+#lg-map .mp-band-t { font-size: 26px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#lg-map .mp-dot { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 4px rgba(22, 78, 236, .16) }
+
+/* パッケージの考え方 */
+#lg-map .mp-pkg { flex: none; margin-top: 26px; box-sizing: border-box; height: 214px; display: flex; align-items: center; gap: 36px; padding: 0 40px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#lg-map .mp-pkg-head { flex: none; width: 520px; display: flex; align-items: flex-start; gap: 20px }
+#lg-map .mp-pkg-title { font-size: 32px; font-weight: 700; line-height: 1.35; color: #141B3A }
+#lg-map .mp-pkg-text { margin-top: 8px; font-size: 24px; line-height: 1.6; color: #444B60 }
+#lg-map .mp-key { font-size: 24px; font-weight: 700; line-height: 1.5; color: #7A8095 }
+#lg-map .mp-key-b { color: #164EEC }
+#lg-map .mp-std { flex: none }
+#lg-map .mp-std-row { margin-top: 12px; display: flex; gap: 10px }
+#lg-map .mp-blk { box-sizing: border-box; width: 50px; height: 50px; display: grid; place-items: center; background: #EEF3FE; border: 2px solid #D5DEF5; border-radius: 8px }
+#lg-map .mp-blk-ic { width: 28px; height: 28px; color: #164EEC }
+#lg-map .mp-plus { flex: none; width: 48px; height: 48px; display: grid; place-items: center; background: #164EEC; border-radius: 50% }
+#lg-map .mp-plus svg { display: block }
+#lg-map .mp-cus { flex: 1 }
+#lg-map .mp-cus-grid { margin-top: 12px; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 12px 14px }
+#lg-map .mp-part { display: flex; align-items: center; gap: 10px; height: 48px; box-sizing: border-box; padding: 0 18px 0 14px; background: #FFFFFF; border: 2px solid #164EEC; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#lg-map .mp-part-ic { flex: none; width: 24px; height: 24px; color: #164EEC }
+
+/* ── 動き ── */
+/* よく使う機能の箱が順に並ぶ */
+#lg-map.is-active .mp-blk { animation: a-pop .45s var(--ease-back) both; animation-delay: calc(var(--at) * 1ms) }
+/* 作り込む所の札が上から落ちて収まる */
+#lg-map.is-active .mp-part { animation: lg-map-drop .6s both; animation-delay: calc(var(--at) * 1ms) }
+@keyframes lg-map-drop {
+  0% { opacity: 0; transform: translateY(-60px); animation-timing-function: cubic-bezier(.55, 0, 1, .45) }
+  12% { opacity: 1 }
+  66% { transform: translateY(0); animation-timing-function: ease-out }
+  82% { transform: translateY(-5px); animation-timing-function: ease-in }
+  100% { opacity: 1; transform: none }
+}

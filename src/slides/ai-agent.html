@@ -1,0 +1,120 @@
+<section id="ai-agent" data-ch="ai2" data-topic="AIエージェントの仕組み">
+<h2 class="title a-rise" style="--at:120">窓口のAIへの依頼で、<span class="hl">役割ごとのAI</span>が連携します</h2>
+<div class="ag-fig a-fade" style="--at:220;--dur:.5s">
+  <svg class="ag-svg" width="1664" height="372" viewBox="0 0 1664 372" aria-hidden="true">
+    <!-- 担当者 → 権限の確認 → 窓口のAI -->
+    <path class="a-draw" style="--at:560;--dur:.3s" pathLength="1" d="M158 187H227" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:760;--dur:.3s" pathLength="1" d="M283 187H330" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:960;--dur:.2s" d="M328 179l12 8-12 8z" fill="#164EEC"/>
+    <!-- 窓口のAI → 役割ごとのAI -->
+    <path class="a-draw" style="--at:950;--dur:.4s" pathLength="1" d="M482 187C548 187 540 64 600 64" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:1010;--dur:.4s" pathLength="1" d="M482 187C548 187 540 146 600 146" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:1070;--dur:.4s" pathLength="1" d="M482 187C548 187 540 228 600 228" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:1130;--dur:.4s" pathLength="1" d="M482 187C548 187 540 310 600 310" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <!-- 役割ごとのAI → 情報の確認 → 担当者の承認 → 公開・送信 -->
+    <path class="a-draw" style="--at:2000;--dur:.35s" pathLength="1" d="M1010 64C1086 64 1080 187 1134 187" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:2040;--dur:.35s" pathLength="1" d="M1010 146C1086 146 1080 187 1134 187" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:2080;--dur:.35s" pathLength="1" d="M1010 228C1086 228 1080 187 1134 187" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:2120;--dur:.35s" pathLength="1" d="M1010 310C1086 310 1080 187 1134 187" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:2250;--dur:.25s" pathLength="1" d="M1206 187H1290" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:2400;--dur:.2s" d="M1288 179l12 8-12 8z" fill="#164EEC"/>
+    <path class="a-draw" style="--at:2450;--dur:.25s" pathLength="1" d="M1398 187H1506" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:2600;--dur:.2s" d="M1504 179l12 8-12 8z" fill="#164EEC"/>
+
+    <!-- 役割ごとのAIの札（左にアイコン、右にできあがっていく成果物、終わるとチェック） -->
+    <g class="a-left" style="--at:1050;--dur:.5s">
+      <rect x="600" y="32" width="410" height="64" rx="32" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+      <!-- サイト：ブラウザの枠に部品が並ぶ -->
+      <rect x="852" y="44" width="92" height="40" rx="5" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+      <path d="M853 53H943" stroke="#D5DEF5" stroke-width="2"/>
+      <circle cx="859" cy="48.5" r="1.8" fill="#AFC3F9"/><circle cx="865" cy="48.5" r="1.8" fill="#AFC3F9"/>
+    </g>
+    <rect class="ag-grow" style="--t:1350" x="858" y="59" width="38" height="19" rx="3" fill="#164EEC"/>
+    <rect class="ag-grow" style="--t:1500" x="902" y="60" width="36" height="5" rx="2.5" fill="#AFC3F9"/>
+    <rect class="ag-grow" style="--t:1600" x="902" y="70" width="28" height="5" rx="2.5" fill="#AFC3F9"/>
+
+    <g class="a-left" style="--at:1110;--dur:.5s">
+      <rect x="600" y="114" width="410" height="64" rx="32" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+      <!-- 記事：文書に見出しと本文が書かれる -->
+      <rect x="878" y="122" width="40" height="48" rx="4" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+    </g>
+    <rect class="ag-grow" style="--t:1400" x="885" y="130" width="26" height="6" rx="3" fill="#164EEC"/>
+    <rect class="ag-grow" style="--t:1520" x="885" y="141" width="26" height="4" rx="2" fill="#AFC3F9"/>
+    <rect class="ag-grow" style="--t:1620" x="885" y="149" width="22" height="4" rx="2" fill="#AFC3F9"/>
+    <rect class="ag-grow" style="--t:1720" x="885" y="157" width="26" height="4" rx="2" fill="#AFC3F9"/>
+
+    <g class="a-left" style="--at:1170;--dur:.5s">
+      <rect x="600" y="196" width="410" height="64" rx="32" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+      <!-- メール：封筒に宛名と本文 -->
+      <rect x="866" y="208" width="64" height="40" rx="5" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+      <path d="M867 210L898 230L929 210" stroke="#AFC3F9" stroke-width="2" stroke-linejoin="round" fill="none"/>
+    </g>
+    <rect class="ag-grow" style="--t:1450" x="874" y="236" width="22" height="5" rx="2.5" fill="#164EEC"/>
+    <rect class="ag-grow" style="--t:1560" x="902" y="236" width="20" height="5" rx="2.5" fill="#AFC3F9"/>
+
+    <g class="a-left" style="--at:1230;--dur:.5s">
+      <rect x="600" y="278" width="410" height="64" rx="32" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+      <!-- 開発：字下げしたコードの行 -->
+      <rect x="852" y="290" width="92" height="40" rx="5" fill="#141B3A"/>
+    </g>
+    <rect class="ag-grow" style="--t:1500" x="860" y="297" width="30" height="5" rx="2.5" fill="#6F93F3"/>
+    <rect class="ag-grow" style="--t:1600" x="870" y="306" width="44" height="5" rx="2.5" fill="#FFFFFF"/>
+    <rect class="ag-grow" style="--t:1700" x="870" y="315" width="32" height="5" rx="2.5" fill="#AFC3F9"/>
+    <rect class="ag-grow" style="--t:1800" x="860" y="323" width="16" height="4" rx="2" fill="#6F93F3"/>
+
+    <!-- できあがりのチェック -->
+    <g class="ag-ck" style="--t:1750"><circle cx="976" cy="64" r="15" fill="#164EEC"/><path d="M969.5 64l4.5 4.5 8-8.5" stroke="#FAFBFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    <g class="ag-ck" style="--t:1850"><circle cx="976" cy="146" r="15" fill="#164EEC"/><path d="M969.5 146l4.5 4.5 8-8.5" stroke="#FAFBFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    <g class="ag-ck" style="--t:1800"><circle cx="976" cy="228" r="15" fill="#164EEC"/><path d="M969.5 228l4.5 4.5 8-8.5" stroke="#FAFBFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    <g class="ag-ck" style="--t:1950"><circle cx="976" cy="310" r="15" fill="#164EEC"/><path d="M969.5 310l4.5 4.5 8-8.5" stroke="#FAFBFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+  </svg>
+
+  <!-- 動いているときだけ：窓口のAIから役割ごとのAIへ、仕事が渡っていく点 -->
+  <span class="ag-dot a-travel motion-only" style="--at:2800;--d:0;--dur:3.2s;offset-path:path('M482 187C548 187 540 64 600 64')"></span>
+  <span class="ag-dot a-travel motion-only" style="--at:2800;--d:2;--dur:3.2s;offset-path:path('M482 187C548 187 540 146 600 146')"></span>
+  <span class="ag-dot a-travel motion-only" style="--at:2800;--d:1;--dur:3.2s;offset-path:path('M482 187C548 187 540 228 600 228')"></span>
+  <span class="ag-dot a-travel motion-only" style="--at:2800;--d:3;--dur:3.2s;offset-path:path('M482 187C548 187 540 310 600 310')"></span>
+
+  <p class="ag-tag a-fade" style="--at:350">自社の開発・営業でも使っている仕組み</p>
+
+  <div class="ag-node ag-person a-pop" style="--at:400"><x-icon name="Users" class="ag-ic"></x-icon></div>
+  <p class="ag-lab a-fade" style="--at:480;left:50px;top:245px;width:120px">担当者</p>
+
+  <div class="ag-node ag-key a-pop" style="--at:650"><x-icon name="Key" class="ag-ic-s"></x-icon><span class="ag-num">1</span></div>
+  <p class="ag-lab a-fade" style="--at:720;left:180px;top:225px;width:150px">権限を確認</p>
+
+  <span class="ag-pulse a-pulse motion-only" style="--at:1400"></span>
+  <div class="ag-node ag-main a-pop" style="--at:800"><x-icon name="Bot" class="ag-ic-l"></x-icon></div>
+  <p class="ag-lab a-fade" style="--at:880;left:332px;top:267px;width:160px">窓口のAI</p>
+
+  <div class="ag-role" style="top:64px"><div class="ag-role-ic a-pop" style="--at:1150"><x-icon name="Globe" class="ag-ic-r"></x-icon></div><p class="ag-role-t a-fade" style="--at:1200">サイト制作</p></div>
+  <div class="ag-role" style="top:146px"><div class="ag-role-ic a-pop" style="--at:1210"><x-icon name="Pencil" class="ag-ic-r"></x-icon></div><p class="ag-role-t a-fade" style="--at:1260">記事づくり</p></div>
+  <div class="ag-role" style="top:228px"><div class="ag-role-ic a-pop" style="--at:1270"><x-icon name="Mail" class="ag-ic-r"></x-icon></div><p class="ag-role-t a-fade" style="--at:1320">営業メール</p></div>
+  <div class="ag-role" style="top:310px"><div class="ag-role-ic a-pop" style="--at:1330"><x-icon name="Code" class="ag-ic-r"></x-icon></div><p class="ag-role-t a-fade" style="--at:1380">開発</p></div>
+
+  <div class="ag-node ag-shield a-pop" style="--at:2150"><x-icon name="ShieldCheck" class="ag-ic-m"></x-icon><span class="ag-num">2</span></div>
+  <p class="ag-lab a-fade" style="--at:2200;left:1095px;top:233px;width:150px">出さない<br>情報を確認</p>
+
+  <div class="ag-node ag-ok a-pop" style="--at:2330"><x-icon name="UserCheck" class="ag-ic"></x-icon><span class="ag-num">3</span></div>
+  <p class="ag-lab a-fade" style="--at:2400;left:1270px;top:245px;width:160px">担当者が承認</p>
+
+  <div class="ag-node ag-out a-pop" style="--at:2550"><x-icon name="PaperPlane" class="ag-ic"></x-icon></div>
+  <p class="ag-lab a-fade" style="--at:2600;left:1490px;top:241px;width:140px">公開・送信</p>
+</div>
+<div class="ag-rules">
+  <p class="ag-rules-key a-fade" style="--at:1400">会社ごとに<br>決めること</p>
+  <div class="ag-rule a-rise" style="--at:1500">
+    <div class="ag-rule-ic"><x-icon name="Key" class="ag-rule-svg"></x-icon><span class="ag-num">1</span></div>
+    <div><h3 class="ag-rule-t">社内の権限</h3><p class="ag-rule-d">部署や役職ごとに、<br>頼める仕事</p></div>
+  </div>
+  <div class="ag-rule a-rise" style="--at:1600">
+    <div class="ag-rule-ic"><x-icon name="ShieldCheck" class="ag-rule-svg"></x-icon><span class="ag-num">2</span></div>
+    <div><h3 class="ag-rule-t">出さない情報</h3><p class="ag-rule-d">AIに渡す範囲と、<br>社外に出さない情報</p></div>
+  </div>
+  <div class="ag-rule a-rise" style="--at:1700">
+    <div class="ag-rule-ic"><x-icon name="UserCheck" class="ag-rule-svg"></x-icon><span class="ag-num">3</span></div>
+    <div><h3 class="ag-rule-t">承認の場所</h3><p class="ag-rule-d">公開や送信の前など、<br>確かめる所</p></div>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2500"><p class="bar-point">POINT</p><p class="bar-text">まず自社で試し、<span class="bar-hl"><u>効果のあった仕組み</u></span>をお客さまの業務に合わせてご提案します</p></div>
+</section>

@@ -1,0 +1,109 @@
+<section id="ai-video" data-ch="ai3" data-topic="物流・廃棄物処理">
+<h2 class="title a-rise" style="--at:120">ドラレコの映像から、<span class="hl">危険な場面</span>をAIが見つけます</h2>
+<p class="lead a-rise" style="--at:220">物流・廃棄物処理業の会社さま向けに、ドラレコ映像のAI解析と、結果を確かめる管理画面を開発しました。</p>
+<div class="vd-body">
+  <div class="vd-win a-rise" style="--at:320">
+    <div class="vd-bar"><span></span><span></span><span></span><p class="vd-bar-t">危険な場面の確認</p><p class="vd-bar-n">画面のイメージ</p></div>
+    <div class="vd-main">
+      <!-- 映像：一時停止の標識の手前で止まらずに進む場面。走査の線が通り、標識に検出の枠が付く -->
+      <div class="vd-player">
+        <svg width="600" height="338" viewBox="0 0 600 338" aria-hidden="true">
+          <defs>
+            <clipPath id="ai-video-clip"><rect x="0" y="0" width="600" height="338" rx="8"/></clipPath>
+            <linearGradient id="ai-video-scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#164EEC" stop-opacity="0"/><stop offset="1" stop-color="#164EEC" stop-opacity=".22"/></linearGradient>
+          </defs>
+          <g clip-path="url(#ai-video-clip)">
+            <rect x="0" y="0" width="600" height="186" fill="#F7F9FE"/>
+            <rect x="0" y="186" width="600" height="152" fill="#EEF3FE"/>
+            <!-- 町並み -->
+            <rect x="18" y="96" width="54" height="90" rx="3" fill="#E4EBFD"/><rect x="78" y="124" width="40" height="62" rx="3" fill="#E4EBFD"/>
+            <rect x="196" y="150" width="34" height="36" rx="3" fill="#E4EBFD"/>
+            <rect x="372" y="146" width="40" height="40" rx="3" fill="#E4EBFD"/><rect x="470" y="110" width="46" height="76" rx="3" fill="#E4EBFD"/><rect x="522" y="84" width="62" height="102" rx="3" fill="#E4EBFD"/>
+            <path d="M30 112H60M30 128H60M30 144H60M534 102H572M534 120H572M534 138H572" stroke="#F7F9FE" stroke-width="5"/>
+            <!-- 交差する道と、手前の道 -->
+            <path d="M96 338H504L320 186H280Z" fill="#D5DEF5"/>
+            <path d="M0 200H600V222H0Z" fill="#D5DEF5"/>
+            <path d="M296 232H304L306 256H294ZM292 290H308L311 330H289Z" fill="#FFFFFF"/>
+            <!-- 止まれの線 -->
+            <path d="M204 246H298V256H196Z" fill="#FFFFFF"/>
+            <!-- 交差する道を走る車 -->
+            <g class="vd-cross">
+              <rect x="430" y="196" width="58" height="20" rx="6" fill="#164EEC"/>
+              <path d="M440 196L446 188H472L478 196Z" fill="#164EEC"/><path d="M448 195L451 191H469L472 195Z" fill="#E4EBFD"/>
+              <circle cx="442" cy="217" r="5" fill="#141B3A"/><circle cx="476" cy="217" r="5" fill="#141B3A"/>
+            </g>
+            <!-- 一時停止の標識（逆三角） -->
+            <path d="M150 168V262" stroke="#7A8095" stroke-width="5" stroke-linecap="round"/>
+            <path d="M118 120H182L150 172Z" fill="#FFFFFF"/>
+            <path d="M125 124H175L150 165Z" fill="#C4501A"/>
+            <path d="M138 134H162" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            <!-- ボンネット -->
+            <path d="M0 338V318Q300 288 600 318V338Z" fill="#444B60"/>
+            <!-- 記録中の印 -->
+            <circle cx="24" cy="22" r="7" fill="#C4501A"/><rect x="38" y="17" width="64" height="10" rx="5" fill="#B4B9C8"/>
+            <!-- 走査の線 -->
+            <g class="vd-scan motion-only">
+              <rect x="0" y="-26" width="600" height="26" fill="url(#ai-video-scan)"/>
+              <rect x="0" y="-1.5" width="600" height="3" fill="#164EEC"/>
+            </g>
+          </g>
+          <path class="vd-box" style="--t:1250" d="M104 124V108H120M180 108H196V124M196 166V182H180M120 182H104V166" stroke="#C4501A" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>
+        <p class="vd-hit">一時停止無視</p>
+        <div class="vd-ai a-pop" style="--at:900"><x-icon name="Lightning" class="vd-ai-ic"></x-icon></div>
+      </div>
+      <!-- 時間の帯：検出した場面に印。再生の位置は 1 つめの印 -->
+      <div class="vd-time">
+        <svg width="600" height="40" viewBox="0 0 600 40" aria-hidden="true">
+          <rect x="0" y="15" width="600" height="10" rx="5" fill="#E4EBFD"/>
+          <rect class="vd-prog" x="0" y="15" width="132" height="10" rx="5" fill="#AFC3F9"/>
+          <rect class="vd-mark" style="--t:1500" x="126" y="6" width="12" height="28" rx="4" fill="#C4501A"/>
+          <rect class="vd-mark" style="--t:1650" x="262" y="10" width="10" height="20" rx="3.5" fill="#C4501A"/>
+          <rect class="vd-mark" style="--t:1800" x="398" y="10" width="10" height="20" rx="3.5" fill="#C4501A"/>
+          <rect class="vd-mark" style="--t:1950" x="520" y="10" width="10" height="20" rx="3.5" fill="#C4501A"/>
+        </svg>
+      </div>
+      <!-- 一覧 -->
+      <div class="vd-list">
+        <p class="vd-list-h a-fade" style="--at:1100">検出した場面</p>
+        <div class="vd-item vd-item-on a-left" style="--at:1550">
+          <svg class="vd-th" width="96" height="56" viewBox="0 0 96 56" aria-hidden="true"><rect width="96" height="56" rx="6" fill="#EEF3FE"/><path d="M14 56H82L52 24H44Z" fill="#D5DEF5"/><path d="M20 10H34L27 22Z" fill="#C4501A"/><path d="M16 6V8M16 6H19M38 6H35M38 6V8M38 26V24M38 26H35M16 26H19M16 26V24" stroke="#C4501A" stroke-width="2" stroke-linecap="round"/></svg>
+          <div><p class="vd-type">一時停止無視</p><span class="vd-meta" style="width:120px"></span></div>
+        </div>
+        <div class="vd-item a-left" style="--at:1700">
+          <svg class="vd-th" width="96" height="56" viewBox="0 0 96 56" aria-hidden="true"><rect width="96" height="56" rx="6" fill="#EEF3FE"/><path d="M14 56H82L52 24H44Z" fill="#D5DEF5"/><rect x="62" y="8" width="22" height="9" rx="4.5" fill="#141B3A"/><circle cx="66.5" cy="12.5" r="2.5" fill="#444B60"/><circle cx="73" cy="12.5" r="2.5" fill="#444B60"/><circle cx="79.5" cy="12.5" r="2.5" fill="#C4501A"/></svg>
+          <div><p class="vd-type">信号無視</p><span class="vd-meta" style="width:96px"></span></div>
+        </div>
+        <div class="vd-item a-left" style="--at:1850">
+          <svg class="vd-th" width="96" height="56" viewBox="0 0 96 56" aria-hidden="true"><rect width="96" height="56" rx="6" fill="#E4EBFD"/><circle cx="48" cy="24" r="10" fill="#AFC3F9"/><path d="M30 56C30 42 38 36 48 36S66 42 66 56Z" fill="#AFC3F9"/><path d="M38 23H58" stroke="#141B3A" stroke-width="3" stroke-linecap="round"/><path d="M60 14l10-4" stroke="#C4501A" stroke-width="3" stroke-linecap="round"/></svg>
+          <div><p class="vd-type">脇見</p><span class="vd-meta" style="width:132px"></span></div>
+        </div>
+        <div class="vd-item a-left" style="--at:2000">
+          <svg class="vd-th" width="96" height="56" viewBox="0 0 96 56" aria-hidden="true"><rect width="96" height="56" rx="6" fill="#E4EBFD"/><circle cx="48" cy="24" r="10" fill="#AFC3F9"/><path d="M30 56C30 42 38 36 48 36S66 42 66 56Z" fill="#AFC3F9"/><path d="M41 24Q44 27 47 24M49 24Q52 27 55 24" stroke="#141B3A" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M64 8H72L64 16H72" stroke="#C4501A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <div><p class="vd-type">居眠り</p><span class="vd-meta" style="width:108px"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="vd-steps">
+    <span class="vd-rail a-grow-y" style="--at:600;--dur:1.6s"></span>
+    <div class="vd-step a-rise" style="--at:500">
+      <div class="vd-ic a-pop" style="--at:560"><x-icon name="Video" class="vd-ic-s"></x-icon></div>
+      <div><h3 class="vd-st">映像をアップロード</h3><p class="vd-sd">数百台規模の車両の映像を登録</p></div>
+    </div>
+    <div class="vd-step a-rise" style="--at:900">
+      <div class="vd-ic vd-ic-main a-pop" style="--at:960"><x-icon name="Lightning" class="vd-ic-s"></x-icon></div>
+      <div><h3 class="vd-st">AIが解析・検出</h3><p class="vd-sd">脇見・居眠り・一時停止無視・信号無視</p></div>
+    </div>
+    <div class="vd-step a-rise" style="--at:1300">
+      <div class="vd-ic a-pop" style="--at:1360"><x-icon name="Clipboard" class="vd-ic-s"></x-icon></div>
+      <div><h3 class="vd-st">一覧で確認</h3><p class="vd-sd">検出された場面から、映像を再生</p></div>
+    </div>
+    <div class="vd-step a-rise" style="--at:1700">
+      <div class="vd-ic a-pop" style="--at:1760"><x-icon name="Users" class="vd-ic-s"></x-icon></div>
+      <div><h3 class="vd-st">安全指導に活用</h3><p class="vd-sd">データと映像に基づく、客観的な指導に</p></div>
+    </div>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2300"><p class="bar-point">POINT</p><p class="bar-text">映像を一本ずつ見なくても、<span class="bar-hl"><u>AIが見つけた場面</u></span>から見られます</p></div>
+</section>

@@ -49,9 +49,9 @@ def run_chrome(args, budget=8000, timeout=90):
         shutil.rmtree(prof, ignore_errors=True)
 
 
-def temp_build(only):
+def temp_build(only, deck=None):
     d = tempfile.mkdtemp(prefix='deck-build-')
-    path, n = build.build(d, only)
+    path, n = build.build(d, only, build.deck_path(deck))
     return d, path, n
 
 
@@ -61,7 +61,7 @@ def ids_in(path):
 
 
 def cmd_check(a):
-    d, path, n = temp_build(a.only)
+    d, path, n = temp_build(a.only, a.deck)
     r = run_chrome(['--window-size=1920,1080', '--dump-dom', f'file://{path}?check'], budget=9000)
     m = re.search(r'data-report="([^"]*)"', r.stdout)
     if not m:
@@ -84,7 +84,7 @@ def cmd_check(a):
 
 
 def cmd_shot(a):
-    d, path, n = temp_build(a.only)
+    d, path, n = temp_build(a.only, a.deck)
     os.makedirs(a.out_dir, exist_ok=True)
     ats = [int(x) for x in a.at.split(',')] if a.at else [None]
     for sid in ids_in(path):
@@ -103,8 +103,8 @@ def cmd_shot(a):
 
 
 def cmd_pdf(a):
-    d, path, n = temp_build(a.only)
-    out = os.path.abspath(a.out)
+    d, path, n = temp_build(a.only, a.deck)
+    out = os.path.abspath(a.out or os.path.join(build.ROOT, json.loads(build.read(build.deck_path(a.deck))).get('pdf') or f'SHINJIDAI_{a.deck}.pdf'))
     r = run_chrome(['--no-pdf-header-footer', f'--print-to-pdf={out}', f'file://{path}?static'], budget=10000, timeout=180)
     shutil.rmtree(d, ignore_errors=True)
     if not os.path.exists(out):
@@ -113,12 +113,20 @@ def cmd_pdf(a):
 
 
 def cmd_release(a):
-    """公開の前に: docs/ をつくり、PDF（ダウンロード用）と共有用の画像（og.png）を書き出して、もう一度 docs/ をつくる。"""
-    out = os.path.join(build.ROOT, 'docs')
-    deck = json.loads(build.read(os.path.join(build.SRC, 'deck.json')))
+    """公開の前に: 資料ごとに docs/（ほかの資料は docs/<名前>/）をつくり、PDF（ダウンロード用）と共有用の画像（og.png）を書き出して、もう一度つくる。"""
+    if a.deck != 'all':
+        build.deck_path(a.deck)  # 知らない名前なら、ここで止める
+    for name, dfile, sub in build.deck_files():
+        if a.deck in ('all', name):
+            release_one(dfile, os.path.join(build.ROOT, 'docs', sub) if sub else os.path.join(build.ROOT, 'docs'))
+
+
+def release_one(dfile, out):
+    print(f'── {os.path.relpath(dfile, build.ROOT)}')
+    deck = json.loads(build.read(dfile))
     sdir = os.path.join(out, 'shots')
     shutil.rmtree(sdir, ignore_errors=True)  # 古いページの画像を残さない
-    path, n = build.build(out)
+    path, n = build.build(out, None, dfile)
     pdf = deck.get('pdf')
     if pdf:
         dst = os.path.join(out, pdf)
@@ -135,7 +143,7 @@ def cmd_release(a):
         if not os.path.exists(img):
             print(f'ページの画像を書き出せませんでした: {sid}')
     print(f'shots: {sdir}（{len(os.listdir(sdir))} 枚）')
-    path, n = build.build(out)
+    path, n = build.build(out, None, dfile)
     print(f'built: {path}（{n} 枚）')
 
 
@@ -144,8 +152,10 @@ def main():
     sub = ap.add_subparsers(dest='cmd', required=True)
     c = sub.add_parser('check'); c.add_argument('--only', default='')
     s = sub.add_parser('shot'); s.add_argument('--out-dir', required=True); s.add_argument('--only', default=''); s.add_argument('--at', default='')
-    p = sub.add_parser('pdf'); p.add_argument('--out', default=os.path.join(build.ROOT, 'SHINJIDAI会社紹介.pdf')); p.add_argument('--only', default='')
-    sub.add_parser('release')
+    p = sub.add_parser('pdf'); p.add_argument('--out', default=None, help='省くと、資料の deck.json の pdf の名前で書き出す'); p.add_argument('--only', default='')
+    r = sub.add_parser('release'); r.add_argument('--deck', default='all')
+    for x in (c, s, p):
+        x.add_argument('--deck', default='main', help='資料の名前（src/decks/<名前>.json。省くと src/deck.json）')
     a = ap.parse_args()
     if a.cmd == 'release':
         return cmd_release(a)

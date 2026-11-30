@@ -4,6 +4,7 @@
   python3 tools/build.py                 src/ から docs/ をつくる（GitHub Pages で公開する形）
   python3 tools/build.py --out DIR       DIR につくる（確かめるときの一時フォルダなど）
   python3 tools/build.py --only a,b      そのページだけを入れる（表紙なども省ける。確認用）
+  python3 tools/build.py --deck intro    src/decks/intro.json の資料を docs/intro/ につくる（--deck all で全部）
 
 src/deck.json の slides の順にページを並べる。各ページ src/slides/<名前>.html は
 <section id="…" data-ch="03" data-topic="…"> で始まり、見出しと本文だけを書く。
@@ -57,6 +58,24 @@ def draw_icons(body, icons):
     return ICON_RE.sub(rep, body)
 
 
+def deck_files():
+    """資料の一覧: (名前, deck.json の場所, docs の下の出し先)。名前 main は src/deck.json（docs/ 直下）"""
+    out = [('main', os.path.join(SRC, 'deck.json'), '')]
+    ddir = os.path.join(SRC, 'decks')
+    if os.path.isdir(ddir):
+        for f in sorted(os.listdir(ddir)):
+            if f.endswith('.json'):
+                out.append((f[:-5], os.path.join(ddir, f), f[:-5]))
+    return out
+
+
+def deck_path(name):
+    for n, p, _ in deck_files():
+        if n == (name or 'main'):
+            return p
+    sys.exit(f'資料 {name} がありません（src/decks/{name}.json）')
+
+
 def nav_html(chapters, current):
     parts = []
     for num, name in chapters.items():
@@ -82,9 +101,13 @@ def build_slide(stem, deck, icons):
     else:
         attrs += f' class="{new_cls}"'
     if is_cover:
+        # 資料ごとの表紙の文言（deck.json の cover: kind・title・catch）
+        for key, cls_name in (('kind', 'cover-kind'), ('title', 'cover-title'), ('catch', 'cover-catch')):
+            if deck.get('cover', {}).get(key):
+                inner = re.sub(r'(<(p|h1) class="' + cls_name + r'[^"]*"[^>]*>).*?(</\2>)', lambda m: m.group(1) + deck['cover'][key] + m.group(3), inner, count=1, flags=re.S)
         body = f'<section{attrs}>\n{inner.strip()}\n</section>'
     else:
-        ch = attr(attrs, 'data-ch')
+        ch = deck.get('ch_map', {}).get(attr(attrs, 'data-ch'), attr(attrs, 'data-ch'))
         topic = attr(attrs, 'data-topic') or ''
         chapters = deck['chapters']
         if ch not in chapters:
@@ -96,8 +119,8 @@ def build_slide(stem, deck, icons):
     return draw_icons(body, icons)
 
 
-def build(out, only=None):
-    deck = json.loads(read(os.path.join(SRC, 'deck.json')))
+def build(out, only=None, deck_file=None):
+    deck = json.loads(read(deck_file or os.path.join(SRC, 'deck.json')))
     icons = json.loads(read(os.path.join(TOOLS, 'icons.json')))
     stems = deck['slides']
     if only:
@@ -135,7 +158,7 @@ def build(out, only=None):
         lst = [f'shots/{os.path.basename(p)}?v={hashlib.sha1(open(p, "rb").read()).hexdigest()[:8]}' for p in shots]
         page = page.replace('<div class="stage" id="stage">', f'<div class="stage" id="stage" data-shots="{html.escape(json.dumps(lst))}">')
     page = (page.replace('{{TITLE}}', title).replace('{{DESCRIPTION}}', desc)
-            .replace('{{PDF}}', html.escape(pdf) if pdf_ok else '').replace('{{OG_IMAGE}}', og_tag)
+            .replace('{{PDF}}', html.escape(pdf) if pdf_ok else '').replace('{{PDF_NAME}}', html.escape(deck.get('pdf_name', 'SHINJIDAI_会社紹介.pdf'))).replace('{{OG_IMAGE}}', og_tag)
             .replace('{{SLIDES}}', '\n\n'.join(slides)).replace('{{COUNT}}', str(len(slides))))
     write(os.path.join(out, 'index.html'), page)
     write(os.path.join(out, '.nojekyll'), '')
@@ -146,10 +169,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=os.path.join(ROOT, 'docs'))
     ap.add_argument('--only', default='')
+    ap.add_argument('--deck', default='main')
     a = ap.parse_args()
     only = [x.strip() for x in a.only.split(',') if x.strip()] or None
-    path, n = build(a.out, only)
-    print(f'built: {path}（{n} 枚）')
+    targets = deck_files() if a.deck == 'all' else [x for x in deck_files() if x[0] == a.deck] or [(a.deck, deck_path(a.deck), a.deck)]
+    for name, p, sub in targets:
+        out = os.path.join(a.out, sub) if a.deck == 'all' or name != 'main' else a.out
+        path, n = build(out, only, p)
+        print(f'built: {path}（{n} 枚）')
 
 
 if __name__ == '__main__':

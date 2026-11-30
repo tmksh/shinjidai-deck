@@ -1,0 +1,52 @@
+/* AI活用事例集 02：営業の自動化。上の図：顧客リスト → 文面を作成 → 送信 → 反応を確認 → 上を通って文面へ戻る（AI が次の内容を選ぶ）。
+   返信があれば橙の線で担当者 → 商談へ。下に、送り先ごとの反応と次の一通の画面のイメージと、開発の事例（営業DMの自動化ツール） */
+#ai-sales .sl-fig { position: relative; flex: none; margin-top: 30px; height: 310px; background: #EEF3FE; border-radius: 10px }
+#ai-sales .sl-svg { position: absolute; left: 0; top: 0 }
+#ai-sales .sl-tag { position: absolute; left: 24px; top: 20px; padding: 2px 16px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC }
+#ai-sales .sl-node { position: absolute; top: 164px; box-sizing: border-box; width: 84px; height: 84px; display: grid; place-items: center; background: #FFFFFF; border: 3px solid #AFC3F9; border-radius: 50% }
+#ai-sales .sl-ic { width: 40px; height: 40px; color: #164EEC }
+#ai-sales .sl-node-off { border-color: #C4501A }
+#ai-sales .sl-node-off .sl-ic { color: #C4501A }
+#ai-sales .sl-lab { position: absolute; top: 258px; width: 160px; font-size: 24px; font-weight: 700; line-height: 1.45; text-align: center; color: #141B3A; white-space: nowrap }
+#ai-sales .sl-ai { position: absolute; left: 666px; top: 30px; width: 68px; height: 68px; display: grid; place-items: center; background: #164EEC; border-radius: 50%; box-shadow: 0 0 0 6px #EEF3FE }
+#ai-sales .sl-ai-ic { width: 38px; height: 38px; color: #FAFBFF }
+#ai-sales .sl-ai-t { position: absolute; left: 500px; top: 106px; width: 400px; font-size: 24px; font-weight: 700; line-height: 1.45; text-align: center; color: #164EEC }
+#ai-sales .sl-reply { position: absolute; left: 1050px; top: 187px; padding: 0 14px; background: #FBEEE6; border: 2px solid #C4501A; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 34px; color: #C4501A }
+#ai-sales .sl-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .18) }
+
+/* 下の段 */
+#ai-sales .sl-row { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr) 596px; gap: 24px }
+
+/* 画面のイメージ：送り先ごとの反応と、次に送る内容 */
+#ai-sales .sl-screen { background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px; overflow: hidden }
+#ai-sales .sl-win { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; background: #F3F5FA; border-bottom: 2px solid #E4E8F2 }
+#ai-sales .sl-win span { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #D5DEF5 }
+#ai-sales .sl-win-t { margin-left: 10px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#ai-sales .sl-win-n { margin-left: auto; font-size: 24px; line-height: 1.4; color: #7A8095 }
+#ai-sales .sl-tbl { display: grid; grid-template-columns: 220px 190px 36px minmax(0, 1fr); align-items: center; column-gap: 18px; row-gap: 10px; padding: 12px 24px 16px }
+#ai-sales .sl-th { font-size: 24px; font-weight: 700; line-height: 1.4; color: #7A8095 }
+#ai-sales .sl-to { display: flex; align-items: center; gap: 12px }
+#ai-sales .sl-av { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #AFC3F9 }
+#ai-sales .sl-nm { height: 10px; border-radius: 5px; background: #D5DEF5 }
+#ai-sales .sl-pill { justify-self: start; box-sizing: border-box; padding: 0 14px; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 40px; white-space: nowrap }
+#ai-sales .sl-pill-off { background: #FBEEE6; color: #C4501A }
+#ai-sales .sl-pill-b { background: #E4EBFD; color: #164EEC }
+#ai-sales .sl-pill-l { background: #FFFFFF; box-shadow: inset 0 0 0 2px #AFC3F9; color: #164EEC }
+#ai-sales .sl-pill-g { background: #EDEFF5; color: #7A8095 }
+#ai-sales .sl-arw { width: 30px; height: 20px; background: #AFC3F9 }
+#ai-sales .sl-next { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; line-height: 1.5; color: #141B3A; white-space: nowrap }
+#ai-sales .sl-next-ic { flex: none; width: 26px; height: 26px; color: #164EEC }
+#ai-sales .sl-next-off, #ai-sales .sl-next-off .sl-next-ic { color: #C4501A }
+
+/* 開発の事例 */
+#ai-sales .sl-case { display: flex; flex-direction: column; justify-content: center; padding: 20px 26px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#ai-sales .sl-case-k { align-self: flex-start; padding: 2px 14px; background: #EEF3FE; border-radius: 6px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC }
+#ai-sales .sl-case-h { margin-top: 14px; display: flex; align-items: center; gap: 18px }
+#ai-sales .sl-case-t { font-size: 30px; font-weight: 700; line-height: 1.35; color: #141B3A }
+#ai-sales .sl-case-s { margin-top: 2px; font-size: 24px; line-height: 1.4; color: #7A8095 }
+#ai-sales .sl-m { margin-top: 18px; display: flex; align-items: center; gap: 12px }
+#ai-sales .sl-m + .sl-m { margin-top: 12px }
+#ai-sales .sl-m-k { flex: none; width: 200px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #444B60 }
+#ai-sales .sl-chips { display: flex; gap: 8px }
+#ai-sales .sl-chip { padding: 0 14px; background: #E4EBFD; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 42px; color: #164EEC; white-space: nowrap }
+#ai-sales .sl-chip-off { background: #FBEEE6; color: #C4501A }

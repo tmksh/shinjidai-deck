@@ -1,0 +1,67 @@
+/* 運送・産廃 02 できること（経営の数字）：左に毎日の業務データ（配車・勤怠・日報・請求）、線が集まって右の経営ホームの画面のイメージへ。
+   画面は売上・粗利率・稼働率・人件費率の数字、今月の売上の積み上がり（今日までの実績と月末の見込み）、車両ごとの粗利率（低い車両に印） */
+#lg-board .bd-body { position: relative; flex: none; margin-top: 30px; height: 640px }
+
+/* 左：毎日の業務データ */
+#lg-board .bd-src { position: absolute; left: 0; top: 112px; width: 330px; height: 400px }
+#lg-board .bd-src-h { font-size: 24px; font-weight: 700; line-height: 1.5; color: #164EEC }
+#lg-board .bd-chip { position: absolute; left: 0; box-sizing: border-box; width: 260px; height: 64px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#lg-board .bd-chip p { font-size: 24px; font-weight: 700; line-height: 1.3; color: #141B3A; white-space: nowrap }
+#lg-board .bd-chip-ic { flex: none; width: 42px; height: 42px; display: grid; place-items: center; background: #EEF3FE; border-radius: 50% }
+#lg-board .bd-chip-svg { width: 24px; height: 24px; color: #164EEC }
+#lg-board .bd-lines { position: absolute; left: 260px; top: 0; overflow: visible }
+#lg-board .bd-dot { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 4px rgba(22, 78, 236, .16) }
+
+/* 右：画面 */
+#lg-board .bd-app { position: absolute; left: 330px; top: 0; box-sizing: border-box; width: 1334px; height: 640px; display: flex; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#lg-board .bd-side { flex: none; width: 210px; box-sizing: border-box; padding: 24px 14px; background: #141B3A }
+#lg-board .bd-app-name { margin: 0 10px 20px; padding-left: 12px; border-left: 4px solid #164EEC; font-size: 26px; font-weight: 700; line-height: 1.3; color: #FAFBFF }
+#lg-board .bd-menu { margin-top: 6px; height: 52px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #B4B9C8; white-space: nowrap }
+#lg-board .bd-menu-on { background: rgba(255, 255, 255, .12); color: #FAFBFF }
+#lg-board .bd-menu-ic { flex: none; width: 24px; height: 24px }
+#lg-board .bd-badge { margin-left: auto; width: 30px; height: 30px; display: grid; place-items: center; background: #164EEC; border-radius: 50%; font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#lg-board .bd-main { flex: 1; box-sizing: border-box; display: flex; flex-direction: column; padding: 20px 28px 24px }
+#lg-board .bd-top { height: 52px; display: flex; align-items: center; gap: 16px }
+#lg-board .bd-page { font-size: 30px; font-weight: 700; line-height: 1.2; color: #141B3A }
+#lg-board .bd-date { display: flex; align-items: center; gap: 8px; padding: 4px 14px; background: #EEF3FE; border-radius: 999px; font-size: 24px; line-height: 1.3; color: #444B60 }
+#lg-board .bd-live { width: 10px; height: 10px; border-radius: 50%; background: #164EEC }
+#lg-board .bd-img { margin-left: auto; padding: 4px 14px; background: #EEF3FE; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #164EEC }
+#lg-board .bd-kpis { margin-top: 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
+#lg-board .bd-kpi { padding: 12px 20px 14px; border: 2px solid #D5DEF5; border-radius: 10px }
+#lg-board .bd-k { font-size: 24px; line-height: 1.4; color: #7A8095 }
+#lg-board .bd-v { display: flex; align-items: baseline; margin-top: 2px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 40px; font-weight: 700; line-height: 1.2; color: #141B3A; white-space: nowrap }
+#lg-board .bd-u { margin-left: 4px; font-family: 'Noto Sans JP', sans-serif; font-size: 24px; color: #444B60 }
+#lg-board .bd-panels { flex: 1; margin-top: 16px; display: grid; grid-template-columns: 590px minmax(0, 1fr); gap: 16px }
+#lg-board .bd-panel { position: relative; box-sizing: border-box; padding: 14px 22px; border: 2px solid #D5DEF5; border-radius: 10px }
+#lg-board .bd-ph { height: 36px; display: flex; align-items: center; justify-content: space-between }
+#lg-board .bd-pt { font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A; white-space: nowrap }
+#lg-board .bd-legend { display: flex; gap: 18px }
+#lg-board .bd-lg { display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 1.3; color: #444B60; white-space: nowrap }
+#lg-board .bd-sw { width: 26px; height: 0; border-top: 4px solid #164EEC; border-radius: 2px }
+#lg-board .bd-sw-proj { border-top: 3px dashed #164EEC }
+#lg-board .bd-sw-goal { border-top: 3px dotted #7A8095 }
+
+/* 売上の積み上がり */
+#lg-board .bd-svg { position: absolute; left: 22px; top: 64px; overflow: visible }
+#lg-board .bd-today { position: absolute; left: 323px; top: 74px; padding: 2px 12px; background: #164EEC; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #FAFBFF }
+#lg-board .bd-ax { position: absolute; bottom: 10px; font-family: 'Inter', sans-serif; font-size: 24px; line-height: 1.3; color: #7A8095 }
+
+/* 車両ごとの粗利率 */
+#lg-board .bd-table .bd-ph { margin-bottom: 8px }
+#lg-board .bd-tr { margin-top: 4px; height: 54px; box-sizing: border-box; display: grid; grid-template-columns: 84px minmax(0, 1fr) 80px 28px; align-items: center; gap: 12px; padding: 0 10px; border-radius: 8px }
+#lg-board .bd-car { font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#lg-board .bd-track { display: block; height: 16px; background: #EEF3FE; border-radius: 8px; overflow: hidden }
+#lg-board .bd-bar { display: block; height: 100%; background: #164EEC; border-radius: 8px }
+#lg-board .bd-num { text-align: right; font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#lg-board .bd-tr-low { background: #FBEEE6 }
+#lg-board .bd-tr-low .bd-bar { background: #C4501A }
+#lg-board .bd-tr-low .bd-num { color: #A8461A }
+#lg-board .bd-warn { display: grid; place-items: center }
+#lg-board .bd-warn-ic { width: 26px; height: 26px; color: #C4501A }
+
+/* ── 動き ── */
+#lg-board.is-active .bd-area { animation: a-fade .8s ease 1700ms both }
+#lg-board.is-active .bd-proj { animation: a-fade .6s ease 2150ms both }
+#lg-board.is-active .bd-tr-low { animation: lg-board-low .6s ease 1900ms both }
+@keyframes lg-board-low { from { background: rgba(251, 238, 230, 0) } }
+#lg-board.is-active .bd-warn { animation: a-pop .45s var(--ease-back) 2000ms both }

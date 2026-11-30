@@ -1,0 +1,72 @@
+/* 開発事例｜営業DMの自動化：左に以前の手作業（課題）、中に自動で進む工程とツールの画面（工程に合わせて画面の該当する所が光る）、右に担当者の仕事の変化（変わったこと） */
+#c-dm .dm-card { margin-top: 26px; padding: 22px 28px 24px }
+#c-dm .dm-body { margin-top: 16px; display: grid; grid-template-columns: 380px 34px minmax(0, 1fr) 34px 392px; column-gap: 12px; align-items: stretch }
+#c-dm .dm-arw { align-self: center }
+#c-dm .dm-col { box-sizing: border-box; display: flex; flex-direction: column; padding: 14px 20px 20px; border-radius: 8px }
+#c-dm .dm-key { font-size: 24px; font-weight: 700; line-height: 1.5; color: #164EEC }
+
+/* ── 課題：担当者がすべて手作業 ── */
+#c-dm .dm-before { background: #EDEFF5 }
+#c-dm .dm-who { margin-top: 14px; display: flex; align-items: center; gap: 10px }
+#c-dm .dm-av { flex: none; box-sizing: border-box; width: 48px; height: 48px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #B4B9C8; border-radius: 50% }
+#c-dm .dm-av-ic { width: 26px; height: 26px; color: #7A8095 }
+#c-dm .dm-who-t { font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A; white-space: nowrap }
+#c-dm .dm-tasks { margin-top: 16px; display: flex; flex-direction: column; gap: 12px }
+#c-dm .dm-task { box-sizing: border-box; height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 14px; background: #FFFFFF; border: 2px solid #E4E8F2; border-radius: 8px; font-size: 24px; line-height: 1; color: #444B60; white-space: nowrap }
+#c-dm .dm-task-ic { flex: none; width: 24px; height: 24px; color: #7A8095 }
+#c-dm .dm-pain { margin-top: auto; font-size: 24px; line-height: 1.55; color: #444B60 }
+
+/* ── 仕組み：自動で進む工程（担当者の工程だけ青く塗る）と、ツールの画面 ── */
+#c-dm .dm-mid { margin-top: 0; display: flex; flex-direction: column }
+#c-dm .dm-flow { margin-top: 10px; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px }
+#c-dm .dm-chip { position: relative; flex: none; box-sizing: border-box; height: 44px; display: flex; align-items: center; gap: 5px; padding: 0 12px 0 10px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 22px; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#c-dm .dm-chip-ic { flex: none; width: 22px; height: 22px; color: #164EEC }
+#c-dm .dm-chip-me { background: #164EEC; border-color: #164EEC; color: #FAFBFF }
+#c-dm .dm-chip-me .dm-chip-ic { color: #FAFBFF }
+#c-dm .dm-ring { position: absolute; inset: -2px; box-sizing: border-box; border: 3px solid #164EEC; border-radius: 22px; opacity: 0 }
+#c-dm .dm-to { flex: none; width: 14px; height: 14px; background: #AFC3F9; clip-path: polygon(0 20%, 55% 20%, 55% 0, 100% 50%, 55% 100%, 55% 80%, 0 80%) }
+
+#c-dm .dm-shot { margin: 12px auto 0; width: 624px; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#c-dm .dm-bar { height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #F3F5FA; border-bottom: 1px solid #E4E8F2 }
+#c-dm .dm-bar i { width: 9px; height: 9px; border-radius: 50%; background: #C9D4F2 }
+#c-dm .dm-img { position: relative }
+#c-dm .dm-img img { width: 100%; height: auto }
+#c-dm .dm-spot { position: absolute; box-sizing: border-box; border: 3px solid #164EEC; border-radius: 8px; box-shadow: 0 0 0 4px rgba(22, 78, 236, .16); opacity: 0 }
+
+/* ── 変わったこと：担当者の仕事（以前 → いま）と、3 つの変化 ── */
+#c-dm .dm-after { background: #FFFFFF; border: 2px solid #AFC3F9 }
+#c-dm .dm-time-h { margin-top: 10px; font-size: 24px; line-height: 1.5; color: #444B60 }
+#c-dm .dm-time { margin-top: 8px; display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 10px 8px }
+#c-dm .dm-time-k { font-size: 24px; font-weight: 700; line-height: 1; color: #7A8095 }
+#c-dm .dm-time-now { color: #164EEC }
+#c-dm .dm-seg-row { height: 52px; display: flex; gap: 4px }
+#c-dm .dm-seg-row span { flex: 1; display: grid; place-items: center; border-radius: 6px }
+#c-dm .dm-seg-old span { background: #E4E8F2 }
+#c-dm .dm-seg-old .dm-seg-ic { color: #7A8095 }
+#c-dm .dm-seg-new span { background: #164EEC; transform-origin: left center }
+#c-dm .dm-seg-new .dm-seg-b { background: #6F93F3 }
+#c-dm .dm-seg-new .dm-seg-ic { color: #FAFBFF }
+#c-dm .dm-seg-ic { width: 24px; height: 24px }
+#c-dm .dm-gains { margin-top: auto; display: flex; flex-direction: column; gap: 16px }
+#c-dm .dm-gain { display: flex; align-items: flex-start; gap: 10px }
+#c-dm .dm-gain-ic { flex: none; width: 40px; height: 40px; margin-top: 2px; display: grid; place-items: center; background: #EEF3FE; border-radius: 50% }
+#c-dm .dm-gain-svg { width: 22px; height: 22px; color: #164EEC }
+#c-dm .dm-gain p { font-size: 24px; line-height: 1.5; color: #141B3A }
+
+/* ── 動き ── */
+/* 工程の札：ぽんと出て、そのあと 9 秒ごとに左から順に光る（画面の該当する所も同時に光る） */
+#c-dm.is-active .dm-chip { animation: c-dm-in .5s var(--ease-back) both, c-dm-chip 9s ease infinite; animation-delay: calc(var(--at) * 1ms), calc(1400ms + var(--k) * 640ms) }
+#c-dm.is-active .dm-chip-me { animation: c-dm-in .5s var(--ease-back) both, c-dm-chip-me 9s ease infinite; animation-delay: calc(var(--at) * 1ms), calc(1400ms + var(--k) * 640ms) }
+@keyframes c-dm-in { from { opacity: 0; transform: scale(.8) } }
+@keyframes c-dm-chip { 0%, 7.5%, 100% { background: #FFFFFF; border-color: #AFC3F9; box-shadow: 0 0 0 0 rgba(22, 78, 236, 0) } 1.5%, 5.5% { background: #E4EBFD; border-color: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .14) } }
+@keyframes c-dm-chip-me { 0%, 10%, 100% { box-shadow: 0 0 0 0 rgba(22, 78, 236, 0) } 1.5%, 8% { box-shadow: 0 0 0 6px rgba(22, 78, 236, .22) } }
+#c-dm.is-active .dm-spot { animation: c-dm-spot 9s ease infinite; animation-delay: calc(1400ms + var(--k) * 640ms) }
+@keyframes c-dm-spot { 0% { opacity: 0; transform: scale(1.04) } 1.5% { opacity: 1; transform: none } 5.5% { opacity: 1 } 7.5%, 100% { opacity: 0 } }
+/* 担当者の工程：返信を待つあいだ、波紋がゆっくり広がる */
+#c-dm.is-active .dm-ring { animation: c-dm-ring 3s var(--ease) 3.4s infinite }
+@keyframes c-dm-ring { 0% { opacity: .55; transform: scale(1) } 100% { opacity: 0; transform: scale(1.18, 1.5) } }
+/* いまの担当者の仕事：返信対応と商談の帯が左から伸びる */
+#c-dm.is-active .dm-seg-new span { animation: c-dm-grow .6s var(--ease) both }
+#c-dm.is-active .dm-seg-new .dm-seg-a { animation-delay: 1500ms }
+#c-dm.is-active .dm-seg-new .dm-seg-b { animation-delay: 1650ms }
+@keyframes c-dm-grow { from { opacity: 0; transform: scaleX(.2) } }

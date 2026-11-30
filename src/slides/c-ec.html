@@ -1,0 +1,98 @@
+<section id="c-ec" data-ch="cs" data-topic="EC・データ分析">
+<h2 class="title a-rise" style="--at:120">EC媒体ごとのデータを、<span class="hl">同じ条件で</span>比べる設計</h2>
+<div class="card ec-card a-rise" style="--at:240">
+  <div class="card-head"><div class="tile"><x-icon name="Chart" class="tile-ic"></x-icon></div><div class="head-text"><h3 class="card-title">EC媒体データの集計・可視化</h3><p class="card-sub">開発相談・設計支援 ／ ブランドメーカーのEC事業部</p></div></div>
+  <div class="ec-body">
+    <!-- 課題：媒体ごとに、データの持ち方が違う -->
+    <div class="ec-col ec-before a-rise" style="--at:380">
+      <p class="ec-key">こんなとき</p>
+      <div class="ec-media">
+        <div class="ec-m a-left" style="--at:520">
+          <div class="ec-m-name"><x-icon name="Store" class="ec-m-ic"></x-icon><p>媒体A</p></div>
+          <div class="ec-tb"><p class="ec-th"><i style="width:44px;background:#AFC3F9"></i><i style="width:28px;background:#C9D4F2"></i><i style="width:56px;background:#B4B9C8"></i></p><p class="ec-tr"><i style="width:44px"></i><i style="width:28px"></i><i style="width:56px"></i></p><p class="ec-tr"><i style="width:44px"></i><i style="width:28px"></i><i style="width:56px"></i></p></div>
+        </div>
+        <div class="ec-m a-left" style="--at:620">
+          <div class="ec-m-name"><x-icon name="Store" class="ec-m-ic"></x-icon><p>媒体B</p></div>
+          <div class="ec-tb"><p class="ec-th"><i style="width:30px;background:#B4B9C8"></i><i style="width:62px;background:#AFC3F9"></i><i style="width:36px;background:#E4E8F2"></i></p><p class="ec-tr"><i style="width:30px"></i><i style="width:62px"></i><i style="width:36px"></i></p><p class="ec-tr"><i style="width:30px"></i><i style="width:62px"></i><i style="width:36px"></i></p></div>
+        </div>
+        <div class="ec-m a-left" style="--at:720">
+          <div class="ec-m-name"><x-icon name="Store" class="ec-m-ic"></x-icon><p>媒体C</p></div>
+          <div class="ec-tb"><p class="ec-th"><i style="width:68px;background:#C9D4F2"></i><i style="width:60px;background:#B4B9C8"></i></p><p class="ec-tr"><i style="width:68px"></i><i style="width:60px"></i></p><p class="ec-tr"><i style="width:68px"></i><i style="width:60px"></i></p></div>
+        </div>
+      </div>
+      <p class="ec-pain a-fade" style="--at:860">媒体ごとに項目が違い、<br>そのままでは比べにくい</p>
+    </div>
+    <x-shape kind="arrow-right" class="arw ec-arw a-fade" style="--at:900"></x-shape>
+    <!-- 設計したもの：取得から画面までの流れと、画面構成のイメージ -->
+    <div class="dg ec-mid a-rise" style="--at:480">
+      <p class="dg-label">仕組み</p>
+      <div class="ec-flow">
+        <p class="ec-chip" style="--at:700;--k:0"><x-icon name="Store" class="ec-chip-ic"></x-icon>取得</p>
+        <i class="ec-to a-fade" style="--at:760"></i>
+        <p class="ec-chip ec-chip-main" style="--at:800;--k:1"><x-icon name="Link" class="ec-chip-ic"></x-icon>項目の対応</p>
+        <i class="ec-to a-fade" style="--at:860"></i>
+        <p class="ec-chip" style="--at:900;--k:2"><x-icon name="Database" class="ec-chip-ic"></x-icon>集計・保存</p>
+        <i class="ec-to a-fade" style="--at:960"></i>
+        <p class="ec-chip" style="--at:1000;--k:3"><x-icon name="Dashboard" class="ec-chip-ic"></x-icon>画面</p>
+      </div>
+      <div class="ec-win a-rise" style="--at:640">
+        <div class="ec-bar"><i></i><i></i><i></i><p class="ec-bar-t">画面構成のイメージ</p></div>
+        <div class="ec-dash">
+          <!-- 売上推移：媒体ごとの線 -->
+          <div class="ec-p ec-p-line">
+            <p class="ec-p-t">売上推移</p>
+            <div class="ec-legend"><p><i style="background:#164EEC"></i>媒体A</p><p><i style="background:#6F93F3"></i>媒体B</p><p><i style="background:#AFC3F9"></i>媒体C</p></div>
+            <svg class="ec-line" width="316" height="206" viewBox="0 0 316 206" aria-hidden="true">
+              <path d="M8 14H308M8 62H308M8 110H308M8 158H308" stroke="#EEF3FE" stroke-width="2" fill="none"/>
+              <path d="M8 200H308" stroke="#D5DEF5" stroke-width="2" fill="none"/>
+              <path class="a-draw" style="--at:1500;--dur:1s" pathLength="1" d="M10 176L52 182L94 170L136 174L178 162L220 166L262 156L304 150" stroke="#AFC3F9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+              <path class="a-draw" style="--at:1400;--dur:1s" pathLength="1" d="M10 150L52 140L94 146L136 128L178 120L220 126L262 108L304 100" stroke="#6F93F3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+              <path class="a-draw" style="--at:1300;--dur:1s" pathLength="1" d="M10 128L52 112L94 120L136 92L178 98L220 68L262 54L304 40" stroke="#164EEC" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+              <circle class="a-pop" style="--at:2250" cx="304" cy="40" r="6" fill="#164EEC" stroke="#FFFFFF" stroke-width="2.5"/>
+            </svg>
+            <span class="ec-live a-pulse motion-only" style="--at:2600;--dur:2.6s"></span>
+          </div>
+          <!-- 競合比較：自社（濃い青）と競合（薄い青） -->
+          <div class="ec-p ec-p-bars">
+            <p class="ec-p-t">競合比較</p>
+            <svg class="ec-bars" width="212" height="96" viewBox="0 0 212 96" aria-hidden="true">
+              <rect class="ec-gx" style="--t:1500" x="0" y="2" width="176" height="11" rx="5.5" fill="#164EEC"/>
+              <rect class="ec-gx" style="--t:1560" x="0" y="16" width="132" height="11" rx="5.5" fill="#C9D4F2"/>
+              <rect class="ec-gx" style="--t:1620" x="0" y="36" width="118" height="11" rx="5.5" fill="#164EEC"/>
+              <rect class="ec-gx" style="--t:1680" x="0" y="50" width="160" height="11" rx="5.5" fill="#C9D4F2"/>
+              <rect class="ec-gx" style="--t:1740" x="0" y="70" width="148" height="11" rx="5.5" fill="#164EEC"/>
+              <rect class="ec-gx" style="--t:1800" x="0" y="84" width="96" height="11" rx="5.5" fill="#C9D4F2"/>
+            </svg>
+          </div>
+          <!-- カテゴリ別：円 -->
+          <div class="ec-p ec-p-pie">
+            <p class="ec-p-t">カテゴリ別</p>
+            <div class="ec-pie-row">
+              <svg class="ec-pie" width="92" height="92" viewBox="0 0 92 92" aria-hidden="true">
+                <g transform="rotate(-90 46 46)" fill="none" stroke-width="18">
+                  <circle cx="46" cy="46" r="34" pathLength="100" stroke="#164EEC" stroke-dasharray="40 100"/>
+                  <circle cx="46" cy="46" r="34" pathLength="100" stroke="#6F93F3" stroke-dasharray="25 100" stroke-dashoffset="-40"/>
+                  <circle cx="46" cy="46" r="34" pathLength="100" stroke="#AFC3F9" stroke-dasharray="20 100" stroke-dashoffset="-65"/>
+                  <circle cx="46" cy="46" r="34" pathLength="100" stroke="#D5DEF5" stroke-dasharray="15 100" stroke-dashoffset="-85"/>
+                  <circle class="ec-pie-cover" cx="46" cy="46" r="34" pathLength="100" stroke="#FFFFFF" stroke-width="20" stroke-dasharray="0 100"/>
+                </g>
+              </svg>
+              <div class="ec-pie-leg"><i style="--c:#164EEC;--w:58px"></i><i style="--c:#6F93F3;--w:44px"></i><i style="--c:#AFC3F9;--w:52px"></i><i style="--c:#D5DEF5;--w:36px"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <x-shape kind="arrow-right" class="arw ec-arw a-fade" style="--at:1300"></x-shape>
+    <!-- 整理できたこと -->
+    <div class="ec-col ec-after a-rise" style="--at:1150">
+      <p class="ec-key">整理できたこと</p>
+      <ul class="ec-done">
+        <li class="ec-d a-rise" style="--at:1700"><span class="ec-ck a-pop" style="--at:1900"><x-icon name="Check" class="ec-ck-ic"></x-icon></span><div><p class="ec-d-t">データの取得条件</p><p class="ec-d-s">媒体ごとの取得・照合</p></div></li>
+        <li class="ec-d a-rise" style="--at:1820"><span class="ec-ck a-pop" style="--at:2020"><x-icon name="Check" class="ec-ck-ic"></x-icon></span><div><p class="ec-d-t">集計する項目</p><p class="ec-d-s">売上・競合・カテゴリ</p></div></li>
+        <li class="ec-d a-rise" style="--at:1940"><span class="ec-ck a-pop" style="--at:2140"><x-icon name="Check" class="ec-ck-ic"></x-icon></span><div><p class="ec-d-t">画面の構成</p><p class="ec-d-s">分析を確かめる<br>ダッシュボード</p></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>

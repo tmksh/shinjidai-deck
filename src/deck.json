@@ -2,6 +2,7 @@
   "title": "株式会社SHINJIDAI 会社紹介｜事業を伸ばす仕組みづくり",
   "description": "システム・アプリ開発、AI・DX、Web・マーケティングを支援する株式会社SHINJIDAIのご紹介です。課題の整理から開発・運用まで、現場に入り込んで伴走します。",
   "pdf": "SHINJIDAI_company-profile.pdf",
+  "pdf_name": "SHINJIDAI_会社紹介.pdf",
   "og_image": "https://tmksh.github.io/shinjidai-deck/og.png",
   "chapters": {
     "01": "SHINJIDAIとは",

@@ -1,0 +1,38 @@
+{
+  "title": "株式会社SHINJIDAI AI活用事例集",
+  "description": "社内でのAIの使い方から、システムへのAIの組み込みまで、SHINJIDAIの事例をまとめました。",
+  "pdf": "SHINJIDAI_ai-cases.pdf",
+  "pdf_name": "SHINJIDAI_AI活用事例集.pdf",
+  "cover": {
+    "kind": "AI活用事例集",
+    "title": "AIを業務の<br>力にする",
+    "catch": "社内での活用から、システムへの<br>組み込みまでの事例"
+  },
+  "chapters": {
+    "01": "AIの使い方",
+    "02": "社内での活用",
+    "03": "システムへの組み込み",
+    "04": "会社概要"
+  },
+  "ch_map": {
+    "ai1": "01",
+    "ai2": "02",
+    "ai3": "03",
+    "02": "03",
+    "05": "03",
+    "07": "04"
+  },
+  "slides": [
+    "00-cover",
+    "ai-map",
+    "ai-agent",
+    "ai-sales",
+    "04-ai",
+    "14-signai",
+    "15-signrag",
+    "ai-video",
+    "ai-analysis",
+    "17-company"
+  ],
+  "og_image": "https://tmksh.github.io/shinjidai-deck/ai/og.png"
+}

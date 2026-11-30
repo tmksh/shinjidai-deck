@@ -1,0 +1,230 @@
+<section id="ai-map" data-ch="ai1" data-topic="2つの使い方と事例">
+<h2 class="title a-rise" style="--at:120">社内で使うAIと、<span class="hl">システムに組み込むAI</span></h2>
+<div class="mp-body">
+  <!-- ① 社内での活用 -->
+  <div class="mp-group mp-g1 a-rise" style="--at:260">
+    <div class="mp-head">
+      <p class="mp-no">02</p>
+      <div><h3 class="mp-h">社内での活用</h3><p class="mp-sub">開発・営業・記事づくりを速く</p></div>
+    </div>
+    <div class="mp-items">
+      <a class="mp-item" href="#ai-agent">
+        <div class="mp-thumb a-pop" style="--at:480">
+          <svg width="228" height="280" viewBox="0 0 228 280" aria-hidden="true">
+            <!-- 窓口のAI → 役割ごとのAI → 担当者の承認 -->
+            <path class="a-draw" style="--at:900;--dur:.45s" pathLength="1" d="M100 100C78 112 52 112 52 134M114 104V134M128 100C150 112 176 112 176 134" stroke="#164EEC" stroke-width="3" fill="none"/>
+            <path class="a-draw" style="--at:1350;--dur:.45s" pathLength="1" d="M52 182C52 204 92 204 106 214M114 182V212M176 182C176 204 136 204 122 214" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+            <g class="mp-pop" style="--t:620">
+              <circle cx="114" cy="70" r="36" fill="#164EEC"/>
+              <path d="M114 44V36" stroke="#FAFBFF" stroke-width="3" stroke-linecap="round"/><circle cx="114" cy="34" r="3.5" fill="#FAFBFF"/>
+              <rect x="93" y="50" width="42" height="34" rx="11" fill="#FAFBFF"/>
+              <circle cx="105" cy="66" r="3.6" fill="#141B3A"/><circle cx="123" cy="66" r="3.6" fill="#141B3A"/>
+              <path d="M109 75Q114 79 119 75" stroke="#141B3A" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            </g>
+            <g class="mp-pop" style="--t:1000">
+              <circle cx="52" cy="158" r="24" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5"/>
+              <rect x="40" y="149" width="24" height="18" rx="3" fill="none" stroke="#164EEC" stroke-width="2.4"/><path d="M40 154.5H64" stroke="#164EEC" stroke-width="2.4"/>
+            </g>
+            <g class="mp-pop" style="--t:1080">
+              <circle cx="114" cy="158" r="24" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5"/>
+              <rect x="105" y="146" width="18" height="24" rx="3" fill="none" stroke="#164EEC" stroke-width="2.4"/><path d="M109 153H119M109 158H119M109 163H115" stroke="#164EEC" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+            <g class="mp-pop" style="--t:1160">
+              <circle cx="176" cy="158" r="24" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5"/>
+              <rect x="164" y="150" width="24" height="17" rx="3" fill="none" stroke="#164EEC" stroke-width="2.4"/><path d="M164.5 151.5L176 160L187.5 151.5" stroke="#164EEC" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+            </g>
+            <g class="mp-pop" style="--t:1600">
+              <circle cx="114" cy="238" r="26" fill="#FFFFFF" stroke="#164EEC" stroke-width="2.5"/>
+              <circle cx="114" cy="231" r="7" fill="#164EEC"/><path d="M101 251C101 243 106.5 240 114 240S127 243 127 251Z" fill="#164EEC"/>
+            </g>
+            <g class="mp-pop" style="--t:1800">
+              <circle cx="136" cy="218" r="11" fill="#164EEC" stroke="#EEF3FE" stroke-width="3"/>
+              <path d="M131 218l3.5 3.5 6-6.5" stroke="#FAFBFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </g>
+          </svg>
+          <p class="mp-pg">P.3</p>
+        </div>
+        <p class="mp-name a-fade" style="--at:620">AIエージェントで<br>仕事を分担</p>
+      </a>
+      <a class="mp-item" href="#ai-sales">
+        <div class="mp-thumb a-pop" style="--at:570">
+          <svg width="228" height="280" viewBox="0 0 228 280" aria-hidden="true">
+            <!-- 文面 → 送信 → 反応 → 次の文面（くり返す）。返信は担当者へ -->
+            <path class="a-draw" style="--at:950;--dur:.9s" pathLength="1" d="M114 62A66 66 0 1 1 114 194A66 66 0 1 1 114 62" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+            <path class="a-fade" style="--at:1500;--dur:.3s" d="M174.7 101.1L163.5 93.7L173.9 87.7Z" fill="#164EEC"/>
+            <path class="a-fade" style="--at:1500;--dur:.3s" d="M107 194L119 188L119 200Z" fill="#164EEC"/>
+            <path class="a-fade" style="--at:1500;--dur:.3s" d="M60.3 88.9L59.5 102.3L49.1 96.3Z" fill="#164EEC"/>
+            <g class="mp-pop" style="--t:1050">
+              <circle cx="114" cy="62" r="24" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5"/>
+              <rect x="102" y="54" width="24" height="17" rx="3" fill="none" stroke="#164EEC" stroke-width="2.4"/><path d="M102.5 55.5L114 64L125.5 55.5" stroke="#164EEC" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+            </g>
+            <g class="mp-pop" style="--t:1130">
+              <circle cx="171" cy="161" r="24" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5"/>
+              <path d="M161 171V160M168 171V152M175 171V156M182 171V148" stroke="#164EEC" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g class="mp-pop" style="--t:1210">
+              <circle cx="57" cy="161" r="24" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5"/>
+              <path d="M49 170L51 162L65 148L71 154L57 168Z" fill="none" stroke="#164EEC" stroke-width="2.4" stroke-linejoin="round"/>
+            </g>
+            <g class="mp-pop" style="--t:1300">
+              <circle cx="114" cy="128" r="22" fill="#164EEC"/>
+              <path d="M114 114Q116 126 128 128Q116 130 114 142Q112 130 100 128Q112 126 114 114Z" fill="#FFCF5C"/>
+            </g>
+            <path class="a-draw" style="--at:1700;--dur:.4s" pathLength="1" d="M184 182C192 200 192 214 184 224" stroke="#C4501A" stroke-width="3" fill="none"/>
+            <g class="mp-pop" style="--t:1950">
+              <path d="M150 226H200Q208 226 208 234V252Q208 260 200 260H170L160 268V260H150Q142 260 142 252V234Q142 226 150 226Z" fill="#C4501A"/>
+              <path d="M154 238H196M154 248H184" stroke="#FAFBFF" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <p class="mp-pg">P.4</p>
+        </div>
+        <p class="mp-name a-fade" style="--at:710">営業メールの<br>自動化</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- 社内で得た知見を、組み込みに活かす -->
+  <div class="mp-link">
+    <div class="mp-wire">
+      <svg width="128" height="40" viewBox="0 0 128 40" aria-hidden="true">
+        <path class="a-draw" style="--at:1300;--dur:.5s" pathLength="1" d="M0 20H112" stroke="#164EEC" stroke-width="3" fill="none"/>
+        <path class="a-fade" style="--at:1700;--dur:.25s" d="M108 10l16 10-16 10z" fill="#164EEC"/>
+      </svg>
+      <span class="mp-dot a-travel motion-only" style="--at:2200;--dur:2.4s;offset-path:path('M0 20H108')"></span>
+    </div>
+    <div class="mp-bulb a-pop" style="--at:1400"><x-icon name="Lightbulb" class="mp-bulb-ic"></x-icon></div>
+    <p class="mp-link-t a-fade" style="--at:1500">知見を<br>活かす</p>
+  </div>
+
+  <!-- ② システムへの組み込み -->
+  <div class="mp-group mp-g2 a-rise" style="--at:360">
+    <div class="mp-head">
+      <p class="mp-no">03</p>
+      <div><h3 class="mp-h">システムへの組み込み</h3><p class="mp-sub">お客さまの業務と自社サービスに、AIを</p></div>
+    </div>
+    <div class="mp-items">
+      <a class="mp-item" href="#ai">
+        <div class="mp-thumb a-pop" style="--at:660">
+          <svg width="228" height="280" viewBox="0 0 228 280" aria-hidden="true">
+            <!-- 質問 → 資料を根拠にした回答（出典つき） -->
+            <rect x="20" y="56" width="188" height="204" rx="14" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.5"/>
+            <g class="mp-pop" style="--t:1000">
+              <path d="M84 70H184Q192 70 192 78V96Q192 104 184 104H178L182 114L168 104H84Q76 104 76 96V78Q76 70 84 70Z" fill="#164EEC"/>
+              <path d="M90 82H176M90 93H150" stroke="#FAFBFF" stroke-width="3.4" stroke-linecap="round"/>
+            </g>
+            <g class="mp-pop" style="--t:1250">
+              <circle cx="44" cy="136" r="14" fill="#164EEC"/>
+              <rect x="36" y="130" width="16" height="12" rx="4" fill="#FAFBFF"/><circle cx="41" cy="136" r="1.6" fill="#141B3A"/><circle cx="47" cy="136" r="1.6" fill="#141B3A"/>
+              <rect x="66" y="124" width="126" height="80" rx="10" fill="#EEF3FE"/>
+            </g>
+            <path class="mp-line" style="--t:1450" d="M78 140H178" stroke="#AFC3F9" stroke-width="3.4" stroke-linecap="round"/>
+            <path class="mp-line" style="--t:1550" d="M78 153H170" stroke="#AFC3F9" stroke-width="3.4" stroke-linecap="round"/>
+            <path class="mp-line" style="--t:1650" d="M78 166H150" stroke="#AFC3F9" stroke-width="3.4" stroke-linecap="round"/>
+            <g class="mp-pop" style="--t:1850">
+              <rect x="78" y="178" width="94" height="18" rx="9" fill="#FFFFFF" stroke="#164EEC" stroke-width="2"/>
+              <rect x="86" y="182.5" width="7" height="9" rx="1.5" fill="none" stroke="#164EEC" stroke-width="1.8"/><path d="M99 187H162" stroke="#164EEC" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <!-- もとの資料 -->
+            <g class="a-fade" style="--at:900">
+              <rect x="30" y="212" width="26" height="32" rx="4" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+              <rect x="38" y="216" width="26" height="32" rx="4" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+              <rect x="46" y="220" width="26" height="32" rx="4" fill="#FFFFFF" stroke="#164EEC" stroke-width="2"/>
+              <path d="M51 229H67M51 235H67M51 241H62" stroke="#AFC3F9" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <path class="a-draw" style="--at:2000;--dur:.4s" pathLength="1" d="M100 196V230Q100 236 94 236H74" stroke="#164EEC" stroke-width="2.4" fill="none"/>
+          </svg>
+          <p class="mp-pg">P.5</p>
+        </div>
+        <p class="mp-name a-fade" style="--at:800">社内の知識を<br>答えるAI</p>
+      </a>
+      <a class="mp-item" href="#signai">
+        <div class="mp-thumb a-pop" style="--at:750">
+          <svg width="228" height="280" viewBox="0 0 228 280" aria-hidden="true">
+            <!-- 看板と寸法、AI の印 -->
+            <path d="M28 250H200" stroke="#D5DEF5" stroke-width="4" stroke-linecap="round"/>
+            <path d="M74 176V250M154 176V250" stroke="#7A8095" stroke-width="6" stroke-linecap="round"/>
+            <g class="mp-pop" style="--t:950">
+              <rect x="30" y="90" width="168" height="92" rx="8" fill="#FFFFFF" stroke="#164EEC" stroke-width="3"/>
+              <rect x="44" y="104" width="140" height="64" rx="4" fill="#E4EBFD"/>
+              <circle cx="72" cy="136" r="16" fill="#164EEC"/>
+              <path d="M98 126H168M98 140H156M98 154H142" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <!-- 寸法の線 -->
+            <path class="a-draw" style="--at:1400;--dur:.45s" pathLength="1" d="M30 68H198" stroke="#C4501A" stroke-width="2.4" fill="none"/>
+            <path class="a-fade" style="--at:1400;--dur:.2s" d="M30 60V76M198 60V76" stroke="#C4501A" stroke-width="2.4"/>
+            <path class="a-draw" style="--at:1650;--dur:.35s" pathLength="1" d="M212 90V182" stroke="#C4501A" stroke-width="2.4" fill="none"/>
+            <path class="a-fade" style="--at:1650;--dur:.2s" d="M204 90H220M204 182H220" stroke="#C4501A" stroke-width="2.4"/>
+            <g class="mp-pop" style="--t:1900">
+              <circle cx="36" cy="214" r="22" fill="#164EEC" stroke="#EEF3FE" stroke-width="4"/>
+              <path d="M36 201Q38 212 49 214Q38 216 36 227Q34 216 23 214Q34 212 36 201Z" fill="#FFCF5C"/>
+            </g>
+          </svg>
+          <p class="mp-pg">P.6</p>
+        </div>
+        <p class="mp-name a-fade" style="--at:890">看板業務のAI<br>Sign AI</p>
+      </a>
+      <a class="mp-item" href="#ai-video">
+        <div class="mp-thumb a-pop" style="--at:840">
+          <svg width="228" height="280" viewBox="0 0 228 280" aria-hidden="true">
+            <defs><clipPath id="ai-map-cam"><rect x="14" y="52" width="200" height="140" rx="10"/></clipPath></defs>
+            <!-- ドラレコの映像：危険な場面に枠が付き、時間の帯に印が付く -->
+            <g clip-path="url(#ai-map-cam)">
+              <rect x="14" y="52" width="200" height="70" fill="#F7F9FE"/>
+              <rect x="14" y="122" width="200" height="70" fill="#E4EBFD"/>
+              <rect x="26" y="96" width="16" height="26" rx="2" fill="#D5DEF5"/><rect x="44" y="106" width="12" height="16" rx="2" fill="#D5DEF5"/>
+              <rect x="172" y="100" width="14" height="22" rx="2" fill="#D5DEF5"/>
+              <path d="M30 192H198L124 122H104Z" fill="#AFC3F9"/>
+              <path d="M113 128H115L115.6 138H112.4ZM112 150H116L117 166H111ZM110 178H118L119.4 192H108.6Z" fill="#FFFFFF"/>
+              <path d="M103 134L106 128H122L125 134Z" fill="#164EEC"/><rect x="99" y="133" width="30" height="13" rx="4" fill="#164EEC"/>
+              <rect x="101" y="145" width="6" height="4" rx="1" fill="#141B3A"/><rect x="121" y="145" width="6" height="4" rx="1" fill="#141B3A"/>
+              <path d="M196 192V74H180" stroke="#7A8095" stroke-width="3" fill="none"/>
+              <rect x="150" y="66" width="38" height="15" rx="7.5" fill="#141B3A"/>
+              <circle cx="159" cy="73.5" r="4.5" fill="#444B60"/><circle cx="169" cy="73.5" r="4.5" fill="#444B60"/><circle cx="179" cy="73.5" r="4.5" fill="#C4501A"/>
+            </g>
+            <rect x="14" y="52" width="200" height="140" rx="10" fill="none" stroke="#164EEC" stroke-width="3"/>
+            <path class="mp-box" style="--t:1300" d="M144 70V62H152M186 62H194V70M194 78V86H186M152 86H144V78" stroke="#C4501A" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            <!-- 時間の帯 -->
+            <rect x="14" y="214" width="200" height="12" rx="6" fill="#D5DEF5"/>
+            <rect class="mp-mark" style="--t:1500" x="52" y="208" width="8" height="24" rx="3" fill="#C4501A"/>
+            <rect class="mp-mark" style="--t:1650" x="118" y="208" width="8" height="24" rx="3" fill="#C4501A"/>
+            <rect class="mp-mark" style="--t:1800" x="172" y="208" width="8" height="24" rx="3" fill="#C4501A"/>
+            <g class="mp-pop" style="--t:2000">
+              <path d="M196 30L214 60H178Z" fill="#C4501A" stroke="#EEF3FE" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M196 41V50" stroke="#FAFBFF" stroke-width="3" stroke-linecap="round"/><circle cx="196" cy="55" r="1.8" fill="#FAFBFF"/>
+            </g>
+          </svg>
+          <p class="mp-pg">P.8</p>
+        </div>
+        <p class="mp-name a-fade" style="--at:980">ドラレコ映像の<br>AI解析</p>
+      </a>
+      <a class="mp-item" href="#ai-analysis">
+        <div class="mp-thumb a-pop" style="--at:930">
+          <svg width="228" height="280" viewBox="0 0 228 280" aria-hidden="true">
+            <!-- ショート動画と再生の棒、AI の気づき -->
+            <rect x="22" y="54" width="78" height="142" rx="14" fill="#141B3A"/>
+            <rect x="28" y="62" width="66" height="126" rx="9" fill="#E4EBFD"/>
+            <circle cx="61" cy="118" r="17" fill="#FFFFFF"/><path d="M56 109.5L69 118L56 126.5Z" fill="#164EEC"/>
+            <path d="M36 170H72M36 178H60" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M118 196H210" stroke="#D5DEF5" stroke-width="2.5" stroke-linecap="round"/>
+            <rect class="mp-bar" style="--t:1100" x="122" y="152" width="16" height="42" rx="3" fill="#AFC3F9"/>
+            <rect class="mp-bar" style="--t:1180" x="144" y="136" width="16" height="58" rx="3" fill="#AFC3F9"/>
+            <rect class="mp-bar" style="--t:1260" x="166" y="78" width="16" height="116" rx="3" fill="#164EEC"/>
+            <rect class="mp-bar" style="--t:1340" x="188" y="144" width="16" height="50" rx="3" fill="#AFC3F9"/>
+            <g class="mp-pop" style="--t:1600">
+              <path d="M38 212H200Q210 212 210 222V252Q210 262 200 262H38Q28 262 28 252V222Q28 212 38 212Z" fill="#FFFFFF" stroke="#164EEC" stroke-width="2.5"/>
+              <path d="M180 212L174 202L188 212" fill="#FFFFFF" stroke="#164EEC" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M178 213.5H188" stroke="#FFFFFF" stroke-width="3"/>
+              <path d="M50 223Q52 235 63 237Q52 239 50 251Q48 239 37 237Q48 235 50 223Z" fill="#FFCF5C"/>
+            </g>
+            <path class="mp-line" style="--t:1850" d="M74 226H192" stroke="#AFC3F9" stroke-width="3.6" stroke-linecap="round"/>
+            <path class="mp-line" style="--t:1950" d="M74 237H178" stroke="#AFC3F9" stroke-width="3.6" stroke-linecap="round"/>
+            <path class="mp-line" style="--t:2050" d="M74 248H158" stroke="#AFC3F9" stroke-width="3.6" stroke-linecap="round"/>
+          </svg>
+          <p class="mp-pg">P.9</p>
+        </div>
+        <p class="mp-name a-fade" style="--at:1070">SNS投稿の<br>AI分析</p>
+      </a>
+    </div>
+  </div>
+</div>
+</section>

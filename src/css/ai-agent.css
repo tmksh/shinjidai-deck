@@ -1,0 +1,48 @@
+/* AI活用事例集 02：AIエージェントの仕組み。担当者 →（1 権限）→ 窓口のAI → 役割ごとのAI 4 つ（成果物ができてチェック）
+   →（2 出さない情報）→（3 担当者の承認）→ 公開・送信。下に、会社ごとに決める 3 つの点を同じ番号で並べる */
+#ai-agent .ag-fig { position: relative; flex: none; margin-top: 30px; height: 372px; background: #EEF3FE; border-radius: 10px }
+#ai-agent .ag-svg { position: absolute; left: 0; top: 0 }
+#ai-agent .ag-tag { position: absolute; left: 24px; top: 20px; padding: 2px 16px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC }
+
+/* 丸のノード */
+#ai-agent .ag-node { position: absolute; box-sizing: border-box; display: grid; place-items: center; background: #FFFFFF; border: 3px solid #AFC3F9; border-radius: 50% }
+#ai-agent .ag-person { left: 62px; top: 139px; width: 96px; height: 96px }
+#ai-agent .ag-key { left: 227px; top: 159px; width: 56px; height: 56px; border-color: #164EEC }
+#ai-agent .ag-main { left: 342px; top: 117px; width: 140px; height: 140px; background: #164EEC; border-color: #164EEC }
+#ai-agent .ag-pulse { position: absolute; left: 342px; top: 117px; width: 140px; height: 140px; border-radius: 50%; background: rgba(22, 78, 236, .22) }
+#ai-agent .ag-shield { left: 1134px; top: 151px; width: 72px; height: 72px; border-color: #164EEC }
+#ai-agent .ag-ok { left: 1302px; top: 139px; width: 96px; height: 96px; border-color: #164EEC }
+#ai-agent .ag-out { left: 1518px; top: 145px; width: 84px; height: 84px }
+#ai-agent .ag-ic { width: 44px; height: 44px; color: #164EEC }
+#ai-agent .ag-ic-s { width: 30px; height: 30px; color: #164EEC }
+#ai-agent .ag-ic-m { width: 36px; height: 36px; color: #164EEC }
+#ai-agent .ag-ic-l { width: 68px; height: 68px; color: #FAFBFF }
+#ai-agent .ag-lab { position: absolute; font-size: 24px; font-weight: 700; line-height: 1.45; text-align: center; color: #141B3A; white-space: nowrap }
+
+/* 番号の印（下の 3 つの札と同じ番号） */
+#ai-agent .ag-num { position: absolute; right: -12px; top: -12px; box-sizing: border-box; width: 36px; height: 36px; display: grid; place-items: center; background: #164EEC; border: 3px solid #EEF3FE; border-radius: 50%; font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+
+/* 役割ごとのAI（札の左側のアイコンと名前） */
+#ai-agent .ag-role { position: absolute; left: 608px; height: 48px; margin-top: -24px; display: flex; align-items: center; gap: 14px }
+#ai-agent .ag-role-ic { flex: none; width: 48px; height: 48px; display: grid; place-items: center; background: #EEF3FE; border-radius: 50% }
+#ai-agent .ag-ic-r { width: 26px; height: 26px; color: #164EEC }
+#ai-agent .ag-role-t { font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A; white-space: nowrap }
+
+/* 窓口のAIから役割ごとのAIへ渡る点 */
+#ai-agent .ag-dot { position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .16) }
+
+/* 会社ごとに決めること */
+#ai-agent .ag-rules { margin-top: 18px; display: grid; grid-template-columns: 196px repeat(3, minmax(0, 1fr)); gap: 20px }
+#ai-agent .ag-rules-key { align-self: center; font-size: 26px; font-weight: 700; line-height: 1.45; color: #164EEC }
+#ai-agent .ag-rule { display: flex; align-items: center; gap: 20px; padding: 16px 22px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#ai-agent .ag-rule-ic { position: relative; flex: none; width: 60px; height: 60px; display: grid; place-items: center; background: #EEF3FE; border-radius: 10px }
+#ai-agent .ag-rule-ic .ag-num { border-color: #FFFFFF }
+#ai-agent .ag-rule-svg { width: 32px; height: 32px; color: #164EEC }
+#ai-agent .ag-rule-t { font-size: 28px; font-weight: 700; line-height: 1.35; color: #141B3A }
+#ai-agent .ag-rule-d { margin-top: 2px; font-size: 24px; line-height: 1.5; color: #444B60 }
+
+/* ── 動き：成果物が左から書き上がり、終わった札からチェックが付く ── */
+#ai-agent.is-active .ag-grow { transform-box: fill-box; transform-origin: left center; animation: ai-agent-grow .45s var(--ease) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes ai-agent-grow { from { transform: scaleX(0) } }
+#ai-agent.is-active .ag-ck { transform-box: fill-box; transform-origin: center; animation: ai-agent-pop .45s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes ai-agent-pop { from { opacity: 0; transform: scale(.3) } }

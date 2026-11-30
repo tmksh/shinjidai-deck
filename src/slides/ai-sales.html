@@ -1,0 +1,92 @@
+<section id="ai-sales" data-ch="ai2" data-topic="営業の自動化">
+<h2 class="title a-rise" style="--at:120">営業メールを、<span class="hl">反応に合わせて</span>送り分けます</h2>
+<div class="sl-fig a-fade" style="--at:220;--dur:.5s">
+  <svg class="sl-svg" width="1664" height="310" viewBox="0 0 1664 310" aria-hidden="true">
+    <!-- 顧客リスト -->
+    <g class="a-left" style="--at:400;--dur:.5s">
+      <rect x="72" y="148" width="140" height="100" rx="10" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+      <circle cx="94" cy="168" r="7.5" fill="#AFC3F9"/><rect x="110" y="164" width="80" height="8" rx="4" fill="#D5DEF5"/>
+      <circle cx="94" cy="190" r="7.5" fill="#AFC3F9"/><rect x="110" y="186" width="64" height="8" rx="4" fill="#D5DEF5"/>
+      <circle cx="94" cy="212" r="7.5" fill="#AFC3F9"/><rect x="110" y="208" width="74" height="8" rx="4" fill="#D5DEF5"/>
+      <circle cx="94" cy="234" r="7.5" fill="#AFC3F9"/><rect x="110" y="230" width="56" height="8" rx="4" fill="#D5DEF5"/>
+    </g>
+    <!-- リスト → 文面 → 送信 → 反応 -->
+    <path class="a-draw" style="--at:550;--dur:.35s" pathLength="1" d="M212 206H376" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:820;--dur:.2s" d="M374 198l12 8-12 8z" fill="#164EEC"/>
+    <path class="a-draw" style="--at:750;--dur:.35s" pathLength="1" d="M472 206H646" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:1020;--dur:.2s" d="M644 198l12 8-12 8z" fill="#164EEC"/>
+    <path class="a-draw" style="--at:950;--dur:.35s" pathLength="1" d="M742 206H916" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:1220;--dur:.2s" d="M914 198l12 8-12 8z" fill="#164EEC"/>
+    <!-- 反応 → 文面へ戻る（AI が次の内容を選ぶ） -->
+    <path class="a-draw" style="--at:1250;--dur:.7s" pathLength="1" d="M970 164V84Q970 64 950 64H450Q430 64 430 84V150" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:1900;--dur:.2s" d="M422 148l8 12 8-12z" fill="#164EEC"/>
+    <!-- 返信があれば担当者へ → 商談 -->
+    <path class="a-draw" style="--at:1500;--dur:.35s" pathLength="1" d="M1012 206H1216" stroke="#C4501A" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:1780;--dur:.2s" d="M1214 198l12 8-12 8z" fill="#C4501A"/>
+    <path class="a-draw" style="--at:1950;--dur:.3s" pathLength="1" d="M1312 206H1476" stroke="#C4501A" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:2180;--dur:.2s" d="M1474 198l12 8-12 8z" fill="#C4501A"/>
+  </svg>
+
+  <!-- 動いているときだけ：文面 → 送信 → 反応 → 次の内容 と、くり返し回る点 -->
+  <span class="sl-dot a-travel motion-only" style="--at:2400;--dur:4.4s;offset-path:path('M430 206H970V64H430V206')"></span>
+
+  <p class="sl-tag a-fade" style="--at:300">自社で試している仕組み</p>
+  <p class="sl-lab a-fade" style="--at:480;left:62px">顧客リスト</p>
+
+  <div class="sl-node a-pop" style="--at:700;left:388px"><x-icon name="Pencil" class="sl-ic"></x-icon></div>
+  <p class="sl-lab a-fade" style="--at:760;left:350px">文面を作成</p>
+  <div class="sl-node a-pop" style="--at:900;left:658px"><x-icon name="PaperPlane" class="sl-ic"></x-icon></div>
+  <p class="sl-lab a-fade" style="--at:960;left:620px">送信</p>
+  <div class="sl-node a-pop" style="--at:1100;left:928px"><x-icon name="Chart" class="sl-ic"></x-icon></div>
+  <p class="sl-lab a-fade" style="--at:1160;left:890px">反応を確認</p>
+
+  <div class="sl-ai a-pop" style="--at:1500"><x-icon name="Sparkle" class="sl-ai-ic"></x-icon></div>
+  <p class="sl-ai-t a-fade" style="--at:1600">AIが次の内容を決める</p>
+
+  <p class="sl-reply a-pop" style="--at:1650">返信あり</p>
+  <div class="sl-node sl-node-off a-pop" style="--at:1800;left:1228px"><x-icon name="UserCheck" class="sl-ic"></x-icon></div>
+  <p class="sl-lab a-fade" style="--at:1860;left:1180px;width:180px">担当者が対応</p>
+  <div class="sl-node sl-node-off a-pop" style="--at:2200;left:1488px"><x-icon name="Calendar" class="sl-ic"></x-icon></div>
+  <p class="sl-lab a-fade" style="--at:2260;left:1450px">商談へ</p>
+</div>
+
+<div class="sl-row">
+  <div class="sl-screen a-rise" style="--at:900">
+    <div class="sl-win"><span></span><span></span><span></span><p class="sl-win-t">送り先ごとの反応</p><p class="sl-win-n">画面のイメージ</p></div>
+    <div class="sl-tbl">
+      <p class="sl-th">送り先</p><p class="sl-th">反応</p><span></span><p class="sl-th">次に送る内容</p>
+      <div class="sl-to a-left" style="--at:1250"><span class="sl-av"></span><span class="sl-nm" style="width:120px"></span></div>
+      <p class="sl-pill sl-pill-off a-pop" style="--at:1550">返信あり</p>
+      <x-shape kind="arrow-right" class="sl-arw a-fade" style="--at:1700"></x-shape>
+      <p class="sl-next sl-next-off a-left" style="--at:1900"><x-icon name="UserCheck" class="sl-next-ic"></x-icon>担当者からご連絡</p>
+      <div class="sl-to a-left" style="--at:1330"><span class="sl-av"></span><span class="sl-nm" style="width:96px"></span></div>
+      <p class="sl-pill sl-pill-b a-pop" style="--at:1640">資料を閲覧</p>
+      <x-shape kind="arrow-right" class="sl-arw a-fade" style="--at:1790"></x-shape>
+      <p class="sl-next a-left" style="--at:2000"><x-icon name="FileText" class="sl-next-ic"></x-icon>近い事例のご紹介</p>
+      <div class="sl-to a-left" style="--at:1410"><span class="sl-av"></span><span class="sl-nm" style="width:132px"></span></div>
+      <p class="sl-pill sl-pill-l a-pop" style="--at:1730">開封のみ</p>
+      <x-shape kind="arrow-right" class="sl-arw a-fade" style="--at:1880"></x-shape>
+      <p class="sl-next a-left" style="--at:2100"><x-icon name="Pencil" class="sl-next-ic"></x-icon>別の切り口の文面</p>
+      <div class="sl-to a-left" style="--at:1490"><span class="sl-av"></span><span class="sl-nm" style="width:108px"></span></div>
+      <p class="sl-pill sl-pill-g a-pop" style="--at:1820">反応なし</p>
+      <x-shape kind="arrow-right" class="sl-arw a-fade" style="--at:1970"></x-shape>
+      <p class="sl-next a-left" style="--at:2200"><x-icon name="Clock" class="sl-next-ic"></x-icon>時期をずらして再送</p>
+    </div>
+  </div>
+  <div class="sl-case a-rise" style="--at:1000">
+    <p class="sl-case-k">開発の事例</p>
+    <div class="sl-case-h">
+      <div class="tile"><x-icon name="Mail" class="tile-ic"></x-icon></div>
+      <div><h3 class="sl-case-t">営業DMの自動化ツール</h3><p class="sl-case-s">Webアプリ ／ お客さま名は非公開</p></div>
+    </div>
+    <div class="sl-m">
+      <p class="sl-m-k">自動で進む工程</p>
+      <div class="sl-chips"><p class="sl-chip a-pop" style="--at:1500">抽出</p><p class="sl-chip a-pop" style="--at:1580">作成</p><p class="sl-chip a-pop" style="--at:1660">送信</p><p class="sl-chip a-pop" style="--at:1740">記録</p></div>
+    </div>
+    <div class="sl-m">
+      <p class="sl-m-k">担当者さまの工程</p>
+      <div class="sl-chips"><p class="sl-chip sl-chip-off a-pop" style="--at:1900">返信への対応</p><p class="sl-chip sl-chip-off a-pop" style="--at:1980">商談</p></div>
+    </div>
+  </div>
+</div>
+</section>

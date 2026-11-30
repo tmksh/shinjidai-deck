@@ -1,0 +1,53 @@
+/* AI活用事例集 03：管理システムへのAI分析の組み込み。管理システムの画面のイメージ：左に稼働・売上・顧客の管理と、加わった「投稿の分析」、
+   中に投稿ごとの再生の棒（よく再生された 1 本が青）、右に AI の分析（理由・気をつけたい点・改善の案）。青い投稿から AI の分析へ線がつながる */
+#ai-analysis .lead { margin-top: 10px }
+#ai-analysis .an-win { flex: none; margin-top: 24px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px; overflow: hidden }
+#ai-analysis .an-bar { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; background: #F3F5FA; border-bottom: 2px solid #E4E8F2 }
+#ai-analysis .an-bar span { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #D5DEF5 }
+#ai-analysis .an-bar-t { margin-left: 10px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#ai-analysis .an-bar-n { margin-left: auto; font-size: 24px; line-height: 1.4; color: #7A8095 }
+#ai-analysis .an-body { position: relative; display: grid; grid-template-columns: 250px 780px minmax(0, 1fr); height: 442px }
+
+/* 左のメニュー（いまある管理に、投稿の分析が加わる） */
+#ai-analysis .an-side { display: flex; flex-direction: column; gap: 8px; padding: 20px 16px; background: #F7F9FE; border-right: 2px solid #E4E8F2 }
+#ai-analysis .an-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-left: 6px }
+#ai-analysis .an-brand-m { width: 30px; height: 30px; border-radius: 8px; background: #164EEC }
+#ai-analysis .an-brand-t { width: 100px; height: 12px; border-radius: 6px; background: #D5DEF5 }
+#ai-analysis .an-nav { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; font-size: 24px; line-height: 1.4; color: #444B60; white-space: nowrap }
+#ai-analysis .an-nav-ic { flex: none; width: 26px; height: 26px; color: #7A8095 }
+#ai-analysis .an-nav-on { background: #164EEC; font-weight: 700; color: #FAFBFF }
+#ai-analysis .an-nav-on .an-nav-ic { color: #FAFBFF }
+#ai-analysis .an-nav-ai { flex: none; width: 20px; height: 20px; margin-left: auto; color: #FFCF5C }
+
+/* 投稿ごとの再生 */
+#ai-analysis .an-main { padding: 22px 28px }
+#ai-analysis .an-main-h { font-size: 24px; font-weight: 700; line-height: 34px; color: #141B3A }
+#ai-analysis .an-chart { display: block; margin-top: 12px }
+#ai-analysis .an-up { position: absolute; left: 562px; top: 66px; box-sizing: border-box; width: 36px; height: 36px; display: grid; place-items: center; background: #FFFFFF; border: 3px solid #164EEC; border-radius: 50% }
+#ai-analysis .an-up-ic { width: 20px; height: 20px; color: #164EEC }
+#ai-analysis .an-up-ic svg { stroke-width: 2.6 }
+
+/* AI の分析 */
+#ai-analysis .an-ai { display: flex; flex-direction: column; gap: 12px; padding: 22px 24px; border-left: 2px solid #E4E8F2 }
+#ai-analysis .an-ai-h { display: flex; align-items: center; gap: 12px; height: 46px }
+#ai-analysis .an-spark { flex: none; width: 42px; height: 42px; display: grid; place-items: center; background: #164EEC; border-radius: 50% }
+#ai-analysis .an-spark-ic { width: 24px; height: 24px; color: #FAFBFF }
+#ai-analysis .an-ai-t { font-size: 26px; font-weight: 700; line-height: 1.4; color: #164EEC }
+#ai-analysis .an-sec { padding: 12px 18px 14px; background: #F7F9FE; border-left: 5px solid #164EEC; border-radius: 8px }
+#ai-analysis .an-k { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC }
+#ai-analysis .an-k-ic { flex: none; width: 26px; height: 26px; color: #164EEC }
+#ai-analysis .an-sec-off { border-left-color: #C4501A }
+#ai-analysis .an-sec-off .an-k, #ai-analysis .an-sec-off .an-k-ic { color: #C4501A }
+#ai-analysis .an-t { margin-top: 4px; font-size: 24px; line-height: 1.5; color: #141B3A; white-space: nowrap }
+
+/* よく再生された投稿から AI の分析へ */
+#ai-analysis .an-link { position: absolute; left: 0; top: 0; pointer-events: none }
+#ai-analysis .an-dot { position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .16) }
+
+/* ── 動き：棒が伸び、よく再生された投稿に印が付き、AI の分析が順に書かれる ── */
+#ai-analysis.is-active .an-col { transform-box: fill-box; transform-origin: center bottom; animation: ai-analysis-col .6s var(--ease) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes ai-analysis-col { from { transform: scaleY(0) } }
+#ai-analysis.is-active .an-hit { transform-box: fill-box; transform-origin: center; animation: ai-analysis-hit .5s var(--ease-back) 1050ms both }
+@keyframes ai-analysis-hit { from { opacity: 0; transform: scale(.7) } }
+#ai-analysis.is-active .an-type { animation: ai-analysis-type .8s linear both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes ai-analysis-type { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }

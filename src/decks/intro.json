@@ -1,0 +1,33 @@
+{
+  "title": "株式会社SHINJIDAI 会社紹介（概要版）",
+  "description": "株式会社SHINJIDAIがどんな会社かを、10ページで紹介します。",
+  "pdf": "SHINJIDAI_company-profile_short.pdf",
+  "pdf_name": "SHINJIDAI_会社紹介_概要版.pdf",
+  "cover": {
+    "kind": "会社紹介資料（概要版）"
+  },
+  "chapters": {
+    "01": "SHINJIDAIとは",
+    "02": "支援内容",
+    "03": "進め方",
+    "04": "実績",
+    "05": "会社概要"
+  },
+  "ch_map": {
+    "05": "04",
+    "07": "05"
+  },
+  "slides": [
+    "00-cover",
+    "01-about",
+    "02-clients",
+    "03-services",
+    "04-ai",
+    "06-speed",
+    "08-cases",
+    "13-products",
+    "16-reputation",
+    "17-company"
+  ],
+  "og_image": "https://tmksh.github.io/shinjidai-deck/intro/og.png"
+}
