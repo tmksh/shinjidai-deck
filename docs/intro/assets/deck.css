@@ -1089,15 +1089,13 @@ section {
 
 
 /* ── 02-clients ── */
-/* 02 ご支援先と技術：ご支援先のロゴを白い札に並べ、下に開発で使う技術のロゴを一列に */
+/* 02 ご支援先と技術：ご支援先のロゴを白い札に 5 × 5 で並べ、下に開発で使う技術のロゴを一列に */
 #clients .cl-head { margin-top: 28px; display: flex; align-items: baseline; justify-content: space-between }
 #clients .cl-label { padding-left: 16px; border-left: 6px solid #164EEC; font-size: 28px; font-weight: 700; line-height: 1.2; color: #141B3A }
 #clients .cl-note { font-size: 24px; color: #7A8095 }
-#clients .cl-wall { margin-top: 16px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px }
-#clients .cl-tile { box-sizing: border-box; height: 100px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#clients .cl-wall { margin-top: 16px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px }
+#clients .cl-tile { box-sizing: border-box; height: 80px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
 #clients .cl-tile img { display: block; max-width: 84%; height: auto; object-fit: contain }
-#clients .cl-more { background: #EEF3FE; border-color: #EEF3FE }
-#clients .cl-more-t { font-size: 26px; font-weight: 700; color: #164EEC }
 #clients .tc-head { margin-top: 34px }
 #clients .tc-row { margin-top: 16px; display: flex; justify-content: space-between }
 #clients .tc-ic { box-sizing: border-box; width: 72px; height: 72px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
