@@ -19,7 +19,8 @@
   const MATE_ROOM = 840;
   function mateColumnBottom(sec) {
     const o = sec.getBoundingClientRect();
-    const k = o.width / W || 1;
+    if (!o.width) return Infinity; // 画面の大きさが 0 のとき（隠れたまま開いたなど）は測れないので出さない。resize で測り直す
+    const k = o.width / W;
     let b = 0;
     for (const el of sec.querySelectorAll('*')) {
       if (el.closest('.grid, .band, .joint, .mate, .logo, .nav, .__badge') || el.closest('svg') && el.tagName !== 'svg') continue;
@@ -254,6 +255,7 @@
 
   window.addEventListener('resize', () => {
     if (CHECK) return;
+    markMateRoom();
     if (wantsScroll() && mode === 'present') setMode('scroll');
     else if (!wantsScroll() && mode === 'scroll') setMode('present');
     else layout();
