@@ -1248,7 +1248,7 @@ section {
 /* チャート（左端 = 時刻 0。棒の位置と長さは --s・--w の px） */
 #speed .sp-chart { position: absolute; left: 300px; top: 0; width: 1320px; height: 316px }
 #speed .sp-scale, #speed .sp-diff { position: absolute; left: 0; top: 0 }
-#speed .sp-gap { position: absolute; left: 1090px; top: 40px; width: 150px; height: 264px; box-sizing: border-box; background: rgba(22, 78, 236, .07); border: 2px dashed rgba(22, 78, 236, .4); border-width: 0 2px }
+#speed .sp-gap { position: absolute; left: 948px; top: 40px; width: 292px; height: 264px; box-sizing: border-box; background: rgba(22, 78, 236, .07); border: 2px dashed rgba(22, 78, 236, .4); border-width: 0 2px }
 #speed .sp-bar {
   position: absolute; left: calc(var(--s) * 1px); width: calc(var(--w) * 1px); box-sizing: border-box;
   display: flex; align-items: center; justify-content: center;
@@ -1263,7 +1263,7 @@ section {
 #speed .sp-r3 { top: 260px }
 #speed .sp-flag { position: absolute; width: 48px; height: 48px; box-sizing: border-box; display: grid; place-items: center; border-radius: 50% }
 #speed .sp-flag-a { left: 1254px; top: 66px; background: #FFFFFF; border: 2px solid #B4B9C8; color: #7A8095 }
-#speed .sp-flag-b { left: 1098px; top: 256px; background: #164EEC; color: #FAFBFF }
+#speed .sp-flag-b { left: 956px; top: 256px; background: #164EEC; color: #FAFBFF }
 #speed .sp-flag-ic { width: 26px; height: 26px }
 #speed .sp-cursor { position: absolute; left: -1.5px; top: 20px; width: 3px; height: 286px; background: #164EEC; border-radius: 2px }
 #speed .sp-cursor::before { content: ''; position: absolute; left: -6.5px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .18) }
@@ -1273,7 +1273,7 @@ section {
 @keyframes speed-cursor { 0% { transform: translateX(0); opacity: 1 } 83.3% { transform: translateX(1240px); opacity: 1 } 100% { transform: translateX(1240px); opacity: 0 } }
 #speed.is-active .sp-bar { animation: speed-reveal linear both; animation-duration: calc(var(--w) * 1.2097ms); animation-delay: calc(450ms + var(--s) * 1.2097ms) }
 @keyframes speed-reveal { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
-#speed.is-active .sp-gap { animation: speed-glow 1.1s ease-out 1980ms both }
+#speed.is-active .sp-gap { animation: speed-glow 1.1s ease-out 1580ms both }
 @keyframes speed-glow { 0% { opacity: 0 } 35% { opacity: 1; background: rgba(22, 78, 236, .2) } 100% { opacity: 1 } }
 
 /* 下の 3 つの札 */
