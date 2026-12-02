@@ -1,0 +1,38 @@
+/* 01 体制とメンバー（写真と担当の一文は届きしだい差し替え）：左に役員 3 人（写真・役職・担当）、右に執行役員 4 人、下にメンバー数・拠点・実績。人ごとに色を変える */
+#team .tm2-body { margin-top: 30px; display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 24px }
+#team .tm2-lead { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px }
+
+/* 役員の札：上に写真、下に役職・名前・担当 */
+#team .tm2-p { display: flex; flex-direction: column; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px; overflow: hidden }
+#team .tm2-photo { height: 236px; background: var(--ac-bg); border-bottom: 4px solid var(--ac) }
+#team .tm2-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22% }
+#team .tm2-photo-none { display: flex; justify-content: center; overflow: hidden }
+#team .tm2-sil { display: block; margin-top: auto; align-self: end }
+#team .tm2-ini { width: 132px; height: 132px; display: grid; place-items: center; border-radius: 50%; background: var(--ac); font-size: 40px; font-weight: 700; color: #FFFFFF }
+#team .tm2-txt { padding: 18px 24px 22px }
+#team .tm2-role { width: fit-content; padding: 0 12px; background: var(--ac-bg); border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 34px; color: var(--ac) }
+#team .tm2-name { margin-top: 8px; font-size: 34px; font-weight: 700; line-height: 1.35; color: #141B3A; letter-spacing: .04em }
+#team .tm2-do { margin-top: 6px; font-size: 24px; line-height: 1.55; color: #444B60 }
+
+/* 執行役員 */
+#team .tm2-exec { display: flex; flex-direction: column; gap: 14px; padding: 22px 26px; background: #F4F6FB; border-radius: 12px }
+#team .tm2-exec-h { font-size: 26px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#team .tm2-e { display: flex; align-items: center; gap: 16px; padding: 12px 16px; background: #FFFFFF; border-radius: 10px; border-left: 5px solid var(--ac) }
+#team .tm2-av { flex: none; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: var(--ac); font-size: 26px; font-weight: 700; color: #FFFFFF }
+#team .tm2-e-name { font-size: 28px; font-weight: 700; line-height: 1.35; color: #141B3A; letter-spacing: .04em }
+#team .tm2-e-do { font-size: 24px; line-height: 1.45; color: #7A8095 }
+
+/* 下の 3 つの数字 */
+#team .tm2-facts { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px }
+#team .tm2-f { display: flex; align-items: center; gap: 18px; padding: 16px 28px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#team .tm2-f-ic { flex: none; width: 40px; height: 40px; color: #164EEC }
+#team .tm2-f-v { font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 52px; font-weight: 800; line-height: 1; color: #141B3A }
+#team .tm2-f-v span { margin-left: 4px; font-family: 'Noto Sans JP', sans-serif; font-size: 26px; font-weight: 700 }
+#team .tm2-f-k { font-size: 24px; line-height: 1.45; color: #444B60 }
+
+/* 担当の一文が届くまでの仮置き（灰色の線） */
+#team .tm2-do-ph { display: flex; flex-direction: column; gap: 12px; padding-top: 10px }
+#team .tm2-ph { display: block; width: 92%; height: 12px; border-radius: 6px; background: #E6EAF3 }
+#team .tm2-ph-s { width: 62% }
+#team .tm2-ph-e { width: 140px; margin-top: 6px }
+#team .tm2-e .tm2-do-ph { padding-top: 0 }
