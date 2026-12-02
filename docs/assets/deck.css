@@ -1155,132 +1155,6 @@ section {
 #services .bar { margin-top: 24px; padding: 16px 40px }
 
 
-/* ── 04-ai ── */
-/* 02 支援内容：社内AI（RAG）の活用の例。上の段で知識を保管庫に入れ、下の段で質問が確認・検索・AIを通って、根拠つきの回答になる。
-   回答から保管庫へは点線（担当者の確認後に更新）。下の段は 5 秒ごとにくり返す */
-#ai .ai-body { margin-top: 24px; display: flex; gap: 28px; height: 496px; flex: none }
-#ai .ai-flow { position: relative; flex: none; width: 1236px; height: 496px; overflow: hidden; background: #EEF3FE; border-radius: 8px }
-#ai .ai-svg { position: absolute; left: 0; top: 0 }
-
-/* 段の札 */
-#ai .ai-tag { position: absolute; left: 28px; padding: 2px 16px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC }
-#ai .ai-tag-prep { top: 18px }
-#ai .ai-tag-use { top: 240px }
-
-/* 事前の準備 */
-#ai .ai-src { position: absolute; left: 28px; top: 72px; width: 160px; display: flex; flex-direction: column; gap: 8px }
-#ai .ai-chip { box-sizing: border-box; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 10px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
-#ai .ai-chip p { font-size: 24px; font-weight: 700; line-height: 1.4 }
-#ai .ai-chip-ic { flex: none; width: 26px; height: 26px; color: #164EEC }
-#ai .ai-vault { position: absolute; left: 474px; top: 102px; box-sizing: border-box; width: 230px; height: 76px; display: flex; align-items: center; justify-content: center; gap: 10px; background: #FFFFFF; border: 3px solid #AFC3F9; border-radius: 10px }
-#ai .ai-vault-ic { width: 36px; height: 36px; color: #164EEC }
-#ai .ai-vault-t { font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
-#ai .ai-back { position: absolute; left: 776px; top: 122px; padding: 0 14px; background: #EEF3FE; font-size: 24px; font-weight: 700; line-height: 36px; color: #164EEC }
-
-/* 丸のノード */
-#ai .ai-node { position: absolute; box-sizing: border-box; width: 84px; height: 84px; display: grid; place-items: center; background: #FFFFFF; border: 3px solid #AFC3F9; border-radius: 50% }
-#ai .ai-node-main { background: #164EEC; border-color: #164EEC }
-#ai .ai-ic { width: 40px; height: 40px; color: #164EEC }
-#ai .ai-ic-w { color: #FAFBFF }
-#ai .ai-n-approve { left: 298px; top: 98px }
-#ai .ai-n-shield { left: 298px; top: 310px }
-#ai .ai-n-search { left: 547px; top: 310px }
-#ai .ai-n-ai { left: 796px; top: 310px }
-#ai .ai-phone { position: absolute; left: 76px; top: 302px; width: 68px; height: 100px }
-#ai .ai-phone svg { display: block }
-#ai .ai-badge { position: absolute; left: 355px; top: 307px; box-sizing: border-box; width: 30px; height: 30px; display: grid; place-items: center; background: #164EEC; border: 3px solid #EEF3FE; border-radius: 50% }
-#ai .ai-badge-ic { width: 16px; height: 16px; color: #FAFBFF }
-#ai .ai-badge-ic svg { stroke-width: 3.4 }
-#ai .ai-label { position: absolute; top: 404px; font-size: 24px; font-weight: 700; line-height: 1.5; text-align: center; color: #141B3A; white-space: nowrap }
-#ai .ai-l-approve { left: 240px; top: 192px; width: 200px }
-#ai .ai-l-phone { left: 10px; width: 200px }
-#ai .ai-l-shield { left: 240px; width: 200px }
-#ai .ai-l-search { left: 489px; width: 200px }
-#ai .ai-l-ai { left: 738px; width: 200px }
-
-/* 回答の札 */
-#ai .ai-ans { position: absolute; left: 978px; top: 232px; box-sizing: border-box; width: 234px; padding: 16px 20px 18px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 10px }
-#ai .ai-ans-h p { font-size: 24px; font-weight: 700; line-height: 1.5 }
-#ai .ai-ans-h { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; line-height: 1.5; color: #164EEC }
-#ai .ai-ans-ic { width: 26px; height: 26px }
-#ai .ai-ans-lines { margin-top: 8px; display: flex; flex-direction: column; gap: 8px }
-#ai .ai-ans-lines span { display: block; height: 8px; border-radius: 4px; background: #D5DEF5 }
-#ai .ai-ans-lines span + span { width: 72% }
-#ai .ai-ans-list { margin-top: 12px; display: flex; flex-direction: column; gap: 6px }
-#ai .ai-item { display: flex; align-items: center; gap: 10px }
-#ai .ai-item p { font-size: 24px; font-weight: 700; line-height: 1.5; color: #141B3A }
-#ai .ai-ck { flex: none; width: 28px; height: 28px; display: grid; place-items: center; background: #164EEC; border-radius: 50% }
-#ai .ai-ck-ic { width: 17px; height: 17px; color: #FAFBFF }
-#ai .ai-ck-ic svg { stroke-width: 3.4 }
-
-/* 3 つの考え方 */
-#ai .ai-ideas { flex: 1; display: flex; flex-direction: column; gap: 16px }
-#ai .ai-idea { flex: 1; display: flex; align-items: center; gap: 18px; padding: 16px 24px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
-#ai .ai-idea .tile { width: 56px; height: 56px }
-#ai .ai-idea .tile-ic { width: 32px; height: 32px }
-#ai .ai-idea-t { font-size: 28px; font-weight: 700; line-height: 1.4; color: #141B3A }
-#ai .ai-idea-d { margin-top: 4px; font-size: 24px; line-height: 1.5; color: #444B60 }
-
-/* 動いているときだけの物 */
-#ai .ai-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .18); offset-rotate: 0deg; offset-distance: 100%; opacity: 0 }
-#ai .ai-doc { position: absolute; width: 30px; height: 38px }
-#ai .ai-doc svg { display: block }
-#ai .ai-doc1 { left: 572px; top: 126px }
-#ai .ai-doc2 { left: 580px; top: 130px }
-#ai .ai-ring { position: absolute; box-sizing: border-box; width: 100px; height: 100px; border: 3px solid #164EEC; border-radius: 50%; opacity: 0 }
-#ai .ai-ring-shield { left: 290px; top: 302px }
-#ai .ai-ring-search { left: 539px; top: 302px }
-#ai .ai-ring-ai { left: 796px; top: 310px; width: 84px; height: 84px }
-#ai .ai-ans-ring { position: absolute; inset: -8px; border: 3px solid #164EEC; border-radius: 14px; opacity: 0; pointer-events: none }
-
-/* ── くり返す動き（5 秒）：入力 → 送信 → 確認 → 資料が下りて検索 → AI → 回答のチェック ── */
-#ai.is-active .ai-loop { animation-duration: 5s; animation-timing-function: linear; animation-iteration-count: infinite; animation-fill-mode: both; animation-delay: .6s }
-#ai.is-active .ai-type { animation-name: ai-type; transform-box: fill-box; transform-origin: left center }
-@keyframes ai-type { 0% { transform: scaleX(0); opacity: 1 } 5% { transform: scaleX(1); opacity: 1 } 6%, 100% { transform: scaleX(1); opacity: 0 } }
-#ai.is-active .ai-q { animation-name: ai-q; transform-box: fill-box; transform-origin: 85% 100% }
-@keyframes ai-q { 0%, 6% { opacity: 0; transform: scale(.3) } 8% { opacity: 1; transform: scale(1.08) } 9.5%, 88% { opacity: 1; transform: scale(1) } }
-#ai.is-active .ai-dot { animation-name: ai-dot }
-@keyframes ai-dot {
-  0%, 8% { offset-distance: 0%; opacity: 0 } 8.5% { opacity: 1 }
-  12%, 14% { offset-distance: 23.7% } 19%, 22% { offset-distance: 53.5% } 27%, 29% { offset-distance: 83.3% }
-  32% { offset-distance: 100%; opacity: 1 } 32.5%, 100% { offset-distance: 100%; opacity: 0 }
-}
-#ai.is-active .ai-ring-shield { animation-name: ai-ring-shield }
-@keyframes ai-ring-shield { 0%, 11.5% { opacity: 0 } 13% { opacity: 1 } 17%, 100% { opacity: 0 } }
-#ai.is-active .ai-badge { animation-name: ai-badge }
-@keyframes ai-badge { 0%, 12.5% { transform: scale(0); opacity: 1 } 14.5% { transform: scale(1.2) } 16%, 88% { transform: scale(1); opacity: 1 } }
-#ai.is-active .ai-doc1 { animation-name: ai-doc1 }
-@keyframes ai-doc1 { 0%, 10% { transform: translateY(0); opacity: 0 } 10.2% { opacity: 1 } 12% { transform: translateY(28px) } 16% { transform: translateY(155px) } 19% { transform: translateY(200px); opacity: 1 } 19.5%, 100% { transform: translateY(200px); opacity: 0 } }
-#ai.is-active .ai-doc2 { animation-name: ai-doc2 }
-@keyframes ai-doc2 { 0%, 12.5% { transform: translateY(0); opacity: 0 } 12.7% { opacity: 1 } 14.5% { transform: translateY(28px) } 18.5% { transform: translateY(155px) } 21.5% { transform: translateY(200px); opacity: 1 } 22%, 100% { transform: translateY(200px); opacity: 0 } }
-#ai.is-active .ai-ring-search { animation-name: ai-ring-search }
-@keyframes ai-ring-search { 0%, 18.5% { opacity: 0 } 20% { opacity: 1 } 24%, 100% { opacity: 0 } }
-#ai.is-active .ai-ring-ai { animation-name: ai-ring-ai }
-@keyframes ai-ring-ai { 0%, 27% { opacity: 0; transform: scale(1) } 28% { opacity: .8; transform: scale(1) } 35%, 100% { opacity: 0; transform: scale(1.5) } }
-#ai.is-active .ai-ans-ring { animation-name: ai-ans-ring }
-@keyframes ai-ans-ring { 0%, 31.5% { opacity: 0 } 33% { opacity: 1 } 40%, 100% { opacity: 0 } }
-#ai.is-active .ai-ans-lines span { animation-name: ai-lines; transform-origin: left center }
-#ai.is-active .ai-ans-lines span + span { animation-delay: .7s }
-@keyframes ai-lines { 0%, 32% { transform: scaleX(0); opacity: 1 } 36%, 88% { transform: scaleX(1); opacity: 1 } }
-#ai.is-active .ai-ck1 { animation-name: ai-ck1 }
-#ai.is-active .ai-ck2 { animation-name: ai-ck2 }
-#ai.is-active .ai-ck3 { animation-name: ai-ck3 }
-@keyframes ai-ck1 { 0%, 33% { transform: scale(0); opacity: 1 } 35% { transform: scale(1.25) } 36.5%, 88% { transform: scale(1); opacity: 1 } }
-@keyframes ai-ck2 { 0%, 36.5% { transform: scale(0); opacity: 1 } 38.5% { transform: scale(1.25) } 40%, 88% { transform: scale(1); opacity: 1 } }
-@keyframes ai-ck3 { 0%, 40% { transform: scale(0); opacity: 1 } 42% { transform: scale(1.25) } 43.5%, 88% { transform: scale(1); opacity: 1 } }
-#ai.is-active .ai-li1 { animation-name: ai-li1 }
-#ai.is-active .ai-li2 { animation-name: ai-li2 }
-#ai.is-active .ai-li3 { animation-name: ai-li3 }
-@keyframes ai-li1 { 0%, 33% { color: #B4B9C8 } 35%, 88% { color: #141B3A } }
-@keyframes ai-li2 { 0%, 36.5% { color: #B4B9C8 } 38.5%, 88% { color: #141B3A } }
-@keyframes ai-li3 { 0%, 40% { color: #B4B9C8 } 42%, 88% { color: #141B3A } }
-/* 動きを減らす設定では、くり返しを止めて動き終わった姿を見せる */
-@media (prefers-reduced-motion: reduce) { #ai .ai-loop { animation-name: none !important } }
-
-/* 回答と質問は一度出したら残す（流れる点・資料・波紋だけがくり返す） */
-#ai.is-active .ai-q, #ai.is-active .ai-badge, #ai.is-active .ai-ans-lines span, #ai.is-active .ai-ck1, #ai.is-active .ai-ck2, #ai.is-active .ai-ck3, #ai.is-active .ai-li1, #ai.is-active .ai-li2, #ai.is-active .ai-li3 { animation-iteration-count: 1 }
-
-
 /* ── 05-safe ── */
 /* 03 失敗しにくい進め方：4 つの段階ごとに、よくあるつまずき（灰）→ SHINJIDAIの進め方（青）を縦に並べる */
 #safe .sf-body { position: relative; margin-top: 44px; display: grid; grid-template-columns: 184px repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto 76px auto; column-gap: 20px }
@@ -1511,6 +1385,132 @@ section {
 @keyframes cases-in { from { opacity: 0; transform: translateY(26px) scale(.96) } }
 #cases.is-active .cs-ic { animation: cases-hop .56s ease-out both; animation-delay: calc(1300ms + var(--w) * 100ms) }
 @keyframes cases-hop { 0%, 100% { transform: none } 35% { transform: translateY(-9px) } 62% { transform: translateY(1px) } 80% { transform: translateY(-2px) } }
+
+
+/* ── 04-ai ── */
+/* 02 支援内容：社内AI（RAG）の活用の例。上の段で知識を保管庫に入れ、下の段で質問が確認・検索・AIを通って、根拠つきの回答になる。
+   回答から保管庫へは点線（担当者の確認後に更新）。下の段は 5 秒ごとにくり返す */
+#ai .ai-body { margin-top: 24px; display: flex; gap: 28px; height: 496px; flex: none }
+#ai .ai-flow { position: relative; flex: none; width: 1236px; height: 496px; overflow: hidden; background: #EEF3FE; border-radius: 8px }
+#ai .ai-svg { position: absolute; left: 0; top: 0 }
+
+/* 段の札 */
+#ai .ai-tag { position: absolute; left: 28px; padding: 2px 16px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC }
+#ai .ai-tag-prep { top: 18px }
+#ai .ai-tag-use { top: 240px }
+
+/* 事前の準備 */
+#ai .ai-src { position: absolute; left: 28px; top: 72px; width: 160px; display: flex; flex-direction: column; gap: 8px }
+#ai .ai-chip { box-sizing: border-box; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 10px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#ai .ai-chip p { font-size: 24px; font-weight: 700; line-height: 1.4 }
+#ai .ai-chip-ic { flex: none; width: 26px; height: 26px; color: #164EEC }
+#ai .ai-vault { position: absolute; left: 474px; top: 102px; box-sizing: border-box; width: 230px; height: 76px; display: flex; align-items: center; justify-content: center; gap: 10px; background: #FFFFFF; border: 3px solid #AFC3F9; border-radius: 10px }
+#ai .ai-vault-ic { width: 36px; height: 36px; color: #164EEC }
+#ai .ai-vault-t { font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#ai .ai-back { position: absolute; left: 776px; top: 122px; padding: 0 14px; background: #EEF3FE; font-size: 24px; font-weight: 700; line-height: 36px; color: #164EEC }
+
+/* 丸のノード */
+#ai .ai-node { position: absolute; box-sizing: border-box; width: 84px; height: 84px; display: grid; place-items: center; background: #FFFFFF; border: 3px solid #AFC3F9; border-radius: 50% }
+#ai .ai-node-main { background: #164EEC; border-color: #164EEC }
+#ai .ai-ic { width: 40px; height: 40px; color: #164EEC }
+#ai .ai-ic-w { color: #FAFBFF }
+#ai .ai-n-approve { left: 298px; top: 98px }
+#ai .ai-n-shield { left: 298px; top: 310px }
+#ai .ai-n-search { left: 547px; top: 310px }
+#ai .ai-n-ai { left: 796px; top: 310px }
+#ai .ai-phone { position: absolute; left: 76px; top: 302px; width: 68px; height: 100px }
+#ai .ai-phone svg { display: block }
+#ai .ai-badge { position: absolute; left: 355px; top: 307px; box-sizing: border-box; width: 30px; height: 30px; display: grid; place-items: center; background: #164EEC; border: 3px solid #EEF3FE; border-radius: 50% }
+#ai .ai-badge-ic { width: 16px; height: 16px; color: #FAFBFF }
+#ai .ai-badge-ic svg { stroke-width: 3.4 }
+#ai .ai-label { position: absolute; top: 404px; font-size: 24px; font-weight: 700; line-height: 1.5; text-align: center; color: #141B3A; white-space: nowrap }
+#ai .ai-l-approve { left: 240px; top: 192px; width: 200px }
+#ai .ai-l-phone { left: 10px; width: 200px }
+#ai .ai-l-shield { left: 240px; width: 200px }
+#ai .ai-l-search { left: 489px; width: 200px }
+#ai .ai-l-ai { left: 738px; width: 200px }
+
+/* 回答の札 */
+#ai .ai-ans { position: absolute; left: 978px; top: 232px; box-sizing: border-box; width: 234px; padding: 16px 20px 18px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 10px }
+#ai .ai-ans-h p { font-size: 24px; font-weight: 700; line-height: 1.5 }
+#ai .ai-ans-h { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; line-height: 1.5; color: #164EEC }
+#ai .ai-ans-ic { width: 26px; height: 26px }
+#ai .ai-ans-lines { margin-top: 8px; display: flex; flex-direction: column; gap: 8px }
+#ai .ai-ans-lines span { display: block; height: 8px; border-radius: 4px; background: #D5DEF5 }
+#ai .ai-ans-lines span + span { width: 72% }
+#ai .ai-ans-list { margin-top: 12px; display: flex; flex-direction: column; gap: 6px }
+#ai .ai-item { display: flex; align-items: center; gap: 10px }
+#ai .ai-item p { font-size: 24px; font-weight: 700; line-height: 1.5; color: #141B3A }
+#ai .ai-ck { flex: none; width: 28px; height: 28px; display: grid; place-items: center; background: #164EEC; border-radius: 50% }
+#ai .ai-ck-ic { width: 17px; height: 17px; color: #FAFBFF }
+#ai .ai-ck-ic svg { stroke-width: 3.4 }
+
+/* 3 つの考え方 */
+#ai .ai-ideas { flex: 1; display: flex; flex-direction: column; gap: 16px }
+#ai .ai-idea { flex: 1; display: flex; align-items: center; gap: 18px; padding: 16px 24px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#ai .ai-idea .tile { width: 56px; height: 56px }
+#ai .ai-idea .tile-ic { width: 32px; height: 32px }
+#ai .ai-idea-t { font-size: 28px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#ai .ai-idea-d { margin-top: 4px; font-size: 24px; line-height: 1.5; color: #444B60 }
+
+/* 動いているときだけの物 */
+#ai .ai-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .18); offset-rotate: 0deg; offset-distance: 100%; opacity: 0 }
+#ai .ai-doc { position: absolute; width: 30px; height: 38px }
+#ai .ai-doc svg { display: block }
+#ai .ai-doc1 { left: 572px; top: 126px }
+#ai .ai-doc2 { left: 580px; top: 130px }
+#ai .ai-ring { position: absolute; box-sizing: border-box; width: 100px; height: 100px; border: 3px solid #164EEC; border-radius: 50%; opacity: 0 }
+#ai .ai-ring-shield { left: 290px; top: 302px }
+#ai .ai-ring-search { left: 539px; top: 302px }
+#ai .ai-ring-ai { left: 796px; top: 310px; width: 84px; height: 84px }
+#ai .ai-ans-ring { position: absolute; inset: -8px; border: 3px solid #164EEC; border-radius: 14px; opacity: 0; pointer-events: none }
+
+/* ── くり返す動き（5 秒）：入力 → 送信 → 確認 → 資料が下りて検索 → AI → 回答のチェック ── */
+#ai.is-active .ai-loop { animation-duration: 5s; animation-timing-function: linear; animation-iteration-count: infinite; animation-fill-mode: both; animation-delay: .6s }
+#ai.is-active .ai-type { animation-name: ai-type; transform-box: fill-box; transform-origin: left center }
+@keyframes ai-type { 0% { transform: scaleX(0); opacity: 1 } 5% { transform: scaleX(1); opacity: 1 } 6%, 100% { transform: scaleX(1); opacity: 0 } }
+#ai.is-active .ai-q { animation-name: ai-q; transform-box: fill-box; transform-origin: 85% 100% }
+@keyframes ai-q { 0%, 6% { opacity: 0; transform: scale(.3) } 8% { opacity: 1; transform: scale(1.08) } 9.5%, 88% { opacity: 1; transform: scale(1) } }
+#ai.is-active .ai-dot { animation-name: ai-dot }
+@keyframes ai-dot {
+  0%, 8% { offset-distance: 0%; opacity: 0 } 8.5% { opacity: 1 }
+  12%, 14% { offset-distance: 23.7% } 19%, 22% { offset-distance: 53.5% } 27%, 29% { offset-distance: 83.3% }
+  32% { offset-distance: 100%; opacity: 1 } 32.5%, 100% { offset-distance: 100%; opacity: 0 }
+}
+#ai.is-active .ai-ring-shield { animation-name: ai-ring-shield }
+@keyframes ai-ring-shield { 0%, 11.5% { opacity: 0 } 13% { opacity: 1 } 17%, 100% { opacity: 0 } }
+#ai.is-active .ai-badge { animation-name: ai-badge }
+@keyframes ai-badge { 0%, 12.5% { transform: scale(0); opacity: 1 } 14.5% { transform: scale(1.2) } 16%, 88% { transform: scale(1); opacity: 1 } }
+#ai.is-active .ai-doc1 { animation-name: ai-doc1 }
+@keyframes ai-doc1 { 0%, 10% { transform: translateY(0); opacity: 0 } 10.2% { opacity: 1 } 12% { transform: translateY(28px) } 16% { transform: translateY(155px) } 19% { transform: translateY(200px); opacity: 1 } 19.5%, 100% { transform: translateY(200px); opacity: 0 } }
+#ai.is-active .ai-doc2 { animation-name: ai-doc2 }
+@keyframes ai-doc2 { 0%, 12.5% { transform: translateY(0); opacity: 0 } 12.7% { opacity: 1 } 14.5% { transform: translateY(28px) } 18.5% { transform: translateY(155px) } 21.5% { transform: translateY(200px); opacity: 1 } 22%, 100% { transform: translateY(200px); opacity: 0 } }
+#ai.is-active .ai-ring-search { animation-name: ai-ring-search }
+@keyframes ai-ring-search { 0%, 18.5% { opacity: 0 } 20% { opacity: 1 } 24%, 100% { opacity: 0 } }
+#ai.is-active .ai-ring-ai { animation-name: ai-ring-ai }
+@keyframes ai-ring-ai { 0%, 27% { opacity: 0; transform: scale(1) } 28% { opacity: .8; transform: scale(1) } 35%, 100% { opacity: 0; transform: scale(1.5) } }
+#ai.is-active .ai-ans-ring { animation-name: ai-ans-ring }
+@keyframes ai-ans-ring { 0%, 31.5% { opacity: 0 } 33% { opacity: 1 } 40%, 100% { opacity: 0 } }
+#ai.is-active .ai-ans-lines span { animation-name: ai-lines; transform-origin: left center }
+#ai.is-active .ai-ans-lines span + span { animation-delay: .7s }
+@keyframes ai-lines { 0%, 32% { transform: scaleX(0); opacity: 1 } 36%, 88% { transform: scaleX(1); opacity: 1 } }
+#ai.is-active .ai-ck1 { animation-name: ai-ck1 }
+#ai.is-active .ai-ck2 { animation-name: ai-ck2 }
+#ai.is-active .ai-ck3 { animation-name: ai-ck3 }
+@keyframes ai-ck1 { 0%, 33% { transform: scale(0); opacity: 1 } 35% { transform: scale(1.25) } 36.5%, 88% { transform: scale(1); opacity: 1 } }
+@keyframes ai-ck2 { 0%, 36.5% { transform: scale(0); opacity: 1 } 38.5% { transform: scale(1.25) } 40%, 88% { transform: scale(1); opacity: 1 } }
+@keyframes ai-ck3 { 0%, 40% { transform: scale(0); opacity: 1 } 42% { transform: scale(1.25) } 43.5%, 88% { transform: scale(1); opacity: 1 } }
+#ai.is-active .ai-li1 { animation-name: ai-li1 }
+#ai.is-active .ai-li2 { animation-name: ai-li2 }
+#ai.is-active .ai-li3 { animation-name: ai-li3 }
+@keyframes ai-li1 { 0%, 33% { color: #B4B9C8 } 35%, 88% { color: #141B3A } }
+@keyframes ai-li2 { 0%, 36.5% { color: #B4B9C8 } 38.5%, 88% { color: #141B3A } }
+@keyframes ai-li3 { 0%, 40% { color: #B4B9C8 } 42%, 88% { color: #141B3A } }
+/* 動きを減らす設定では、くり返しを止めて動き終わった姿を見せる */
+@media (prefers-reduced-motion: reduce) { #ai .ai-loop { animation-name: none !important } }
+
+/* 回答と質問は一度出したら残す（流れる点・資料・波紋だけがくり返す） */
+#ai.is-active .ai-q, #ai.is-active .ai-badge, #ai.is-active .ai-ans-lines span, #ai.is-active .ai-ck1, #ai.is-active .ai-ck2, #ai.is-active .ai-ck3, #ai.is-active .ai-li1, #ai.is-active .ai-li2, #ai.is-active .ai-li3 { animation-iteration-count: 1 }
 
 
 /* ── 09-case-logistics ── */
