@@ -1411,7 +1411,6 @@ section {
 /* 業種・状態の札、名前、ひとこと、説明、公式サイト */
 #products .pr-head { margin-top: 18px; padding: 0 10px; display: flex; align-items: center; gap: 10px }
 #products .pr-ind { padding: 2px 12px; background: #EEF3FE; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.45; color: #164EEC }
-#products .pr-soon { box-sizing: border-box; padding: 0 10px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.45; color: #444B60 }
 #products .pr-name { margin-right: 6px; font-size: 34px; font-weight: 700; line-height: 1.3; color: #141B3A }
 #products .pr-catch { margin-top: 4px; padding: 0 10px; font-size: 26px; font-weight: 700; line-height: 1.5; color: #164EEC }
 #products .pr-desc { flex: 1; margin-top: 6px; padding: 0 10px; font-size: 24px; line-height: 1.55; color: #444B60 }
