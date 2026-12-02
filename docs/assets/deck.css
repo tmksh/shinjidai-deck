@@ -1104,23 +1104,23 @@ section {
 /* ── 03-services ── */
 /* 02 支援内容：SHINJIDAI のマークから 3 つの領域へ線が伸び、札が開き、支援メニューが順に出る。
    札の上の小さな図：01 ばらばらの書類が一つの台帳に／02 画面の部品が組み上がる／03 棒グラフが伸びて問い合わせが届く */
-#services .sv-hub { position: relative; z-index: 1; width: 1664px; height: 104px; margin-top: 12px; flex: none }
+#services .sv-hub { position: relative; z-index: 1; width: 1664px; height: 88px; margin-top: 12px; flex: none }
 #services .sv-lines { position: absolute; left: 0; top: 0; overflow: visible }
 #services .sv-joint { transform-box: fill-box; transform-origin: center }
-#services .sv-mark { position: absolute; left: 794px; top: 2px; width: 76px; height: 76px; border-radius: 50%; background: #164EEC }
+#services .sv-mark { position: absolute; left: 800px; top: 2px; width: 64px; height: 64px; border-radius: 50%; background: #164EEC }
 #services .sv-mark svg { display: block }
-#services .sv-ring { position: absolute; left: 794px; top: 2px; width: 76px; height: 76px; box-sizing: border-box; border: 3px solid #164EEC; border-radius: 50% }
+#services .sv-ring { position: absolute; left: 800px; top: 2px; width: 64px; height: 64px; box-sizing: border-box; border: 3px solid #164EEC; border-radius: 50% }
 #services .sv-run { position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .16) }
 
 #services .sv-cards { display: grid; grid-template-columns: 672px 464px 464px; gap: 32px; flex: none }
 #services .sv-card { box-sizing: border-box; display: flex; flex-direction: column; padding: 20px 28px 20px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
-#services .sv-fig { height: 120px; overflow: hidden; background: #EEF3FE; border-radius: 8px }
+#services .sv-fig { height: 150px; overflow: hidden; background: #EEF3FE; border-radius: 8px }
 #services .sv-fig svg { display: block; overflow: hidden }
-#services .sv-area { margin-top: 16px; display: flex; align-items: baseline; gap: 14px; font-size: 24px; font-weight: 700; line-height: 1.5; color: #164EEC }
+#services .sv-area { margin-top: 12px; display: flex; align-items: baseline; gap: 14px; font-size: 24px; font-weight: 700; line-height: 1.5; color: #164EEC }
 #services .sv-area-t { font-size: 24px; font-weight: 700; line-height: 1.5 }
 #services .sv-num { font-family: 'Inter', Arial, sans-serif; letter-spacing: .06em }
 #services .sv-title { margin-top: 2px; font-size: 32px; font-weight: 700; line-height: 1.35; color: #141B3A }
-#services .sv-menu { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px }
+#services .sv-menu { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px }
 #services .sv-chip { --dur: .45s; padding: 3px 14px; background: #EEF3FE; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC }
 
 /* ── 動き ── */
@@ -1152,6 +1152,7 @@ section {
 @keyframes services-mail { from { opacity: 0; transform: translateX(110px) } 35% { opacity: 1 } }
 #services.is-active .sv-badge { transform-box: fill-box; transform-origin: center; animation: services-badge .45s var(--ease-back) 2.35s both }
 @keyframes services-badge { from { transform: scale(0) } }
+#services .bar { margin-top: 24px; padding: 16px 40px }
 
 
 /* ── 04-ai ── */
