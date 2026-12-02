@@ -40,14 +40,6 @@
   const ui = document.getElementById('ui');
   const bar = document.getElementById('ui-bar');
   const count = document.getElementById('ui-count');
-  /* ── 表紙の日付：?date=12月3日 で差し替える（ないときは今月） ── */
-  (() => {
-    const d = document.querySelector('#cover .cover-date');
-    if (d) {
-      const now = new Date();
-      d.textContent = (params.get('date') || '').trim() || `${now.getFullYear()}年${now.getMonth() + 1}月`;
-    }
-  })();
   let cur = -1;
   let mode = 'present'; // present | grid | scroll
 
@@ -198,7 +190,7 @@
   }
   function printDeck() {
     const pdf = document.getElementById('ui-print').dataset.pdf;
-    if (pdf && !params.has('date')) { // 日付を入れたときは、その表紙のまま印刷（PDF に保存）する
+    if (pdf) { // 書き出し済みの PDF があれば、それを保存する
       const a = document.createElement('a');
       a.href = pdf; a.download = document.getElementById('ui-print').dataset.pdfName || 'SHINJIDAI_会社紹介.pdf';
       document.body.appendChild(a); a.click(); a.remove();

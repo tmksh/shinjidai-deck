@@ -1,7 +1,6 @@
-/* 表紙：商談でお見せする資料の表紙（資料名・日付・会社名） */
+/* 表紙：商談でお見せする資料の表紙（資料名・会社名） */
 #cover .cover-kind { display: inline-block; padding: 6px 22px; border: 2px solid rgba(250,251,255,.75); border-radius: 8px; font-size: 28px; font-weight: 700; letter-spacing: .08em; color: #FAFBFF }
 #cover .cover-title { margin-top: 32px }
-#cover .cover-date { margin-bottom: 14px; font-size: 28px; font-weight: 700; color: #C9D7FF }
 
 /* 表紙：右の絵の札がふわふわ浮き、グラフが伸び、SHINJIDAIくんが手を振る */
 #cover .cv-art { overflow: visible }
