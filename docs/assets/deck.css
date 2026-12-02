@@ -1094,8 +1094,8 @@ section {
 
 
 /* ── 01-team ── */
-/* 01 体制とメンバー（写真・役職・担当の一文は届きしだい差し替え）：主要メンバー 8 人を 4 × 2 で同じ大きさに並べ、下にこのメンバーが担当する範囲。人ごとに色を変える */
-#team .tm2-grid { margin-top: 30px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 24px }
+/* 01 体制とメンバー（写真・役職・担当の一文は届きしだい差し替え）：主要メンバー 6 人を 3 × 2 で同じ大きさに並べ、下にこのメンバーが担当する範囲。人ごとに色を変える */
+#team .tm2-grid { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 24px }
 
 /* 1 人の札：左に小さな丸い写真、右に役職と名前、下に担当 */
 #team .tm2-p { display: flex; flex-direction: column; padding: 22px 24px 20px; background: #FFFFFF; border: 2px solid #D5DEF5; border-top: 5px solid var(--ac); border-radius: 12px }
