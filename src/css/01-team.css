@@ -1,4 +1,4 @@
-/* 01 体制とメンバー（写真・役職・担当の一文は届きしだい差し替え）：主要メンバー 8 人を 4 × 2 で同じ大きさに並べ、下にメンバー数・拠点・実績。人ごとに色を変える */
+/* 01 体制とメンバー（写真・役職・担当の一文は届きしだい差し替え）：主要メンバー 8 人を 4 × 2 で同じ大きさに並べ、下にこのメンバーが担当する範囲。人ごとに色を変える */
 #team .tm2-grid { margin-top: 30px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 24px }
 
 /* 1 人の札：左に小さな丸い写真、右に役職と名前、下に担当 */
@@ -14,16 +14,21 @@
 #team .tm2-txt { margin-top: 16px; padding-top: 14px; border-top: 2px dotted #D5DEF5 }
 #team .tm2-do { font-size: 24px; line-height: 1.5; color: #444B60 }
 
-/* 下の 3 つの数字 */
-#team .tm2-facts { margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px }
-#team .tm2-f { display: flex; align-items: center; gap: 18px; padding: 16px 28px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
-#team .tm2-f-ic { flex: none; width: 40px; height: 40px; color: #164EEC }
-#team .tm2-f-v { font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 52px; font-weight: 800; line-height: 1; color: #141B3A }
-#team .tm2-f-v span { margin-left: 4px; font-family: 'Noto Sans JP', sans-serif; font-size: 26px; font-weight: 700 }
-#team .tm2-f-k { font-size: 24px; line-height: 1.45; color: #444B60 }
+/* 下の帯：このメンバーが担当する範囲（ご相談から運用まで） */
+#team .tm2-flow { margin-top: 26px; display: flex; align-items: center; gap: 32px; padding: 18px 32px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#team .tm2-fl-k { flex: none; padding-right: 32px; border-right: 2px solid #D5DEF5; font-size: 26px; font-weight: 700; line-height: 1.45; color: #141B3A }
+#team .tm2-fl-steps { flex: 1; display: flex; align-items: center; justify-content: space-between }
+#team .tm2-fl-s { display: flex; align-items: center; gap: 14px }
+#team .tm2-fl-ic { flex: none; box-sizing: border-box; width: 60px; height: 60px; padding: 15px; border-radius: 50%; background: var(--ac-bg); color: var(--ac) }
+#team .tm2-fl-t { font-size: 26px; font-weight: 700; line-height: 1.4; color: #141B3A; white-space: nowrap }
+#team .tm2-fl-arw { flex: none; width: 14px; height: 14px; border-top: 3px solid #AFC3F9; border-right: 3px solid #AFC3F9; transform: rotate(45deg) }
 
 /* 役職と担当の一文が届くまでの仮置き（灰色の線） */
 #team .tm2-role-ph { width: 132px; height: 34px; padding: 0; background: #EEF1F7 }
 #team .tm2-do-ph { display: flex; flex-direction: column; justify-content: center; gap: 12px; height: 72px }
 #team .tm2-ph { display: block; width: 92%; height: 12px; border-radius: 6px; background: #E6EAF3 }
 #team .tm2-ph-s { width: 62% }
+
+/* 写真が届くまでの似顔絵（丸いわくいっぱいに描く） */
+#team .tm2-photo-ill { background: var(--ac-bg) }
+#team .tm2-ill { display: block; width: 100%; height: 100% }
