@@ -1,10 +1,10 @@
-/* 04 開発事例｜開発実績の一覧：12 件の事例を 3 行 × 4 列のタイルで。左上から右下へ波のように出て、アイコンが一度だけ弾む */
+/* 04 開発事例｜開発実績の一覧：12 件の事例を 3 行 × 4 列のタイルで（タイルごとに色を変え、事例ページの札と同じ色に）。左上から右下へ波のように出て、アイコンが一度だけ弾む */
 #cases .cs-grid { margin-top: 30px; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 18px 24px }
-#cases .cs-tile { box-sizing: border-box; display: flex; align-items: center; gap: 18px; padding: 16px 20px 16px 22px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
-#cases .cs-ic { flex: none; width: 64px; height: 64px; display: grid; place-items: center; background: #164EEC; border-radius: 8px; color: #FAFBFF }
+#cases .cs-tile { box-sizing: border-box; display: flex; align-items: center; gap: 18px; padding: 16px 20px 16px 22px; background: #FFFFFF; border: 2px solid var(--ac-line, #D5DEF5); border-radius: 10px }
+#cases .cs-ic { flex: none; width: 64px; height: 64px; display: grid; place-items: center; background: var(--ac, #164EEC); border-radius: 8px; color: #FAFBFF }
 #cases .cs-ic-svg { width: 36px; height: 36px }
 #cases .cs-text { flex: 1; min-width: 0 }
-#cases .cs-type { width: fit-content; padding: 0 12px; background: #EEF3FE; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 32px; color: #164EEC; white-space: nowrap }
+#cases .cs-type { width: fit-content; padding: 0 12px; background: var(--ac-bg, #EEF3FE); border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 32px; color: var(--ac, #164EEC); white-space: nowrap }
 #cases .cs-title { margin-top: 6px; font-size: 28px; font-weight: 700; line-height: 1.35; color: #141B3A; white-space: nowrap }
 #cases .cs-who { margin-top: 2px; font-size: 24px; line-height: 1.45; color: #7A8095; white-space: nowrap }
 
