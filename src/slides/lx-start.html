@@ -1,0 +1,149 @@
+<section id="lx-start" data-ch="lx5" data-topic="導入の順番">
+<h2 class="title a-rise" style="--at:120">行き違いの多い業務から<span class="hl">小さく始めて</span>広げます</h2>
+<div class="ls-map">
+  <!-- 道：棚卸しから出て、STEP ごとの平らな所を経て右上へ上っていく。4 の先は点線（さらに広げる） -->
+  <svg class="ls-road" width="1664" height="558" viewBox="0 0 1664 558" aria-hidden="true">
+    <path class="a-draw" style="--at:560;--dur:1.5s" pathLength="1" d="M270 388H400C510 388 510 288 620 288H740C850 288 850 188 960 188H1080C1190 188 1190 88 1300 88H1420" stroke="#DCE3F3" stroke-width="30" stroke-linecap="round" fill="none"/>
+    <path class="ls-lane" d="M300 388H400C510 388 510 288 620 288H740C850 288 850 188 960 188H1080C1190 188 1190 88 1300 88H1420" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="12 12" fill="none"/>
+    <path class="ls-far" d="M1452 88C1530 88 1540 12 1640 12" stroke="#CBD5EE" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 26" fill="none"/>
+    <!-- 事務所の画面とスマホをつなぐ線 -->
+    <path class="ls-wire a-fade" style="--at:900;--dur:.4s" d="M252 96C286 96 296 118 326 118" stroke="#C9D4F2" stroke-width="3" stroke-dasharray="4 7" fill="none"/>
+    <!-- 2：依頼の窓口 → 受付の一覧 -->
+    <path class="a-draw" style="--at:1400;--dur:.5s" pathLength="1" d="M682 483C708 483 708 513 742 513M682 513H742M682 543C708 543 708 513 742 513" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+    <!-- 4：案件一覧と、本社・拠点・協力会社・現場 -->
+    <path class="a-draw" style="--at:1900;--dur:.5s" pathLength="1" d="M1404 332V370" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:1900;--dur:.5s" pathLength="1" d="M1588 332V370" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:1900;--dur:.5s" pathLength="1" d="M1588 476V512" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+    <path class="ls-part a-fade" style="--at:1950;--dur:.5s" d="M1404 476V512" stroke="#AFC3F9" stroke-width="3" stroke-dasharray="5 6" fill="none"/>
+  </svg>
+
+  <!-- 事務所の配車表：1 つの枠が後ろの時間帯へ動く -->
+  <div class="ls-desk a-rise" style="--at:380">
+    <svg width="240" height="152" viewBox="0 0 240 152" aria-hidden="true">
+      <rect x="1" y="1" width="230" height="134" rx="10" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+      <path d="M2 30H230" stroke="#E4EBFD" stroke-width="2"/>
+      <circle cx="16" cy="16" r="4" fill="#D5DEF5"/><circle cx="30" cy="16" r="4" fill="#D5DEF5"/><circle cx="44" cy="16" r="4" fill="#D5DEF5"/>
+      <rect x="14" y="46" width="34" height="12" rx="4" fill="#C9D4F2"/><rect x="14" y="76" width="34" height="12" rx="4" fill="#C9D4F2"/><rect x="14" y="106" width="34" height="12" rx="4" fill="#C9D4F2"/>
+      <rect x="58" y="42" width="160" height="20" rx="5" fill="#F3F6FD"/><rect x="58" y="72" width="160" height="20" rx="5" fill="#F3F6FD"/><rect x="58" y="102" width="160" height="20" rx="5" fill="#F3F6FD"/>
+      <rect x="62" y="44" width="70" height="16" rx="4" fill="#164EEC"/><rect x="140" y="44" width="40" height="16" rx="4" fill="#AFC3F9"/>
+      <rect x="96" y="104" width="64" height="16" rx="4" fill="#AFC3F9"/>
+      <rect class="ls-move" x="150" y="74" width="56" height="16" rx="4" fill="#D4612A"/>
+      <path d="M104 136L100 146H132L128 136Z" fill="#D5DEF5"/><rect x="82" y="144" width="68" height="7" rx="3.5" fill="#C9D4F2"/>
+    </svg>
+    <span class="ls-desk-ok"><x-icon name="Check" class="ls-ok-ic"></x-icon></span>
+  </div>
+  <span class="ls-send motion-only"></span>
+  <span class="ls-back motion-only"></span>
+
+  <!-- 運転手のスマホ：変更が届き、確認を押す -->
+  <div class="ls-phone a-rise" style="--at:460">
+    <span class="ls-notch"></span>
+    <p class="ls-ph-h">本日の運行</p>
+    <div class="ls-card">
+      <p class="ls-card-k">配車の変更</p>
+      <p class="ls-card-car">4t-01</p>
+      <p class="ls-card-t"><s>14:00</s> 15:30</p>
+      <span class="ls-card-ok"><x-icon name="Check" class="ls-ok-ic"></x-icon></span>
+    </div>
+    <p class="ls-btn">確認しました</p>
+    <span class="ls-tap motion-only"></span>
+  </div>
+
+  <!-- どの段階も現場で試す -->
+  <p class="ls-field a-fade" style="--at:2050"><span class="ls-loop"><x-icon name="Refresh" class="ls-loop-ic"></x-icon></span>どの段階も、現場で試しながら調整します</p>
+
+  <!-- 着手の前の棚卸し -->
+  <div class="ls-prep a-rise" style="--at:260">
+    <p class="ls-prep-t">着手の前の棚卸し</p>
+    <p class="ls-prep-d">案件と配車の流れを<br>うかがい、連絡の<br>途切れる所を探します</p>
+    <div class="ls-flow">
+      <p class="ls-fl" style="--at:520">受付<x-icon name="Check" class="ls-fl-ic"></x-icon></p>
+      <p class="ls-fl ls-fl-ng" style="--at:640">配車<x-icon name="Warning" class="ls-fl-ic"></x-icon></p>
+      <p class="ls-fl" style="--at:760">運行<x-icon name="Check" class="ls-fl-ic"></x-icon></p>
+      <p class="ls-fl" style="--at:880">請求<x-icon name="Check" class="ls-fl-ic"></x-icon></p>
+    </div>
+  </div>
+
+  <!-- 道の上の STEP の印 -->
+  <div class="ls-pin ls-pin-1" style="left:340px;top:388px">
+    <span class="ls-wave a-pulse motion-only" style="--at:1300"></span>
+    <span class="ls-dot a-pop" style="--at:620">1</span>
+    <span class="ls-badge a-pop" style="--at:2150"><x-icon name="Refresh" class="ls-loop-ic"></x-icon></span>
+  </div>
+  <div class="ls-pin" style="left:680px;top:288px">
+    <span class="ls-dot a-pop" style="--at:920">2</span>
+    <span class="ls-badge a-pop" style="--at:2230"><x-icon name="Refresh" class="ls-loop-ic"></x-icon></span>
+  </div>
+  <div class="ls-pin" style="left:1020px;top:188px">
+    <span class="ls-dot a-pop" style="--at:1220">3</span>
+    <span class="ls-badge a-pop" style="--at:2310"><x-icon name="Refresh" class="ls-loop-ic"></x-icon></span>
+  </div>
+  <div class="ls-pin" style="left:1360px;top:88px">
+    <span class="ls-dot a-pop" style="--at:1520">4</span>
+    <span class="ls-badge a-pop" style="--at:2390"><x-icon name="Refresh" class="ls-loop-ic"></x-icon></span>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="ls-step ls-step-1 a-rise" style="left:298px;top:418px;--at:700">
+    <h3 class="ls-step-t">配車の変更連絡</h3>
+    <p class="ls-step-d">運転手のスマホへ届け、<br>受け取りまで確認します</p>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="ls-step a-rise" style="left:652px;top:340px;--at:1000">
+    <h3 class="ls-step-t">受付と配車を一画面で</h3>
+    <p class="ls-step-d">依頼を一覧で受け付け、<br>そのまま配車表へ</p>
+  </div>
+  <div class="ls-src" style="left:652px;top:470px">
+    <span class="ls-src-i a-pop" style="--at:1250"><x-icon name="Phone" class="ls-src-ic"></x-icon></span>
+    <span class="ls-src-i a-pop" style="--at:1310"><x-icon name="FileText" class="ls-src-ic"></x-icon></span>
+    <span class="ls-src-i a-pop" style="--at:1370"><x-icon name="Mail" class="ls-src-ic"></x-icon></span>
+  </div>
+  <div class="ls-list a-fade" style="--at:1300">
+    <p class="ls-row" style="--at:1600"><span class="ls-nm"></span><span class="ls-st" style="--c:#B06A00;--bg:#FBF1E0"></span></p>
+    <p class="ls-row" style="--at:1700"><span class="ls-nm" style="width:76px"></span><span class="ls-st" style="--c:#164EEC;--bg:#E4EBFD"></span></p>
+    <p class="ls-row" style="--at:1800"><span class="ls-nm" style="width:58px"></span><span class="ls-st" style="--c:#0C8A94;--bg:#E2F3F4"></span></p>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="ls-step a-rise" style="left:992px;top:240px;--at:1300">
+    <h3 class="ls-step-t">実績から請求の確認へ</h3>
+    <p class="ls-step-d">日報と受領書を記録し、<br>請求へ引き継ぎます</p>
+  </div>
+  <div class="ls-docs" style="left:992px;top:380px">
+    <div class="ls-doc a-rise" style="--at:1550">
+      <span class="ls-doc-h"></span>
+      <span class="ls-ln" style="--at:1750"><x-icon name="Check" class="ls-ln-ic"></x-icon><i></i></span>
+      <span class="ls-ln" style="--at:1850"><x-icon name="Check" class="ls-ln-ic"></x-icon><i style="width:44px"></i></span>
+      <span class="ls-ln" style="--at:1950"><x-icon name="Check" class="ls-ln-ic"></x-icon><i style="width:54px"></i></span>
+      <span class="ls-stamp">受領</span>
+    </div>
+    <x-shape kind="arrow-right" class="ls-arw a-left" style="--at:2050"></x-shape>
+    <div class="ls-doc ls-bill a-rise" style="--at:1650">
+      <span class="ls-doc-h"></span>
+      <span class="ls-ln ls-ln-b" style="--at:2150"><i></i><b></b></span>
+      <span class="ls-ln ls-ln-b" style="--at:2230"><i style="width:40px"></i><b></b></span>
+      <span class="ls-ln ls-ln-b" style="--at:2310"><i style="width:50px"></i><b></b></span>
+      <span class="ls-sum"><x-icon name="Yen" class="ls-sum-ic"></x-icon><b></b></span>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="ls-step a-rise" style="left:1332px;top:140px;--at:1600">
+    <h3 class="ls-step-t">拠点・協力会社との共有</h3>
+    <p class="ls-step-d">権限を分けて、案件と<br>空き状況を見られる形に</p>
+  </div>
+  <p class="ls-who a-pop" style="left:1332px;top:290px;--at:1800"><x-icon name="Building" class="ls-who-ic"></x-icon>本社</p>
+  <p class="ls-who a-pop" style="left:1532px;top:290px;--at:1860"><x-icon name="MapPin" class="ls-who-ic"></x-icon>拠点</p>
+  <div class="ls-hub a-fade" style="--at:1750">
+    <span class="ls-hub-h"></span>
+    <span class="ls-hub-r"><i></i><b style="background:#164EEC"></b></span>
+    <span class="ls-hub-r"><i style="width:58px"></i><b style="background:#0C8A94"></b></span>
+    <span class="ls-hub-r"><i style="width:70px"></i><b style="background:#B4B9C8"></b></span>
+  </div>
+  <p class="ls-who a-pop" style="left:1332px;top:512px;--at:1920"><x-icon name="Truck" class="ls-who-ic"></x-icon>協力会社</p>
+  <p class="ls-who a-pop" style="left:1532px;top:512px;--at:1980"><x-icon name="Smartphone" class="ls-who-ic"></x-icon>現場</p>
+  <span class="ls-lock a-pop" style="--at:2200"><x-icon name="Lock" class="ls-lock-ic"></x-icon></span>
+</div>
+<div class="bar a-rise" style="--at:2250"><p class="bar-point">POINT</p><p class="bar-text">最初に取り組む業務は、<span class="bar-hl"><u>棚卸しの結果をもとに</u></span>一緒に決めます</p></div>
+</section>

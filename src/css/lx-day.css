@@ -1,0 +1,77 @@
+/* 運送・産廃向け 01 業界の課題（配車担当の一日・活用の例）：7:00〜18:00 の時間の帯を 2 段で比べる。
+   上の段（いま）は配車の作業が電話・FAX・確認の連絡で細かく切れ、日報の回収が 18:00 を越えて続く。
+   下の段（仕組みにした後）は長い作業のまとまりで、変更はスマホへ届き、実績が請求へ流れる。
+   開くと時間の線が左から右へ進み、通った所から帯と割り込みの印が出る */
+#lx-day .dy-body { position: relative; flex: none; margin-top: 34px; height: 526px }
+
+#lx-day .dy-ex { position: absolute; left: 0; top: 10px; padding: 4px 16px; border: 2px solid #B4B9C8; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #7A8095 }
+
+/* 目盛り */
+#lx-day .dy-gl { position: absolute; margin-left: -1px; border-left: 2px dotted #C9D4F2 }
+#lx-day .dy-gl-a { top: 156px; height: 92px }
+#lx-day .dy-gl-b { top: 288px; height: 96px }
+#lx-day .dy-gl-end { border-left: 2px solid #B4B9C8 }
+#lx-day .dy-gl-end.dy-gl-b { height: 104px }
+#lx-day .dy-tick { position: absolute; top: 251px; transform: translateX(-50%); font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.3; color: #7A8095 }
+
+/* 列の名前 */
+#lx-day .dy-lane { position: absolute; left: 0; width: 176px; font-size: 28px; font-weight: 700; line-height: 1.3 }
+#lx-day .dy-lane-now { top: 185px; color: #444B60 }
+#lx-day .dy-lane-new { top: 320px; color: #164EEC }
+
+/* 帯 */
+#lx-day .dy-strip { position: absolute; left: 220px; width: 1420px; height: 72px }
+#lx-day .dy-strip-now { top: 168px }
+#lx-day .dy-strip-new { top: 300px }
+#lx-day .dy-strip::before { content: ''; position: absolute; left: 0; top: 0; width: 1320px; height: 72px; background: #EDEFF5; border-radius: 8px }
+#lx-day .dy-seg { position: absolute; top: 0; height: 72px; box-sizing: border-box; border-right: 3px solid #F7F9FE; border-radius: 4px }
+#lx-day .dy-seg b { display: flex; height: 100%; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; line-height: 1; white-space: nowrap; color: #FAFBFF }
+/* いま：配車の作業は薄い青。割り込みは色で分け、電話は帯からはみ出す */
+#lx-day .dy-strip-now .dy-bl { background: #C9D7FF }
+#lx-day .dy-strip-now .dy-bl b { color: #164EEC }
+#lx-day .dy-am { background: #B06A00 }
+#lx-day .dy-ro { top: -8px; height: 88px; background: #CF4468 }
+#lx-day .dy-pu { background: #6B4BD8; border-right: 0; -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent); mask-image: linear-gradient(90deg, #000 72%, transparent) }
+/* 仕組みにした後：まとまった作業 */
+#lx-day .dy-strip-new .dy-bl { background: #164EEC }
+#lx-day .dy-lt { background: #E4EBFD; border: 2px solid #AFC3F9; border-right-width: 3px; border-right-color: #F7F9FE }
+#lx-day .dy-lt b { color: #164EEC }
+#lx-day .dy-gr { background: #138A5B }
+
+/* 割り込みの印（いまの帯の上） */
+#lx-day .dy-mk { position: absolute; top: 120px; margin-left: -18px; width: 36px; height: 36px; box-sizing: border-box; display: grid; place-items: center; background: #FFFFFF; border: 2px solid currentColor; border-radius: 50% }
+#lx-day .dy-mk-ic { width: 20px; height: 20px }
+#lx-day .dy-mk-am { color: #B06A00 }
+#lx-day .dy-mk-ro { color: #CF4468 }
+/* スマホへ届く変更（後の帯の下） */
+#lx-day .dy-ping { position: absolute; top: 384px; margin-left: -18px; width: 36px; height: 36px; display: grid; place-items: center; background: #0C8A94; border-radius: 50% }
+#lx-day .dy-ping::before { content: ''; position: absolute; left: 17px; top: -12px; width: 2px; height: 12px; background: #0C8A94 }
+#lx-day .dy-ping-ic { width: 20px; height: 20px; color: #FAFBFF }
+
+/* 時の線 */
+#lx-day .dy-now { position: absolute; top: 150px; width: 4px; height: 236px; margin-left: -2px; background: #141B3A; border-radius: 2px; opacity: 0 }
+
+/* 吹き出し */
+#lx-day .dy-lines { position: absolute; left: 0; top: 0 }
+#lx-day .dy-co { position: absolute; display: flex; align-items: center; gap: 12px }
+#lx-day .dy-co-now { top: 4px }
+#lx-day .dy-co-new { top: 456px }
+#lx-day .dy-co-ic { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50% }
+#lx-day .dy-co-svg { width: 28px; height: 28px }
+#lx-day .dy-co p { font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A; white-space: nowrap }
+#lx-day .dy-c-am .dy-co-ic { background: #F6ECDC; color: #B06A00 }
+#lx-day .dy-c-ro .dy-co-ic { background: #FAE6EB; color: #CF4468 }
+#lx-day .dy-c-pu .dy-co-ic { background: #EEEAFB; color: #6B4BD8 }
+#lx-day .dy-c-bl .dy-co-ic { background: #164EEC; color: #FAFBFF }
+#lx-day .dy-c-te .dy-co-ic { background: #0C8A94; color: #FAFBFF }
+#lx-day .dy-c-gr .dy-co-ic { background: #138A5B; color: #FAFBFF }
+
+/* ── 動き ── */
+/* 時の線が 7:00 から進み、通った所から帯が出る */
+#lx-day.is-active .dy-strip { animation: lx-day-reveal 2.2s linear both 420ms }
+@keyframes lx-day-reveal { from { clip-path: inset(-12px 100% -12px 0) } to { clip-path: inset(-12px 0 -12px 0) } }
+#lx-day.is-active .dy-now { animation: lx-day-sweep 2.2s linear both 420ms }
+@keyframes lx-day-sweep { 0% { opacity: 1; transform: translateX(0) } 92% { opacity: 1 } 100% { opacity: 0; transform: translateX(1420px) } }
+/* 電話の印は鳴るように小さく揺れる */
+#lx-day.is-active .dy-mk-ro { animation: lx-day-ring .7s var(--ease) both; animation-delay: calc(var(--at) * 1ms) }
+@keyframes lx-day-ring { 0% { opacity: 0; transform: scale(.6) } 30% { opacity: 1; transform: scale(1.1) rotate(-12deg) } 50% { transform: rotate(10deg) } 70% { transform: rotate(-6deg) } 100% { transform: none } }

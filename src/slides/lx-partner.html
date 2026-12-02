@@ -1,0 +1,70 @@
+<section id="lx-partner" data-ch="lx3" data-topic="協力会社との共有">
+<h2 class="title a-rise" style="--at:120">協力会社には<span class="hl">依頼した案件だけ</span>を表示できます</h2>
+<div class="pt-body">
+  <!-- 左：自社の案件一覧から、○○運輸に依頼した案件だけが協力会社の画面に出る。協力会社からは空き状況が返ってくる -->
+  <div class="pt-share">
+    <div class="pt-card pt-own a-fade" style="--at:260;--dur:.6s">
+      <div class="pt-hd pt-hd-own"><x-icon name="Building" class="pt-hd-ic"></x-icon><p class="pt-hd-t">自社</p><p class="pt-hd-s">案件の一覧</p></div>
+      <div class="pt-row"><p class="pt-d">12/3</p><p class="pt-r">川崎<span class="pt-to">→</span>厚木</p><p class="pt-who pt-who-own">4t-01</p></div>
+      <div class="pt-row pt-row-pt" style="--at:700"><p class="pt-d">12/3</p><p class="pt-r">大田<span class="pt-to">→</span>相模原</p><p class="pt-who pt-who-pt">○○運輸</p></div>
+      <div class="pt-row"><p class="pt-d">12/4</p><p class="pt-r">品川<span class="pt-to">→</span>八王子</p><p class="pt-who pt-who-own">10t-02</p></div>
+      <div class="pt-row pt-row-pt" style="--at:820"><p class="pt-d">12/4</p><p class="pt-r">横浜<span class="pt-to">→</span>町田</p><p class="pt-who pt-who-pt">○○運輸</p></div>
+    </div>
+
+    <!-- つなぐ線：下へ依頼した案件、上へ空き状況 -->
+    <svg class="pt-link" width="620" height="92" viewBox="0 0 620 92" aria-hidden="true">
+      <path class="a-draw" style="--at:950;--dur:.45s" pathLength="1" d="M150 0V78" stroke="#6B4BD8" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:1300;--dur:.3s" d="M141 76l9 13 9-13z" fill="#6B4BD8"/>
+      <path class="a-draw" style="--at:1900;--dur:.45s" pathLength="1" d="M470 92V14" stroke="#0C8A94" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:2250;--dur:.3s" d="M461 16l9-13 9 13z" fill="#0C8A94"/>
+    </svg>
+    <div class="pt-gate a-pop" style="--at:1000"><x-icon name="Lock" class="pt-gate-ic"></x-icon></div>
+    <p class="pt-lb pt-lb-down a-fade" style="--at:1100">依頼した案件</p>
+    <p class="pt-lb pt-lb-up a-fade" style="--at:2000">空き状況</p>
+    <span class="pt-dot pt-dot-down a-travel motion-only" style="--dur:2.6s;--at:1600;offset-path:path('M150 250V328')"></span>
+    <span class="pt-dot pt-dot-up a-travel motion-only" style="--dur:2.6s;--at:2400;offset-path:path('M470 342V264')"></span>
+
+    <div class="pt-card pt-ptn a-rise" style="--at:1150">
+      <div class="pt-hd pt-hd-pt"><x-icon name="Truck" class="pt-hd-ic"></x-icon><p class="pt-hd-t">○○運輸</p><p class="pt-hd-s">協力会社の画面</p></div>
+      <div class="pt-row a-fade" style="--at:1350"><p class="pt-d">12/3</p><p class="pt-r">大田<span class="pt-to">→</span>相模原</p><p class="pt-st pt-st-go">配車済み</p></div>
+      <div class="pt-row a-fade" style="--at:1450"><p class="pt-d">12/4</p><p class="pt-r">横浜<span class="pt-to">→</span>町田</p><p class="pt-st">受付</p></div>
+      <div class="pt-free a-fade" style="--at:1700">
+        <x-icon name="Calendar" class="pt-free-ic"></x-icon><p class="pt-free-d">12/5（土）</p><p class="pt-free-v">4t 平ボディ</p><p class="pt-free-n">1台 空き</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右：請求の照合の画面（画面のイメージ）。協力会社の請求と自社の運行実績を並べ、合う行にチェック、合わない行は要確認になり、その行の下にやり取りが残る -->
+  <div class="pt-app a-fade" style="--at:420;--dur:.6s">
+    <div class="pt-bar">
+      <x-icon name="FileText" class="pt-bar-ic"></x-icon><p class="pt-bar-t">請求の照合</p><p class="pt-bar-s">○○運輸・11月分</p>
+      <p class="pt-img">画面のイメージ</p>
+    </div>
+    <div class="pt-th">
+      <p class="pt-c1">日付</p><p class="pt-c2">案件</p><p class="pt-c3">協力会社の請求</p><p class="pt-c4">自社の運行実績</p>
+    </div>
+    <div class="pt-tr a-rise" style="--at:640"><p class="pt-c1">11/5</p><p class="pt-c2">大田<span class="pt-to">→</span>相模原</p><p class="pt-c3">¥32,000</p><p class="pt-c4">¥32,000</p><span class="pt-ok" style="--at:1400"><x-icon name="Check" class="pt-ok-ic"></x-icon></span></div>
+    <div class="pt-tr a-rise" style="--at:700"><p class="pt-c1">11/8</p><p class="pt-c2">川崎<span class="pt-to">→</span>厚木</p><p class="pt-c3">¥28,000</p><p class="pt-c4">¥28,000</p><span class="pt-ok" style="--at:1520"><x-icon name="Check" class="pt-ok-ic"></x-icon></span></div>
+    <div class="pt-tr a-rise" style="--at:760"><p class="pt-c1">11/12</p><p class="pt-c2">品川<span class="pt-to">→</span>八王子</p><p class="pt-c3">¥30,000</p><p class="pt-c4">¥30,000</p><span class="pt-ok" style="--at:1640"><x-icon name="Check" class="pt-ok-ic"></x-icon></span></div>
+    <div class="pt-tr a-rise" style="--at:820"><p class="pt-c1">11/18</p><p class="pt-c2">大田<span class="pt-to">→</span>相模原</p><p class="pt-c3">¥32,000</p><p class="pt-c4">¥32,000</p><span class="pt-ok" style="--at:1760"><x-icon name="Check" class="pt-ok-ic"></x-icon></span></div>
+    <!-- 食い違う行と、その行についてのやり取り -->
+    <div class="pt-ngbox a-rise" style="--at:880">
+      <span class="pt-ngline"></span>
+      <div class="pt-tr pt-tr-ng"><p class="pt-c1">11/21</p><p class="pt-c2">横浜<span class="pt-to">→</span>町田</p><p class="pt-c3"><span class="pt-diff">¥41,000</span></p><p class="pt-c4">¥36,000</p><p class="pt-ng"><x-icon name="Warning" class="pt-ng-ic"></x-icon>要確認</p></div>
+      <div class="pt-thread">
+        <div class="pt-msg a-rise" style="--at:2150">
+          <span class="pt-av pt-av-own"><x-icon name="Building" class="pt-av-ic"></x-icon></span>
+          <p class="pt-say">11/21の待機時間をご確認ください</p>
+          <p class="pt-time">12/2 10:14</p>
+        </div>
+        <div class="pt-msg a-rise" style="--at:2450">
+          <span class="pt-av pt-av-pt"><x-icon name="Truck" class="pt-av-ic"></x-icon></span>
+          <p class="pt-say">受領書の写真を添付しました<span class="pt-file"><x-icon name="Image" class="pt-file-ic"></x-icon>受領書</span></p>
+          <p class="pt-time">12/2 11:02</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2700"><p class="bar-point">POINT</p><p class="bar-text">請求の確認は<span class="bar-hl"><u>実績と食い違う行を中心に</u></span>進められ、やり取りも記録に残ります</p></div>
+</section>

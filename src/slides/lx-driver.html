@@ -1,0 +1,137 @@
+<section id="lx-driver" data-ch="lx3" data-topic="運転手のスマホ">
+<h2 class="title a-rise" style="--at:120">変更の確認と完了報告を<span class="hl">電話なしで</span>受け取れます</h2>
+<div class="dv-body">
+
+  <!-- 左上：変更が届いたか（事務所の配車表の一部） -->
+  <div class="dv-c dv-c1">
+    <div class="dv-ch a-rise" style="--at:420"><span class="dv-tile"><x-icon name="UserCheck" class="dv-tile-ic"></x-icon></span><p class="dv-ct">変更の確認状況が分かります</p></div>
+    <div class="dv-roster a-rise" style="--at:520">
+      <div class="dv-rr dv-rr-hit">
+        <p class="dv-car">4t-01</p><p class="dv-who"><span class="dv-av">佐</span>佐藤</p>
+        <div class="dv-stbox"><p class="dv-st dv-st-wait dv-was">未確認</p><p class="dv-st dv-st-ok dv-flip" style="--t:1900"><x-icon name="Check" class="dv-st-ic"></x-icon>確認済み</p></div>
+        <p class="dv-tm dv-flip" style="--t:1900">10:42</p>
+      </div>
+      <div class="dv-rr">
+        <p class="dv-car">4t-05</p><p class="dv-who"><span class="dv-av">高</span>高橋</p>
+        <p class="dv-st dv-st-ok"><x-icon name="Check" class="dv-st-ic"></x-icon>確認済み</p>
+        <p class="dv-tm">10:38</p>
+      </div>
+      <div class="dv-rr">
+        <p class="dv-car">4t-02</p><p class="dv-who"><span class="dv-av">鈴</span>鈴木</p>
+        <p class="dv-st dv-st-wait">未確認</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 左下：受領書の写真を請求の確認に -->
+  <div class="dv-c dv-c3">
+    <div class="dv-ch a-rise" style="--at:620"><span class="dv-tile"><x-icon name="Yen" class="dv-tile-ic"></x-icon></span><p class="dv-ct">受領書を請求の確認に使えます</p></div>
+    <p class="dv-cx a-rise" style="--at:680">紙の受領書が事務所に届く前に確かめられます</p>
+    <div class="dv-sheet a-rise" style="--at:740">
+      <p class="dv-sh-t">請求の確認</p>
+      <div class="dv-sh-row dv-sh-on"><p class="dv-sh-d">12/2</p><p class="dv-sh-n">○○商事</p><span class="dv-sh-ok"><x-icon name="Check" class="dv-sh-ok-ic"></x-icon></span></div>
+      <div class="dv-sh-row"><p class="dv-sh-d">12/2</p><p class="dv-sh-n">△△物流</p><span class="dv-sh-bar"></span></div>
+      <svg class="dv-pola" width="98" height="112" viewBox="0 0 112 128" aria-hidden="true"><use href="#lx-driver-rcpt-pola"/></svg>
+    </div>
+  </div>
+
+  <!-- 中央：運転手のスマホ（画面のイメージ） -->
+  <div class="dv-phone a-rise" style="--at:260;--dur:.8s">
+    <span class="dv-key dv-key-a"></span><span class="dv-key dv-key-b"></span><span class="dv-key dv-key-c"></span>
+    <div class="dv-scr">
+      <div class="dv-status">
+        <span class="dv-island"></span>
+        <svg class="dv-sig" width="62" height="16" viewBox="0 0 62 16" aria-hidden="true">
+          <rect x="0" y="10" width="4" height="6" rx="1" fill="#141B3A"/><rect x="6" y="7" width="4" height="9" rx="1" fill="#141B3A"/><rect x="12" y="4" width="4" height="12" rx="1" fill="#141B3A"/><rect x="18" y="1" width="4" height="15" rx="1" fill="#141B3A"/>
+          <rect x="32" y="2" width="25" height="12" rx="3.5" fill="none" stroke="#141B3A" stroke-width="1.6"/><rect x="34.5" y="4.5" width="17" height="7" rx="1.5" fill="#141B3A"/><rect x="58.5" y="6" width="2" height="4" rx="1" fill="#141B3A"/>
+        </svg>
+      </div>
+      <div class="dv-head"><p class="dv-head-t">本日の運行</p><p class="dv-head-car">4t-01</p></div>
+      <div class="dv-list">
+        <!-- 案件の指示 -->
+        <div class="dv-job">
+          <div class="dv-job-top"><p class="dv-job-n">○○商事</p>
+            <p class="dv-pill dv-pill-run">運行中</p><p class="dv-pill dv-pill-done dv-flip" style="--t:2250">完了</p>
+          </div>
+          <span class="dv-rail"></span>
+          <div class="dv-stop"><span class="dv-pt dv-pt-load">積</span><p class="dv-time">09:00</p><p class="dv-place">○○倉庫</p></div>
+          <div class="dv-stop"><span class="dv-pt dv-pt-drop">卸</span>
+            <p class="dv-time dv-time-chg"><span class="dv-old">13:00</span><span class="dv-new">14:30</span></p>
+            <p class="dv-place">△△センター</p></div>
+        </div>
+        <!-- 配車の変更のお知らせ -->
+        <div class="dv-note">
+          <p class="dv-note-h"><x-icon name="Bell" class="dv-note-ic"></x-icon>配車の変更</p>
+          <p class="dv-note-t">卸しの時間が変わりました</p>
+          <p class="dv-btn dv-btn-ack"><span class="dv-btn-a">確認しました</span><span class="dv-btn-b"><x-icon name="Check" class="dv-btn-ic"></x-icon>確認しました</span><span class="dv-tap motion-only"></span></p>
+        </div>
+        <!-- 完了報告 -->
+        <div class="dv-done">
+          <p class="dv-done-h"><x-icon name="Camera" class="dv-done-ic"></x-icon>完了報告</p>
+          <div class="dv-done-row">
+            <div class="dv-shot">
+              <svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true"><use href="#lx-driver-rcpt"/></svg>
+              <span class="dv-flash motion-only"></span>
+            </div>
+            <p class="dv-btn dv-btn-done"><span class="dv-btn-a">完了を報告</span><span class="dv-btn-b"><x-icon name="Check" class="dv-btn-ic"></x-icon>報告済み</span><span class="dv-tap motion-only"></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右：完了が案件に残る（事務所の案件一覧） -->
+  <div class="dv-c dv-c2">
+    <div class="dv-ch a-rise" style="--at:520"><span class="dv-tile"><x-icon name="Clipboard" class="dv-tile-ic"></x-icon></span><p class="dv-ct">完了が案件に残ります</p></div>
+    <p class="dv-cx a-rise" style="--at:580">完了の時刻が記録され、紙の日報を見返さずに<br>運行の実績を確かめられます</p>
+    <div class="dv-app a-rise" style="--at:640">
+      <div class="dv-app-bar"><x-icon name="Monitor" class="dv-app-ic"></x-icon><p class="dv-app-t">案件一覧</p><p class="dv-app-d">12月2日</p></div>
+      <div class="dv-ar dv-ar-hit">
+        <p class="dv-no">1024</p><p class="dv-an">○○商事</p><p class="dv-ac">4t-01</p>
+        <p class="dv-pill dv-pill-run">運行中</p><p class="dv-pill dv-pill-done dv-flip" style="--t:2550">完了</p>
+      </div>
+      <div class="dv-ar"><p class="dv-no">1025</p><p class="dv-an">△△物流</p><p class="dv-ac">4t-02</p><p class="dv-pill dv-pill-run">運行中</p></div>
+      <div class="dv-ar"><p class="dv-no">1026</p><p class="dv-an">□□工業</p><p class="dv-ac">2t-03</p><p class="dv-pill dv-pill-set">配車済み</p></div>
+    </div>
+    <p class="dv-memo a-fade" style="--at:900"><x-icon name="Hand" class="dv-memo-ic"></x-icon><span>運転手の方の画面は、<br>当日の運行の確認と報告に絞ってつくります</span></p>
+  </div>
+
+  <!-- スマホから事務所へつながる線 -->
+  <svg class="dv-wires" width="1664" height="660" viewBox="0 0 1664 660" aria-hidden="true">
+    <path class="a-draw" style="--at:1450;--dur:.55s" pathLength="1" d="M676 414C590 414 586 150 504 150" stroke="#8FD0B4" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:2250;--dur:.55s" pathLength="1" d="M986 570C1080 570 1056 283 1144 283" stroke="#8FD0B4" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:2350;--dur:.55s" pathLength="1" d="M676 556C600 556 590 556 504 556" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+    <circle class="a-pop" style="--at:1400" cx="676" cy="414" r="8" fill="#FFFFFF" stroke="#138A5B" stroke-width="3"/>
+    <circle class="a-pop" style="--at:2200" cx="986" cy="570" r="8" fill="#FFFFFF" stroke="#138A5B" stroke-width="3"/>
+    <circle class="a-pop" style="--at:2300" cx="676" cy="556" r="8" fill="#FFFFFF" stroke="#164EEC" stroke-width="3"/>
+    <circle class="a-pop" style="--at:1950" cx="504" cy="150" r="6" fill="#138A5B"/>
+    <circle class="a-pop" style="--at:2750" cx="1144" cy="283" r="6" fill="#138A5B"/>
+    <circle class="a-pop" style="--at:2850" cx="504" cy="556" r="6" fill="#164EEC"/>
+  </svg>
+  <span class="dv-go dv-go-g motion-only" style="--t:1500;offset-path:path('M676 414C590 414 586 150 504 150')"></span>
+  <span class="dv-go dv-go-g motion-only" style="--t:2300;offset-path:path('M986 570C1080 570 1056 283 1144 283')"></span>
+  <span class="dv-go motion-only" style="--t:2400;offset-path:path('M676 556C600 556 590 556 504 556')"></span>
+
+  <svg class="dv-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <!-- 受領書を撮った写真 -->
+      <g id="lx-driver-rcpt">
+        <rect width="96" height="80" fill="#C9CFDC"/>
+        <path d="M0 62L96 52V80H0Z" fill="#B7BECD"/>
+        <g transform="rotate(-6 48 40)">
+          <rect x="22" y="6" width="54" height="70" rx="2" fill="#FFFFFF"/>
+          <rect x="30" y="13" width="28" height="5" rx="2" fill="#7A8095"/>
+          <path d="M30 26H68M30 34H68M30 42H62M30 50H66" stroke="#D5DAE6" stroke-width="2.4"/>
+          <circle cx="60" cy="62" r="8" fill="none" stroke="#CF4468" stroke-width="2.4"/>
+          <path d="M57 62h6M60 59v6" stroke="#CF4468" stroke-width="2"/>
+        </g>
+      </g>
+      <!-- 請求の確認に付いた写真 -->
+      <g id="lx-driver-rcpt-pola">
+        <rect x="2" y="2" width="108" height="124" rx="6" fill="#FFFFFF" stroke="#D5DEF5" stroke-width="2"/>
+        <svg x="10" y="10" width="92" height="96" viewBox="4 -4 88 92" preserveAspectRatio="xMidYMid slice"><use href="#lx-driver-rcpt"/></svg>
+      </g>
+    </defs>
+  </svg>
+</div>
+</section>

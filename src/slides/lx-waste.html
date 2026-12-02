@@ -1,0 +1,99 @@
+<section id="lx-waste" data-ch="lx3" data-topic="産廃の収集運搬">
+<h2 class="title a-rise" style="--at:120">収集の実績と<span class="hl">許可・車検の期限</span>を台帳で管理します</h2>
+<p class="lead a-rise" style="--at:220">担当者ごとのExcelや紙の日報で管理している内容も、移行して引き続き使えます。</p>
+<div class="wt-body">
+  <!-- 左：収集運搬の台帳（画面のイメージ） -->
+  <div class="wt-app a-fade" style="--at:320;--dur:.6s">
+    <div class="wt-bar">
+      <span class="wt-logo"><x-icon name="Database" class="wt-logo-ic"></x-icon></span>
+      <p class="wt-bar-t">収集運搬の台帳</p>
+      <p class="wt-date">11月20日 時点</p>
+      <p class="wt-img">画面のイメージ</p>
+    </div>
+    <div class="wt-panels">
+      <!-- 期限の一覧 -->
+      <div class="wt-panel wt-due">
+        <div class="wt-ph">
+          <p class="wt-pt">期限の一覧</p>
+          <p class="wt-sort">期限の近い順</p>
+          <span class="wt-bell"><x-icon name="Bell" class="wt-bell-ic"></x-icon><span class="wt-badge">2</span></span>
+        </div>
+        <div class="wt-dr wt-dr-rose a-rise" style="--at:560">
+          <span class="wt-kind wt-k-car"><x-icon name="Truck" class="wt-kind-ic"></x-icon></span>
+          <div class="wt-dt"><p class="wt-dn">パッカー車 4t-03</p><p class="wt-ds">車検・11月27日まで</p></div>
+          <p class="wt-chip wt-chip-rose" style="--at:1250"><x-icon name="Warning" class="wt-chip-ic"></x-icon>期限切れ間近</p>
+        </div>
+        <div class="wt-dr a-rise" style="--at:640">
+          <span class="wt-kind wt-k-lic"><x-icon name="ShieldCheck" class="wt-kind-ic"></x-icon></span>
+          <div class="wt-dt"><p class="wt-dn">収集運搬業の許可</p><p class="wt-ds">○○県・12月20日まで</p></div>
+          <p class="wt-chip wt-chip-amber" style="--at:1150">あと30日</p>
+        </div>
+        <div class="wt-dr a-rise" style="--at:720">
+          <span class="wt-kind wt-k-con"><x-icon name="FileText" class="wt-kind-ic"></x-icon></span>
+          <div class="wt-dt"><p class="wt-dn">○○工業さま</p><p class="wt-ds">委託契約・12月31日まで</p></div>
+          <p class="wt-chip wt-chip-amber" style="--at:1200">あと41日</p>
+        </div>
+        <div class="wt-dr a-rise" style="--at:800">
+          <span class="wt-kind wt-k-lic"><x-icon name="ShieldCheck" class="wt-kind-ic"></x-icon></span>
+          <div class="wt-dt"><p class="wt-dn">収集運搬業の許可</p><p class="wt-ds">△△県・3月31日まで</p></div>
+          <p class="wt-chip wt-chip-gray" style="--at:1100">あと131日</p>
+        </div>
+      </div>
+
+      <!-- 顧客ごとの収集の実績 -->
+      <div class="wt-panel wt-rec">
+        <div class="wt-ph">
+          <p class="wt-pt">顧客ごとの収集の実績</p>
+          <p class="wt-month">11月</p>
+        </div>
+        <div class="wt-rr wt-rr-hit a-rise" style="--at:640">
+          <div class="wt-rt"><p class="wt-rn">○○工業さま</p><p class="wt-rs">廃プラスチック類</p></div>
+          <span class="wt-track"><span class="wt-fill wt-fill-hit" style="width:90%"></span></span>
+          <p class="wt-cnt"><span class="wt-num"><span class="wt-n wt-n-old">17</span><span class="wt-n wt-n-new">18</span></span><span class="wt-u">回</span></p>
+        </div>
+        <div class="wt-rr a-rise" style="--at:720">
+          <div class="wt-rt"><p class="wt-rn">△△製作所さま</p><p class="wt-rs">金属くず</p></div>
+          <span class="wt-track"><span class="wt-fill a-grow-x" style="width:60%;--at:1080"></span></span>
+          <p class="wt-cnt"><span class="wt-num"><span class="wt-n">12</span></span><span class="wt-u">回</span></p>
+        </div>
+        <div class="wt-rr a-rise" style="--at:800">
+          <div class="wt-rt"><p class="wt-rn">□□建設さま</p><p class="wt-rs">がれき類</p></div>
+          <span class="wt-track"><span class="wt-fill a-grow-x" style="width:45%;--at:1160"></span></span>
+          <p class="wt-cnt"><span class="wt-num"><span class="wt-n">9</span></span><span class="wt-u">回</span></p>
+        </div>
+        <div class="wt-rr a-rise" style="--at:880">
+          <div class="wt-rt"><p class="wt-rn">○○食品さま</p><p class="wt-rs">汚泥</p></div>
+          <span class="wt-track"><span class="wt-fill a-grow-x" style="width:30%;--at:1240"></span></span>
+          <p class="wt-cnt"><span class="wt-num"><span class="wt-n">6</span></span><span class="wt-u">回</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右：現場のスマホ（収集先の確認と完了の報告）→ 台帳の実績に反映 -->
+  <svg class="wt-link" width="1664" height="488" viewBox="0 0 1664 488" aria-hidden="true">
+    <path class="a-draw" style="--at:1500;--dur:.6s" pathLength="1" d="M1372 432C1300 432 1318 178 1248 178" stroke="#8FD0BA" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:1950;--dur:.3s" d="M1250 169l-14 9 14 9z" fill="#138A5B"/>
+  </svg>
+  <span class="wt-dot motion-only" style="offset-path:path('M1372 432C1300 432 1318 178 1248 178')"></span>
+  <p class="wt-who a-fade" style="--at:520"><x-icon name="HardHat" class="wt-who-ic"></x-icon>現場のスマホ</p>
+  <div class="wt-phone a-rise" style="--at:600">
+    <span class="wt-notch"></span>
+    <div class="wt-scr">
+      <div class="wt-sh"><p class="wt-sh-t">本日の収集</p><p class="wt-sh-n">3/5件</p></div>
+      <div class="wt-stop">
+        <p class="wt-sn">○○工業さま</p>
+        <p class="wt-sl"><span class="wt-sw"></span>廃プラスチック類</p>
+        <p class="wt-note"><x-icon name="MapPin" class="wt-note-ic"></x-icon>裏門側に停車</p>
+      </div>
+      <p class="wt-next">□□建設さま</p>
+      <p class="wt-next">○○食品さま</p>
+      <div class="wt-btn">
+        <p class="wt-btn-a">収集完了を報告</p>
+        <p class="wt-btn-b"><x-icon name="Check" class="wt-btn-ic"></x-icon>報告済み</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2500"><p class="bar-point">POINT</p><p class="bar-text">収集先の情報を現場で確認できるので、<span class="bar-hl"><u>事務所への問い合わせ</u></span>が集中しにくくなります</p></div>
+</section>

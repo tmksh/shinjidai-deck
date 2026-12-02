@@ -1,0 +1,50 @@
+{
+  "title": "運送・産廃業向け 会社紹介｜株式会社SHINJIDAI",
+  "description": "案件の受付から配車・運行・請求まで、事務所と現場を同じ情報でつなぐ仕組みづくりをご紹介します。",
+  "pdf": "SHINJIDAI_logistics-full.pdf",
+  "pdf_name": "SHINJIDAI_運送・産廃業向け会社紹介.pdf",
+  "cover": {
+    "kind": "運送・産廃業向け 会社紹介",
+    "title": "案件と配車を<br>一つの流れに",
+    "catch": "受付から配車・運行・請求まで、<br>事務所と現場を同じ情報でつなぎます"
+  },
+  "chapters": {
+    "01": "業界の課題",
+    "02": "仕組みの全体像",
+    "03": "できること",
+    "04": "導入の事例",
+    "05": "進め方",
+    "06": "SHINJIDAIについて"
+  },
+  "ch_map": {
+    "lx1": "01",
+    "lx2": "02",
+    "lx3": "03",
+    "lg2": "03",
+    "04": "04",
+    "lx5": "05",
+    "03": "05",
+    "01": "06",
+    "07": "06"
+  },
+  "slides": [
+    "00-cover",
+    "lx-why",
+    "lx-day",
+    "lx-flow",
+    "lg-dispatch",
+    "lx-driver",
+    "lg-docs",
+    "lx-partner",
+    "lx-waste",
+    "lg-board",
+    "lg-subsidy",
+    "09-case-logistics",
+    "lx-start",
+    "06-speed",
+    "lx-faq",
+    "01-team",
+    "17-company"
+  ],
+  "og_image": "https://tmksh.github.io/shinjidai-deck/logistics-full/og.png"
+}

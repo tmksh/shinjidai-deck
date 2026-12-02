@@ -1,0 +1,92 @@
+<section id="lx-flow" data-ch="lx2" data-topic="事務所・運転手・協力会社">
+<h2 class="title a-rise" style="--at:120">案件の受付から請求までを<span class="hl">一つの記録</span>でつなぎます</h2>
+<div class="lf-body">
+  <!-- 段階ごとの列（色は段階ごと） -->
+  <div class="lf-col a-fade" style="--c:#0A87C0;left:236px;--at:260">
+    <p class="lf-head"><span class="lf-head-ic"><x-icon name="Phone" class="lf-head-svg"></x-icon></span>受付</p>
+  </div>
+  <div class="lf-col a-fade" style="--c:#164EEC;left:525px;--at:330">
+    <p class="lf-head"><span class="lf-head-ic"><x-icon name="Calendar" class="lf-head-svg"></x-icon></span>配車</p>
+  </div>
+  <div class="lf-col a-fade" style="--c:#D4612A;left:814px;--at:400">
+    <p class="lf-head"><span class="lf-head-ic"><x-icon name="Truck" class="lf-head-svg"></x-icon></span>運行</p>
+  </div>
+  <div class="lf-col a-fade" style="--c:#138A5B;left:1103px;--at:470">
+    <p class="lf-head"><span class="lf-head-ic"><x-icon name="Clipboard" class="lf-head-svg"></x-icon></span>実績</p>
+  </div>
+  <div class="lf-col a-fade" style="--c:#6B4BD8;left:1392px;--at:540">
+    <p class="lf-head"><span class="lf-head-ic"><x-icon name="Yen" class="lf-head-svg"></x-icon></span>請求</p>
+  </div>
+
+  <!-- 左：関わる方 -->
+  <div class="lf-who a-left" style="top:74px;--at:300">
+    <span class="lf-who-ic"><x-icon name="Building" class="lf-who-svg"></x-icon></span>
+    <div><p class="lf-who-t">事務所</p><p class="lf-who-s">本社・拠点</p></div>
+  </div>
+  <div class="lf-who lf-who-rec a-left" style="top:180px;--at:380">
+    <span class="lf-who-ic"><x-icon name="Database" class="lf-who-svg"></x-icon></span>
+    <div><p class="lf-who-t">案件の記録</p><p class="lf-who-s lf-num">No.1024</p></div>
+  </div>
+  <div class="lf-who a-left" style="top:286px;--at:460">
+    <span class="lf-who-ic"><x-icon name="Smartphone" class="lf-who-svg"></x-icon></span>
+    <div><p class="lf-who-t">運転手</p><p class="lf-who-s">スマホ</p></div>
+  </div>
+  <div class="lf-who a-left" style="top:402px;--at:540">
+    <span class="lf-who-ic"><x-icon name="Users" class="lf-who-svg"></x-icon></span>
+    <div><p class="lf-who-t">協力会社</p><p class="lf-who-s">運送の委託先</p></div>
+  </div>
+
+  <!-- 各段の札と記録をつなぐ線 -->
+  <svg class="lf-ties" width="1664" height="520" viewBox="0 0 1664 520" aria-hidden="true">
+   <g stroke-width="3" stroke-opacity=".45" fill="none">
+    <path class="a-draw" style="--at:700;--dur:.35s" pathLength="1" d="M372 230V174" stroke="#0A87C0"/>
+    <path class="a-draw" style="--at:1000;--dur:.35s" pathLength="1" d="M661 230V174" stroke="#164EEC"/>
+    <path class="a-draw" style="--at:1060;--dur:.5s" pathLength="1" d="M661 230V406" stroke="#164EEC"/>
+    <path class="a-draw" style="--at:1300;--dur:.35s" pathLength="1" d="M950 230V174" stroke="#D4612A"/>
+    <path class="a-draw" style="--at:1360;--dur:.5s" pathLength="1" d="M950 230V290" stroke="#D4612A"/>
+    <path class="a-draw" style="--at:1600;--dur:.35s" pathLength="1" d="M1239 230V174" stroke="#138A5B"/>
+    <path class="a-draw" style="--at:1660;--dur:.5s" pathLength="1" d="M1239 230V406" stroke="#138A5B"/>
+    <path class="a-draw" style="--at:1900;--dur:.35s" pathLength="1" d="M1528 230V174" stroke="#6B4BD8"/>
+    <path class="a-draw" style="--at:1960;--dur:.5s" pathLength="1" d="M1528 230V406" stroke="#6B4BD8"/>
+   </g>
+  </svg>
+
+  <!-- 一つの記録の線（段階の色でつながる） -->
+  <svg class="lf-rail" width="1664" height="80" viewBox="0 0 1664 80" aria-hidden="true">
+    <g stroke-width="5" stroke-linecap="round" fill="none">
+      <path class="a-draw" style="--at:450;--dur:.3s" pathLength="1" d="M230 40H372" stroke="#C9D4F2"/>
+      <path class="a-draw" style="--at:780;--dur:.3s" pathLength="1" d="M372 40H661" stroke="#0A87C0"/>
+      <path class="a-draw" style="--at:1080;--dur:.3s" pathLength="1" d="M661 40H950" stroke="#164EEC"/>
+      <path class="a-draw" style="--at:1380;--dur:.3s" pathLength="1" d="M950 40H1239" stroke="#D4612A"/>
+      <path class="a-draw" style="--at:1680;--dur:.3s" pathLength="1" d="M1239 40H1528" stroke="#138A5B"/>
+      <path class="a-draw" style="--at:1980;--dur:.2s" pathLength="1" d="M1528 40H1650" stroke="#6B4BD8"/>
+    </g>
+  </svg>
+  <span class="lf-dot a-travel motion-only" style="--at:2400;--dur:6s;offset-path:path('M230 230H1650')"></span>
+
+  <!-- 記録に積み上がる情報（画面のイメージ） -->
+  <p class="lf-rec" style="--c:#0A87C0;left:372px;--at:700;--f:.1">○○商事・4t</p>
+  <p class="lf-rec" style="--c:#164EEC;left:661px;--at:1000;--f:.304">4t-01・佐藤</p>
+  <p class="lf-rec" style="--c:#D4612A;left:950px;--at:1300;--f:.507"><span class="lf-en">10:30</span>到着</p>
+  <p class="lf-rec" style="--c:#138A5B;left:1239px;--at:1600;--f:.711">受領書あり</p>
+  <p class="lf-rec" style="--c:#6B4BD8;left:1528px;--at:1900;--f:.914">12月分に計上</p>
+
+  <!-- 事務所 -->
+  <p class="lf-c lf-office a-rise" style="--c:#0A87C0;left:250px;top:76px;--at:640"><span>電話・FAXの<br>依頼を案件に登録</span></p>
+  <p class="lf-c lf-office a-rise" style="--c:#164EEC;left:539px;top:76px;--at:940"><span>車両と運転手を<br>配車表で割り当て</span></p>
+  <p class="lf-c lf-office a-rise" style="--c:#D4612A;left:828px;top:76px;--at:1240"><span>遅れや変更を<br>一覧で確認</span></p>
+  <p class="lf-c lf-office a-rise" style="--c:#138A5B;left:1117px;top:76px;--at:1540"><span>運行の実績と<br>受領書を確認</span></p>
+  <p class="lf-c lf-office a-rise" style="--c:#6B4BD8;left:1406px;top:76px;--at:1840"><span>実績から<br>請求書を作成</span></p>
+
+  <!-- 運転手のスマホ -->
+  <p class="lf-c lf-phone a-rise" style="--c:#164EEC;left:539px;top:288px;--at:1000"><span class="lf-ph-ic"><x-icon name="Bell" class="lf-ph-svg"></x-icon></span><span>当日の指示を<br>開いて確認</span></p>
+  <p class="lf-c lf-phone a-rise" style="--c:#D4612A;left:828px;top:288px;--at:1300"><span class="lf-ph-ic"><x-icon name="Refresh" class="lf-ph-svg"></x-icon></span><span>配車の変更を<br>受け取り確認</span></p>
+  <p class="lf-c lf-phone a-rise" style="--c:#138A5B;left:1117px;top:288px;--at:1600"><span class="lf-ph-ic"><x-icon name="Camera" class="lf-ph-svg"></x-icon></span><span>完了報告と<br>受領書の写真</span></p>
+
+  <!-- 協力会社 -->
+  <p class="lf-c lf-partner a-rise" style="--c:#164EEC;left:539px;top:404px;--at:1060"><span>依頼を受けて<br>車両を手配</span></p>
+  <p class="lf-c lf-partner a-rise" style="--c:#138A5B;left:1117px;top:404px;--at:1660"><span>運行の実績を<br>直接入力</span></p>
+  <p class="lf-c lf-partner a-rise" style="--c:#6B4BD8;left:1406px;top:404px;--at:1960"><span>請求と実績を<br>画面で照合</span></p>
+</div>
+<div class="bar a-rise" style="--at:2300"><p class="bar-point">POINT</p><p class="bar-text">受付時の内容から変更の履歴まで、<span class="bar-hl"><u>案件の番号一つでたどれます</u></span></p></div>
+</section>

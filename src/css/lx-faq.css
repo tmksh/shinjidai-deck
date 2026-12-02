@@ -1,0 +1,81 @@
+/* 運送・産廃 05 進め方（よくいただくご質問）：4 つの Q&A を、広い札と狭い札を互い違いに組む。
+   質問ごとに色を変える（現場 = 緑、データ = 青緑、進め方 = 青、費用 = 琥珀）。答えの横・下に、答えを表す小さな図 */
+#lx-faq .fq-body { flex: none; margin-top: 34px; display: flex; flex-direction: column; gap: 24px }
+#lx-faq .fq-row { display: flex; gap: 24px; height: 318px }
+#lx-faq .fq-cell { position: relative; box-sizing: border-box; height: 318px; padding: 28px; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#lx-faq .fq-wide { flex: none; width: 940px }
+#lx-faq .fq-narrow { flex: 1 }
+#lx-faq .fq-c1 { --c: #138A5B; --c-bg: #E7F4EE }
+#lx-faq .fq-c2 { --c: #0C8A94; --c-bg: #E5F4F5 }
+#lx-faq .fq-c3 { --c: #164EEC; --c-bg: #EEF3FE }
+#lx-faq .fq-c4 { --c: #B06A00; --c-bg: #FBF3E4 }
+#lx-faq .fq-text { width: 600px }
+
+/* 質問：色の丸の Q と、吹き出し */
+#lx-faq .fq-q { display: flex; align-items: center; gap: 14px }
+#lx-faq .fq-qm { flex: none; width: 48px; height: 48px; display: grid; place-items: center; background: var(--c); border-radius: 50%; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 26px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#lx-faq .fq-qt { position: relative; padding: 8px 20px; background: var(--c-bg); border-radius: 12px; font-size: 28px; font-weight: 700; line-height: 1.45; color: #141B3A; white-space: nowrap }
+#lx-faq .fq-qt::before { content: ''; position: absolute; left: -9px; top: 50%; margin-top: -8px; border: 8px solid transparent; border-left: 0; border-right: 10px solid var(--c-bg) }
+/* 答え */
+#lx-faq .fq-a { margin-top: 18px; padding-left: 62px; font-size: 26px; line-height: 1.6; color: #444B60 }
+
+/* Q1 スマホの画面（札の下で切れる） */
+#lx-faq .fq-phone { position: absolute; right: 32px; top: 30px; box-sizing: border-box; width: 236px; height: 330px; padding: 0 16px; background: #FFFFFF; border: 8px solid #141B3A; border-bottom: 0; border-radius: 34px 34px 0 0 }
+#lx-faq .fq-ph-top { height: 26px; display: flex; justify-content: center; align-items: center }
+#lx-faq .fq-ph-cam { width: 64px; height: 10px; background: #141B3A; border-radius: 999px }
+#lx-faq .fq-ph-head { margin-top: 4px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#lx-faq .fq-ph-job { position: relative; margin-top: 10px; padding: 10px 14px; background: #F7F9FE; border: 2px solid #E4EBFD; border-radius: 10px }
+#lx-faq .fq-ph-time { margin-top: 6px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A; white-space: nowrap }
+#lx-faq .fq-ph-chg { display: inline-block; padding: 0 10px; background: #FBEEE6; border-radius: 6px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #A8461A }
+#lx-faq .fq-ph-done { position: absolute; right: 10px; bottom: 12px; width: 34px; height: 34px; display: grid; place-items: center; background: #138A5B; border-radius: 50% }
+#lx-faq .fq-ph-done-ic { width: 22px; height: 22px; color: #FAFBFF }
+#lx-faq .fq-ph-done-ic svg { stroke-width: 3 }
+#lx-faq .fq-ph-btn { position: relative; margin-top: 14px; height: 76px; display: grid; place-items: center; background: #138A5B; border-radius: 12px; font-size: 26px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#lx-faq .fq-tap { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(255, 255, 255, .55); opacity: 0 }
+
+/* Q2 Excel → CSV → 新しい画面 ⇄ 勤怠・会計 */
+#lx-faq .fq-mig { margin-top: 18px; padding-left: 62px; display: flex; align-items: center; gap: 10px }
+#lx-faq .fq-sheet { flex: none; display: block }
+#lx-faq .fq-pipe { position: relative; flex: none; width: 120px; height: 80px }
+#lx-faq .fq-pipe svg { position: absolute; left: 0; top: 50px }
+#lx-faq .fq-csv { position: absolute; left: 14px; top: 0; padding: 2px 12px; background: #E5F4F5; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.4; color: #0C8A94 }
+#lx-faq .fq-app { flex: none; box-sizing: border-box; width: 112px; height: 80px; padding: 0 10px; overflow: hidden; background: #FFFFFF; border: 2px solid #0C8A94; border-radius: 8px }
+#lx-faq .fq-app-bar { height: 16px; margin: 0 -10px 6px; padding-left: 8px; display: flex; align-items: center; gap: 4px; background: #0C8A94 }
+#lx-faq .fq-app-bar span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .7) }
+#lx-faq .fq-app-row { height: 10px; margin-top: 6px; border-radius: 3px; background: #BFE3E6 }
+#lx-faq .fq-app-row:nth-child(3) { width: 70% }
+#lx-faq .fq-link { flex: none; display: block }
+#lx-faq .fq-ext { display: flex; flex-direction: column; gap: 8px }
+#lx-faq .fq-ext-chip { padding: 0 14px; background: #FFFFFF; border: 2px solid #B4B9C8; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.5; color: #444B60 }
+
+/* Q3 階段：最初の段だけ入り、あとは点線で控える */
+#lx-faq .fq-stairs { margin-top: 16px; padding-left: 62px; height: 84px; display: flex; align-items: flex-end; gap: 8px }
+#lx-faq .fq-st { flex: 1; box-sizing: border-box; height: var(--h); display: flex; align-items: flex-end; padding: 0 0 8px 12px; background: #FFFFFF; border: 2px dashed #AFC3F9; border-radius: 8px }
+#lx-faq .fq-st-t { font-size: 24px; font-weight: 700; line-height: 1.3; color: #7A8095; white-space: nowrap }
+#lx-faq .fq-st-on { background: #164EEC; border: 2px solid #164EEC }
+#lx-faq .fq-st-on .fq-st-t { color: #FAFBFF }
+
+/* Q4 お見積りの紙（範囲ごと） */
+#lx-faq .fq-est { position: absolute; right: 34px; top: 34px; box-sizing: border-box; width: 272px; padding: 16px 20px 20px; background: #FFFFFF; border: 2px solid #E8DCC6; border-radius: 8px; transform: rotate(-2deg) }
+#lx-faq .fq-est-h { padding-bottom: 8px; border-bottom: 2px solid #141B3A; font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A; letter-spacing: .3em }
+#lx-faq .fq-est-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 2px dotted #E2D6C0 }
+#lx-faq .fq-est-k { flex: none; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.3; color: #B06A00 }
+#lx-faq .fq-est-v { flex: 1; font-size: 24px; line-height: 1.3; color: #444B60; white-space: nowrap }
+#lx-faq .fq-stamp { position: absolute; right: -6px; top: -20px; width: 92px; height: 92px; display: grid; place-items: center; border: 3px solid #CF4468; border-radius: 50%; background: rgba(255, 255, 255, .9); font-size: 24px; font-weight: 700; line-height: 1; color: #CF4468; transform: rotate(-12deg) }
+
+/* ── 動き ── */
+/* Q1：時間の変更が届き、ボタンを押すと確認の印が付く */
+#lx-faq.is-active .fq-ph-chg { animation: a-pop .45s var(--ease-back) both 1000ms }
+#lx-faq.is-active .fq-tap { animation: lx-faq-tap .7s ease-out both 1500ms }
+@keyframes lx-faq-tap { 0% { opacity: 0; transform: scale(.4) } 30% { opacity: 1 } 100% { opacity: 0; transform: scale(2.4) } }
+#lx-faq.is-active .fq-ph-btn { animation: lx-faq-press .4s ease both 1450ms }
+@keyframes lx-faq-press { 50% { transform: scale(.95); background: #0E6E48 } }
+#lx-faq.is-active .fq-ph-done { animation: a-pop .45s var(--ease-back) both 1800ms }
+/* Q2：取り込んだ行が新しい画面に入る */
+#lx-faq.is-active .fq-app-row { transform-origin: left center; animation: a-grow-x .4s var(--ease) both; animation-delay: calc(var(--at) * 1ms) }
+/* Q3：段が順に出る */
+#lx-faq.is-active .fq-st { transform-origin: center bottom; animation: a-grow-y .5s var(--ease) both; animation-delay: calc(var(--at) * 1ms) }
+/* Q4：範囲が順に書き込まれ、補助金の判が押される */
+#lx-faq.is-active .fq-est-row { animation: a-fade .4s ease both; animation-delay: calc(var(--at) * 1ms) }
+#lx-faq.is-active .fq-stamp { animation: lx-faq-stamp .45s var(--ease-back) both 1900ms }
+@keyframes lx-faq-stamp { from { opacity: 0; transform: rotate(-12deg) scale(1.6) } }

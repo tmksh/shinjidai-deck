@@ -1,0 +1,53 @@
+/* 運送・産廃 02 仕組みの全体像：受付 → 配車 → 運行 → 実績 → 請求 の列（段階ごとの色）を、事務所・運転手のスマホ・協力会社の 3 つの段が横切る。
+   まん中の段は一つの案件の記録。線の上を点が進み、段階を通るたびにその色を受け取る */
+#lx-flow .lf-body { position: relative; flex: none; margin-top: 30px; height: 520px }
+
+/* 段階の列 */
+#lx-flow .lf-col { position: absolute; top: 0; width: 272px; height: 520px; box-sizing: border-box; border-radius: 14px; background: color-mix(in srgb, var(--c) 6%, #FFFFFF) }
+#lx-flow .lf-head { height: 66px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 30px; font-weight: 700; line-height: 1; color: var(--c) }
+#lx-flow .lf-head-ic { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--c) }
+#lx-flow .lf-head-svg { width: 24px; height: 24px; color: #FAFBFF }
+
+/* 左：関わる方 */
+#lx-flow .lf-who { position: absolute; left: 0; width: 220px; height: 100px; display: flex; align-items: center; gap: 14px }
+#lx-flow .lf-who-ic { flex: none; width: 56px; height: 56px; box-sizing: border-box; display: grid; place-items: center; border-radius: 12px; background: #FFFFFF; border: 2px solid #D5DEF5 }
+#lx-flow .lf-who-svg { width: 30px; height: 30px; color: #141B3A }
+#lx-flow .lf-who-t { font-size: 26px; font-weight: 700; line-height: 1.35; color: #141B3A; white-space: nowrap }
+#lx-flow .lf-who-s { font-size: 24px; line-height: 1.35; color: #7A8095; white-space: nowrap }
+#lx-flow .lf-who-rec .lf-who-ic { background: #164EEC; border-color: #164EEC }
+#lx-flow .lf-who-rec .lf-who-svg { color: #FAFBFF }
+#lx-flow .lf-who-rec .lf-who-t { color: #164EEC }
+#lx-flow .lf-num { font-family: 'Inter', 'Noto Sans JP', sans-serif; font-weight: 600 }
+
+/* まん中：一つの記録 */
+#lx-flow .lf-ties { position: absolute; left: 0; top: 0 }
+#lx-flow .lf-rail { position: absolute; left: 0; top: 190px }
+#lx-flow .lf-dot { position: absolute; left: 0; top: 0; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 3px solid #FFFFFF; background: #7A8095; box-shadow: 0 0 0 4px rgba(20, 27, 58, .10); z-index: 1 }
+#lx-flow .lf-rec { position: absolute; top: 202px; transform: translateX(-50%); height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 20px; background: #FFFFFF; border: 2px solid var(--c); border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap; z-index: 2 }
+#lx-flow .lf-rec::after { content: ''; position: absolute; inset: -2px; border-radius: 999px; box-shadow: 0 0 0 8px color-mix(in srgb, var(--c) 22%, transparent); opacity: 0 }
+#lx-flow .lf-en { font-family: 'Inter', 'Noto Sans JP', sans-serif }
+
+/* 段の札：事務所（画面）・運転手（スマホの通知）・協力会社（社外なので点線） */
+#lx-flow .lf-c { position: absolute; width: 244px; height: 96px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 22px; font-size: 24px; line-height: 1.45; color: #141B3A; white-space: nowrap }
+#lx-flow .lf-office { background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px; box-shadow: inset 6px 0 0 var(--c) }
+#lx-flow .lf-phone { background: #FFFFFF; border: 2px solid color-mix(in srgb, var(--c) 45%, #FFFFFF); border-radius: 24px }
+#lx-flow .lf-phone { padding-left: 16px }
+#lx-flow .lf-ph-ic { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: color-mix(in srgb, var(--c) 12%, #FFFFFF) }
+#lx-flow .lf-ph-svg { width: 24px; height: 24px; color: var(--c) }
+#lx-flow .lf-partner { background: rgba(255, 255, 255, .55); border: 2px dashed color-mix(in srgb, var(--c) 60%, #FFFFFF); border-radius: 10px }
+
+/* ── 動き ── */
+#lx-flow.is-active .lf-rec { animation: a-pop .45s var(--ease-back) both; animation-delay: calc(var(--at) * 1ms) }
+/* 点が記録の札を通るとき、札が光る（点と同じ 6 秒の周期） */
+#lx-flow.is-active .lf-rec::after { animation: lx-flow-hit 6s linear infinite; animation-delay: calc(2400ms + var(--f) * 6000ms - 150ms) }
+@keyframes lx-flow-hit { 0% { opacity: 0 } 3% { opacity: 1 } 12% { opacity: 0 } 100% { opacity: 0 } }
+/* 点は通った段階の色を受け取る */
+#lx-flow.is-active .lf-dot { animation: a-travel 6s linear infinite 2400ms, lx-flow-tint 6s linear infinite 2400ms }
+@keyframes lx-flow-tint {
+  0%, 9.9% { background: #7A8095 }
+  10.1%, 30.3% { background: #0A87C0 }
+  30.5%, 50.6% { background: #164EEC }
+  50.8%, 71% { background: #D4612A }
+  71.2%, 91.3% { background: #138A5B }
+  91.5%, 100% { background: #6B4BD8 }
+}
