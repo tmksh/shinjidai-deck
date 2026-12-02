@@ -1,0 +1,93 @@
+<section id="au-proposal" data-ch="au4" data-topic="提案書・見積書">
+<h2 class="title a-rise" style="--at:120">提案書と見積書を、<span class="hl">過去の資料から</span>下書きします</h2>
+<div class="pr-body">
+  <!-- 左：もとにする資料（過去の提案書＝紫・単価表＝琥珀・商談メモ＝緑）。中：AI がまとめる。右：提案書の下書き（各節に、どの資料から作ったかの札。見積りの節は担当者が調整） -->
+  <svg class="pr-link" width="712" height="540" viewBox="0 0 712 540" aria-hidden="true">
+    <path class="a-draw" style="--at:800;--dur:.5s" pathLength="1" d="M520 80C560 80 548 270 574 270" stroke="#6B4BD8" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:880;--dur:.4s" pathLength="1" d="M520 270H574" stroke="#B06A00" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:960;--dur:.5s" pathLength="1" d="M520 460C560 460 548 270 574 270" stroke="#138A5B" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:1350;--dur:.25s" pathLength="1" d="M662 270H698" stroke="#164EEC" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:1550;--dur:.2s" d="M697 262l12 8-12 8z" fill="#164EEC"/>
+  </svg>
+
+  <!-- 動いているときだけ：3つの資料から AI へ、AI から下書きへ、一度だけ進む点 -->
+  <span class="pr-go pr-go-a motion-only" style="--t:950;offset-path:path('M520 80C560 80 548 270 574 270')"></span>
+  <span class="pr-go pr-go-b motion-only" style="--t:1030;offset-path:path('M520 270H574')"></span>
+  <span class="pr-go pr-go-c motion-only" style="--t:1110;offset-path:path('M520 460C560 460 548 270 574 270')"></span>
+  <span class="pr-go pr-go-o motion-only" style="--t:1450;offset-path:path('M662 270H704')"></span>
+
+  <!-- 過去の提案書 -->
+  <div class="pr-src pr-src-a a-left" style="--at:260;--dur:.5s">
+    <div class="pr-sh"><x-icon name="Layers" class="pr-sh-ic"></x-icon><p class="pr-st">過去の提案書</p><p class="pr-ss">近い案件</p></div>
+    <div class="pr-files">
+      <div class="pr-file">
+        <svg width="50" height="64" viewBox="0 0 50 64" aria-hidden="true"><rect x="1" y="1" width="48" height="62" rx="4" fill="#FFFFFF" stroke="#C6BBF0" stroke-width="2"/><rect x="1" y="1" width="48" height="14" rx="4" fill="#6B4BD8"/><rect x="1" y="10" width="48" height="5" fill="#6B4BD8"/><path d="M9 25H41M9 33H35M9 41H41M9 49H27" stroke="#DCD4F7" stroke-width="3.2" stroke-linecap="round"/></svg>
+        <p class="pr-fn">△△工業さま<span>受発注</span></p>
+      </div>
+      <div class="pr-file">
+        <svg width="50" height="64" viewBox="0 0 50 64" aria-hidden="true"><rect x="1" y="1" width="48" height="62" rx="4" fill="#FFFFFF" stroke="#C6BBF0" stroke-width="2"/><rect x="1" y="1" width="48" height="14" rx="4" fill="#6B4BD8"/><rect x="1" y="10" width="48" height="5" fill="#6B4BD8"/><path d="M9 25H37M9 33H41M9 41H31M9 49H39" stroke="#DCD4F7" stroke-width="3.2" stroke-linecap="round"/></svg>
+        <p class="pr-fn">□□物産さま<span>在庫管理</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 単価表 -->
+  <div class="pr-src pr-src-b a-left" style="--at:360;--dur:.5s">
+    <div class="pr-sh"><x-icon name="Yen" class="pr-sh-ic"></x-icon><p class="pr-st">単価表</p><p class="pr-ss">社内の決まり</p></div>
+    <div class="pr-pt">
+      <div class="pr-prow" style="--t:2000"><p class="pr-pk">画面の設計</p><p class="pr-pv">¥○○○<span>／画面</span></p></div>
+      <div class="pr-prow" style="--t:2080"><p class="pr-pk">機能の開発</p><p class="pr-pv">¥○○○<span>／機能</span></p></div>
+      <div class="pr-prow" style="--t:2160"><p class="pr-pk">保守・運用</p><p class="pr-pv">¥○○○<span>／月</span></p></div>
+    </div>
+  </div>
+
+  <!-- 商談メモ -->
+  <div class="pr-src pr-src-c a-left" style="--at:460;--dur:.5s">
+    <div class="pr-sh"><x-icon name="Pencil" class="pr-sh-ic"></x-icon><p class="pr-st">商談メモ</p><p class="pr-ss">12/3 ○○商事さま</p></div>
+    <div class="pr-note">
+      <p>・注文書を<span class="pr-mk" style="--t:1500">手で入力している</span></p>
+      <p>・<span class="pr-mk" style="--t:1800">3月から</span>使い始めたい</p>
+    </div>
+  </div>
+
+  <!-- AI -->
+  <div class="pr-ai a-pop" style="--at:700">
+    <span class="pr-ai-ring motion-only"></span>
+    <x-icon name="Sparkle" class="pr-ai-ic"></x-icon>
+  </div>
+  <p class="pr-ai-t a-fade" style="--at:800">AIが<br>下書き</p>
+
+  <!-- 右：提案書の下書き（画面のイメージ） -->
+  <div class="pr-doc a-fade" style="--at:400;--dur:.6s">
+    <div class="pr-bar">
+      <x-icon name="FileText" class="pr-bar-ic"></x-icon><p class="pr-bar-t">提案書の下書き</p><p class="pr-bar-s">○○商事さま</p>
+      <p class="pr-ex">活用の例</p>
+    </div>
+
+    <div class="pr-sec" style="--t:1500">
+      <div class="pr-sec-h"><p class="pr-no">01</p><p class="pr-sec-t">ご提案の背景</p><p class="pr-tag pr-tag-c">商談メモ</p></div>
+      <p class="pr-tx">注文書の内容を、システムへ手で入力されています</p>
+    </div>
+    <div class="pr-sec" style="--t:1650">
+      <div class="pr-sec-h"><p class="pr-no">02</p><p class="pr-sec-t">ご提案の内容</p><p class="pr-tag pr-tag-a">過去の提案書</p></div>
+      <p class="pr-tx">受発注と在庫を、一つの画面で管理できる仕組み</p>
+    </div>
+    <div class="pr-sec" style="--t:1800">
+      <div class="pr-sec-h"><p class="pr-no">03</p><p class="pr-sec-t">進め方とスケジュール</p><p class="pr-tag pr-tag-a">過去の提案書</p><p class="pr-tag pr-tag-c">商談メモ</p></div>
+      <p class="pr-tx">12月から要件を整理し、3月に使い始める計画</p>
+    </div>
+
+    <!-- 見積り：単価表から AI が下書きし、担当者が数量を調整 -->
+    <div class="pr-est" style="--t:1950">
+      <p class="pr-who"><x-icon name="UserCheck" class="pr-who-ic"></x-icon>担当者が調整</p>
+      <div class="pr-sec-h"><p class="pr-no">04</p><p class="pr-sec-t">お見積り（概算）</p><p class="pr-tag pr-tag-b">単価表</p></div>
+      <div class="pr-et">
+        <p class="pr-ek">画面の設計</p><p class="pr-eq"><s class="pr-old">8画面</s><span class="pr-new">10画面</span></p><p class="pr-ev">¥○○○</p>
+        <p class="pr-ek">機能の開発</p><p class="pr-eq">5機能</p><p class="pr-ev">¥○○○</p>
+        <p class="pr-ek">保守・運用</p><p class="pr-eq">12か月</p><p class="pr-ev">¥○○○</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2400"><p class="bar-point">POINT</p><p class="bar-text">社内の書き方や単価の決まりを生かせるので、担当者は<span class="bar-hl"><u>内容の見直しと調整</u></span>に集中できます</p></div>
+</section>

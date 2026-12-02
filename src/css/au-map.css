@@ -1,0 +1,49 @@
+/* AI活用の全体像：中央の AI から 3 つの領域の線が出て、10 の業務が駅のように並ぶ路線図。
+   事務・管理 = 青、営業・顧客対応 = 橙（攻め）、ノウハウとデータ = 紫。駅はそのページへのリンク */
+#au-map .mp { position: relative; margin-top: 28px; width: 1664px; height: 528px; flex: none }
+#au-map .mp-lines { position: absolute; left: 0; top: 0; display: block }
+
+/* 活用の例（見出しの右） */
+#au-map .mp-ex { position: absolute; left: 820px; top: -96px; padding: 4px 16px; border: 2px solid #B4B9C8; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #7A8095 }
+
+/* AI */
+#au-map .mp-hub { position: absolute; left: 794px; top: 0; width: 76px; height: 76px }
+#au-map .mp-bot { position: relative; display: block }
+#au-map .mp-ring { position: absolute; left: -8px; top: -8px; width: 92px; height: 92px; border-radius: 50%; background: #AFC3F9 }
+
+/* 領域の列 */
+#au-map .mp-col { position: absolute; top: 0; width: 520px; height: 528px; --c: #164EEC; --t: #EEF3FE }
+#au-map .mp-c1 { left: 0 }
+#au-map .mp-c2 { left: 572px; --c: #D4612A; --t: #FBEEE6 }
+#au-map .mp-c3 { left: 1144px; --c: #6B4BD8; --t: #F0ECFB }
+
+/* 起点の駅と領域の名前 */
+#au-map .mp-term { position: absolute; left: 0; top: 96px; box-sizing: border-box; width: 56px; height: 56px; display: grid; place-items: center; background: var(--c); border: 4px solid #F7F9FE; border-radius: 50%; box-shadow: 0 0 0 3px var(--c) }
+#au-map .mp-term-ic { width: 26px; height: 26px; color: #FAFBFF }
+#au-map .mp-area { position: absolute; left: 76px; top: 104px; font-size: 30px; font-weight: 700; line-height: 40px; color: var(--c); white-space: nowrap }
+
+/* 業務の駅 */
+#au-map .mp-st { position: absolute; left: 0; top: calc(var(--y) * 1px - 36px); width: 520px; height: 72px; display: flex; align-items: center; gap: 18px; color: inherit; text-decoration: none }
+#au-map .mp-dot { flex: none; box-sizing: border-box; width: 56px; height: 56px; display: grid; place-items: center; background: #FFFFFF; border: 4px solid var(--c); border-radius: 50%; transition: background .2s ease }
+#au-map .mp-ic { width: 26px; height: 26px; color: var(--c) }
+#au-map .mp-st:hover .mp-dot { background: var(--t) }
+#au-map .mp-tx { display: flex; flex-direction: column; min-width: 0 }
+#au-map .mp-nm { font-size: 28px; font-weight: 700; line-height: 38px; color: #141B3A; white-space: nowrap }
+#au-map .mp-no { margin-right: 12px; font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 700; color: var(--c) }
+#au-map .mp-ds { font-size: 24px; line-height: 34px; color: #444B60; white-space: nowrap }
+
+/* AI が用意したものを担当者が確認する流れ */
+#au-map .mp-flow { position: absolute; left: 572px; top: 450px; box-sizing: border-box; width: 1092px; height: 76px; display: flex; align-items: center; justify-content: center; gap: 20px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#au-map .mp-fl { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700; line-height: 1.4; color: #141B3A; white-space: nowrap }
+#au-map .mp-fl-ic { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50% }
+#au-map .mp-fl-i { width: 24px; height: 24px; color: #FAFBFF }
+#au-map .mp-fl-ai { background: #141B3A }
+#au-map .mp-fl-man { background: #138A5B }
+#au-map .mp-fl-ok { background: #164EEC }
+#au-map .mp-arw { flex: none; display: block }
+
+/* ── 動き：駅が順に灯る ── */
+#au-map.is-active .mp-dot { animation: au-map-dot .5s var(--ease-back) both; animation-delay: calc(var(--at) * 1ms) }
+@keyframes au-map-dot { from { opacity: 0; transform: scale(.3) } 25% { opacity: 1 } }
+#au-map.is-active .mp-tx { animation: au-map-tx .55s var(--ease) both; animation-delay: calc(var(--at) * 1ms + 80ms) }
+@keyframes au-map-tx { from { opacity: 0; transform: translateX(-16px) } }

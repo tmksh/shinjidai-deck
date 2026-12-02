@@ -1,0 +1,114 @@
+/* AI活用 10：数字への質問とレポート。左に社内データへの質問の画面（上に質問の欄ともとにするデータ、下に AI の答え：
+   前年と今年の売上の棒・下回った商品の表・ひとこと）。右に月次レポートの下書き（AI が作成 → 担当者が確認して共有）。
+   動き：質問が打ち込まれ、棒が伸び、表とひとことが出て、答えの札がレポートの「前年を下回った商品」へ移る */
+#au-data .dt-body { position: relative; flex: none; margin-top: 28px; height: 548px; display: flex; gap: 28px }
+
+/* ── 質問の画面 ── */
+#au-data .dt-app { flex: none; width: 1064px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-data .dt-bar { flex: none; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #141B3A }
+#au-data .dt-bar-ic { width: 28px; height: 28px; color: #AFC3F9 }
+#au-data .dt-bar-t { flex: 1; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-data .dt-ex { padding: 3px 16px; border: 2px solid rgba(250, 251, 255, .5); border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #FAFBFF }
+
+#au-data .dt-ask { flex: none; display: flex; align-items: center; gap: 16px; padding: 18px 24px 16px }
+#au-data .dt-q { flex: 1; height: 68px; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 8px 0 20px; background: #FFFFFF; border: 2px solid #164EEC; border-radius: 10px; box-shadow: 0 0 0 5px #E4EBFD }
+#au-data .dt-q-ic { flex: none; width: 28px; height: 28px; color: #7A8095 }
+#au-data .dt-q-t { flex: 1; font-size: 28px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-data .dt-send { flex: none; width: 50px; height: 50px; display: grid; place-items: center; background: #164EEC; border-radius: 8px }
+#au-data .dt-send-ic { width: 26px; height: 26px; color: #FAFBFF }
+#au-data .dt-src { flex: none; display: flex; flex-direction: column; gap: 6px }
+#au-data .dt-src-k { margin-right: 4px; font-size: 24px; line-height: 1.4; color: #7A8095 }
+#au-data .dt-chip { display: flex; align-items: center; gap: 8px; height: 34px; box-sizing: border-box; padding: 0 14px 0 12px; background: #E3F4F5; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #0C8A94; white-space: nowrap }
+#au-data .dt-chip-ic { width: 24px; height: 24px; color: #0C8A94 }
+
+/* AI の答え */
+#au-data .dt-ans { flex: 1; display: flex; gap: 18px; padding: 16px 24px 16px; background: #F7F9FE; border-top: 2px solid #E4E8F2 }
+#au-data .dt-ai { flex: none; width: 48px; height: 48px; display: grid; place-items: center; background: #6B4BD8; border-radius: 50% }
+#au-data .dt-ai-ic { width: 26px; height: 26px; color: #FAFBFF }
+#au-data .dt-res { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px }
+#au-data .dt-grid { flex: 1; display: flex; gap: 18px }
+
+#au-data .dt-chart { flex: none; width: 588px; box-sizing: border-box; padding: 12px 22px 10px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#au-data .dt-ch-h { display: flex; align-items: center; justify-content: space-between }
+#au-data .dt-ch-t { font-size: 24px; font-weight: 700; line-height: 1.5; color: #141B3A }
+#au-data .dt-lg { display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 1.5; color: #7A8095 }
+#au-data .dt-lg-m { width: 18px; height: 18px; border-radius: 4px }
+#au-data .dt-lg-p { background: #C9D4F2 }
+#au-data .dt-lg-c { margin-left: 10px; background: #164EEC }
+#au-data .dt-svg { display: block; margin-top: 8px }
+#au-data .dt-x { display: grid; grid-template-columns: repeat(5, 108px); margin-top: 2px }
+#au-data .dt-x p { font-size: 24px; line-height: 1.4; text-align: center; color: #444B60 }
+#au-data .dt-x .dt-x-dn { font-weight: 700; color: #CF4468 }
+
+#au-data .dt-tbl { flex: 1; box-sizing: border-box; display: flex; flex-direction: column; padding: 12px 20px 14px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#au-data .dt-tb-h { display: flex; align-items: baseline; justify-content: space-between }
+#au-data .dt-tb-t { font-size: 24px; font-weight: 700; line-height: 1.5; color: #141B3A }
+#au-data .dt-unit { font-size: 24px; line-height: 1.5; color: #7A8095 }
+#au-data .dt-tr { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; align-items: center; height: 56px; border-bottom: 2px dotted #C9D4F2 }
+#au-data .dt-tr:nth-last-child(2) { border-bottom: 0 }
+#au-data .dt-raw { margin-top: auto; display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #0C8A94; white-space: nowrap }
+#au-data .dt-raw-ic { width: 24px; height: 24px; color: #0C8A94 }
+#au-data .dt-tr p { font-size: 24px; line-height: 1; text-align: right; color: #141B3A; font-variant-numeric: tabular-nums }
+#au-data .dt-tr p:first-child { text-align: left }
+#au-data .dt-th { margin-top: 6px; height: 44px; border-bottom: 2px solid #D5DEF5 }
+#au-data .dt-th p { color: #7A8095 }
+#au-data .dt-nm { font-weight: 700 }
+#au-data .dt-tr .dt-df { font-weight: 700; color: #CF4468 }
+
+#au-data .dt-say { display: flex; align-items: center; gap: 16px }
+#au-data .dt-cm { flex: 1; min-width: 0; height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 18px; background: #F0ECFC; border-radius: 10px }
+#au-data .dt-cm-ic { flex: none; width: 28px; height: 28px; color: #6B4BD8 }
+#au-data .dt-cm-t { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-data .dt-add { flex: none; height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 20px 0 16px; background: #FFFFFF; border: 2px solid #6B4BD8; border-radius: 10px; font-size: 24px; font-weight: 700; line-height: 1; color: #6B4BD8; white-space: nowrap }
+#au-data .dt-add-ic { width: 26px; height: 26px; color: #6B4BD8 }
+
+/* ── 月次レポートの下書き ── */
+#au-data .dt-rep { position: relative; flex: 1; margin-right: 8px; box-sizing: border-box; display: flex; flex-direction: column; padding: 22px 30px 20px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px; box-shadow: 8px 8px 0 -2px #E4E8F2, 8px 8px 0 0 #D5DEF5 }
+#au-data .dt-rp-h { display: flex; align-items: center; gap: 14px }
+#au-data .dt-rp-t { flex: 1; font-size: 30px; font-weight: 700; line-height: 1.3; color: #141B3A; white-space: nowrap }
+#au-data .dt-draft { padding: 2px 14px; background: #FDF3E1; border: 2px solid #B06A00; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #B06A00 }
+#au-data .dt-by { margin-top: 6px; display: flex; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 2px solid #E4E8F2; font-size: 24px; line-height: 1.4; color: #7A8095 }
+#au-data .dt-by-ic { width: 22px; height: 22px; color: #6B4BD8 }
+#au-data .dt-sec { margin-top: 12px; display: flex; flex-direction: column; gap: 10px }
+#au-data .dt-sec-t { font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#au-data .dt-trend { display: block }
+#au-data .dt-ln { display: block; height: 10px; border-radius: 5px; background: #E4E8F2 }
+#au-data .dt-slot { height: 64px; box-sizing: border-box; border: 2px dashed #C9C0F0; border-radius: 8px }
+#au-data .dt-put { height: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #F0ECFC; border-radius: 6px }
+#au-data .dt-put svg { flex: none; display: block }
+#au-data .dt-put-t { flex: none; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-data .dt-ln-in { flex: 1; background: #DCD4F7 }
+#au-data .dt-ok { margin-top: auto; display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 2px solid #E4E8F2 }
+#au-data .dt-ok-av { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: #E2F3EB; border-radius: 50% }
+#au-data .dt-ok-ic { width: 26px; height: 26px; color: #138A5B }
+#au-data .dt-ok-t { flex: 1; font-size: 24px; font-weight: 700; line-height: 1; color: #444B60; white-space: nowrap }
+#au-data .dt-ok-b { display: flex; align-items: center; gap: 8px; height: 52px; box-sizing: border-box; padding: 0 20px 0 16px; background: #138A5B; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF; white-space: nowrap }
+#au-data .dt-ok-bi { width: 24px; height: 24px; color: #FAFBFF }
+#au-data .dt-ok-bi svg { stroke-width: 3 }
+
+/* 移っていく札（ふだんは見えない） */
+#au-data .dt-fly { position: absolute; left: 0; top: 0; --fx0: 871px; --fy0: 474px; --fx1: 1130px; --fy1: 312px; width: 90px; height: 56px; box-sizing: border-box; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #6B4BD8; border-radius: 8px; opacity: 0; pointer-events: none }
+
+/* ── 動き ── */
+/* 質問が打ち込まれ、送信される */
+#au-data.is-active .dt-q-t { animation: au-data-type .75s steps(18, end) 450ms both }
+@keyframes au-data-type { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
+#au-data.is-active .dt-send { animation: au-data-press .35s ease 1150ms both }
+@keyframes au-data-press { 50% { transform: scale(.82); background: #0F3BB8 } }
+/* 棒が下から伸びる */
+#au-data.is-active .dt-col { transform-box: fill-box; transform-origin: center bottom; animation: au-data-grow .55s var(--ease) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-data-grow { from { transform: scaleY(0) } }
+/* ひとことは左から書かれる */
+#au-data.is-active .dt-cm-t { animation: au-data-type .6s steps(22, end) 1950ms both }
+/* レポートに追加 → 札がレポートへ移り、枠が埋まる */
+#au-data.is-active .dt-add { animation: a-pop .4s var(--ease-back) 2000ms both, au-data-tap .3s ease 2300ms }
+@keyframes au-data-tap { 50% { transform: scale(.92); background: #F0ECFC } }
+#au-data.is-active .dt-fly { animation: au-data-fly .6s cubic-bezier(.45, 0, .3, 1) 2350ms both }
+@keyframes au-data-fly {
+  0% { opacity: 0; transform: translate(var(--fx0), var(--fy0)) scale(.8) }
+  12% { opacity: 1 }
+  88% { opacity: 1 }
+  100% { opacity: 0; transform: translate(var(--fx1), var(--fy1)) scale(.9) }
+}
+#au-data.is-active .dt-put { animation: au-data-in .35s var(--ease) 2850ms both }
+@keyframes au-data-in { from { opacity: 0; transform: scale(.94) } }

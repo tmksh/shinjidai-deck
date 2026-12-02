@@ -1,0 +1,96 @@
+<section id="au-faq" data-ch="au5" data-topic="社内の問い合わせ">
+<h2 class="title a-rise" style="--at:120">社内の手続きの質問に、<span class="hl">出典を添えて</span>回答します</h2>
+<div class="fq-body pin">
+  <!-- 左：社内ヘルプのチャット（画面のイメージ）。資料にある質問は出典付きで回答、個別の確認が要る質問は担当部署へ引き継ぐ -->
+  <div class="fq-app a-fade" style="--at:220;--dur:.6s">
+    <div class="fq-bar">
+      <span class="fq-bar-av"><x-icon name="Bot" class="fq-bar-ic"></x-icon></span>
+      <p class="fq-bar-t">社内ヘルプ</p>
+      <p class="fq-bar-s">規程・手続きの質問</p>
+      <p class="fq-ex">活用の例</p>
+    </div>
+    <div class="fq-log">
+      <div class="fq-q a-rise" style="--at:420">
+        <p class="fq-q-say">出張の交通費は、いつまでに精算すればよいですか？</p>
+        <span class="fq-me">山</span>
+      </div>
+      <div class="fq-a a-rise" style="--at:760">
+        <span class="fq-ai"><x-icon name="Bot" class="fq-ai-ic"></x-icon></span>
+        <div class="fq-a-box">
+          <span class="fq-typing motion-only"><i></i><i></i><i></i></span>
+          <p class="fq-a-say a-fade" style="--at:1180">出張から戻った月の末日までに、精算の画面から申請してください。<br>領収書の写真の添付が必要です。</p>
+          <div class="fq-src a-fade" style="--at:1380">
+            <p class="fq-src-k">出典</p>
+            <p class="fq-doc a-pop" style="--at:1440"><x-icon name="Book" class="fq-doc-ic"></x-icon>経費精算の手引き<span class="fq-doc-p">p.4</span></p>
+            <p class="fq-doc a-pop" style="--at:1540"><x-icon name="Book" class="fq-doc-ic"></x-icon>旅費規程<span class="fq-doc-p">第8条</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="fq-q a-rise" style="--at:1760">
+        <p class="fq-q-say">来月から時短勤務を希望する場合は、どうすればよいですか？</p>
+        <span class="fq-me fq-me2">佐</span>
+      </div>
+      <div class="fq-a a-rise" style="--at:2060">
+        <span class="fq-ai"><x-icon name="Bot" class="fq-ai-ic"></x-icon></span>
+        <div class="fq-a-box fq-a-hand">
+          <p class="fq-a-say"><span class="fq-hand"><x-icon name="Signpost" class="fq-hand-ic"></x-icon></span>個別の確認が必要なため、人事部の担当者に引き継ぎました。</p>
+        </div>
+      </div>
+    </div>
+    <div class="fq-input">
+      <p class="fq-sug">経費精算</p><p class="fq-sug">休暇の申請</p><p class="fq-sug">備品の購入</p>
+      <div class="fq-field"><p>質問を入力</p><x-icon name="PaperPlane" class="fq-send"></x-icon></div>
+    </div>
+  </div>
+
+  <!-- 右：問い合わせの流れ。資料にある質問はその場で回答、ない質問だけ担当部署へ。担当部署の回答は資料に追記され、次からはAIが答える -->
+  <div class="fq-flow">
+    <svg class="fq-svg" width="624" height="540" viewBox="0 0 624 540" aria-hidden="true">
+      <!-- 質問 → AI -->
+      <path class="a-draw" style="--at:500;--dur:.35s" pathLength="1" d="M100 92V150" stroke="#164EEC" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:800;--dur:.2s" d="M92 146l8 12 8-12z" fill="#164EEC"/>
+      <!-- 資料 → AI（探す） -->
+      <path class="a-fade" style="--at:900" d="M300 200H170" stroke="#D9B26A" stroke-width="3" stroke-dasharray="7 8" stroke-linecap="round" fill="none"/>
+      <path class="a-fade" style="--at:1000;--dur:.2s" d="M172 192l-12 8 12 8z" fill="#D9B26A"/>
+      <!-- AI → その場で回答 -->
+      <path class="a-draw" style="--at:1100;--dur:.4s" pathLength="1" d="M100 244V368" stroke="#138A5B" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:1450;--dur:.2s" d="M92 366l8 12 8-12z" fill="#138A5B"/>
+      <!-- AI → 担当部署へ -->
+      <path class="a-draw" style="--at:1300;--dur:.5s" pathLength="1" d="M100 244V300Q100 318 118 318H382Q400 318 400 336V368" stroke="#D4612A" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:1750;--dur:.2s" d="M392 366l8 12 8-12z" fill="#D4612A"/>
+      <!-- 担当部署 → 資料に追記 -->
+      <path class="a-fade" style="--at:2300" d="M434 412H538Q558 412 558 392V310" stroke="#0C8A94" stroke-width="3" stroke-dasharray="7 8" stroke-linecap="round" fill="none"/>
+      <path class="a-fade" style="--at:2350;--dur:.2s" d="M550 312l8-12 8 12z" fill="#0C8A94"/>
+    </svg>
+
+    <!-- 動いているときだけ：質問が流れ、多くはその場で回答に、一部だけ担当部署へ -->
+    <span class="fq-dot fq-dot-g a-travel motion-only" style="--dur:3s;--at:1900;offset-path:path('M100 92V376')"></span>
+    <span class="fq-dot fq-dot-g a-travel motion-only" style="--dur:3s;--at:2650;offset-path:path('M100 92V376')"></span>
+    <span class="fq-dot fq-dot-g a-travel motion-only" style="--dur:3s;--at:3400;offset-path:path('M100 92V376')"></span>
+    <span class="fq-dot fq-dot-o a-travel motion-only" style="--dur:3s;--at:4150;offset-path:path('M100 92V300Q100 318 118 318H382Q400 318 400 336V376')"></span>
+
+    <div class="fq-node fq-n-q a-pop" style="--at:320"><x-icon name="Chat" class="fq-n-ic"></x-icon></div>
+    <p class="fq-lb fq-lb-q a-fade" style="--at:380">社員からの質問</p>
+
+    <div class="fq-node fq-n-ai a-pop" style="--at:620"><x-icon name="Bot" class="fq-n-ic"></x-icon></div>
+    <p class="fq-lb fq-lb-find a-fade" style="--at:1000">資料を探す</p>
+
+    <div class="fq-lib a-rise" style="--at:700">
+      <p class="fq-lib-row"><x-icon name="Book" class="fq-lib-ic"></x-icon>就業規則</p>
+      <p class="fq-lib-row fq-lib-hit"><x-icon name="Book" class="fq-lib-ic"></x-icon>旅費規程</p>
+      <p class="fq-lib-row fq-lib-hit"><x-icon name="Book" class="fq-lib-ic"></x-icon>経費精算の手引き</p>
+      <p class="fq-lib-row fq-lib-new"><x-icon name="Book" class="fq-lib-ic"></x-icon>時短勤務の申請<span class="fq-add">追記</span></p>
+    </div>
+
+    <div class="fq-node fq-n-ok a-pop" style="--at:1450"><x-icon name="CheckCircle" class="fq-n-ic"></x-icon></div>
+    <p class="fq-lb fq-lb-ok a-fade" style="--at:1500">その場で回答</p>
+
+    <div class="fq-node fq-n-hand a-pop" style="--at:1750"><x-icon name="Users" class="fq-n-ic"></x-icon></div>
+    <p class="fq-lb fq-lb-hand a-fade" style="--at:1800">担当部署へ</p>
+    <div class="fq-depts a-fade" style="--at:1850">
+      <p class="fq-dept">総務</p><p class="fq-dept fq-dept-on">人事</p><p class="fq-dept">経理</p>
+    </div>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2500"><p class="bar-point">POINT</p><p class="bar-text">担当部署の回答を資料に追記するので、<span class="bar-hl"><u>次からはその場で</u></span>答えられる質問が増えます</p></div>
+</section>

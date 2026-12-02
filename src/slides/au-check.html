@@ -1,0 +1,83 @@
+<section id="au-check" data-ch="au3" data-topic="書類の確認">
+<h2 class="title a-rise" style="--at:120">AIが<span class="hl">社内の決まりに沿って</span>書類を下読みします</h2>
+<div class="ck-body pin">
+  <!-- 左：書類の確認の画面（活用の例）。契約書の気になる所に印が付き、右の余白にコメントが付く -->
+  <div class="ck-app a-fade" style="--at:260;--dur:.6s">
+    <div class="ck-bar">
+      <x-icon name="FileText" class="ck-bar-ic"></x-icon>
+      <p class="ck-tab ck-tab-on">契約書</p>
+      <p class="ck-tab">申込書</p>
+      <p class="ck-tab">見積書</p>
+      <p class="ck-ex">活用の例</p>
+    </div>
+    <div class="ck-desk">
+      <div class="ck-paper">
+        <p class="ck-doc-t">業務委託契約書</p>
+        <span class="ck-ln" style="top:78px;width:530px"></span>
+        <span class="ck-ln" style="top:100px;width:360px"></span>
+
+        <p class="ck-art" style="top:132px">第2条（契約期間）</p>
+        <p class="ck-txt" style="top:168px">2026年12月1日から<mark class="ck-mk ck-mk-p" style="--t:900">2026年11月30日まで</mark></p>
+        <span class="ck-ln" style="top:222px;width:510px"></span>
+        <span class="ck-ln" style="top:244px;width:420px"></span>
+
+        <p class="ck-art" style="top:274px">第4条（支払条件）</p>
+        <p class="ck-txt" style="top:310px">月末締め、<mark class="ck-mk ck-mk-r" style="--t:1250">翌々月末払いとする</mark></p>
+        <span class="ck-ln" style="top:364px;width:520px"></span>
+        <span class="ck-ln" style="top:386px;width:250px"></span>
+
+        <p class="ck-txt" style="top:418px">締結日<mark class="ck-mk ck-mk-a ck-blank" style="--t:1600">　　年　　月　　日</mark></p>
+        <p class="ck-txt ck-party" style="top:466px">甲　○○商事株式会社</p>
+        <span class="ck-ln" style="top:520px;width:500px"></span>
+        <span class="ck-ln" style="top:542px;width:440px"></span>
+        <span class="ck-read motion-only"></span>
+      </div>
+
+      <!-- 印からコメントへの線 -->
+      <svg class="ck-link" width="1086" height="580" viewBox="0 0 1086 580" aria-hidden="true">
+        <path class="ck-wire" style="--t:900" pathLength="1" d="M522 228H664Q672 228 672 220V168Q672 160 680 160H692" stroke="#6B4BD8" stroke-width="2.5" fill="none"/>
+        <path class="ck-wire" style="--t:1250" pathLength="1" d="M417 370H664Q672 370 672 362V288Q672 280 680 280H692" stroke="#CF4468" stroke-width="2.5" fill="none"/>
+        <path class="ck-wire" style="--t:1600" pathLength="1" d="M382 478H666Q672 478 672 473Q672 468 678 468H692" stroke="#B06A00" stroke-width="2.5" fill="none"/>
+      </svg>
+
+      <div class="ck-cm ck-cm-p" style="--t:900;top:108px">
+        <p class="ck-kind"><x-icon name="Sparkle" class="ck-kind-ic"></x-icon>矛盾</p>
+        <p class="ck-say">終了日が開始日より前です</p>
+      </div>
+      <div class="ck-cm ck-cm-r" style="--t:1250;top:230px">
+        <p class="ck-kind"><x-icon name="Sparkle" class="ck-kind-ic"></x-icon>要相談</p>
+        <p class="ck-say">社内の基準は翌月末払いです</p>
+        <div class="ck-reply">
+          <span class="ck-av">山</span>
+          <p class="ck-re">先方に確認します</p>
+        </div>
+      </div>
+      <div class="ck-cm ck-cm-a" style="--t:1600;top:414px">
+        <p class="ck-kind"><x-icon name="Sparkle" class="ck-kind-ic"></x-icon>漏れ</p>
+        <p class="ck-say">締結日が空欄です</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右：会社ごとの確認項目。どの項目を見たかと結果 -->
+  <div class="ck-list a-rise" style="--at:400">
+    <div class="ck-lh">
+      <span class="ck-lh-tile"><x-icon name="Clipboard" class="ck-lh-ic"></x-icon></span>
+      <p class="ck-lh-t">社内の確認項目</p>
+    </div>
+    <div class="ck-rows">
+      <div class="ck-row" style="--t:900"><p class="ck-rk">日付の前後</p><p class="ck-st ck-st-p">矛盾</p></div>
+      <div class="ck-row" style="--t:1250"><p class="ck-rk">支払条件（翌月末払い）</p><p class="ck-st ck-st-r">要相談</p></div>
+      <div class="ck-row" style="--t:1600"><p class="ck-rk">必要な欄の記入</p><p class="ck-st ck-st-a">漏れ</p></div>
+      <div class="ck-row" style="--t:1750"><p class="ck-rk">委託料と見積書の一致</p><span class="ck-ok"><x-icon name="Check" class="ck-ok-ic"></x-icon></span></div>
+      <div class="ck-row" style="--t:1880"><p class="ck-rk">取引先の登録</p><span class="ck-ok"><x-icon name="Check" class="ck-ok-ic"></x-icon></span></div>
+    </div>
+    <p class="ck-add a-fade" style="--at:2000"><span class="ck-add-plus">＋</span>項目を追加</p>
+    <div class="ck-final a-rise" style="--at:2150">
+      <x-icon name="UserCheck" class="ck-final-ic"></x-icon>
+      <p class="ck-final-k">最終の判断</p>
+      <p class="ck-final-v">担当者　山田</p>
+    </div>
+  </div>
+</div>
+</section>

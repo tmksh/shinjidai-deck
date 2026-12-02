@@ -1,0 +1,104 @@
+/* AI活用 08 社内の問い合わせへの回答：左に社内ヘルプのチャット（出典付きの回答と、担当部署への引き継ぎ）、
+   右に問い合わせの流れ（資料にある質問はその場で回答、ない質問だけ担当部署へ。担当部署の回答は資料に追記）。
+   色：社員＝青、AI＝紫、資料・出典＝琥珀、その場で回答＝緑、担当部署＝橙、追記＝青緑 */
+#au-faq .fq-body { position: relative; flex: none; margin-top: 28px; height: 540px }
+
+/* ── 左：チャットの画面 ── */
+#au-faq .fq-app { position: absolute; left: 0; top: 0; box-sizing: border-box; width: 1000px; height: 540px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-faq .fq-bar { flex: none; height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #F4F1FD; border-bottom: 2px solid #E6DFFA }
+#au-faq .fq-bar-av { width: 40px; height: 40px; display: grid; place-items: center; background: #6B4BD8; border-radius: 50% }
+#au-faq .fq-bar-ic { width: 24px; height: 24px; color: #FAFBFF }
+#au-faq .fq-bar-t { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#au-faq .fq-bar-s { margin-left: 6px; padding-left: 18px; border-left: 2px solid #DCD3F7; font-size: 24px; line-height: 1; color: #7A8095 }
+#au-faq .fq-ex { margin-left: auto; padding: 3px 16px; background: #FFFFFF; border: 2px solid #B4B9C8; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #7A8095 }
+
+#au-faq .fq-log { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 18px 26px 0 }
+#au-faq .fq-q { display: flex; align-items: flex-end; justify-content: flex-end; gap: 12px }
+#au-faq .fq-q-say { padding: 11px 20px; background: #164EEC; border-radius: 18px 18px 4px 18px; font-size: 24px; line-height: 1.45; color: #FAFBFF; white-space: nowrap }
+#au-faq .fq-me { flex: none; width: 46px; height: 46px; display: grid; place-items: center; background: #0C8A94; border-radius: 50%; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-faq .fq-me2 { background: #0A87C0 }
+#au-faq .fq-a { display: flex; align-items: flex-start; gap: 12px }
+#au-faq .fq-ai { flex: none; width: 46px; height: 46px; display: grid; place-items: center; background: #6B4BD8; border-radius: 50% }
+#au-faq .fq-ai-ic { width: 26px; height: 26px; color: #FAFBFF }
+#au-faq .fq-a-box { position: relative; padding: 12px 20px 14px; background: #FFFFFF; border: 2px solid #DCD3F7; border-radius: 4px 18px 18px 18px }
+#au-faq .fq-a-say { display: flex; align-items: center; font-size: 24px; line-height: 1.5; color: #141B3A; white-space: nowrap }
+#au-faq .fq-a-box > .fq-a-say { display: block }
+#au-faq .fq-src { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 2px dotted #DCD3F7 }
+#au-faq .fq-src-k { margin-right: 4px; font-size: 24px; font-weight: 700; line-height: 1; color: #7A8095 }
+#au-faq .fq-doc { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; background: #FBF1DF; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.2; color: #141B3A; white-space: nowrap }
+#au-faq .fq-doc-ic { width: 24px; height: 24px; color: #B06A00 }
+#au-faq .fq-doc-p { margin-left: 4px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-weight: 600; color: #B06A00 }
+#au-faq .fq-a-hand { border-color: #F2CDB8; background: #FDF4EE }
+#au-faq .fq-a-hand .fq-a-say { display: flex }
+#au-faq .fq-hand { flex: none; width: 34px; height: 34px; margin-right: 12px; display: grid; place-items: center; background: #D4612A; border-radius: 50% }
+#au-faq .fq-hand-ic { width: 20px; height: 20px; color: #FAFBFF }
+
+/* 入力の欄とよくある質問 */
+#au-faq .fq-input { flex: none; height: 72px; display: flex; align-items: center; gap: 10px; padding: 0 22px; border-top: 2px solid #EEF3FE; background: #FAFBFF }
+#au-faq .fq-sug { padding: 4px 14px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 999px; font-size: 24px; line-height: 1.3; color: #444B60; white-space: nowrap }
+#au-faq .fq-field { flex: 1; height: 48px; margin-left: 8px; display: flex; align-items: center; padding: 0 10px 0 18px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#au-faq .fq-field p { font-size: 24px; line-height: 1; color: #B4B9C8 }
+#au-faq .fq-send { width: 28px; height: 28px; margin-left: auto; color: #164EEC }
+
+/* 返答を書いている間の点（動いているときだけ） */
+#au-faq .fq-typing { position: absolute; left: 20px; top: 22px; display: flex; gap: 8px; opacity: 0 }
+#au-faq .fq-typing i { width: 12px; height: 12px; border-radius: 50%; background: #B9A8EE }
+
+/* ── 右：問い合わせの流れ ── */
+#au-faq .fq-flow { position: absolute; left: 1040px; top: 0; width: 624px; height: 540px }
+#au-faq .fq-svg { position: absolute; left: 0; top: 0 }
+#au-faq .fq-node { position: absolute; box-sizing: border-box; display: grid; place-items: center; border-radius: 50% }
+#au-faq .fq-n-ic { width: 32px; height: 32px }
+#au-faq .fq-n-q { left: 66px; top: 26px; width: 68px; height: 68px; background: #FFFFFF; border: 3px solid #164EEC; color: #164EEC }
+#au-faq .fq-n-ai { left: 56px; top: 156px; width: 88px; height: 88px; background: #6B4BD8; color: #FAFBFF }
+#au-faq .fq-n-ai .fq-n-ic { width: 42px; height: 42px }
+#au-faq .fq-n-ok { left: 66px; top: 378px; width: 68px; height: 68px; background: #138A5B; color: #FAFBFF }
+#au-faq .fq-n-hand { left: 366px; top: 378px; width: 68px; height: 68px; background: #D4612A; color: #FAFBFF }
+#au-faq .fq-lb { position: absolute; font-size: 24px; font-weight: 700; line-height: 1.3; white-space: nowrap; color: #141B3A }
+#au-faq .fq-lb-q { left: 152px; top: 44px }
+#au-faq .fq-lb-find { left: 172px; top: 212px; font-weight: 400; color: #8A5A0B }
+#au-faq .fq-lb-ok { left: 100px; top: 458px; transform: translateX(-50%); color: #138A5B }
+#au-faq .fq-lb-hand { left: 400px; top: 458px; transform: translateX(-50%); color: #D4612A }
+#au-faq .fq-depts { position: absolute; left: 400px; top: 498px; transform: translateX(-50%); display: flex; gap: 8px }
+#au-faq .fq-dept { padding: 2px 12px; background: #FFFFFF; border: 2px solid #F2CDB8; border-radius: 6px; font-size: 24px; line-height: 1.3; color: #444B60 }
+#au-faq .fq-dept-on { background: #D4612A; border-color: #D4612A; font-weight: 700; color: #FAFBFF }
+
+/* 社内の資料 */
+#au-faq .fq-lib { position: absolute; left: 300px; top: 104px; box-sizing: border-box; width: 324px; padding: 6px 0; background: #FFFFFF; border: 2px solid #EBD9B4; border-radius: 10px; overflow: hidden }
+#au-faq .fq-lib-row { position: relative; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 24px; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-faq .fq-lib-ic { width: 24px; height: 24px; color: #B06A00 }
+#au-faq .fq-lib-hit { background: #FBF1DF; font-weight: 700 }
+#au-faq .fq-lib-new { margin-top: 6px; border-top: 2px dashed #9BD3D8; background: #E7F5F6; font-weight: 700 }
+#au-faq .fq-lib-new .fq-lib-ic { color: #0C8A94 }
+#au-faq .fq-add { margin-left: auto; padding: 1px 10px; background: #0C8A94; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #FAFBFF }
+
+/* 流れる点 */
+#au-faq .fq-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50% }
+#au-faq .fq-dot-g { background: #138A5B }
+#au-faq .fq-dot-o { background: #D4612A }
+#au-faq .fq-dot ~ .fq-node { z-index: 1 }
+
+/* ── 動き ── */
+/* 返答を書いている間の点が出て、文が出ると消える */
+#au-faq.is-active .fq-typing { animation: au-faq-typing 1.2s linear both }
+#au-faq.is-active .fq-typing i { animation: au-faq-bounce .6s ease-in-out infinite }
+#au-faq.is-active .fq-typing i:nth-child(2) { animation-delay: .15s }
+#au-faq.is-active .fq-typing i:nth-child(3) { animation-delay: .3s }
+@keyframes au-faq-typing { 0%, 66% { opacity: 0 } 70%, 94% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes au-faq-bounce { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+/* 出典に挙がった資料が、右の一覧でも光る */
+#au-faq.is-active .fq-lib-hit { animation: au-faq-hit 1s ease both 1450ms }
+@keyframes au-faq-hit { 0% { background: #FFFFFF } 45% { background: #F6DFB4 } 100% { background: #FBF1DF } }
+#au-faq.is-active .fq-lib-hit:nth-child(2) { animation-delay: 1550ms }
+/* 引き継いだ先の部署が橙になる */
+#au-faq.is-active .fq-dept-on { animation: au-faq-dept .5s ease both 2150ms }
+@keyframes au-faq-dept { from { background: #FFFFFF; border-color: #F2CDB8; color: #444B60 } }
+/* 担当部署の回答が、資料の一覧に追記される */
+#au-faq.is-active .fq-lib-new { animation: au-faq-new .6s var(--ease) both 2400ms }
+@keyframes au-faq-new { from { opacity: 0; transform: translateY(12px) } }
+#au-faq.is-active .fq-add { animation: a-pop .4s var(--ease-back) both 2700ms }
+/* 流れる点は、AI を通り抜けるまでは質問の青。AI の後ろで行き先の色に変わる */
+#au-faq.is-active .fq-dot-g { animation-name: a-travel, au-faq-dot-g }
+#au-faq.is-active .fq-dot-o { animation-name: a-travel, au-faq-dot-o }
+@keyframes au-faq-dot-g { 0%, 38% { background: #164EEC } 42%, 100% { background: #138A5B } }
+@keyframes au-faq-dot-o { 0%, 17% { background: #164EEC } 21%, 100% { background: #D4612A } }

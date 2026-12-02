@@ -1,0 +1,110 @@
+/* AI活用 06：提案書・見積書の下書き。左にもとにする資料（過去の提案書＝紫・単価表＝琥珀・商談メモ＝緑）を縦に重ね、
+   線が中央の AI に集まり、右の提案書の下書き（画面のイメージ）へ。下書きの各節には、どの資料から作ったかの札が付く。
+   見積りの節だけ橙の枠で、担当者が数量を直す（8画面 → 10画面）。金額は ¥○○○ の仮置き */
+#au-proposal .pr-body { position: relative; flex: none; margin-top: 30px; height: 540px }
+#au-proposal .pr-link { position: absolute; left: 0; top: 0 }
+
+/* ── 左：もとにする資料 ── */
+#au-proposal .pr-src { position: absolute; left: 0; width: 520px; box-sizing: border-box; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-proposal .pr-src-a { top: 0; height: 160px; border-color: #D9D0F5 }
+#au-proposal .pr-src-b { top: 182px; height: 176px; border-color: #EBD9B5 }
+#au-proposal .pr-src-c { top: 380px; height: 160px; border-color: #BFE3D2 }
+#au-proposal .pr-sh { height: 50px; display: flex; align-items: center; gap: 10px; padding: 0 20px }
+#au-proposal .pr-src-a .pr-sh { background: #F1EDFC }
+#au-proposal .pr-src-b .pr-sh { background: #FBF3E4 }
+#au-proposal .pr-src-c .pr-sh { background: #E8F5EE }
+#au-proposal .pr-sh-ic { width: 28px; height: 28px }
+#au-proposal .pr-src-a .pr-sh-ic { color: #6B4BD8 }
+#au-proposal .pr-src-b .pr-sh-ic { color: #B06A00 }
+#au-proposal .pr-src-c .pr-sh-ic { color: #138A5B }
+#au-proposal .pr-st { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#au-proposal .pr-ss { margin-left: auto; font-size: 24px; line-height: 1; color: #7A8095; white-space: nowrap }
+
+/* 過去の提案書：近い案件の2冊 */
+#au-proposal .pr-files { display: flex; gap: 40px; padding: 20px 22px 0 }
+#au-proposal .pr-file { display: flex; align-items: center; gap: 14px }
+#au-proposal .pr-file svg { flex: none }
+#au-proposal .pr-fn { font-size: 24px; font-weight: 700; line-height: 1.35; color: #141B3A; white-space: nowrap }
+#au-proposal .pr-fn span { display: block; font-weight: 400; color: #7A8095 }
+
+/* 単価表 */
+#au-proposal .pr-pt { padding: 2px 0 0 }
+#au-proposal .pr-prow { display: flex; align-items: center; height: 39px; padding: 0 22px; border-top: 2px solid #F6ECDA }
+#au-proposal .pr-prow:first-child { border-top: 0 }
+#au-proposal .pr-pk { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#au-proposal .pr-pv { margin-left: auto; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 600; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-proposal .pr-pv span { margin-left: 4px; font-family: 'Noto Sans JP', sans-serif; font-weight: 400; color: #7A8095 }
+
+/* 商談メモ：罫線のある紙 */
+#au-proposal .pr-note { padding: 4px 22px 0; background: repeating-linear-gradient(to bottom, transparent 0 46px, #DDEFE5 46px 48px) 0 4px / 100% 48px no-repeat }
+#au-proposal .pr-note p { font-size: 24px; line-height: 48px; color: #23305A; white-space: nowrap }
+#au-proposal .pr-mk { padding: 0 2px; background: linear-gradient(transparent 56%, #BFE6D1 56%) no-repeat 0 0 / 100% 100% }
+
+/* AI */
+#au-proposal .pr-ai { position: absolute; left: 574px; top: 226px; width: 88px; height: 88px; display: grid; place-items: center; background: #164EEC; border-radius: 50%; box-shadow: 0 0 0 8px #E4EBFD }
+#au-proposal .pr-ai-ic { width: 44px; height: 44px; color: #FAFBFF }
+#au-proposal .pr-ai-t { position: absolute; left: 548px; top: 346px; width: 140px; font-size: 24px; font-weight: 700; line-height: 1.35; text-align: center; color: #164EEC }
+#au-proposal .pr-ai-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid #164EEC; opacity: 0 }
+#au-proposal .pr-go { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; opacity: 0; offset-rotate: 0deg }
+#au-proposal .pr-go-a { background: #6B4BD8 }
+#au-proposal .pr-go-b { background: #B06A00 }
+#au-proposal .pr-go-c { background: #138A5B }
+#au-proposal .pr-go-o { background: #164EEC }
+
+/* ── 右：提案書の下書き ── */
+#au-proposal .pr-doc { position: absolute; left: 712px; top: 0; box-sizing: border-box; width: 952px; height: 540px; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-proposal .pr-bar { height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #141B3A }
+#au-proposal .pr-bar-ic { width: 28px; height: 28px; color: #AFC3F9 }
+#au-proposal .pr-bar-t { font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-proposal .pr-bar-s { margin-left: 8px; padding-left: 20px; border-left: 2px solid rgba(255, 255, 255, .2); font-size: 24px; line-height: 1; color: #C9D4F2 }
+#au-proposal .pr-ex { margin-left: auto; padding: 4px 16px; background: rgba(255, 255, 255, .14); border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #DCE5FF }
+
+#au-proposal .pr-sec { padding: 7px 28px; border-bottom: 2px solid #EEF3FE }
+#au-proposal .pr-sec-h { height: 40px; display: flex; align-items: center; gap: 12px }
+#au-proposal .pr-no { width: 40px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: #164EEC }
+#au-proposal .pr-sec-t { margin-right: 6px; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-proposal .pr-tag { display: flex; align-items: center; gap: 8px; height: 34px; box-sizing: border-box; padding: 0 14px 0 12px; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1; white-space: nowrap }
+#au-proposal .pr-tag::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: currentColor }
+#au-proposal .pr-tag-a { background: #F1EDFC; color: #6B4BD8 }
+#au-proposal .pr-tag-b { background: #FBF3E4; color: #9A5D00 }
+#au-proposal .pr-tag-c { background: #E8F5EE; color: #138A5B }
+#au-proposal .pr-tx { margin: 2px 0 0 52px; font-size: 24px; line-height: 36px; color: #444B60; white-space: nowrap }
+
+/* 見積り：担当者が調整する節 */
+#au-proposal .pr-est { position: relative; margin: 8px 16px 0; padding: 8px 10px 4px; background: #FFFAF6; border: 2px solid #C4501A; border-radius: 10px }
+#au-proposal .pr-who { position: absolute; right: 12px; top: 10px; display: flex; align-items: center; gap: 8px; height: 38px; box-sizing: border-box; padding: 0 16px 0 12px; background: #C4501A; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF; white-space: nowrap }
+#au-proposal .pr-who-ic { width: 24px; height: 24px; color: #FAFBFF }
+#au-proposal .pr-et { display: grid; grid-template-columns: minmax(0, 1fr) 260px 190px; margin: 4px 4px 0 52px }
+#au-proposal .pr-et > p { height: 36px; display: flex; align-items: center; border-top: 2px solid #F6E2D6; font-size: 24px; line-height: 1; white-space: nowrap }
+#au-proposal .pr-ek { font-weight: 700; color: #141B3A }
+#au-proposal .pr-eq { justify-content: flex-end; gap: 12px; color: #444B60 }
+#au-proposal .pr-ev { justify-content: flex-end; padding-right: 10px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-weight: 600; color: #141B3A }
+#au-proposal .pr-old { position: relative; text-decoration: none; color: #9AA0B3 }
+#au-proposal .pr-old::after { content: ''; position: absolute; left: -3px; right: -3px; top: 50%; height: 2px; background: #9AA0B3; transform-origin: left center }
+#au-proposal .pr-new { font-weight: 700; color: #C4501A }
+
+/* ── 動き ── */
+#au-proposal.is-active .pr-go { animation: au-proposal-go .5s cubic-bezier(.4, 0, .6, 1) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-proposal-go { 0% { offset-distance: 0%; opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+#au-proposal.is-active .pr-ai-ring { animation: au-proposal-ring .9s ease-out 1300ms both }
+@keyframes au-proposal-ring { 0% { opacity: .55; transform: scale(1) } 100% { opacity: 0; transform: scale(1.7) } }
+
+#au-proposal.is-active .pr-sec, #au-proposal.is-active .pr-est { animation: a-fade .35s ease both; animation-delay: calc(var(--t) * 1ms) }
+#au-proposal.is-active .pr-tx { animation: au-proposal-type .7s steps(12, end) both; animation-delay: calc(var(--t) * 1ms + 120ms) }
+@keyframes au-proposal-type { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
+#au-proposal.is-active .pr-tag { animation: a-pop .4s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms + 260ms) }
+#au-proposal.is-active .pr-et > p { animation: a-fade .3s ease both; animation-delay: calc(var(--t) * 1ms + 200ms) }
+
+/* 使った所：メモに印、単価表の行が光る */
+#au-proposal.is-active .pr-mk { animation: au-proposal-mark .45s ease both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-proposal-mark { from { background-size: 0% 100% } }
+#au-proposal.is-active .pr-prow { animation: au-proposal-flash .8s ease both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-proposal-flash { 0% { background: rgba(240, 214, 160, 0) } 35% { background: rgba(240, 214, 160, .6) } 100% { background: rgba(240, 214, 160, 0) } }
+
+/* 担当者の調整 */
+#au-proposal.is-active .pr-who { animation: a-pop .45s var(--ease-back) 2150ms both }
+#au-proposal.is-active .pr-old { animation: au-proposal-dim .3s ease 2300ms both }
+@keyframes au-proposal-dim { from { color: #444B60 } }
+#au-proposal.is-active .pr-old::after { animation: au-proposal-strike .3s ease 2300ms both }
+@keyframes au-proposal-strike { from { transform: scaleX(0) } }
+#au-proposal.is-active .pr-new { display: inline-block; animation: a-pop .4s var(--ease-back) 2480ms both }

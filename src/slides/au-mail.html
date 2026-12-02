@@ -1,0 +1,83 @@
+<section id="au-mail" data-ch="au4" data-topic="問い合わせの振り分け">
+<h2 class="title a-rise" style="--at:120">問い合わせを<span class="hl">返信案付きで</span>担当者へ回します</h2>
+<div class="ml-body">
+  <!-- 左：受信箱。メールとフォームの問い合わせに、AI が分類の札と担当者を付ける。いちばん上の行（見積の依頼）を開く -->
+  <div class="ml-inbox a-fade" style="--at:260;--dur:.6s">
+    <div class="ml-bar">
+      <x-icon name="Mail" class="ml-bar-ic"></x-icon><p class="ml-bar-t">受信箱</p><p class="ml-bar-n">12/3（木）</p>
+      <p class="ml-ex">活用の例</p>
+    </div>
+    <div class="ml-th">
+      <p class="ml-th-from">差出人・件名</p>
+      <p class="ml-th-cat"><x-icon name="Sparkle" class="ml-th-ic"></x-icon>分類</p>
+      <p class="ml-th-who">担当</p>
+    </div>
+    <div class="ml-tr ml-tr-sel a-rise" style="--at:360;--t:900">
+      <span class="ml-src ml-src-form"><x-icon name="Globe" class="ml-src-ic"></x-icon></span>
+      <div class="ml-txt"><p class="ml-from">○○商事 田中さま<span class="ml-time">9:12</span></p><p class="ml-subj">倉庫棚20台のお見積り</p></div>
+      <div class="ml-cat"><p class="ml-tag ml-tag-q">見積の依頼</p></div>
+      <p class="ml-who"><span class="ml-av ml-av-1"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="6.5"/><path d="M8.5 33c1.6-6.4 6-9.6 11.5-9.6s9.9 3.2 11.5 9.6"/></svg></span>山田</p>
+    </div>
+    <div class="ml-tr a-rise" style="--at:430;--t:1000">
+      <span class="ml-src"><x-icon name="Mail" class="ml-src-ic"></x-icon></span>
+      <div class="ml-txt"><p class="ml-from">△△工業 鈴木さま<span class="ml-time">9:40</span></p><p class="ml-subj">打合せの候補日について</p></div>
+      <div class="ml-cat"><p class="ml-tag ml-tag-d">日程の調整</p></div>
+      <p class="ml-who"><span class="ml-av ml-av-2"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="6.5"/><path d="M8.5 33c1.6-6.4 6-9.6 11.5-9.6s9.9 3.2 11.5 9.6"/></svg></span>佐藤</p>
+    </div>
+    <div class="ml-tr a-rise" style="--at:500;--t:1100">
+      <span class="ml-src ml-src-form"><x-icon name="Globe" class="ml-src-ic"></x-icon></span>
+      <div class="ml-txt"><p class="ml-from">□□運輸 高木さま<span class="ml-time">10:05</span></p><p class="ml-subj">注文画面が開けない</p></div>
+      <div class="ml-cat"><p class="ml-tag ml-tag-b">ご意見・不具合</p></div>
+      <p class="ml-who"><span class="ml-av ml-av-3"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="6.5"/><path d="M8.5 33c1.6-6.4 6-9.6 11.5-9.6s9.9 3.2 11.5 9.6"/></svg></span>高橋</p>
+    </div>
+    <div class="ml-tr ml-tr-low a-rise" style="--at:570;--t:1200">
+      <span class="ml-src"><x-icon name="Mail" class="ml-src-ic"></x-icon></span>
+      <div class="ml-txt"><p class="ml-from">◇◇ソリューションズ<span class="ml-time">10:31</span></p><p class="ml-subj">新サービスのご案内</p></div>
+      <div class="ml-cat"><p class="ml-tag ml-tag-s">営業のご案内</p></div>
+      <p class="ml-who ml-who-later">あとで確認</p>
+    </div>
+    <div class="ml-tr a-rise" style="--at:640;--t:1300">
+      <span class="ml-src"><x-icon name="Mail" class="ml-src-ic"></x-icon></span>
+      <div class="ml-txt"><p class="ml-from">××建設 中村さま<span class="ml-time">11:18</span></p><p class="ml-subj">12/10の納品日の変更</p></div>
+      <div class="ml-cat"><p class="ml-tag ml-tag-d">日程の調整</p></div>
+      <p class="ml-who"><span class="ml-av ml-av-2"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="6.5"/><path d="M8.5 33c1.6-6.4 6-9.6 11.5-9.6s9.9 3.2 11.5 9.6"/></svg></span>佐藤</p>
+    </div>
+  </div>
+
+  <!-- つなぐ線：開いた問い合わせ → AI が下書き → 返信の画面 -->
+  <svg class="ml-link" width="140" height="80" viewBox="0 0 140 80" aria-hidden="true">
+    <path class="a-draw" style="--at:1500;--dur:.45s" pathLength="1" d="M0 40H128" stroke="#6B4BD8" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:1900;--dur:.2s" d="M126 31l13 9-13 9z" fill="#6B4BD8"/>
+  </svg>
+  <span class="ml-dot a-travel motion-only" style="--at:2600;--dur:2.4s;offset-path:path('M800 148H930')"></span>
+  <div class="ml-ai a-pop" style="--at:1580"><x-icon name="Sparkle" class="ml-ai-ic"></x-icon></div>
+
+  <!-- 右：返信の下書き。AI が書き、回答日だけは空けておく。担当者が確かめて送る -->
+  <div class="ml-ed a-fade" style="--at:420;--dur:.6s">
+    <div class="ml-bar">
+      <x-icon name="Pencil" class="ml-bar-ic"></x-icon><p class="ml-bar-t">返信の作成</p>
+      <p class="ml-draft a-pop" style="--at:1750"><x-icon name="Sparkle" class="ml-draft-ic"></x-icon>AIの下書き</p>
+    </div>
+    <div class="ml-f a-fade" style="--at:1700"><p class="ml-fk">宛先</p><p class="ml-fv">○○商事 田中さま</p></div>
+    <div class="ml-f a-fade" style="--at:1760"><p class="ml-fk">件名</p><p class="ml-fv"><span class="ml-re">Re:</span>倉庫棚20台のお見積り</p></div>
+    <div class="ml-msg">
+      <p class="ml-ln" style="--t:1800">田中さま</p>
+      <p class="ml-ln" style="--t:1900">お問い合わせいただき、ありがとうございます。</p>
+      <p class="ml-ln" style="--t:2000">お見積りは<span class="ml-blank">回答日</span>までにお送りします。</p>
+      <p class="ml-ln" style="--t:2100">設置場所の寸法をお知らせいただけますか。</p>
+    </div>
+    <div class="ml-ref">
+      <p class="ml-ref-k">参考にした資料</p>
+      <p class="ml-chip a-pop" style="--at:2300"><x-icon name="FileText" class="ml-chip-ic"></x-icon>過去の見積書</p>
+      <p class="ml-chip a-pop" style="--at:2380"><x-icon name="Book" class="ml-chip-ic"></x-icon>製品カタログ</p>
+    </div>
+    <div class="ml-foot">
+      <p class="ml-me"><span class="ml-av ml-av-1"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="6.5"/><path d="M8.5 33c1.6-6.4 6-9.6 11.5-9.6s9.9 3.2 11.5 9.6"/></svg></span>担当 山田</p>
+      <p class="ml-btn ml-btn-edit">編集</p>
+      <p class="ml-btn ml-btn-send"><x-icon name="PaperPlane" class="ml-btn-ic"></x-icon>確認して送信</p>
+      <svg class="ml-cur" width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><path d="M3 3v32l8.6-8 5.6 13.2 6-2.6-5.6-12.8H29.6Z" fill="#141B3A" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2500"><p class="bar-point">POINT</p><p class="bar-text">分類の区分と振り分け先は、<span class="bar-hl"><u>貴社の部署や窓口に合わせて</u></span>決められます</p></div>
+</section>

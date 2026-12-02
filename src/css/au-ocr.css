@@ -1,0 +1,92 @@
+/* AI活用 03 事務・管理（紙の書類の読み取り・活用の例）：左に届いた紙の書類（前は手書きの請求書。うしろに納品書・申込書）、
+   右に受け取った書類の一覧の画面のイメージ。読み取りの線が書類を一度通り、読んだ所に枠が付くと、一覧の新しい行に文字が入る。
+   金額は訂正の跡があるので要確認（琥珀色）になり、行の下に書類の画像と見比べて担当者が登録する欄が出る。
+   色：AI＝紫、読んだ項目＝青、要確認＝琥珀、登録済み＝緑、書類の種類（請求書＝青・納品書＝青緑・申込書＝紫）、印＝ローズ */
+#au-ocr .oc-body { position: relative; flex: none; margin-top: 30px; height: 548px }
+
+/* ── 左：紙の書類 ── */
+#au-ocr .oc-paper { position: absolute; left: 0; top: 0; width: 567px; height: 548px }
+#au-ocr .oc-svg { display: block; width: 567px; height: 548px; overflow: visible }
+#au-ocr .oc-svg text { font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif }
+
+/* 書類から一覧へ */
+#au-ocr .oc-link { position: absolute; left: 490px; top: 213px; overflow: visible }
+#au-ocr .oc-ai { position: absolute; left: 548px; top: 238px; box-sizing: border-box; width: 66px; height: 66px; display: grid; place-items: center; background: #6B4BD8; border: 4px solid #F7F9FE; border-radius: 50% }
+#au-ocr .oc-ai-ic { width: 32px; height: 32px; color: #FAFBFF }
+
+/* ── 右：受け取った書類の一覧 ── */
+#au-ocr .oc-app { position: absolute; left: 680px; top: 0; box-sizing: border-box; width: 984px; height: 548px; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-ocr .oc-bar { height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #141B3A }
+#au-ocr .oc-bar-ic { width: 28px; height: 28px; color: #AFC3F9 }
+#au-ocr .oc-bar-t { font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-ocr .oc-bar-s { margin-left: 8px; padding-left: 20px; border-left: 2px solid rgba(255, 255, 255, .2); font-size: 24px; line-height: 1; color: #C9D4F2 }
+#au-ocr .oc-img { margin-left: auto; padding: 4px 14px; background: rgba(255, 255, 255, .14); border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #DCE5FF }
+
+#au-ocr .oc-tool { height: 62px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 22px; border-bottom: 2px solid #E4EBFD }
+#au-ocr .oc-tab { height: 40px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #7A8095; white-space: nowrap }
+#au-ocr .oc-tab-on { background: #EEF3FE; color: #164EEC }
+#au-ocr .oc-tab-n { min-width: 30px; height: 30px; box-sizing: border-box; display: grid; place-items: center; padding: 0 8px; background: #B06A00; border-radius: 999px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-ocr .oc-out { margin-left: auto; height: 42px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 18px 0 14px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #164EEC; white-space: nowrap }
+#au-ocr .oc-out-ic { width: 24px; height: 24px; color: #164EEC }
+
+#au-ocr .oc-th, #au-ocr .oc-tr { position: relative; height: 58px; border-bottom: 2px solid #EEF3FE }
+#au-ocr .oc-th { height: 46px; background: #F7F9FE; border-bottom-color: #E4EBFD }
+#au-ocr .oc-th > p, #au-ocr .oc-tr > p { position: absolute; top: 0; height: 100%; display: flex; align-items: center; font-size: 24px; line-height: 1; white-space: nowrap }
+#au-ocr .oc-th > p { font-weight: 700; color: #7A8095 }
+#au-ocr .oc-c1 { left: 22px }
+#au-ocr .oc-c2 { left: 146px }
+#au-ocr .oc-c3 { left: 334px }
+#au-ocr .oc-c4 { left: 426px }
+#au-ocr .oc-c5 { left: 610px; width: 166px; justify-content: flex-end }
+#au-ocr .oc-c6 { left: 800px }
+#au-ocr .oc-tr .oc-c2, #au-ocr .oc-tr .oc-c4 { font-weight: 700; color: #141B3A }
+#au-ocr .oc-tr .oc-c3, #au-ocr .oc-tr .oc-c5 { font-family: 'Inter', 'Noto Sans JP', sans-serif; font-weight: 600; color: #141B3A; font-variant-numeric: tabular-nums }
+#au-ocr .oc-tr .oc-c3 { color: #444B60 }
+#au-ocr .oc-tr .oc-none { color: #B4B9C8 }
+
+#au-ocr .oc-kind { height: 36px; box-sizing: border-box; display: flex; align-items: center; padding: 0 12px; border-radius: 6px; font-size: 24px; font-weight: 700; line-height: 1 }
+#au-ocr .oc-kind-iv { background: #E4EBFD; color: #164EEC }
+#au-ocr .oc-kind-dn { background: #E1F3F4; color: #0C7A83 }
+#au-ocr .oc-kind-ap { background: #EEEAFB; color: #5A3EC0 }
+
+#au-ocr .oc-st { height: 38px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 14px 0 10px; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1; white-space: nowrap }
+#au-ocr .oc-st-ic { width: 22px; height: 22px }
+#au-ocr .oc-st-ic svg { stroke-width: 3 }
+#au-ocr .oc-st-ok { background: #E3F4EC; color: #0F7049 }
+#au-ocr .oc-st-warn { background: #B06A00; color: #FAFBFF }
+
+/* いま読み取った行 */
+#au-ocr .oc-new { position: relative }
+#au-ocr .oc-tr-new::before, #au-ocr .oc-check::before { content: ''; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 6px; background: #B06A00 }
+#au-ocr .oc-tr-new { background: #F5F8FF; border-bottom: 0 }
+#au-ocr .oc-tr .oc-v-warn { top: 9px; height: 40px; box-sizing: border-box; padding: 0 12px; background: #FDF1DE; border: 2px solid #B06A00; border-radius: 6px; color: #8A5300 }
+
+/* 要確認の項目を確かめる欄 */
+#au-ocr .oc-check { position: relative; height: 210px; box-sizing: border-box; display: flex; align-items: center; gap: 28px; padding: 0 28px 0 32px; background: #FDF7EC }
+#au-ocr .oc-crop { flex: none; box-sizing: border-box; width: 296px; height: 148px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #E6CFA6; border-radius: 8px }
+#au-ocr .oc-crop-svg { display: block }
+#au-ocr .oc-why { flex: 1; display: flex; flex-direction: column }
+#au-ocr .oc-why-t { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 700; line-height: 1.4; color: #8A5300; white-space: nowrap }
+#au-ocr .oc-why-ic { flex: none; width: 26px; height: 26px; color: #B06A00 }
+#au-ocr .oc-why-s { margin-top: 4px; font-size: 24px; line-height: 1.5; color: #444B60; white-space: nowrap }
+#au-ocr .oc-act { position: relative; margin-top: 18px; display: flex; align-items: center; gap: 12px }
+#au-ocr .oc-av { flex: none; width: 48px; height: 48px; margin-right: 4px; display: grid; place-items: center; background: #138A5B; border-radius: 50%; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-ocr .oc-btn { height: 52px; box-sizing: border-box; display: flex; align-items: center; padding: 0 22px; background: #164EEC; border: 2px solid #164EEC; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF; white-space: nowrap }
+#au-ocr .oc-btn-sub { background: #FFFFFF; border-color: #AFC3F9; color: #164EEC }
+#au-ocr .oc-cur { position: absolute; left: 390px; top: 30px }
+
+/* ── 動き ── */
+/* 読み取りの線が書類を上から下へ一度通る */
+#au-ocr.is-active .oc-scan { animation: au-ocr-scan 1.2s linear 700ms both }
+@keyframes au-ocr-scan { 0% { transform: translateY(0); opacity: 0 } 6%, 90% { opacity: 1 } 100% { transform: translateY(496px); opacity: 0 } }
+/* 線が通ったところで枠が付き、一覧の行に文字が入る */
+#au-ocr.is-active .oc-box { transform-box: fill-box; transform-origin: center; animation: au-ocr-box .4s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-ocr-box { from { opacity: 0; transform: scale(1.2) } }
+#au-ocr.is-active .oc-v { animation: au-ocr-type .45s steps(7, end) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-ocr-type { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
+#au-ocr.is-active .oc-tr-new .oc-st { animation: au-ocr-warn .9s var(--ease-back) 1950ms both }
+@keyframes au-ocr-warn { 0% { opacity: 0; transform: scale(.4) } 30% { opacity: 1; transform: scale(1.12) } 45% { transform: none } 60% { transform: scale(1.06) } 75%, 100% { transform: none } }
+#au-ocr.is-active .oc-tab-n { animation: a-pop .4s var(--ease-back) 2000ms both }
+/* 担当者のカーソルが登録のボタンへ */
+#au-ocr.is-active .oc-cur { animation: au-ocr-cur .9s var(--ease) 2500ms both }
+@keyframes au-ocr-cur { from { opacity: 0; transform: translate(70px, 46px) } 30% { opacity: 1 } }

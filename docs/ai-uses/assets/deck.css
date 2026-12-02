@@ -1,0 +1,2403 @@
+/* ══════════════════════════════════════════════════════════════
+   SHINJIDAI Web 資料のエンジン（表示・ページ送り・アニメーションの部品）
+   ページの見た目（色・札・まとめ帯など）は base.css（FDE 資料と同じ）にある。
+   アニメーションの決まり：
+   - 要素のふだんの CSS は「動き終わった姿」にする。動きは keyframes の from 側で書き、
+     .slide.is-active の中だけで animation を付ける（fill-mode: both）。
+   - html.static（?static）・印刷・一覧では animation を止め、動き終わった姿を見せる。
+   - 動いているときだけ意味のある物（流れる点など）には .motion-only を付ける。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Slides と同じ既定値（base.css はこの上で書かれている） ── */
+* { margin: 0 }
+html, body { height: 100% }
+body { font: 32px/1.2 'Noto Sans JP', 'Hiragino Sans', sans-serif; background: #0F1533; color: #141B3A; -webkit-font-smoothing: antialiased; overflow: hidden }
+h1 { font-size: 96px; font-weight: 600 }
+h2 { font-size: 64px; font-weight: 600 }
+h3 { font-size: 44px; font-weight: 600 }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; word-break: auto-phrase }
+/* 改行を <br> で決めた文は、それ以上折り返さない（Safari は幅を狭く見積もって細かく折り返すため） */
+.stage p:has(> br), .stage li:has(> br), .stage h3:has(> br), .stage span:has(> br) { white-space: nowrap }
+ul { padding: 0; list-style: none }
+/* base.css の箇条書きの部品は、FDE 資料（Slides）と同じく点を付ける */
+.do li, .dots li, .role-list li { list-style: disc }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }
+img { display: block }
+a { color: inherit }
+x-shape, x-icon { display: block }
+x-shape[kind=arrow-right] { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%) }
+x-shape[kind=arrow-left] { clip-path: polygon(100% 30%, 40% 30%, 40% 0, 0 50%, 40% 100%, 40% 70%, 100% 70%) }
+x-shape[kind=arrow-down] { clip-path: polygon(30% 0, 70% 0, 70% 60%, 100% 60%, 50% 100%, 0 60%, 30% 60%) }
+x-shape[kind=arrow-up] { clip-path: polygon(30% 100%, 70% 100%, 70% 40%, 100% 40%, 50% 0, 0 40%, 30% 40%) }
+x-shape[kind=ellipse] { border-radius: 50% }
+x-icon:not(:has(svg)) { box-sizing: border-box; border: 3px solid #E5243B; border-radius: 30% }
+x-icon > svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+
+/* ── 画面いっぱいに 1920×1080 のページを縮めて置く ── */
+.viewport { position: fixed; inset: 0; overflow: hidden }
+.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0 }
+.stage > section {
+  position: absolute; left: 0; top: 0;
+  width: 1920px; height: 1080px; overflow: hidden; isolation: isolate;
+  box-sizing: border-box;
+  visibility: hidden; opacity: 0;
+  transition: opacity .45s ease, transform .6s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .45s;
+  transform: translateX(var(--enter, 28px));
+}
+.stage > section.is-current { visibility: visible; opacity: 1; transform: none; transition: opacity .45s ease, transform .6s cubic-bezier(.2, .7, .2, 1), visibility 0s }
+.stage.back > section { --enter: -28px }
+.stage.instant > section { transition: none !important }
+/* 本文より前に置く飾り（方眼・帯・段の線）は下に敷く */
+.stage > section > .grid, .stage > section > .band, .stage > section > .joint { z-index: -1 }
+.stage > section > .eyebrow, .stage > section > .title, .stage > section > .lead { position: relative }
+
+/* ── 操作の帯（マウスを動かすと出て、しばらくすると隠れる） ── */
+.ui { position: fixed; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 20 }
+.ui-progress { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(22, 78, 236, .18) }
+.ui-progress span { display: block; height: 100%; width: 0; background: #164EEC; transition: width .5s cubic-bezier(.2, .7, .2, 1) }
+.ui-ctrl {
+  position: absolute; left: 50%; bottom: 18px; transform: translate(-50%, 12px);
+  display: flex; align-items: center; gap: 4px; padding: 6px 8px;
+  background: rgba(20, 27, 58, .86); border-radius: 999px; backdrop-filter: blur(8px);
+  opacity: 0; transition: opacity .3s ease, transform .3s ease; pointer-events: auto;
+  font: 500 14px/1 'Inter', 'Noto Sans JP', sans-serif; color: #FAFBFF;
+}
+.ui.show .ui-ctrl, .ui-ctrl:hover, .ui-ctrl:focus-within { opacity: 1; transform: translate(-50%, 0) }
+.ui-btn { width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer }
+.ui-btn:hover { background: rgba(255, 255, 255, .14) }
+.ui-btn:focus-visible { outline: 2px solid #8FB0FF; outline-offset: 1px }
+.ui-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.ui-count { min-width: 64px; text-align: center; letter-spacing: .04em; font-variant-numeric: tabular-nums }
+.ui-sep { width: 1px; height: 20px; margin: 0 6px; background: rgba(255, 255, 255, .22) }
+html.grid-mode body, html.scroll-mode body { overflow: auto }
+html.grid-mode .ui-progress, html.scroll-mode .ui-progress { display: none }
+html.scroll-mode .ui { display: none }
+.rotate-hint { display: none }
+html.scroll-mode .rotate-hint { display: block; margin: 0; padding: 14px 16px 2px; font: 500 13px/1.5 'Noto Sans JP', sans-serif; color: #C9D7FF; text-align: center }
+
+/* ── 一覧（G）と、縦長の小さい画面（縦に並べてスクロール） ── */
+html.grid-mode .viewport, html.scroll-mode .viewport { position: relative; inset: auto; overflow: visible }
+html.grid-mode .stage > section, html.scroll-mode .stage > section {
+  visibility: visible; opacity: 1; transition: none; cursor: pointer;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, .35); border-radius: 16px;
+}
+html.scroll-mode .stage > section { cursor: auto; border-radius: 24px }
+/* 縦長のスマホ：各ページの画像を縦に並べる（動くページは描かない） */
+.shots { display: none }
+html.has-shots .viewport { display: none }
+html.has-shots .shots { display: flex; flex-direction: column; gap: 14px; padding: 12px 12px 28px }
+.shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; background: #F5F7FD }
+html.grid-mode .stage > section.is-current { outline: 10px solid #5C86FF; outline-offset: 10px }
+
+/* ══════════════════ アニメーションの部品 ══════════════════
+   使い方：<div class="a-rise" style="--d:2"> … --d は順番（1 つ 110ms ずつ遅れる）
+   --at（ms）で始まりを直接決めてもよい：style="--at:1200" */
+:root { --ease: cubic-bezier(.2, .7, .2, 1); --ease-back: cubic-bezier(.3, 1.45, .55, 1) }
+.slide.is-active .a-rise, .slide.is-active .a-fade, .slide.is-active .a-pop, .slide.is-active .a-left,
+.slide.is-active .a-right, .slide.is-active .a-down, .slide.is-active .a-grow-x, .slide.is-active .a-grow-y,
+.slide.is-active .a-draw, .slide.is-active .a-blur {
+  animation-duration: var(--dur, .7s); animation-timing-function: var(--ease); animation-fill-mode: both;
+  animation-delay: calc(var(--at, 260) * 1ms + var(--d, 0) * 110ms);
+}
+.slide.is-active .a-rise { animation-name: a-rise }
+.slide.is-active .a-fade { animation-name: a-fade }
+.slide.is-active .a-pop { animation-name: a-pop; animation-timing-function: var(--ease-back) }
+.slide.is-active .a-left { animation-name: a-left }
+.slide.is-active .a-right { animation-name: a-right }
+.slide.is-active .a-down { animation-name: a-down }
+.slide.is-active .a-grow-x { animation-name: a-grow-x; transform-origin: left center }
+.slide.is-active .a-grow-y { animation-name: a-grow-y; transform-origin: center bottom }
+.slide.is-active .a-blur { animation-name: a-blur }
+/* SVG の線を引く：pathLength="1" を付けた path / line / polyline に */
+.slide.is-active .a-draw { animation-name: a-draw; stroke-dasharray: 1; --dur: 1.1s }
+@keyframes a-rise { from { opacity: 0; transform: translateY(28px) } }
+@keyframes a-down { from { opacity: 0; transform: translateY(-24px) } }
+@keyframes a-fade { from { opacity: 0 } }
+@keyframes a-pop { from { opacity: 0; transform: scale(.82) } }
+@keyframes a-left { from { opacity: 0; transform: translateX(-36px) } }
+@keyframes a-right { from { opacity: 0; transform: translateX(36px) } }
+@keyframes a-grow-x { from { transform: scaleX(0) } }
+@keyframes a-grow-y { from { transform: scaleY(0) } }
+@keyframes a-blur { from { opacity: 0; filter: blur(10px); transform: scale(1.04) } }
+@keyframes a-draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+
+/* ── ずっと続く動き（ページを開いている間だけ） ── */
+/* 点線が流れる：stroke-dasharray を持つ SVG の線に */
+.slide.is-active .a-dash { animation: a-dash var(--dur, 1.2s) linear infinite }
+@keyframes a-dash { to { stroke-dashoffset: var(--dash, -24) } }
+/* 線の上を点が進む：style="offset-path: path('M…')" を付けた要素に */
+.slide.is-active .a-travel {
+  animation: a-travel var(--dur, 3s) linear infinite; animation-delay: calc(var(--at, 600) * 1ms + var(--d, 0) * 400ms);
+  offset-rotate: 0deg;
+}
+.a-travel { offset-distance: 0%; opacity: 0 }
+@keyframes a-travel { 0% { offset-distance: 0%; opacity: 0 } 8% { opacity: 1 } 90% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+/* 波紋：主役の丸の後ろに置く */
+.slide.is-active .a-pulse { animation: a-pulse var(--dur, 2.4s) var(--ease) infinite; animation-delay: calc(var(--at, 900) * 1ms + var(--d, 0) * 300ms) }
+.a-pulse { opacity: 0 }
+@keyframes a-pulse { 0% { opacity: .55; transform: scale(.85) } 100% { opacity: 0; transform: scale(1.7) } }
+/* ふわふわ浮く */
+.slide.is-active .a-float { animation: a-float var(--dur, 4.8s) ease-in-out infinite; animation-delay: calc(var(--d, 0) * -1.1s) }
+@keyframes a-float { 50% { transform: translateY(-10px) } }
+/* きらめき */
+.slide.is-active .a-twinkle { animation: a-twinkle var(--dur, 2.6s) ease-in-out infinite; animation-delay: calc(var(--d, 0) * -.7s); transform-box: fill-box; transform-origin: center }
+@keyframes a-twinkle { 50% { opacity: .35; transform: scale(.7) } }
+/* ゆれる（手を振るなど）：transform-origin を要素ごとに決める */
+.slide.is-active .a-wave { animation: a-wave var(--dur, 2.2s) ease-in-out infinite; transform-box: view-box }
+@keyframes a-wave { 0%, 60%, 100% { transform: rotate(0) } 15%, 45% { transform: rotate(-14deg) } 30% { transform: rotate(10deg) } }
+
+/* 右下の SHINJIDAIくん：ページを開くとぴょこっと出て、ときどき瞬きする */
+.slide.is-active > .mate { animation: mate-in .8s var(--ease-back) .5s both }
+@keyframes mate-in { from { opacity: 0; transform: translateY(16px) } }
+
+/* 数字が数え上がる：<span class="a-count" data-to="400">400</span>（中身は最後の数字のまま書く） */
+.a-count { font-variant-numeric: tabular-nums }
+
+/* ── 止める所：?static・印刷・一覧・動きを減らす設定 ── */
+html.static *, html.static *::before, html.static *::after,
+html.grid-mode .stage *, html.grid-mode .stage *::before, html.grid-mode .stage *::after { animation: none !important; transition: none !important }
+html.static .motion-only, html.grid-mode .motion-only { display: none !important }
+html.static .stage > section { transform: none !important }
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important }
+  .motion-only { display: none !important }
+}
+
+/* ── 印刷・PDF（1 ページ 1920×1080） ── */
+@page { size: 1920px 1080px; margin: 0 }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  *, *::before, *::after { animation: none !important; transition: none !important }
+  html, body { height: auto; overflow: visible; background: none }
+  .ui { display: none !important }
+  .motion-only { display: none !important }
+  .viewport { position: static; overflow: visible }
+  .stage { position: static; transform: none !important; width: auto; height: auto }
+  .stage > section { position: relative !important; visibility: visible !important; opacity: 1 !important; transform: none !important; box-shadow: none !important; border-radius: 0 !important; outline: none !important; break-after: page }
+  .stage > section:last-of-type { break-after: auto }
+}
+
+/* ── 確かめるとき（?check）の印 ── */
+html.no-ui .ui { display: none !important }
+html.check .stage > section { visibility: visible; opacity: 1; transform: none }
+.__bad { outline: 4px solid #E5243B !important; outline-offset: 2px }
+.__badge { position: absolute; left: 48px; top: 8px; z-index: 99; padding: 4px 12px; background: #E5243B; color: #fff; font: 700 22px/1.4 sans-serif; border-radius: 6px; max-width: 1800px }
+
+
+/* SHINJIDAI の資料（Slides）の共通スタイル。色はサイト（shinjidai.co.jp）にそろえる：青 #164EEC、紺 #141B3A。攻め = 橙 #C4501A、守り = 青。
+   ページの型：方眼の背景・左の青い帯（斜めの線とロゴのマーク）・段のついた線・右上のロゴ・小見出し（章｜話題）・一部を青くした見出し・線で囲んだ札・青い枠のまとめ帯・右下の SHINJIDAIくん・下の章のナビ
+   決まりごとは .claude/skills/shinjidai-deck/SKILL.md と references/ にある。 */
+body {
+  font-family: 'Noto Sans JP', 'Hiragino Sans', Arial, sans-serif;
+  color: #141B3A;
+}
+
+section {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 92px 128px 140px;
+  background: #F7F9FE;
+}
+
+/* ── 共通の部品 ── */
+.band {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 1080px;
+}
+
+.logo {
+  position: absolute;
+  left: 1552px;
+  top: 92px;
+  width: 240px;
+  height: 46px;
+  object-fit: contain;
+}
+
+/* 方眼の背景（サイトの FV と同じ方眼。いちばん下に敷く） */
+.grid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+/* 右下の SHINJIDAIくん（表紙と同じ絵を小さく）。くんの上に余白があるページだけ出す（engine.js が .mate-room を付ける） */
+.slide:not(.mate-room) > .mate { display: none }
+.mate {
+  position: absolute;
+  left: 1642px;
+  top: 944px;
+  width: 150px;
+  height: 120px;
+}
+
+/* 段のついた線（サイトの各段の入口と同じ形） */
+.joint {
+  position: absolute;
+  left: 128px;
+  top: 48px;
+  width: 1664px;
+  height: 27px;
+}
+
+.eyebrow {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #164EEC;
+}
+
+.eb-sep {
+  color: #B4B9C8;
+}
+
+.title {
+  margin-top: 8px;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #141B3A;
+}
+
+.hl {
+  color: #164EEC;
+}
+
+.lead {
+  margin-top: 14px;
+  font-size: 28px;
+  line-height: 1.6;
+  color: #444B60;
+}
+
+.nav {
+  position: absolute;
+  left: 128px;
+  bottom: 52px;
+  width: 1664px;
+  font-size: 24px;
+  color: #B4B9C8;
+}
+
+.nav-on {
+  color: #164EEC;
+}
+
+/* まとめの帯（白地に青の枠。左を太くする。POINT の札＋ひとこと） */
+.bar {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 20px 40px;
+  background: #FFFFFF;
+  border: 2px solid #164EEC;
+  border-left: 14px solid #164EEC;
+  border-radius: 8px;
+}
+
+.bar-gap {
+  margin-top: 48px;
+}
+
+.bar-point {
+  padding: 2px 14px;
+  background: #164EEC;
+  border-radius: 4px;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #FAFBFF;
+}
+
+.bar-text {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #141B3A;
+}
+
+.bar-hl {
+  color: #164EEC;
+}
+
+/* 線で囲んだ札・アイコンのタイル・札（影は付けない） */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 32px 30px;
+  background: #FFFFFF;
+  border: 2px solid #D5DEF5;
+  border-radius: 10px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.tile {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #164EEC;
+  border-radius: 8px;
+}
+
+.tile-off {
+  background: #C4501A;
+}
+
+.tile-ic {
+  width: 36px;
+  height: 36px;
+  color: #FAFBFF;
+}
+
+.head-text {
+  flex: 1;
+}
+
+.card-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #141B3A;
+}
+
+.card-sub {
+  margin-top: 2px;
+  font-size: 24px;
+  color: #7A8095;
+}
+
+.tag {
+  flex: none;
+  padding: 4px 18px;
+  border-radius: 999px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #FAFBFF;
+  background: #164EEC;
+}
+
+.tag-off {
+  background: #C4501A;
+}
+
+.dots {
+  margin-top: 12px;
+  padding-left: 34px;
+  font-size: 26px;
+  line-height: 1.6;
+  color: #141B3A;
+}
+
+.sep {
+  margin-top: 12px;
+  border-top: 2px dotted #C9D4F2;
+}
+
+.chips {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.chips-key {
+  font-size: 24px;
+  color: #7A8095;
+}
+
+.chip-t {
+  padding: 2px 14px;
+  background: #EEF3FE;
+  border-radius: 8px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #164EEC;
+}
+
+/* ── 表紙 ── */
+.cover {
+  padding: 112px 128px 128px;
+  background: #164EEC;
+  justify-content: space-between;
+}
+
+.cover-main {
+  width: 860px;
+}
+
+.cover-logo {
+  width: 300px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.cover-eyebrow {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #C9D7FF;
+}
+
+.cover-title {
+  margin-top: 24px;
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #FAFBFF;
+}
+
+.cover-catch {
+  margin-top: 36px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #FAFBFF;
+}
+
+.cover-org {
+  font-size: 28px;
+  font-weight: 700;
+  color: #FAFBFF;
+}
+
+.cover-url {
+  margin-top: 4px;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 24px;
+  color: #C9D7FF;
+}
+
+.cover-art {
+  position: absolute;
+  left: 1032px;
+  top: 128px;
+  width: 760px;
+  height: 824px;
+}
+
+/* ── 01 FDEとは：受託開発との比較（行ごとに「受託 → FDE」） ── */
+.cmp {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 170px 1fr 56px 1fr;
+  gap: 18px 16px;
+  align-items: center;
+}
+
+.cmp-head-a {
+  justify-self: start;
+  padding: 4px 20px;
+  background: #E4E8F2;
+  border-radius: 999px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #444B60;
+}
+
+.cmp-head-b {
+  justify-self: start;
+  padding: 4px 20px;
+  background: #164EEC;
+  border-radius: 999px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #FAFBFF;
+}
+
+.cmp-key {
+  font-size: 26px;
+  font-weight: 700;
+  color: #7A8095;
+}
+
+.cmp-a {
+  padding: 16px 24px;
+  background: #EDEFF5;
+  border-radius: 8px;
+  font-size: 28px;
+  line-height: 1.5;
+  color: #444B60;
+}
+
+.cmp-b {
+  padding: 16px 24px;
+  background: #FFFFFF;
+  border: 2px solid #164EEC;
+  border-radius: 8px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #141B3A;
+}
+
+.cmp-arw {
+  justify-self: center;
+  width: 40px;
+  height: 22px;
+  background: #164EEC;
+}
+
+/* ── 02 AI活用の段階：段ごとに高くなる 5 枚の札 ── */
+.lv {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  gap: 24px;
+  align-items: end;
+}
+
+.lv-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.lv-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 20px 22px;
+  background: #FFFFFF;
+  border: 2px solid #D5DEF5;
+  border-radius: 10px;
+}
+
+.lv-pill {
+  margin-top: -24px;
+  padding: 4px 22px;
+  background: #164EEC;
+  border-radius: 999px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #FAFBFF;
+}
+
+.lv-pill-top {
+  background: #C4501A;
+}
+
+.lv-title {
+  margin-top: 16px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  color: #141B3A;
+}
+
+.lv-ic {
+  margin-top: 12px;
+  width: 64px;
+  height: 64px;
+  color: #164EEC;
+}
+
+.lv-ic-top {
+  color: #C4501A;
+}
+
+.lv-desc {
+  margin-top: 10px;
+  font-size: 24px;
+  line-height: 1.55;
+  text-align: center;
+  color: #444B60;
+}
+
+.lv-ex {
+  margin-top: 14px;
+  align-self: stretch;
+  padding: 10px 12px 12px;
+  background: #EEF3FE;
+  border-radius: 6px;
+}
+
+.lv-ex-top {
+  background: #FBEEE6;
+}
+
+.lv-ex-key {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  color: #164EEC;
+}
+
+.lv-ex-key-top {
+  color: #A8461A;
+}
+
+.lv-ex-text {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  color: #141B3A;
+}
+
+.lv-base {
+  margin-top: 12px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #DCE5FD, rgba(220, 229, 253, 0));
+}
+
+.lv-base-top {
+  background: linear-gradient(180deg, #F7DCCB, rgba(247, 220, 203, 0));
+}
+
+/* ── 03 できること：2 × 2 の札 ── */
+.grid4 {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 32px;
+}
+
+/* ── 04・05 攻め・守りの詳しい札（流れ図入り） ── */
+.pair {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.when {
+  margin-top: 16px;
+  font-size: 24px;
+  line-height: 1.6;
+  color: #444B60;
+}
+
+.when-key {
+  color: #164EEC;
+}
+
+.label {
+  margin-top: 18px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #164EEC;
+}
+
+.do {
+  margin-top: 4px;
+  padding-left: 34px;
+  font-size: 26px;
+  line-height: 1.6;
+  color: #141B3A;
+}
+
+.dg {
+  margin-top: 16px;
+  padding: 14px 20px 20px;
+  background: #EEF3FE;
+  border-radius: 8px;
+}
+
+.dg-label {
+  font-size: 24px;
+  font-weight: 700;
+  color: #164EEC;
+}
+
+.dg-flow {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.node {
+  width: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.node-wide {
+  width: 170px;
+}
+
+.node-ic {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border: 2px solid #AFC3F9;
+  border-radius: 50%;
+}
+
+.node-ic-main {
+  background: #164EEC;
+  border: 2px solid #164EEC;
+}
+
+.node-ic-off {
+  background: #C4501A;
+  border: 2px solid #C4501A;
+}
+
+.ic-s {
+  width: 34px;
+  height: 34px;
+  color: #164EEC;
+}
+
+.ic-w {
+  color: #FAFBFF;
+}
+
+.node-text {
+  margin-top: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+  color: #141B3A;
+}
+
+.arw {
+  flex: none;
+  width: 34px;
+  height: 18px;
+  background: #164EEC;
+}
+
+.stack {
+  width: 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chip {
+  padding: 4px 12px;
+  background: #FFFFFF;
+  border: 2px solid #AFC3F9;
+  border-radius: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  color: #141B3A;
+}
+
+.talk {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.talk-q {
+  align-self: flex-start;
+  padding: 8px 16px;
+  background: #FFFFFF;
+  border: 2px solid #AFC3F9;
+  border-radius: 14px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #141B3A;
+}
+
+.talk-a {
+  align-self: flex-end;
+  padding: 8px 16px;
+  background: #164EEC;
+  border-radius: 14px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #FAFBFF;
+}
+
+/* ── 06 進め方と役割分担 ── */
+.steps {
+  margin-top: 30px;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.step {
+  flex: 1;
+  padding: 24px 26px 28px;
+  background: #FFFFFF;
+  border: 2px solid #D5DEF5;
+  border-radius: 10px;
+}
+
+.step-arw {
+  flex: none;
+  align-self: center;
+  width: 30px;
+  height: 18px;
+  background: #AFC3F9;
+}
+
+.step-num {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #164EEC;
+}
+
+.step-title {
+  margin-top: 8px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #141B3A;
+}
+
+.step-text {
+  margin-top: 10px;
+  font-size: 24px;
+  line-height: 1.6;
+  color: #444B60;
+}
+
+.roles {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.role {
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 2px solid #D5DEF5;
+  border-radius: 10px;
+}
+
+.role-head {
+  padding: 14px 28px;
+  background: #164EEC;
+  font-size: 26px;
+  font-weight: 700;
+  color: #FAFBFF;
+}
+
+.role-head-c {
+  background: #E4EBFD;
+  color: #141B3A;
+}
+
+.role-list {
+  padding: 14px 28px 18px 62px;
+  font-size: 26px;
+  line-height: 1.6;
+  color: #141B3A;
+}
+
+/* ── 07 会社紹介 ── */
+.co {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: 780px 1fr;
+  gap: 56px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.stat {
+  padding: 22px 28px 24px;
+  background: #164EEC;
+  border-radius: 10px;
+}
+
+.stat-num {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #FAFBFF;
+}
+
+.stat-label {
+  margin-top: 8px;
+  font-size: 24px;
+  line-height: 1.5;
+  color: #DCE5FF;
+}
+
+.profile {
+  margin-top: 24px;
+  width: 780px;
+  font-size: 24px;
+  color: #141B3A;
+}
+
+.profile-key {
+  color: #7A8095;
+}
+
+.co-h {
+  font-size: 30px;
+  font-weight: 700;
+  color: #141B3A;
+}
+
+.co-h-next {
+  margin-top: 28px;
+}
+
+.co-text {
+  margin-top: 8px;
+  font-size: 26px;
+  line-height: 1.6;
+  color: #444B60;
+}
+
+.flow {
+  margin-top: 8px;
+  padding-left: 44px;
+  font-size: 26px;
+  line-height: 1.6;
+  color: #141B3A;
+}
+
+/* ── 汎用：3 列の札（03 の 2 × 2 に収まらない並びに） ── */
+.grid3 {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px 32px;
+}
+
+/* ── 汎用：表（罫線は Slides が引く。塗りは行に） ── */
+.tbl {
+  margin-top: 28px;
+  font-size: 24px;
+  line-height: 1.5;
+  color: #141B3A;
+}
+
+.tbl-head {
+  background: #164EEC;
+}
+
+.tbl-head th {
+  color: #FAFBFF;
+}
+
+.tbl-band {
+  background: #F2F5FD;
+}
+
+/* ── 汎用：注記・出典（24px、補助グレー） ── */
+.note {
+  margin-top: 16px;
+  font-size: 24px;
+  line-height: 1.5;
+  color: #7A8095;
+}
+
+
+/* 開発事例の札ごとの色（.tint の札に --ac などを置く。図の色は各ページの CSS が var(--ac) で受ける） */
+.tint .tile { background: var(--ac) }
+.tint .when-key, .tint .label, .tint .dg-label { color: var(--ac) }
+.tint .dg { background: var(--ac-bg) }
+.tint .arw { background: var(--ac) }
+
+
+/* ── 00-cover ── */
+/* 表紙：商談でお見せする資料の表紙（資料名・会社名） */
+#cover .cover-kind { display: inline-block; padding: 6px 22px; border: 2px solid rgba(250,251,255,.75); border-radius: 8px; font-size: 28px; font-weight: 700; letter-spacing: .08em; color: #FAFBFF }
+#cover .cover-title { margin-top: 32px }
+
+/* 表紙：右の絵の札がふわふわ浮き、グラフが伸び、SHINJIDAIくんが手を振る */
+#cover .cv-art { overflow: visible }
+#cover.is-active .cv-b1, #cover.is-active .cv-b2, #cover.is-active .cv-b3 {
+  transform-box: fill-box; transform-origin: center bottom;
+  animation: cv-bar .9s var(--ease) both;
+}
+#cover.is-active .cv-b1 { animation-delay: .7s }
+#cover.is-active .cv-b2 { animation-delay: .85s }
+#cover.is-active .cv-b3 { animation-delay: 1s }
+@keyframes cv-bar { from { transform: scaleY(0) } }
+#cover.is-active .cv-trend { stroke-dasharray: 1; animation: a-draw .9s var(--ease) 1.25s both }
+#cover.is-active .cv-tip { animation: a-fade .3s ease 2.05s both }
+#cover.is-active .cv-badge { transform-box: fill-box; transform-origin: center; animation: cv-ping 2.8s var(--ease-back) 1.2s infinite }
+@keyframes cv-ping { 0% { transform: scale(0) } 12% { transform: scale(1.25) } 20%, 100% { transform: scale(1) } }
+#cover.is-active .cv-l1, #cover.is-active .cv-l2, #cover.is-active .cv-l3,
+#cover.is-active .cv-t1, #cover.is-active .cv-t2 { transform-box: fill-box; transform-origin: left center; animation: a-grow-x .7s var(--ease) both }
+#cover.is-active .cv-l1 { animation-delay: .9s }
+#cover.is-active .cv-l2 { animation-delay: 1.02s }
+#cover.is-active .cv-l3 { animation-delay: 1.14s }
+#cover.is-active .cv-t1 { animation-delay: 1.4s }
+#cover.is-active .cv-t2 { animation-delay: 1.52s }
+/* 手を振る（肩を中心に）・体が少し弾む・瞬き */
+#cover.is-active .cv-arm { transform-box: view-box; transform-origin: 20px -24px; animation: cv-wave 2.6s ease-in-out 1.1s infinite }
+@keyframes cv-wave { 0%, 55%, 100% { transform: rotate(0) } 12%, 38% { transform: rotate(-22deg) } 25% { transform: rotate(8deg) } }
+#cover.is-active .cv-bob { animation: cv-bob 2.6s ease-in-out 1.1s infinite }
+@keyframes cv-bob { 0%, 55%, 100% { transform: translateY(0) } 20% { transform: translateY(-2px) } }
+#cover.is-active .cv-eyes { transform-box: fill-box; transform-origin: center; animation: cv-blink 4.2s ease-in-out 2s infinite }
+@keyframes cv-blink { 0%, 92%, 100% { transform: scaleY(1) } 95% { transform: scaleY(.1) } }
+
+
+/* ── 01-about ── */
+/* 01 SHINJIDAIとは：左に実績と 2 拠点、右に「課題の整理 → 開発 → 運用・改善」の輪 */
+#about .ab-body { margin-top: 28px; display: flex; gap: 32px; height: 480px }
+#about .ab-side { width: 500px; flex: none; display: flex; flex-direction: column; gap: 20px }
+#about .ab-stat { box-sizing: border-box; height: 260px; padding: 30px 40px; background: #164EEC; border-radius: 10px; color: #FAFBFF }
+#about .ab-stat-key { font-size: 26px; font-weight: 700; line-height: 1.4 }
+#about .ab-stat-num { margin-top: 6px; display: flex; align-items: baseline; gap: 10px; font-family: 'Inter', sans-serif; font-size: 128px; font-weight: 700; line-height: 1; letter-spacing: -0.02em }
+#about .ab-stat-unit { font-family: 'Noto Sans JP', sans-serif; font-size: 44px; letter-spacing: 0 }
+#about .ab-stat-sub { margin-top: 16px; font-size: 26px; font-weight: 700; line-height: 1.4; color: #FAFBFF }
+
+#about .ab-cycle { position: relative; flex: 1; background: #EEF3FE; border-radius: 8px; overflow: hidden }
+#about .ab-cycle-svg { position: absolute; left: 0; top: 0 }
+#about .ab-dot { position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 6px rgba(22, 78, 236, .16) }
+#about .ab-loop { position: absolute; left: 0; right: 0; top: 38px; margin: 0 auto; width: max-content; padding: 0 18px; background: #EEF3FE; font-size: 24px; font-weight: 700; line-height: 36px; color: #164EEC }
+#about .ab-node { position: absolute; top: 124px; width: 300px; display: flex; flex-direction: column; align-items: center; text-align: center }
+#about .ab-ic { box-sizing: border-box; width: 132px; height: 132px; display: grid; place-items: center; background: #FFFFFF; border: 3px solid #AFC3F9; border-radius: 50%; color: #164EEC; position: relative }
+#about .ab-ic-main { background: #164EEC; border-color: #164EEC; color: #FAFBFF }
+#about .ab-ic-svg { width: 60px; height: 60px }
+#about .ab-ring { position: absolute; left: 84px; top: 0; width: 132px; height: 132px; box-sizing: border-box; border: 3px solid #164EEC; border-radius: 50% }
+#about .ab-node-title { margin-top: 22px; font-size: 32px; font-weight: 700; line-height: 1.3; color: #141B3A }
+#about .ab-node-text { margin-top: 10px; font-size: 24px; line-height: 1.55; color: #444B60 }
+#about .ab-rank { box-sizing: border-box; flex: 1; padding: 22px 32px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#about .ab-rank-key { font-size: 24px; font-weight: 700; line-height: 1.5; color: #7A8095 }
+#about .ab-rank-num { margin-top: 4px; display: flex; align-items: baseline; gap: 6px; font-size: 32px; font-weight: 700; line-height: 1.2; color: #141B3A }
+#about .ab-rank-num b { font-family: 'Inter', sans-serif; font-size: 64px; line-height: 1; color: #164EEC }
+#about .ab-rank-ic { align-self: center; width: 40px; height: 40px; margin-right: 8px; color: #164EEC }
+#about .ab-rank-sub { margin-top: 8px; font-size: 24px; line-height: 1.5; color: #444B60 }
+
+
+/* ── 17-company ── */
+/* 16 SHINJIDAIについて：左に会社概要の表、中に 一貫対応と費用の考え方、右にご相談の流れ。最後に CONTACT の帯 */
+#company .co-body { margin-top: 26px; display: grid; grid-template-columns: 630px 540px 1fr; gap: 32px; height: 558px }
+#company .co-h { font-size: 28px; font-weight: 700; line-height: 1.4; color: #141B3A }
+
+/* ── 会社概要の表 ── */
+#company .co-prof { box-sizing: border-box; padding: 6px 28px; justify-content: center }
+#company .co-row { display: grid; grid-template-columns: 186px 1fr; align-items: start; padding: 7px 0; border-bottom: 2px solid #E4EBFD }
+#company .co-row:last-child { border-bottom: 0 }
+#company .co-key { font-size: 24px; font-weight: 700; line-height: 39px; color: #7A8095 }
+#company .co-val { font-size: 26px; line-height: 1.5; color: #141B3A }
+#company .co-note { font-size: 24px; font-weight: 400; color: #444B60 }
+#company .co-em { font-weight: 700 }
+#company .co-em .a-count { font-variant-numeric: tabular-nums }
+#company .co-vals .co-val { font-weight: 700 }
+
+/* ── 中の列 ── */
+#company .co-mid { display: flex; flex-direction: column; gap: 14px }
+#company .co-one, #company .co-cost { box-sizing: border-box; padding: 20px 28px 22px }
+#company .co-one { flex: none }
+#company .co-cost { flex: 1 }
+
+/* 一貫対応：担当できる範囲の札（動かさない） */
+#company .co-roles { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px }
+#company .co-role { padding: 6px 0; background: #EEF3FE; border-radius: 6px; font-size: 24px; font-weight: 700; line-height: 1.5; color: #164EEC; text-align: center; white-space: nowrap }
+
+/* 費用の考え方：業務の中から最初の範囲を囲んで、お見積りへ */
+#company .co-text { margin-top: 6px; font-size: 26px; line-height: 1.6; color: #444B60; white-space: nowrap }
+#company .co-scope { margin-top: 14px; display: flex; align-items: center }
+#company .co-blocks { position: relative; display: flex; gap: 10px }
+#company .co-blk-wrap { position: relative; z-index: 1 }
+#company .co-blk { box-sizing: border-box; width: 48px; height: 48px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px; color: #AFC3F9 }
+#company .co-blk-in { border-color: #164EEC; color: #164EEC }
+#company .co-blk-ic { width: 26px; height: 26px }
+#company .co-frame { position: absolute; left: -7px; top: -7px; width: 120px; height: 62px; box-sizing: border-box; background: #EEF3FE; border: 2px dashed #164EEC; border-radius: 14px }
+#company .co-arw { flex: none; margin: 0 16px 0 22px; width: 34px; height: 18px; background: #164EEC }
+#company .co-yen { box-sizing: border-box; width: 56px; height: 56px; display: grid; place-items: center; background: #164EEC; border-radius: 8px; color: #FAFBFF }
+#company .co-yen-ic { width: 30px; height: 30px }
+
+/* ── ご相談の流れ ── */
+#company .co-flow { box-sizing: border-box; padding: 22px 26px }
+#company .co-steps { position: relative; margin-top: 18px; display: grid; grid-template-rows: repeat(4, 78px); row-gap: 46px }
+#company .co-rail { position: absolute; left: 27px; top: 39px; width: 2px; height: 372px; background: #AFC3F9 }
+#company .co-step { position: relative; display: flex; align-items: center; gap: 18px }
+#company .co-ic { position: relative; z-index: 2; flex: none; box-sizing: border-box; width: 56px; height: 56px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 50%; color: #164EEC }
+#company .co-ic-main { background: #164EEC; border-color: #164EEC; color: #FAFBFF }
+#company .co-ic-svg { width: 28px; height: 28px }
+#company .co-step-text { flex: 1; min-width: 0; font-size: 26px; font-weight: 700; line-height: 1.5; color: #141B3A; white-space: nowrap }
+
+/* CONTACT の帯：URL はリンク（青・下線） */
+#company .co-link { font-family: 'Inter', sans-serif; text-decoration: none }
+#company .co-link u { text-underline-offset: 4px }
+
+/* ── 動き ── */
+/* 業務の中から最初に取り組む範囲を囲む */
+#company.is-active .co-frame { animation: company-frame .5s var(--ease-back) 1.4s both }
+@keyframes company-frame { from { opacity: 0; transform: scale(1.18) } }
+#company.is-active .co-blk-in { animation: company-pick .4s ease 1.45s both }
+@keyframes company-pick { from { border-color: #D5DEF5; color: #AFC3F9 } }
+
+
+/* ── 01-team ── */
+/* 01 体制とメンバー（写真・役職・担当の一文は届きしだい差し替え）：主要メンバー 6 人を 3 × 2 で同じ大きさに並べ、下にこのメンバーが担当する範囲。人ごとに色を変える */
+#team .tm2-grid { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 24px }
+
+/* 1 人の札：左に小さな丸い写真、右に役職と名前、下に担当 */
+#team .tm2-p { display: flex; flex-direction: column; padding: 22px 24px 20px; background: #FFFFFF; border: 2px solid #D5DEF5; border-top: 5px solid var(--ac); border-radius: 12px }
+#team .tm2-head { display: flex; align-items: center; gap: 16px }
+#team .tm2-photo { flex: none; box-sizing: border-box; width: 96px; height: 96px; border-radius: 50%; overflow: hidden; background: var(--ac-bg); border: 3px solid var(--ac-bg); box-shadow: 0 0 0 2px var(--ac) }
+#team .tm2-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30% }
+#team .tm2-photo-none { display: flex; justify-content: center; align-items: flex-end }
+#team .tm2-sil { display: block; width: 84px; height: 84px; color: var(--ac); opacity: .3 }
+#team .tm2-who { min-width: 0 }
+#team .tm2-role { width: fit-content; padding: 0 12px; background: var(--ac-bg); border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 34px; color: var(--ac); white-space: nowrap }
+#team .tm2-name { margin-top: 6px; font-size: 32px; font-weight: 700; line-height: 1.35; color: #141B3A; letter-spacing: .04em; white-space: nowrap }
+#team .tm2-txt { margin-top: 16px; padding-top: 14px; border-top: 2px dotted #D5DEF5 }
+#team .tm2-do { font-size: 24px; line-height: 1.5; color: #444B60 }
+
+/* 下の帯：このメンバーが担当する範囲（ご相談から運用まで） */
+#team .tm2-flow { margin-top: 26px; display: flex; align-items: center; gap: 32px; padding: 18px 32px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#team .tm2-fl-k { flex: none; padding-right: 32px; border-right: 2px solid #D5DEF5; font-size: 26px; font-weight: 700; line-height: 1.45; color: #141B3A }
+#team .tm2-fl-steps { flex: 1; display: flex; align-items: center; justify-content: space-between }
+#team .tm2-fl-s { display: flex; align-items: center; gap: 14px }
+#team .tm2-fl-ic { flex: none; box-sizing: border-box; width: 60px; height: 60px; padding: 15px; border-radius: 50%; background: var(--ac-bg); color: var(--ac) }
+#team .tm2-fl-t { font-size: 26px; font-weight: 700; line-height: 1.4; color: #141B3A; white-space: nowrap }
+#team .tm2-fl-arw { flex: none; width: 14px; height: 14px; border-top: 3px solid #AFC3F9; border-right: 3px solid #AFC3F9; transform: rotate(45deg) }
+
+/* 役職と担当の一文が届くまでの仮置き（灰色の線） */
+#team .tm2-role-ph { width: 132px; height: 34px; padding: 0; background: #EEF1F7 }
+#team .tm2-do-ph { display: flex; flex-direction: column; justify-content: center; gap: 12px; height: 72px }
+#team .tm2-ph { display: block; width: 92%; height: 12px; border-radius: 6px; background: #E6EAF3 }
+#team .tm2-ph-s { width: 62% }
+
+/* 写真が届くまでの似顔絵（丸いわくいっぱいに描く） */
+#team .tm2-photo-ill { background: var(--ac-bg) }
+#team .tm2-photo-ill img { object-position: 50% 50% }
+#team .tm2-fl-hl { color: #164EEC }
+
+
+/* ── au-map ── */
+/* AI活用の全体像：中央の AI から 3 つの領域の線が出て、10 の業務が駅のように並ぶ路線図。
+   事務・管理 = 青、営業・顧客対応 = 橙（攻め）、ノウハウとデータ = 紫。駅はそのページへのリンク */
+#au-map .mp { position: relative; margin-top: 28px; width: 1664px; height: 528px; flex: none }
+#au-map .mp-lines { position: absolute; left: 0; top: 0; display: block }
+
+/* 活用の例（見出しの右） */
+#au-map .mp-ex { position: absolute; left: 820px; top: -96px; padding: 4px 16px; border: 2px solid #B4B9C8; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #7A8095 }
+
+/* AI */
+#au-map .mp-hub { position: absolute; left: 794px; top: 0; width: 76px; height: 76px }
+#au-map .mp-bot { position: relative; display: block }
+#au-map .mp-ring { position: absolute; left: -8px; top: -8px; width: 92px; height: 92px; border-radius: 50%; background: #AFC3F9 }
+
+/* 領域の列 */
+#au-map .mp-col { position: absolute; top: 0; width: 520px; height: 528px; --c: #164EEC; --t: #EEF3FE }
+#au-map .mp-c1 { left: 0 }
+#au-map .mp-c2 { left: 572px; --c: #D4612A; --t: #FBEEE6 }
+#au-map .mp-c3 { left: 1144px; --c: #6B4BD8; --t: #F0ECFB }
+
+/* 起点の駅と領域の名前 */
+#au-map .mp-term { position: absolute; left: 0; top: 96px; box-sizing: border-box; width: 56px; height: 56px; display: grid; place-items: center; background: var(--c); border: 4px solid #F7F9FE; border-radius: 50%; box-shadow: 0 0 0 3px var(--c) }
+#au-map .mp-term-ic { width: 26px; height: 26px; color: #FAFBFF }
+#au-map .mp-area { position: absolute; left: 76px; top: 104px; font-size: 30px; font-weight: 700; line-height: 40px; color: var(--c); white-space: nowrap }
+
+/* 業務の駅 */
+#au-map .mp-st { position: absolute; left: 0; top: calc(var(--y) * 1px - 36px); width: 520px; height: 72px; display: flex; align-items: center; gap: 18px; color: inherit; text-decoration: none }
+#au-map .mp-dot { flex: none; box-sizing: border-box; width: 56px; height: 56px; display: grid; place-items: center; background: #FFFFFF; border: 4px solid var(--c); border-radius: 50%; transition: background .2s ease }
+#au-map .mp-ic { width: 26px; height: 26px; color: var(--c) }
+#au-map .mp-st:hover .mp-dot { background: var(--t) }
+#au-map .mp-tx { display: flex; flex-direction: column; min-width: 0 }
+#au-map .mp-nm { font-size: 28px; font-weight: 700; line-height: 38px; color: #141B3A; white-space: nowrap }
+#au-map .mp-no { margin-right: 12px; font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 700; color: var(--c) }
+#au-map .mp-ds { font-size: 24px; line-height: 34px; color: #444B60; white-space: nowrap }
+
+/* AI が用意したものを担当者が確認する流れ */
+#au-map .mp-flow { position: absolute; left: 572px; top: 450px; box-sizing: border-box; width: 1092px; height: 76px; display: flex; align-items: center; justify-content: center; gap: 20px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#au-map .mp-fl { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700; line-height: 1.4; color: #141B3A; white-space: nowrap }
+#au-map .mp-fl-ic { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50% }
+#au-map .mp-fl-i { width: 24px; height: 24px; color: #FAFBFF }
+#au-map .mp-fl-ai { background: #141B3A }
+#au-map .mp-fl-man { background: #138A5B }
+#au-map .mp-fl-ok { background: #164EEC }
+#au-map .mp-arw { flex: none; display: block }
+
+/* ── 動き：駅が順に灯る ── */
+#au-map.is-active .mp-dot { animation: au-map-dot .5s var(--ease-back) both; animation-delay: calc(var(--at) * 1ms) }
+@keyframes au-map-dot { from { opacity: 0; transform: scale(.3) } 25% { opacity: 1 } }
+#au-map.is-active .mp-tx { animation: au-map-tx .55s var(--ease) both; animation-delay: calc(var(--at) * 1ms + 80ms) }
+@keyframes au-map-tx { from { opacity: 0; transform: translateX(-16px) } }
+
+
+/* ── au-ocr ── */
+/* AI活用 03 事務・管理（紙の書類の読み取り・活用の例）：左に届いた紙の書類（前は手書きの請求書。うしろに納品書・申込書）、
+   右に受け取った書類の一覧の画面のイメージ。読み取りの線が書類を一度通り、読んだ所に枠が付くと、一覧の新しい行に文字が入る。
+   金額は訂正の跡があるので要確認（琥珀色）になり、行の下に書類の画像と見比べて担当者が登録する欄が出る。
+   色：AI＝紫、読んだ項目＝青、要確認＝琥珀、登録済み＝緑、書類の種類（請求書＝青・納品書＝青緑・申込書＝紫）、印＝ローズ */
+#au-ocr .oc-body { position: relative; flex: none; margin-top: 30px; height: 548px }
+
+/* ── 左：紙の書類 ── */
+#au-ocr .oc-paper { position: absolute; left: 0; top: 0; width: 567px; height: 548px }
+#au-ocr .oc-svg { display: block; width: 567px; height: 548px; overflow: visible }
+#au-ocr .oc-svg text { font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif }
+
+/* 書類から一覧へ */
+#au-ocr .oc-link { position: absolute; left: 490px; top: 213px; overflow: visible }
+#au-ocr .oc-ai { position: absolute; left: 548px; top: 238px; box-sizing: border-box; width: 66px; height: 66px; display: grid; place-items: center; background: #6B4BD8; border: 4px solid #F7F9FE; border-radius: 50% }
+#au-ocr .oc-ai-ic { width: 32px; height: 32px; color: #FAFBFF }
+
+/* ── 右：受け取った書類の一覧 ── */
+#au-ocr .oc-app { position: absolute; left: 680px; top: 0; box-sizing: border-box; width: 984px; height: 548px; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-ocr .oc-bar { height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #141B3A }
+#au-ocr .oc-bar-ic { width: 28px; height: 28px; color: #AFC3F9 }
+#au-ocr .oc-bar-t { font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-ocr .oc-bar-s { margin-left: 8px; padding-left: 20px; border-left: 2px solid rgba(255, 255, 255, .2); font-size: 24px; line-height: 1; color: #C9D4F2 }
+#au-ocr .oc-img { margin-left: auto; padding: 4px 14px; background: rgba(255, 255, 255, .14); border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #DCE5FF }
+
+#au-ocr .oc-tool { height: 62px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 22px; border-bottom: 2px solid #E4EBFD }
+#au-ocr .oc-tab { height: 40px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #7A8095; white-space: nowrap }
+#au-ocr .oc-tab-on { background: #EEF3FE; color: #164EEC }
+#au-ocr .oc-tab-n { min-width: 30px; height: 30px; box-sizing: border-box; display: grid; place-items: center; padding: 0 8px; background: #B06A00; border-radius: 999px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-ocr .oc-out { margin-left: auto; height: 42px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 18px 0 14px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #164EEC; white-space: nowrap }
+#au-ocr .oc-out-ic { width: 24px; height: 24px; color: #164EEC }
+
+#au-ocr .oc-th, #au-ocr .oc-tr { position: relative; height: 58px; border-bottom: 2px solid #EEF3FE }
+#au-ocr .oc-th { height: 46px; background: #F7F9FE; border-bottom-color: #E4EBFD }
+#au-ocr .oc-th > p, #au-ocr .oc-tr > p { position: absolute; top: 0; height: 100%; display: flex; align-items: center; font-size: 24px; line-height: 1; white-space: nowrap }
+#au-ocr .oc-th > p { font-weight: 700; color: #7A8095 }
+#au-ocr .oc-c1 { left: 22px }
+#au-ocr .oc-c2 { left: 146px }
+#au-ocr .oc-c3 { left: 334px }
+#au-ocr .oc-c4 { left: 426px }
+#au-ocr .oc-c5 { left: 610px; width: 166px; justify-content: flex-end }
+#au-ocr .oc-c6 { left: 800px }
+#au-ocr .oc-tr .oc-c2, #au-ocr .oc-tr .oc-c4 { font-weight: 700; color: #141B3A }
+#au-ocr .oc-tr .oc-c3, #au-ocr .oc-tr .oc-c5 { font-family: 'Inter', 'Noto Sans JP', sans-serif; font-weight: 600; color: #141B3A; font-variant-numeric: tabular-nums }
+#au-ocr .oc-tr .oc-c3 { color: #444B60 }
+#au-ocr .oc-tr .oc-none { color: #B4B9C8 }
+
+#au-ocr .oc-kind { height: 36px; box-sizing: border-box; display: flex; align-items: center; padding: 0 12px; border-radius: 6px; font-size: 24px; font-weight: 700; line-height: 1 }
+#au-ocr .oc-kind-iv { background: #E4EBFD; color: #164EEC }
+#au-ocr .oc-kind-dn { background: #E1F3F4; color: #0C7A83 }
+#au-ocr .oc-kind-ap { background: #EEEAFB; color: #5A3EC0 }
+
+#au-ocr .oc-st { height: 38px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 14px 0 10px; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1; white-space: nowrap }
+#au-ocr .oc-st-ic { width: 22px; height: 22px }
+#au-ocr .oc-st-ic svg { stroke-width: 3 }
+#au-ocr .oc-st-ok { background: #E3F4EC; color: #0F7049 }
+#au-ocr .oc-st-warn { background: #B06A00; color: #FAFBFF }
+
+/* いま読み取った行 */
+#au-ocr .oc-new { position: relative }
+#au-ocr .oc-tr-new::before, #au-ocr .oc-check::before { content: ''; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 6px; background: #B06A00 }
+#au-ocr .oc-tr-new { background: #F5F8FF; border-bottom: 0 }
+#au-ocr .oc-tr .oc-v-warn { top: 9px; height: 40px; box-sizing: border-box; padding: 0 12px; background: #FDF1DE; border: 2px solid #B06A00; border-radius: 6px; color: #8A5300 }
+
+/* 要確認の項目を確かめる欄 */
+#au-ocr .oc-check { position: relative; height: 210px; box-sizing: border-box; display: flex; align-items: center; gap: 28px; padding: 0 28px 0 32px; background: #FDF7EC }
+#au-ocr .oc-crop { flex: none; box-sizing: border-box; width: 296px; height: 148px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #E6CFA6; border-radius: 8px }
+#au-ocr .oc-crop-svg { display: block }
+#au-ocr .oc-why { flex: 1; display: flex; flex-direction: column }
+#au-ocr .oc-why-t { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 700; line-height: 1.4; color: #8A5300; white-space: nowrap }
+#au-ocr .oc-why-ic { flex: none; width: 26px; height: 26px; color: #B06A00 }
+#au-ocr .oc-why-s { margin-top: 4px; font-size: 24px; line-height: 1.5; color: #444B60; white-space: nowrap }
+#au-ocr .oc-act { position: relative; margin-top: 18px; display: flex; align-items: center; gap: 12px }
+#au-ocr .oc-av { flex: none; width: 48px; height: 48px; margin-right: 4px; display: grid; place-items: center; background: #138A5B; border-radius: 50%; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-ocr .oc-btn { height: 52px; box-sizing: border-box; display: flex; align-items: center; padding: 0 22px; background: #164EEC; border: 2px solid #164EEC; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF; white-space: nowrap }
+#au-ocr .oc-btn-sub { background: #FFFFFF; border-color: #AFC3F9; color: #164EEC }
+#au-ocr .oc-cur { position: absolute; left: 390px; top: 30px }
+
+/* ── 動き ── */
+/* 読み取りの線が書類を上から下へ一度通る */
+#au-ocr.is-active .oc-scan { animation: au-ocr-scan 1.2s linear 700ms both }
+@keyframes au-ocr-scan { 0% { transform: translateY(0); opacity: 0 } 6%, 90% { opacity: 1 } 100% { transform: translateY(496px); opacity: 0 } }
+/* 線が通ったところで枠が付き、一覧の行に文字が入る */
+#au-ocr.is-active .oc-box { transform-box: fill-box; transform-origin: center; animation: au-ocr-box .4s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-ocr-box { from { opacity: 0; transform: scale(1.2) } }
+#au-ocr.is-active .oc-v { animation: au-ocr-type .45s steps(7, end) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-ocr-type { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
+#au-ocr.is-active .oc-tr-new .oc-st { animation: au-ocr-warn .9s var(--ease-back) 1950ms both }
+@keyframes au-ocr-warn { 0% { opacity: 0; transform: scale(.4) } 30% { opacity: 1; transform: scale(1.12) } 45% { transform: none } 60% { transform: scale(1.06) } 75%, 100% { transform: none } }
+#au-ocr.is-active .oc-tab-n { animation: a-pop .4s var(--ease-back) 2000ms both }
+/* 担当者のカーソルが登録のボタンへ */
+#au-ocr.is-active .oc-cur { animation: au-ocr-cur .9s var(--ease) 2500ms both }
+@keyframes au-ocr-cur { from { opacity: 0; transform: translate(70px, 46px) } 30% { opacity: 1 } }
+
+
+/* ── au-report ── */
+/* AI活用 02 日報・報告書の作成：左に担当者 3 名がスマホで残したメモ（話す・写真・ひとこと）、
+   中に AI が日報の形にした下書き（担当者が確かめて提出）、右に 3 件が合わさった管理者向けの週のまとめ。
+   色：AI＝紫、担当者＝山田 青・佐藤 青緑・鈴木 橙（週のまとめの出どころの丸も同じ色）、
+   提出済み＝緑、要対応＝ローズ、課題＝琥珀 */
+#au-report .rp-body { position: relative; flex: none; margin-top: 20px; height: 552px }
+
+#au-report .rp-ex { position: absolute; left: 0; top: 0; padding: 2px 16px; border: 2px solid #B4B9C8; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #7A8095 }
+#au-report .rp-ai-t { position: absolute; left: 468px; top: 4px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #6B4BD8; white-space: nowrap }
+#au-report.is-active .rp-ai-t { animation-name: au-report-fadex }
+@keyframes au-report-fadex { from { opacity: 0 } }
+#au-report .rp-ai-t-ic { width: 24px; height: 24px; color: #6B4BD8 }
+#au-report .rp-ai-t-ic svg { fill: #6B4BD8 }
+
+/* 担当者の色 */
+#au-report .rp-u1 { --pc: #164EEC; --pl: #E4EBFD }
+#au-report .rp-u2 { --pc: #0C8A94; --pl: #DDF1F2 }
+#au-report .rp-u3 { --pc: #D4612A; --pl: #FBEEE6 }
+#au-report .rp-c1 { --pc: #164EEC }
+#au-report .rp-c2 { --pc: #0C8A94 }
+#au-report .rp-c3 { --pc: #D4612A }
+#au-report .rp-av { flex: none; width: 36px; height: 36px; display: grid; place-items: center; background: var(--pc); border-radius: 50%; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+
+/* ── つなぐ線 ── */
+#au-report .rp-wires { position: absolute; left: 0; top: 0; overflow: visible }
+#au-report .rp-node { position: absolute; z-index: 2; box-sizing: border-box; display: grid; place-items: center; background: #6B4BD8; border-radius: 50% }
+#au-report .rp-node-1 { left: 444px; width: 48px; height: 48px; box-shadow: 0 0 0 5px #F1EDFC }
+#au-report .rp-node-2 { left: 1056px; top: 270px; width: 56px; height: 56px; box-shadow: 0 0 0 6px #F1EDFC }
+#au-report .rp-node-ic { width: 26px; height: 26px; color: #FAFBFF }
+#au-report .rp-node-ic svg { fill: #FAFBFF }
+#au-report .rp-node-2 .rp-node-ic { width: 30px; height: 30px }
+#au-report .rp-go { position: absolute; left: 0; top: 0; z-index: 3; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #6B4BD8; box-shadow: 0 0 0 4px rgba(107, 75, 216, .2); offset-rotate: 0deg; opacity: 0 }
+#au-report .rp-go-b { background: #164EEC; box-shadow: 0 0 0 4px rgba(22, 78, 236, .2) }
+
+/* ── 左：スマホのメモ ── */
+#au-report .rp-memo { position: absolute; left: 0; z-index: 1; box-sizing: border-box; width: 412px; height: 160px; padding: 14px 18px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 20px }
+#au-report .rp-mh { height: 36px; display: flex; align-items: center; gap: 10px }
+#au-report .rp-mn { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#au-report .rp-tm { margin-left: auto; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 600; line-height: 1; color: #7A8095 }
+
+/* 話して残す */
+#au-report .rp-voice { margin-top: 10px; height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 4px; background: var(--pl); border-radius: 999px }
+#au-report .rp-mic { flex: none; width: 36px; height: 36px; display: grid; place-items: center; background: var(--pc); border-radius: 50% }
+#au-report .rp-mic svg { width: 18px; height: 21px }
+#au-report .rp-wave { flex: 1; height: 32px; display: flex; align-items: center; justify-content: space-between }
+#au-report .rp-wave i { display: block; width: 5px; height: calc(var(--h) * 1px); background: var(--pc); border-radius: 3px; opacity: .75 }
+#au-report .rp-dur { font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 600; line-height: 1; color: var(--pc) }
+#au-report .rp-said { margin-top: 10px; font-size: 24px; line-height: 1.4; color: #444B60; white-space: nowrap; font-feature-settings: "palt"; letter-spacing: .01em }
+
+/* 写真とひとこと */
+#au-report .rp-photo-row { margin-top: 10px; display: flex; gap: 14px; align-items: flex-start }
+#au-report .rp-photo { flex: none; display: block; border-radius: 8px }
+#au-report .rp-typed { font-size: 24px; line-height: 1.5; color: #444B60; white-space: nowrap }
+#au-report .rp-typed-only { margin-top: 6px; padding: 4px 16px; background: var(--pl); border-radius: 4px 14px 14px 14px; color: #141B3A }
+#au-report .rp-photo-row .rp-typed { padding-top: 0 }
+
+/* ── 中：日報の下書き ── */
+#au-report .rp-rep { position: absolute; left: 524px; z-index: 1; box-sizing: border-box; width: 500px; height: 160px; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-report .rp-rh { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 16px; background: #F7F9FE; border-bottom: 2px solid #EEF3FE }
+#au-report .rp-rh-ic { width: 26px; height: 26px; color: #164EEC }
+#au-report .rp-rh-t { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#au-report .rp-rh-d { font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 600; line-height: 1; color: #7A8095 }
+#au-report .rp-av-s { width: 32px; height: 32px; font-size: 24px }
+#au-report .rp-st { position: relative; margin-left: auto; width: 172px; height: 36px; font-size: 24px; font-weight: 700; line-height: 1; white-space: nowrap }
+#au-report .rp-st > span { position: absolute; inset: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px }
+#au-report .rp-st-a { background: #FFFFFF; border: 2px solid #164EEC; color: #164EEC; opacity: 0 }
+#au-report .rp-st-b { background: #138A5B; color: #FAFBFF }
+#au-report .rp-st-ic { width: 22px; height: 22px; color: #FAFBFF }
+#au-report .rp-st-ic svg { stroke-width: 3 }
+#au-report .rp-tap { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; width: 52px; height: 52px; margin: -26px 0 0 -26px; background: rgba(20, 27, 58, .22); opacity: 0; z-index: 2 }
+#au-report .rp-dl { display: grid; grid-template-columns: 136px 1fr; row-gap: 0; padding: 8px 16px 0 20px }
+#au-report .rp-dl dt, #au-report .rp-dl dd { height: 32px; display: flex; align-items: center; font-size: 24px; line-height: 1; white-space: nowrap }
+#au-report .rp-dl dt { color: #7A8095 }
+#au-report .rp-dl dd { margin: 0; font-weight: 700; color: #141B3A }
+
+/* ── 右：週のまとめ ── */
+#au-report .rp-sum { position: absolute; left: 1144px; top: 0; z-index: 1; box-sizing: border-box; width: 520px; height: 552px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-report .rp-sb { flex: none; height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 18px 0 20px; background: #141B3A }
+#au-report .rp-sb-ic { width: 28px; height: 28px; color: #AFC3F9 }
+#au-report .rp-sb-t { font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-report .rp-sb-ai { margin-left: auto; height: 34px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 14px 0 10px; background: #6B4BD8; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-report .rp-sb-ai-ic { width: 22px; height: 22px; color: #FAFBFF }
+#au-report .rp-sb-ai-ic svg { fill: #FAFBFF }
+#au-report .rp-sw { flex: none; height: 48px; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: #F7F9FE; border-bottom: 2px solid #EEF3FE; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#au-report .rp-sw span { margin-left: auto; font-family: 'Noto Sans JP', sans-serif; font-weight: 400; color: #7A8095 }
+
+#au-report .rp-sec { margin: 18px 20px 8px; display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; line-height: 1.3 }
+#au-report .rp-sec-ic { width: 26px; height: 26px }
+#au-report .rp-sec-ng { color: #CF4468 }
+#au-report .rp-sec-is { color: #B06A00 }
+#au-report .rp-sec-nx { color: #164EEC }
+#au-report .rp-it { position: relative; margin: 0 20px 6px; height: 46px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 18px; border-radius: 8px }
+#au-report .rp-it::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; border-radius: 8px 0 0 8px; background: var(--ic) }
+#au-report .rp-it p { flex: 1; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-report .rp-it-ng { --ic: #CF4468; background: #FBE8ED }
+#au-report .rp-it-is { --ic: #B06A00; background: #FBF1E0 }
+#au-report .rp-it-nx { --ic: #164EEC; background: #EEF3FE }
+#au-report .rp-av-x { width: 34px; height: 34px; font-size: 24px; box-shadow: 0 0 0 2px #FFFFFF }
+#au-report .rp-av-x + .rp-av-x { margin-left: -10px }
+#au-report .rp-foot { margin-top: auto; height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 20px; border-top: 2px dotted #C9D4F2; font-size: 24px; line-height: 1; color: #7A8095 }
+#au-report .rp-foot-ic { width: 24px; height: 24px; color: #7A8095 }
+
+/* ── 動き ── */
+/* 話したメモ：波形が左から順に出て、文字に起こされる */
+#au-report.is-active .rp-wave i { transform-origin: center; animation: au-report-wave .35s var(--ease-back) both; animation-delay: calc(380ms + var(--i) * 18ms) }
+@keyframes au-report-wave { from { transform: scaleY(.15); opacity: 0 } }
+#au-report.is-active .rp-said { animation: au-report-type .34s steps(15, end) both 820ms }
+@keyframes au-report-type { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
+#au-report.is-active .rp-u3 .rp-typed-only { animation: a-rise .5s var(--ease) both 700ms }
+#au-report.is-active .rp-photo { animation: a-pop .5s var(--ease-back) both 600ms }
+
+/* 日報の下書き：行が順に入り、担当者が確かめて提出 */
+#au-report.is-active .rp-st-a { animation: au-report-before 1.7s linear both }
+#au-report.is-active .rp-u1 .rp-st-a { animation-duration: 2150ms }
+#au-report.is-active .rp-u2 .rp-st-a { animation-duration: 2230ms }
+#au-report.is-active .rp-u3 .rp-st-a { animation-duration: 2310ms }
+@keyframes au-report-before { 0%, 99% { opacity: 1 } 100% { opacity: 0 } }
+#au-report.is-active .rp-st-b { animation: au-report-flip .45s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-report-flip { from { opacity: 0; transform: scale(.7) } }
+#au-report.is-active .rp-tap { animation: au-report-tap .6s ease-out both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-report-tap { 0% { opacity: 0; transform: scale(.4) } 30% { opacity: 1 } 100% { opacity: 0; transform: scale(1.8) } }
+
+/* 線の上を点が一度だけ進む */
+#au-report.is-active .rp-go { animation: au-report-go .55s cubic-bezier(.45, 0, .3, 1) both; animation-delay: calc(var(--t) * 1ms) }
+#au-report.is-active .rp-go-b { animation-duration: .7s }
+@keyframes au-report-go { 0% { offset-distance: 0%; opacity: 0 } 10% { opacity: 1 } 90% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+
+
+/* ── au-check ── */
+/* AI活用 03 書類の確認（活用の例）：左に書類の確認の画面。契約書を上から読み、気になる所に色の印（紫 = 矛盾・ローズ = 要相談・琥珀 = 漏れ）が付き、
+   右の余白に同じ色のコメントが付く。要相談には担当者の返信が付く。右に会社ごとの確認項目と、見た結果。最後の判断は担当者 */
+#au-check .ck-body { position: relative; flex: none; margin-top: 30px; height: 646px; display: flex; gap: 28px }
+
+/* 画面 */
+#au-check .ck-app { position: relative; flex: none; width: 1090px; box-sizing: border-box; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-check .ck-bar { height: 62px; box-sizing: border-box; display: flex; align-items: flex-end; gap: 6px; padding: 0 20px 0 22px; background: #F3F5FA; border-bottom: 2px solid #E4E8F2 }
+#au-check .ck-bar-ic { align-self: center; width: 28px; height: 28px; margin-right: 10px; color: #7A8095 }
+#au-check .ck-tab { height: 48px; box-sizing: border-box; display: flex; align-items: center; padding: 0 22px; margin-bottom: -2px; border-radius: 8px 8px 0 0; font-size: 24px; font-weight: 700; line-height: 1; color: #7A8095 }
+#au-check .ck-tab-on { background: #FFFFFF; border: 2px solid #E4E8F2; border-bottom: 2px solid #FFFFFF; color: #141B3A }
+#au-check .ck-ex { align-self: center; margin-left: auto; padding: 3px 16px; border: 2px solid #B4B9C8; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #7A8095 }
+
+#au-check .ck-desk { position: relative; height: 580px; overflow: hidden; background: #E9ECF4 }
+#au-check .ck-paper { position: absolute; left: 28px; top: 24px; width: 620px; height: 620px; box-sizing: border-box; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DAE6; border-radius: 4px }
+#au-check .ck-doc-t { position: absolute; left: 0; top: 24px; width: 100%; font-size: 28px; font-weight: 700; line-height: 1.3; letter-spacing: .3em; text-align: center; color: #141B3A }
+#au-check .ck-ln { position: absolute; left: 44px; height: 9px; border-radius: 5px; background: #D5DAE6 }
+#au-check .ck-art { position: absolute; left: 44px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#au-check .ck-txt { position: absolute; left: 44px; font-size: 24px; line-height: 1.5; color: #444B60; white-space: nowrap }
+#au-check .ck-party { color: #141B3A }
+#au-check .ck-mk { position: relative; isolation: isolate; padding: 2px 4px; margin: 0 2px; background: none; border-radius: 3px; color: #141B3A }
+#au-check .ck-mk::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 3px; border-bottom: 3px solid; transform-origin: left center }
+#au-check .ck-mk-p::before { background: rgba(107, 75, 216, .16); border-color: #6B4BD8 }
+#au-check .ck-mk-r::before { background: rgba(207, 68, 104, .15); border-color: #CF4468 }
+#au-check .ck-mk-a::before { background: rgba(176, 106, 0, .14); border-color: #B06A00 }
+#au-check .ck-blank { margin-left: 14px }
+/* 読み取りの帯（はじめに一度、上から下へ） */
+#au-check .ck-read { position: absolute; left: 0; top: 0; width: 100%; height: 44px; opacity: 0; background: linear-gradient(to bottom, rgba(22, 78, 236, 0), rgba(22, 78, 236, .14)); border-bottom: 3px solid #164EEC }
+
+#au-check .ck-link { position: absolute; left: 0; top: 0 }
+
+/* 余白のコメント */
+#au-check .ck-cm { position: absolute; left: 692px; width: 366px; box-sizing: border-box; padding: 10px 18px 12px; background: #FFFFFF; border: 2px solid; border-radius: 10px }
+#au-check .ck-cm-p { border-color: #6B4BD8 }
+#au-check .ck-cm-r { border-color: #CF4468 }
+#au-check .ck-cm-a { border-color: #B06A00 }
+#au-check .ck-kind { display: flex; width: fit-content; align-items: center; gap: 6px; height: 36px; box-sizing: border-box; padding: 0 14px 0 10px; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-check .ck-kind-ic { width: 22px; height: 22px; color: #FAFBFF }
+#au-check .ck-cm-p .ck-kind { background: #6B4BD8 }
+#au-check .ck-cm-r .ck-kind { background: #CF4468 }
+#au-check .ck-cm-a .ck-kind { background: #B06A00 }
+#au-check .ck-say { margin-top: 6px; font-size: 24px; font-weight: 700; line-height: 1.45; color: #141B3A; white-space: nowrap }
+#au-check .ck-reply { margin-top: 10px; padding-top: 10px; border-top: 2px dotted #E8C3CD; display: flex; align-items: center; gap: 12px }
+#au-check .ck-av { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #164EEC; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-check .ck-re { font-size: 24px; line-height: 1.45; color: #444B60; white-space: nowrap }
+
+/* 確認項目 */
+#au-check .ck-list { flex: 1; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 26px 30px 28px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-check .ck-lh { display: flex; align-items: center; gap: 14px }
+#au-check .ck-lh-tile { flex: none; width: 52px; height: 52px; display: grid; place-items: center; background: #164EEC; border-radius: 8px }
+#au-check .ck-lh-ic { width: 30px; height: 30px; color: #FAFBFF }
+#au-check .ck-lh-t { font-size: 30px; font-weight: 700; line-height: 1.3; color: #141B3A }
+#au-check .ck-rows { margin-top: 16px }
+#au-check .ck-row { height: 66px; display: flex; align-items: center; gap: 12px; border-bottom: 2px dotted #C9D4F2 }
+#au-check .ck-rk { flex: 1; min-width: 0; font-size: 24px; line-height: 1.4; color: #141B3A; white-space: nowrap }
+#au-check .ck-st { flex: none; height: 38px; box-sizing: border-box; display: flex; align-items: center; padding: 0 14px; border: 2px solid; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1; white-space: nowrap }
+#au-check .ck-st-p { color: #6B4BD8; background: #F0ECFC; border-color: #6B4BD8 }
+#au-check .ck-st-r { color: #B8325A; background: #FCEBF0; border-color: #CF4468 }
+#au-check .ck-st-a { color: #8F5600; background: #FBF1DE; border-color: #B06A00 }
+#au-check .ck-ok { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #138A5B }
+#au-check .ck-ok-ic { width: 22px; height: 22px; color: #FAFBFF }
+#au-check .ck-ok-ic svg { stroke-width: 3.2 }
+#au-check .ck-add { margin-top: 16px; align-self: flex-start; height: 46px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 18px 0 12px; border: 2px dashed #AFC3F9; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #164EEC }
+#au-check .ck-add-plus { font-size: 26px; line-height: 1 }
+#au-check .ck-final { margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: #EEF3FE; border-radius: 10px }
+#au-check .ck-final-ic { flex: none; width: 34px; height: 34px; color: #164EEC }
+#au-check .ck-final-k { font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC; white-space: nowrap }
+#au-check .ck-final-v { margin-left: auto; font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A; white-space: nowrap }
+
+/* ── 動き ── */
+/* 帯が上から下へ一度通る */
+#au-check.is-active .ck-read { animation: au-check-read 1.22s linear 600ms both }
+@keyframes au-check-read { 0% { transform: translateY(54px); opacity: 0 } 6%, 90% { opacity: 1 } 100% { transform: translateY(490px); opacity: 0 } }
+/* 帯が通ったところで印が引かれ、線が伸び、コメントが出る */
+#au-check.is-active .ck-mk::before { animation: au-check-mark .35s var(--ease) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-check-mark { from { transform: scaleX(0) } }
+#au-check.is-active .ck-wire { stroke-dasharray: 1; animation: au-check-wire .4s ease both; animation-delay: calc(var(--t) * 1ms + 220ms) }
+@keyframes au-check-wire { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+#au-check.is-active .ck-cm { animation: a-pop .45s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms + 460ms) }
+#au-check.is-active .ck-reply { animation: a-rise .5s var(--ease) 2450ms both }
+/* 確認項目は同じ時刻に結果が付く */
+#au-check.is-active .ck-row .ck-st, #au-check.is-active .ck-row .ck-ok { animation: a-pop .4s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms + 380ms) }
+#au-check.is-active .ck-row { animation: au-check-row .9s ease both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-check-row { 0% { background: rgba(22, 78, 236, 0) } 30% { background: rgba(22, 78, 236, .07) } 100% { background: rgba(22, 78, 236, 0) } }
+
+
+/* ── au-minutes ── */
+/* AIで進める業務効率化 04：会議の記録と要約（活用の例）。
+   上：会議の録音。話し手ごとの声の波形を左から読み進め、要点になった発言に印が立つ（決定＝緑・ToDo＝橙・宿題＝紫）。印の一つは文字起こしを開いている。
+   下：議事録の下書き。項目ごとに録音の時刻が付き、上の印が立った順に光る。右上で AI の下書き → 山田が確認 → 参加者へ共有 と進む。 */
+#au-minutes .mn-body { position: relative; flex: none; margin-top: 26px; height: 548px }
+
+/* ── 上：会議の録音 ── */
+#au-minutes .mn-rec { position: absolute; left: 0; top: 0; box-sizing: border-box; width: 1664px; height: 310px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px; overflow: hidden }
+#au-minutes .mn-rec > * { position: absolute }
+#au-minutes .mn-hd { left: 0; top: 0; right: 0; height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #F3F5FA; border-bottom: 2px solid #E4E8F2 }
+#au-minutes .mn-hd-ic { width: 28px; height: 28px; color: #164EEC }
+#au-minutes .mn-hd-t { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#au-minutes .mn-hd-s { margin-left: 8px; padding-left: 20px; border-left: 2px solid #D5DEF5; font-size: 24px; line-height: 1; color: #7A8095 }
+#au-minutes .mn-tag { margin-left: auto; padding: 3px 16px; background: #FFFFFF; border: 2px solid #B4B9C8; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #7A8095 }
+#au-minutes .mn-grid { left: -2px; top: -2px }
+
+/* 話し手 */
+#au-minutes .mn-who { left: 22px; top: 88px; display: flex; flex-direction: column }
+#au-minutes .mn-sp { height: 38px; display: flex; align-items: center; gap: 10px }
+#au-minutes .mn-av { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; font-size: 16px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-minutes .mn-nm { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#au-minutes .mn-rl { font-size: 24px; line-height: 1; color: #7A8095 }
+
+/* 波形と再生の線 */
+#au-minutes .mn-wave { left: 218px; top: 88px; width: 1410px; height: 114px }
+#au-minutes .mn-wave svg { display: block; opacity: .8 }
+#au-minutes .mn-head { left: 217px; top: 80px; width: 3px; height: 132px; border-radius: 2px; background: #141B3A; opacity: 0 }
+#au-minutes .mn-head::before { content: ''; position: absolute; left: -6px; top: -6px; width: 15px; height: 15px; border-radius: 50%; background: #141B3A }
+
+/* 時刻の目盛り */
+#au-minutes .mn-tm { top: 218px; margin-left: -2px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 500; line-height: 1; color: #7A8095; white-space: nowrap }
+#au-minutes .mn-tm-c { transform: translateX(-50%) }
+#au-minutes .mn-tm-r { transform: translateX(-100%) }
+
+/* 要点の印 */
+#au-minutes .mn-pin { top: 56px; box-sizing: border-box; width: 32px; height: 32px; margin-left: -18px; display: grid; place-items: center; border-radius: 50% }
+#au-minutes .mn-pin-ic { width: 18px; height: 18px; color: #FAFBFF }
+#au-minutes .mn-pin-ic svg { stroke-width: 2.6 }
+#au-minutes .mn-pin::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: inherit; opacity: 0 }
+#au-minutes .mn-k-dec { background: #138A5B }
+#au-minutes .mn-k-todo { background: #D4612A }
+#au-minutes .mn-k-hw { background: #6B4BD8 }
+
+/* 文字起こし */
+#au-minutes .mn-say { left: 735px; top: 248px; height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 20px 0 10px; background: #FFFFFF; border: 2px solid #EDB79C; border-radius: 10px; white-space: nowrap }
+#au-minutes .mn-say::before { content: ''; position: absolute; left: 189px; top: -9px; width: 14px; height: 14px; background: #FFFFFF; border-left: 2px solid #EDB79C; border-top: 2px solid #EDB79C; transform: rotate(45deg) }
+#au-minutes .mn-av-s { width: 28px; height: 28px; font-size: 15px }
+#au-minutes .mn-say-tm { font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 600; line-height: 1; color: #D4612A }
+#au-minutes .mn-say-t { font-size: 24px; line-height: 1; color: #444B60 }
+#au-minutes .mn-say-t mark { padding: 2px 0; background: linear-gradient(transparent 62%, #F8D9C8 62%); font-weight: 700; color: #141B3A }
+
+/* ── 下：議事録の下書き ── */
+#au-minutes .mn-doc { position: absolute; left: 0; top: 326px; box-sizing: border-box; width: 1664px; height: 222px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px; overflow: hidden }
+#au-minutes .mn-bar { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 22px; background: #141B3A }
+#au-minutes .mn-bar-ic { width: 28px; height: 28px; color: #AFC3F9 }
+#au-minutes .mn-bar-t { font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-minutes .mn-flow { margin-left: auto; display: flex; align-items: center; gap: 10px }
+#au-minutes .mn-st { height: 38px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 12px; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1; white-space: nowrap }
+#au-minutes .mn-st-ic { width: 22px; height: 22px }
+#au-minutes .mn-st-ai { background: rgba(255, 255, 255, .12); color: #DCE5FF }
+#au-minutes .mn-st-ok { background: #138A5B; color: #FAFBFF }
+#au-minutes .mn-st-go { background: #164EEC; color: #FAFBFF }
+#au-minutes .mn-arw { width: 22px; height: 16px; background: #7A8095 }
+
+#au-minutes .mn-cols { display: grid; grid-template-columns: 474px minmax(0, 1fr) 490px; height: 162px }
+#au-minutes .mn-col { padding: 14px 24px 0; border-left: 2px dotted #C9D4F2 }
+#au-minutes .mn-col:first-child { border-left: 0 }
+#au-minutes .mn-k { display: flex; align-items: center; gap: 10px; height: 36px; font-size: 24px; font-weight: 700; line-height: 1 }
+#au-minutes .mn-k-dot { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50% }
+#au-minutes .mn-k-ic { width: 17px; height: 17px; color: #FAFBFF }
+#au-minutes .mn-k-ic svg { stroke-width: 2.6 }
+#au-minutes .mn-col-dec .mn-k { color: #138A5B }
+#au-minutes .mn-col-dec .mn-k-dot { background: #138A5B }
+#au-minutes .mn-col-todo .mn-k { color: #D4612A }
+#au-minutes .mn-col-todo .mn-k-dot { background: #D4612A }
+#au-minutes .mn-col-hw .mn-k { color: #6B4BD8 }
+#au-minutes .mn-col-hw .mn-k-dot { background: #6B4BD8 }
+#au-minutes .mn-h { font-weight: 700; color: #7A8095; text-align: center }
+#au-minutes .mn-h1 { margin-left: auto; width: 82px }
+#au-minutes .mn-h2 { width: 90px; margin-left: 4px }
+
+#au-minutes .mn-it { height: 50px; margin: 0 -12px; padding: 0 12px; display: flex; align-items: center; gap: 14px; border-radius: 8px }
+#au-minutes .mn-it + .mn-it { margin-top: 2px }
+#au-minutes .mn-t { flex: none; height: 34px; box-sizing: border-box; display: flex; align-items: center; gap: 4px; padding: 0 10px 0 6px; border-radius: 6px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums }
+#au-minutes .mn-t-ic { width: 18px; height: 18px }
+#au-minutes .mn-t-ic svg { fill: currentColor; stroke-width: 1.5 }
+#au-minutes .mn-col-dec .mn-t { background: #E3F3EC; color: #138A5B }
+#au-minutes .mn-col-todo .mn-t { background: #FBEEE6; color: #C4501A }
+#au-minutes .mn-col-hw .mn-t { background: #F1EDFC; color: #6B4BD8 }
+#au-minutes .mn-x { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-minutes .mn-who-c { margin-left: auto; width: 82px; height: 34px; box-sizing: border-box; display: grid; place-items: center; border: 2px solid #D5DEF5; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#au-minutes .mn-by { margin-left: auto; font-size: 24px; line-height: 1; color: #7A8095 }
+#au-minutes .mn-due { width: 90px; text-align: center; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 600; line-height: 1; color: #141B3A }
+
+/* ── 動き ── */
+/* 録音を左から読み進める：波形が現れ、再生の線が右端まで進んで消える */
+#au-minutes.is-active .mn-wave { animation: au-minutes-wipe 1.2s linear both 400ms }
+@keyframes au-minutes-wipe { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
+#au-minutes.is-active .mn-head { animation: au-minutes-head 1.2s linear both 400ms }
+@keyframes au-minutes-head { 0% { opacity: 1; transform: translateX(0) } 92% { opacity: 1 } 100% { opacity: 0; transform: translateX(1410px) } }
+/* 議事録の項目が、上の印が立った順に光る */
+#au-minutes.is-active .mn-it { animation: au-minutes-lit 1.1s ease both; animation-delay: calc(var(--at) * 1ms) }
+#au-minutes.is-active .mn-col-dec .mn-it { --tint: #CDEBDD }
+#au-minutes.is-active .mn-col-todo .mn-it { --tint: #F8D9C8 }
+#au-minutes.is-active .mn-col-hw .mn-it { --tint: #DDD4F7 }
+@keyframes au-minutes-lit { 0% { opacity: 0; background: var(--tint) } 25% { opacity: 1; background: var(--tint) } 100% { opacity: 1; background: transparent } }
+/* 項目が光るとき、上の対応する印から波紋が一度広がる */
+#au-minutes.is-active .mn-pin::after { animation: au-minutes-ring .9s ease-out both; animation-delay: calc(var(--at) * 1ms + 250ms) }
+@keyframes au-minutes-ring { 0% { opacity: .5; transform: scale(1) } 100% { opacity: 0; transform: scale(2.2) } }
+
+
+/* ── au-mail ── */
+/* AI活用 05 問い合わせとメール：左に受信箱（メールとフォームの問い合わせに、AI が分類の札と担当者を付ける）、
+   右に返信の下書き（AI が過去の見積書やカタログを参考に書き、回答日は空けておく。担当者が確かめて送る）。
+   色：AI＝紫、担当者の操作＝青。分類は 見積の依頼＝橙・日程の調整＝青緑・ご意見・不具合＝ローズ・営業のご案内＝グレー */
+#au-mail .ml-body { position: relative; flex: none; margin-top: 32px; height: 544px }
+
+/* 画面の共通 */
+#au-mail .ml-inbox, #au-mail .ml-ed { position: absolute; top: 0; height: 544px; box-sizing: border-box; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-mail .ml-bar { height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #F3F6FD; border-bottom: 2px solid #E4EBFD }
+#au-mail .ml-bar-ic { width: 28px; height: 28px; color: #164EEC }
+#au-mail .ml-bar-t { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#au-mail .ml-bar-n { margin-left: 8px; padding-left: 20px; border-left: 2px solid #D5DEF5; font-size: 24px; line-height: 1; color: #7A8095 }
+#au-mail .ml-ex { margin-left: auto; padding: 2px 14px; background: #FFFFFF; border: 2px solid #B4B9C8; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #7A8095 }
+
+/* ── 左：受信箱 ── */
+#au-mail .ml-inbox { left: 0; width: 800px }
+#au-mail .ml-th { height: 46px; display: flex; align-items: center; padding: 0 20px 0 22px; background: #F7F9FE; border-bottom: 2px solid #E4EBFD }
+#au-mail .ml-th p { display: flex; align-items: center; gap: 6px; font-size: 24px; font-weight: 700; line-height: 1; color: #7A8095; white-space: nowrap }
+#au-mail .ml-th-from { margin-left: 62px; flex: 1 }
+#au-mail .ml-th-cat { width: 222px; color: #6B4BD8 !important }
+#au-mail .ml-th-ic { width: 24px; height: 24px; color: #6B4BD8 }
+#au-mail .ml-th-who { width: 124px }
+
+#au-mail .ml-tr { position: relative; height: 88px; box-sizing: border-box; display: flex; align-items: center; padding: 0 20px 0 22px; border-bottom: 2px solid #EEF3FE }
+#au-mail .ml-tr:last-child { border-bottom: 0 }
+#au-mail .ml-tr-sel { background: #F3F0FD }
+#au-mail .ml-tr-sel::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #6B4BD8 }
+#au-mail .ml-src { flex: none; width: 44px; height: 44px; margin-right: 18px; display: grid; place-items: center; background: #EEF3FE; border-radius: 10px }
+#au-mail .ml-src-form { background: #E8F4FA }
+#au-mail .ml-src-ic { width: 24px; height: 24px; color: #164EEC }
+#au-mail .ml-src-form .ml-src-ic { color: #0A87C0 }
+#au-mail .ml-txt { flex: 1; min-width: 0 }
+#au-mail .ml-from { display: flex; align-items: baseline; font-size: 24px; font-weight: 700; line-height: 1.35; color: #141B3A; white-space: nowrap }
+#au-mail .ml-time { margin-left: auto; padding-right: 18px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 500; color: #7A8095 }
+#au-mail .ml-subj { margin-top: 2px; font-size: 24px; line-height: 1.35; color: #444B60; white-space: nowrap }
+#au-mail .ml-cat { flex: none; width: 222px; display: flex; align-items: center }
+#au-mail .ml-tag { display: inline-flex; align-items: center }
+#au-mail .ml-tag::before { content: ''; flex: none; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: currentColor }
+#au-mail .ml-tag { box-sizing: border-box; padding: 0 14px 0 12px; height: 40px; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1; white-space: nowrap }
+#au-mail .ml-tag-q { background: #FBEEE6; color: #D4612A }
+#au-mail .ml-tag-d { background: #E5F4F5; color: #0C8A94 }
+#au-mail .ml-tag-b { background: #FBE8ED; color: #CF4468 }
+#au-mail .ml-tag-s { background: #EDEFF5; color: #7A8095 }
+#au-mail .ml-who { flex: none; width: 124px; display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-mail .ml-who-later { font-weight: 400; color: #7A8095 }
+#au-mail .ml-tr-low .ml-from, #au-mail .ml-tr-low .ml-subj { color: #7A8095 }
+#au-mail .ml-tr-low .ml-src { background: #F3F4F8 }
+#au-mail .ml-tr-low .ml-src-ic { color: #B4B9C8 }
+#au-mail .ml-av { flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: hidden }
+#au-mail .ml-av svg { display: block; fill: #FAFBFF }
+#au-mail .ml-av-1 { background: #164EEC }
+#au-mail .ml-av-2 { background: #0C8A94 }
+#au-mail .ml-av-3 { background: #CF4468 }
+
+/* ── つなぐ線と AI ── */
+#au-mail .ml-link { position: absolute; left: 800px; top: 108px }
+#au-mail .ml-ai { position: absolute; left: 838px; top: 116px; box-sizing: border-box; width: 64px; height: 64px; display: grid; place-items: center; background: #6B4BD8; border-radius: 50%; box-shadow: 0 0 0 6px #F7F9FE }
+#au-mail .ml-ai-ic { width: 32px; height: 32px; color: #FAFBFF }
+#au-mail .ml-dot { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #6B4BD8 }
+
+/* ── 右：返信の作成 ── */
+#au-mail .ml-ed { left: 940px; width: 724px; display: flex; flex-direction: column }
+#au-mail .ml-draft { margin-left: auto; display: flex; align-items: center; gap: 6px; padding: 4px 14px 4px 10px; background: #6B4BD8; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #FAFBFF }
+#au-mail .ml-draft-ic { width: 24px; height: 24px; color: #FAFBFF }
+#au-mail .ml-f { height: 50px; flex: none; display: flex; align-items: center; padding: 0 28px; border-bottom: 2px solid #EEF3FE }
+#au-mail .ml-fk { width: 84px; font-size: 24px; line-height: 1; color: #7A8095 }
+#au-mail .ml-fv { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-mail .ml-re { margin-right: 8px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-weight: 600; color: #7A8095 }
+#au-mail .ml-msg { padding: 18px 28px 6px; display: flex; flex-direction: column }
+#au-mail .ml-ln { font-size: 24px; line-height: 1.75; color: #141B3A; white-space: nowrap }
+#au-mail .ml-blank { display: inline-block; margin: 0 6px; padding: 0 12px; background: #FFF3D9; border: 2px dashed #B06A00; border-radius: 6px; font-weight: 700; line-height: 1.35; color: #B06A00 }
+#au-mail .ml-ref { margin: 8px 28px 0; display: flex; align-items: center; gap: 10px; padding-top: 14px; border-top: 2px dotted #C9D4F2 }
+#au-mail .ml-ref-k { margin-right: 4px; font-size: 24px; line-height: 1; color: #7A8095; white-space: nowrap }
+#au-mail .ml-chip { display: flex; align-items: center; gap: 6px; height: 40px; box-sizing: border-box; padding: 0 14px 0 10px; background: #F1EDFC; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #6B4BD8; white-space: nowrap }
+#au-mail .ml-chip-ic { width: 24px; height: 24px; color: #6B4BD8 }
+#au-mail .ml-foot { position: relative; margin-top: auto; height: 92px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 22px 0 28px; background: #F7F9FE; border-top: 2px solid #E4EBFD }
+#au-mail .ml-me { margin-right: auto; display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-mail .ml-btn { height: 54px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 22px; border-radius: 10px; font-size: 24px; font-weight: 700; line-height: 1; white-space: nowrap }
+#au-mail .ml-btn-edit { background: #FFFFFF; border: 2px solid #AFC3F9; color: #164EEC }
+#au-mail .ml-btn-send { background: #164EEC; color: #FAFBFF }
+#au-mail .ml-btn-ic { width: 26px; height: 26px; color: #FAFBFF }
+#au-mail .ml-cur { position: absolute; right: 34px; top: 58px; display: block; filter: drop-shadow(0 2px 3px rgba(20, 27, 58, .25)) }
+
+/* ── 動き ── */
+/* AI が上から順に読み、行が紫に光って分類の札と担当者が付く */
+#au-mail.is-active .ml-tr::after { content: ''; position: absolute; inset: 0; background: #E2DAFA; mix-blend-mode: multiply; opacity: 0; pointer-events: none; animation: au-mail-sweep .5s ease both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-mail-sweep { 0% { opacity: 0 } 35% { opacity: 1 } 100% { opacity: 0 } }
+#au-mail.is-active .ml-tag { animation: a-pop .4s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms + 120ms) }
+#au-mail.is-active .ml-who { animation: a-left .4s var(--ease) both; animation-delay: calc(var(--t) * 1ms + 220ms) }
+#au-mail.is-active .ml-tr-low .ml-from, #au-mail.is-active .ml-tr-low .ml-subj { animation: au-mail-dim .5s ease both 1400ms }
+@keyframes au-mail-dim { from { color: #141B3A } }
+/* 見積の依頼の行を開く */
+#au-mail.is-active .ml-tr-sel { animation: a-rise .7s var(--ease) both 360ms, au-mail-sel .5s ease both 1450ms }
+@keyframes au-mail-sel { from { background: #FFFFFF } }
+#au-mail.is-active .ml-tr-sel::before { transform-origin: center; animation: a-grow-y .4s var(--ease) both 1450ms }
+/* 下書きが 1 行ずつ書かれる */
+#au-mail.is-active .ml-ln { animation: au-mail-type .35s steps(14, end) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-mail-type { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
+/* 担当者が確かめて、送信を押す */
+#au-mail.is-active .ml-cur { animation: au-mail-cur .6s var(--ease) both 2450ms }
+@keyframes au-mail-cur { 0% { opacity: 0; transform: translate(-150px, -120px) } 30% { opacity: 1 } 80% { transform: translate(0, 0) scale(1) } 90% { transform: scale(.86) } 100% { transform: scale(1) } }
+#au-mail.is-active .ml-btn-send { animation: au-mail-press .3s ease both 2930ms }
+@keyframes au-mail-press { 50% { background: #0F3BB8; transform: scale(.96) } }
+
+
+/* ── au-proposal ── */
+/* AI活用 06：提案書・見積書の下書き。左にもとにする資料（過去の提案書＝紫・単価表＝琥珀・商談メモ＝緑）を縦に重ね、
+   線が中央の AI に集まり、右の提案書の下書き（画面のイメージ）へ。下書きの各節には、どの資料から作ったかの札が付く。
+   見積りの節だけ橙の枠で、担当者が数量を直す（8画面 → 10画面）。金額は ¥○○○ の仮置き */
+#au-proposal .pr-body { position: relative; flex: none; margin-top: 30px; height: 540px }
+#au-proposal .pr-link { position: absolute; left: 0; top: 0 }
+
+/* ── 左：もとにする資料 ── */
+#au-proposal .pr-src { position: absolute; left: 0; width: 520px; box-sizing: border-box; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-proposal .pr-src-a { top: 0; height: 160px; border-color: #D9D0F5 }
+#au-proposal .pr-src-b { top: 182px; height: 176px; border-color: #EBD9B5 }
+#au-proposal .pr-src-c { top: 380px; height: 160px; border-color: #BFE3D2 }
+#au-proposal .pr-sh { height: 50px; display: flex; align-items: center; gap: 10px; padding: 0 20px }
+#au-proposal .pr-src-a .pr-sh { background: #F1EDFC }
+#au-proposal .pr-src-b .pr-sh { background: #FBF3E4 }
+#au-proposal .pr-src-c .pr-sh { background: #E8F5EE }
+#au-proposal .pr-sh-ic { width: 28px; height: 28px }
+#au-proposal .pr-src-a .pr-sh-ic { color: #6B4BD8 }
+#au-proposal .pr-src-b .pr-sh-ic { color: #B06A00 }
+#au-proposal .pr-src-c .pr-sh-ic { color: #138A5B }
+#au-proposal .pr-st { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#au-proposal .pr-ss { margin-left: auto; font-size: 24px; line-height: 1; color: #7A8095; white-space: nowrap }
+
+/* 過去の提案書：近い案件の2冊 */
+#au-proposal .pr-files { display: flex; gap: 40px; padding: 20px 22px 0 }
+#au-proposal .pr-file { display: flex; align-items: center; gap: 14px }
+#au-proposal .pr-file svg { flex: none }
+#au-proposal .pr-fn { font-size: 24px; font-weight: 700; line-height: 1.35; color: #141B3A; white-space: nowrap }
+#au-proposal .pr-fn span { display: block; font-weight: 400; color: #7A8095 }
+
+/* 単価表 */
+#au-proposal .pr-pt { padding: 2px 0 0 }
+#au-proposal .pr-prow { display: flex; align-items: center; height: 39px; padding: 0 22px; border-top: 2px solid #F6ECDA }
+#au-proposal .pr-prow:first-child { border-top: 0 }
+#au-proposal .pr-pk { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#au-proposal .pr-pv { margin-left: auto; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 600; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-proposal .pr-pv span { margin-left: 4px; font-family: 'Noto Sans JP', sans-serif; font-weight: 400; color: #7A8095 }
+
+/* 商談メモ：罫線のある紙 */
+#au-proposal .pr-note { padding: 4px 22px 0; background: repeating-linear-gradient(to bottom, transparent 0 46px, #DDEFE5 46px 48px) 0 4px / 100% 48px no-repeat }
+#au-proposal .pr-note p { font-size: 24px; line-height: 48px; color: #23305A; white-space: nowrap }
+#au-proposal .pr-mk { padding: 0 2px; background: linear-gradient(transparent 56%, #BFE6D1 56%) no-repeat 0 0 / 100% 100% }
+
+/* AI */
+#au-proposal .pr-ai { position: absolute; left: 574px; top: 226px; width: 88px; height: 88px; display: grid; place-items: center; background: #164EEC; border-radius: 50%; box-shadow: 0 0 0 8px #E4EBFD }
+#au-proposal .pr-ai-ic { width: 44px; height: 44px; color: #FAFBFF }
+#au-proposal .pr-ai-t { position: absolute; left: 548px; top: 346px; width: 140px; font-size: 24px; font-weight: 700; line-height: 1.35; text-align: center; color: #164EEC }
+#au-proposal .pr-ai-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid #164EEC; opacity: 0 }
+#au-proposal .pr-go { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; opacity: 0; offset-rotate: 0deg }
+#au-proposal .pr-go-a { background: #6B4BD8 }
+#au-proposal .pr-go-b { background: #B06A00 }
+#au-proposal .pr-go-c { background: #138A5B }
+#au-proposal .pr-go-o { background: #164EEC }
+
+/* ── 右：提案書の下書き ── */
+#au-proposal .pr-doc { position: absolute; left: 712px; top: 0; box-sizing: border-box; width: 952px; height: 540px; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-proposal .pr-bar { height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #141B3A }
+#au-proposal .pr-bar-ic { width: 28px; height: 28px; color: #AFC3F9 }
+#au-proposal .pr-bar-t { font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-proposal .pr-bar-s { margin-left: 8px; padding-left: 20px; border-left: 2px solid rgba(255, 255, 255, .2); font-size: 24px; line-height: 1; color: #C9D4F2 }
+#au-proposal .pr-ex { margin-left: auto; padding: 4px 16px; background: rgba(255, 255, 255, .14); border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #DCE5FF }
+
+#au-proposal .pr-sec { padding: 7px 28px; border-bottom: 2px solid #EEF3FE }
+#au-proposal .pr-sec-h { height: 40px; display: flex; align-items: center; gap: 12px }
+#au-proposal .pr-no { width: 40px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: #164EEC }
+#au-proposal .pr-sec-t { margin-right: 6px; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-proposal .pr-tag { display: flex; align-items: center; gap: 8px; height: 34px; box-sizing: border-box; padding: 0 14px 0 12px; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1; white-space: nowrap }
+#au-proposal .pr-tag::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: currentColor }
+#au-proposal .pr-tag-a { background: #F1EDFC; color: #6B4BD8 }
+#au-proposal .pr-tag-b { background: #FBF3E4; color: #9A5D00 }
+#au-proposal .pr-tag-c { background: #E8F5EE; color: #138A5B }
+#au-proposal .pr-tx { margin: 2px 0 0 52px; font-size: 24px; line-height: 36px; color: #444B60; white-space: nowrap }
+
+/* 見積り：担当者が調整する節 */
+#au-proposal .pr-est { position: relative; margin: 8px 16px 0; padding: 8px 10px 4px; background: #FFFAF6; border: 2px solid #C4501A; border-radius: 10px }
+#au-proposal .pr-who { position: absolute; right: 12px; top: 10px; display: flex; align-items: center; gap: 8px; height: 38px; box-sizing: border-box; padding: 0 16px 0 12px; background: #C4501A; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF; white-space: nowrap }
+#au-proposal .pr-who-ic { width: 24px; height: 24px; color: #FAFBFF }
+#au-proposal .pr-et { display: grid; grid-template-columns: minmax(0, 1fr) 260px 190px; margin: 4px 4px 0 52px }
+#au-proposal .pr-et > p { height: 36px; display: flex; align-items: center; border-top: 2px solid #F6E2D6; font-size: 24px; line-height: 1; white-space: nowrap }
+#au-proposal .pr-ek { font-weight: 700; color: #141B3A }
+#au-proposal .pr-eq { justify-content: flex-end; gap: 12px; color: #444B60 }
+#au-proposal .pr-ev { justify-content: flex-end; padding-right: 10px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-weight: 600; color: #141B3A }
+#au-proposal .pr-old { position: relative; text-decoration: none; color: #9AA0B3 }
+#au-proposal .pr-old::after { content: ''; position: absolute; left: -3px; right: -3px; top: 50%; height: 2px; background: #9AA0B3; transform-origin: left center }
+#au-proposal .pr-new { font-weight: 700; color: #C4501A }
+
+/* ── 動き ── */
+#au-proposal.is-active .pr-go { animation: au-proposal-go .5s cubic-bezier(.4, 0, .6, 1) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-proposal-go { 0% { offset-distance: 0%; opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+#au-proposal.is-active .pr-ai-ring { animation: au-proposal-ring .9s ease-out 1300ms both }
+@keyframes au-proposal-ring { 0% { opacity: .55; transform: scale(1) } 100% { opacity: 0; transform: scale(1.7) } }
+
+#au-proposal.is-active .pr-sec, #au-proposal.is-active .pr-est { animation: a-fade .35s ease both; animation-delay: calc(var(--t) * 1ms) }
+#au-proposal.is-active .pr-tx { animation: au-proposal-type .7s steps(12, end) both; animation-delay: calc(var(--t) * 1ms + 120ms) }
+@keyframes au-proposal-type { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
+#au-proposal.is-active .pr-tag { animation: a-pop .4s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms + 260ms) }
+#au-proposal.is-active .pr-et > p { animation: a-fade .3s ease both; animation-delay: calc(var(--t) * 1ms + 200ms) }
+
+/* 使った所：メモに印、単価表の行が光る */
+#au-proposal.is-active .pr-mk { animation: au-proposal-mark .45s ease both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-proposal-mark { from { background-size: 0% 100% } }
+#au-proposal.is-active .pr-prow { animation: au-proposal-flash .8s ease both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-proposal-flash { 0% { background: rgba(240, 214, 160, 0) } 35% { background: rgba(240, 214, 160, .6) } 100% { background: rgba(240, 214, 160, 0) } }
+
+/* 担当者の調整 */
+#au-proposal.is-active .pr-who { animation: a-pop .45s var(--ease-back) 2150ms both }
+#au-proposal.is-active .pr-old { animation: au-proposal-dim .3s ease 2300ms both }
+@keyframes au-proposal-dim { from { color: #444B60 } }
+#au-proposal.is-active .pr-old::after { animation: au-proposal-strike .3s ease 2300ms both }
+@keyframes au-proposal-strike { from { transform: scaleX(0) } }
+#au-proposal.is-active .pr-new { display: inline-block; animation: a-pop .4s var(--ease-back) 2480ms both }
+
+
+/* ── ai-sales ── */
+/* AI活用事例集 02：営業の自動化。上の図：顧客リスト → 文面を作成 → 送信 → 反応を確認 → 上を通って文面へ戻る（AI が次の内容を選ぶ）。
+   返信があれば橙の線で担当者 → 商談へ。下に、送り先ごとの反応と次の一通の画面のイメージと、開発の事例（営業DMの自動化ツール） */
+#ai-sales .sl-fig { position: relative; flex: none; margin-top: 30px; height: 310px; background: #EEF3FE; border-radius: 10px }
+#ai-sales .sl-svg { position: absolute; left: 0; top: 0 }
+#ai-sales .sl-tag { position: absolute; left: 24px; top: 20px; padding: 2px 16px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC }
+#ai-sales .sl-node { position: absolute; top: 164px; box-sizing: border-box; width: 84px; height: 84px; display: grid; place-items: center; background: #FFFFFF; border: 3px solid #AFC3F9; border-radius: 50% }
+#ai-sales .sl-ic { width: 40px; height: 40px; color: #164EEC }
+#ai-sales .sl-node-off { border-color: #C4501A }
+#ai-sales .sl-node-off .sl-ic { color: #C4501A }
+#ai-sales .sl-lab { position: absolute; top: 258px; width: 160px; font-size: 24px; font-weight: 700; line-height: 1.45; text-align: center; color: #141B3A; white-space: nowrap }
+#ai-sales .sl-ai { position: absolute; left: 666px; top: 30px; width: 68px; height: 68px; display: grid; place-items: center; background: #164EEC; border-radius: 50%; box-shadow: 0 0 0 6px #EEF3FE }
+#ai-sales .sl-ai-ic { width: 38px; height: 38px; color: #FAFBFF }
+#ai-sales .sl-ai-t { position: absolute; left: 500px; top: 106px; width: 400px; font-size: 24px; font-weight: 700; line-height: 1.45; text-align: center; color: #164EEC }
+#ai-sales .sl-reply { position: absolute; left: 1050px; top: 187px; padding: 0 14px; background: #FBEEE6; border: 2px solid #C4501A; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 34px; color: #C4501A }
+#ai-sales .sl-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .18) }
+
+/* 下の段 */
+#ai-sales .sl-row { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr) 596px; gap: 24px }
+
+/* 画面のイメージ：送り先ごとの反応と、次に送る内容 */
+#ai-sales .sl-screen { background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px; overflow: hidden }
+#ai-sales .sl-win { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; background: #F3F5FA; border-bottom: 2px solid #E4E8F2 }
+#ai-sales .sl-win span { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #D5DEF5 }
+#ai-sales .sl-win-t { margin-left: 10px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#ai-sales .sl-win-n { margin-left: auto; font-size: 24px; line-height: 1.4; color: #7A8095 }
+#ai-sales .sl-tbl { display: grid; grid-template-columns: 220px 190px 36px minmax(0, 1fr); align-items: center; column-gap: 18px; row-gap: 10px; padding: 12px 24px 16px }
+#ai-sales .sl-th { font-size: 24px; font-weight: 700; line-height: 1.4; color: #7A8095 }
+#ai-sales .sl-to { display: flex; align-items: center; gap: 12px }
+#ai-sales .sl-av { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #AFC3F9 }
+#ai-sales .sl-nm { height: 10px; border-radius: 5px; background: #D5DEF5 }
+#ai-sales .sl-pill { justify-self: start; box-sizing: border-box; padding: 0 14px; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 40px; white-space: nowrap }
+#ai-sales .sl-pill-off { background: #FBEEE6; color: #C4501A }
+#ai-sales .sl-pill-b { background: #E4EBFD; color: #164EEC }
+#ai-sales .sl-pill-l { background: #FFFFFF; box-shadow: inset 0 0 0 2px #AFC3F9; color: #164EEC }
+#ai-sales .sl-pill-g { background: #EDEFF5; color: #7A8095 }
+#ai-sales .sl-arw { width: 30px; height: 20px; background: #AFC3F9 }
+#ai-sales .sl-next { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; line-height: 1.5; color: #141B3A; white-space: nowrap }
+#ai-sales .sl-next-ic { flex: none; width: 26px; height: 26px; color: #164EEC }
+#ai-sales .sl-next-off, #ai-sales .sl-next-off .sl-next-ic { color: #C4501A }
+
+/* 開発の事例 */
+#ai-sales .sl-case { display: flex; flex-direction: column; justify-content: center; padding: 20px 26px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#ai-sales .sl-case-k { align-self: flex-start; padding: 2px 14px; background: #EEF3FE; border-radius: 6px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC }
+#ai-sales .sl-case-h { margin-top: 14px; display: flex; align-items: center; gap: 18px }
+#ai-sales .sl-case-t { font-size: 30px; font-weight: 700; line-height: 1.35; color: #141B3A }
+#ai-sales .sl-case-s { margin-top: 2px; font-size: 24px; line-height: 1.4; color: #7A8095 }
+#ai-sales .sl-m { margin-top: 18px; display: flex; align-items: center; gap: 12px }
+#ai-sales .sl-m + .sl-m { margin-top: 12px }
+#ai-sales .sl-m-k { flex: none; width: 200px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #444B60 }
+#ai-sales .sl-chips { display: flex; gap: 8px }
+#ai-sales .sl-chip { padding: 0 14px; background: #E4EBFD; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 42px; color: #164EEC; white-space: nowrap }
+#ai-sales .sl-chip-off { background: #FBEEE6; color: #C4501A }
+
+
+/* ── au-faq ── */
+/* AI活用 08 社内の問い合わせへの回答：左に社内ヘルプのチャット（出典付きの回答と、担当部署への引き継ぎ）、
+   右に問い合わせの流れ（資料にある質問はその場で回答、ない質問だけ担当部署へ。担当部署の回答は資料に追記）。
+   色：社員＝青、AI＝紫、資料・出典＝琥珀、その場で回答＝緑、担当部署＝橙、追記＝青緑 */
+#au-faq .fq-body { position: relative; flex: none; margin-top: 28px; height: 540px }
+
+/* ── 左：チャットの画面 ── */
+#au-faq .fq-app { position: absolute; left: 0; top: 0; box-sizing: border-box; width: 1000px; height: 540px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-faq .fq-bar { flex: none; height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #F4F1FD; border-bottom: 2px solid #E6DFFA }
+#au-faq .fq-bar-av { width: 40px; height: 40px; display: grid; place-items: center; background: #6B4BD8; border-radius: 50% }
+#au-faq .fq-bar-ic { width: 24px; height: 24px; color: #FAFBFF }
+#au-faq .fq-bar-t { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A }
+#au-faq .fq-bar-s { margin-left: 6px; padding-left: 18px; border-left: 2px solid #DCD3F7; font-size: 24px; line-height: 1; color: #7A8095 }
+#au-faq .fq-ex { margin-left: auto; padding: 3px 16px; background: #FFFFFF; border: 2px solid #B4B9C8; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #7A8095 }
+
+#au-faq .fq-log { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 18px 26px 0 }
+#au-faq .fq-q { display: flex; align-items: flex-end; justify-content: flex-end; gap: 12px }
+#au-faq .fq-q-say { padding: 11px 20px; background: #164EEC; border-radius: 18px 18px 4px 18px; font-size: 24px; line-height: 1.45; color: #FAFBFF; white-space: nowrap }
+#au-faq .fq-me { flex: none; width: 46px; height: 46px; display: grid; place-items: center; background: #0C8A94; border-radius: 50%; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-faq .fq-me2 { background: #0A87C0 }
+#au-faq .fq-a { display: flex; align-items: flex-start; gap: 12px }
+#au-faq .fq-ai { flex: none; width: 46px; height: 46px; display: grid; place-items: center; background: #6B4BD8; border-radius: 50% }
+#au-faq .fq-ai-ic { width: 26px; height: 26px; color: #FAFBFF }
+#au-faq .fq-a-box { position: relative; padding: 12px 20px 14px; background: #FFFFFF; border: 2px solid #DCD3F7; border-radius: 4px 18px 18px 18px }
+#au-faq .fq-a-say { display: flex; align-items: center; font-size: 24px; line-height: 1.5; color: #141B3A; white-space: nowrap }
+#au-faq .fq-a-box > .fq-a-say { display: block }
+#au-faq .fq-src { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 2px dotted #DCD3F7 }
+#au-faq .fq-src-k { margin-right: 4px; font-size: 24px; font-weight: 700; line-height: 1; color: #7A8095 }
+#au-faq .fq-doc { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; background: #FBF1DF; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.2; color: #141B3A; white-space: nowrap }
+#au-faq .fq-doc-ic { width: 24px; height: 24px; color: #B06A00 }
+#au-faq .fq-doc-p { margin-left: 4px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-weight: 600; color: #B06A00 }
+#au-faq .fq-a-hand { border-color: #F2CDB8; background: #FDF4EE }
+#au-faq .fq-a-hand .fq-a-say { display: flex }
+#au-faq .fq-hand { flex: none; width: 34px; height: 34px; margin-right: 12px; display: grid; place-items: center; background: #D4612A; border-radius: 50% }
+#au-faq .fq-hand-ic { width: 20px; height: 20px; color: #FAFBFF }
+
+/* 入力の欄とよくある質問 */
+#au-faq .fq-input { flex: none; height: 72px; display: flex; align-items: center; gap: 10px; padding: 0 22px; border-top: 2px solid #EEF3FE; background: #FAFBFF }
+#au-faq .fq-sug { padding: 4px 14px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 999px; font-size: 24px; line-height: 1.3; color: #444B60; white-space: nowrap }
+#au-faq .fq-field { flex: 1; height: 48px; margin-left: 8px; display: flex; align-items: center; padding: 0 10px 0 18px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#au-faq .fq-field p { font-size: 24px; line-height: 1; color: #B4B9C8 }
+#au-faq .fq-send { width: 28px; height: 28px; margin-left: auto; color: #164EEC }
+
+/* 返答を書いている間の点（動いているときだけ） */
+#au-faq .fq-typing { position: absolute; left: 20px; top: 22px; display: flex; gap: 8px; opacity: 0 }
+#au-faq .fq-typing i { width: 12px; height: 12px; border-radius: 50%; background: #B9A8EE }
+
+/* ── 右：問い合わせの流れ ── */
+#au-faq .fq-flow { position: absolute; left: 1040px; top: 0; width: 624px; height: 540px }
+#au-faq .fq-svg { position: absolute; left: 0; top: 0 }
+#au-faq .fq-node { position: absolute; box-sizing: border-box; display: grid; place-items: center; border-radius: 50% }
+#au-faq .fq-n-ic { width: 32px; height: 32px }
+#au-faq .fq-n-q { left: 66px; top: 26px; width: 68px; height: 68px; background: #FFFFFF; border: 3px solid #164EEC; color: #164EEC }
+#au-faq .fq-n-ai { left: 56px; top: 156px; width: 88px; height: 88px; background: #6B4BD8; color: #FAFBFF }
+#au-faq .fq-n-ai .fq-n-ic { width: 42px; height: 42px }
+#au-faq .fq-n-ok { left: 66px; top: 378px; width: 68px; height: 68px; background: #138A5B; color: #FAFBFF }
+#au-faq .fq-n-hand { left: 366px; top: 378px; width: 68px; height: 68px; background: #D4612A; color: #FAFBFF }
+#au-faq .fq-lb { position: absolute; font-size: 24px; font-weight: 700; line-height: 1.3; white-space: nowrap; color: #141B3A }
+#au-faq .fq-lb-q { left: 152px; top: 44px }
+#au-faq .fq-lb-find { left: 172px; top: 212px; font-weight: 400; color: #8A5A0B }
+#au-faq .fq-lb-ok { left: 100px; top: 458px; transform: translateX(-50%); color: #138A5B }
+#au-faq .fq-lb-hand { left: 400px; top: 458px; transform: translateX(-50%); color: #D4612A }
+#au-faq .fq-depts { position: absolute; left: 400px; top: 498px; transform: translateX(-50%); display: flex; gap: 8px }
+#au-faq .fq-dept { padding: 2px 12px; background: #FFFFFF; border: 2px solid #F2CDB8; border-radius: 6px; font-size: 24px; line-height: 1.3; color: #444B60 }
+#au-faq .fq-dept-on { background: #D4612A; border-color: #D4612A; font-weight: 700; color: #FAFBFF }
+
+/* 社内の資料 */
+#au-faq .fq-lib { position: absolute; left: 300px; top: 104px; box-sizing: border-box; width: 324px; padding: 6px 0; background: #FFFFFF; border: 2px solid #EBD9B4; border-radius: 10px; overflow: hidden }
+#au-faq .fq-lib-row { position: relative; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 24px; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-faq .fq-lib-ic { width: 24px; height: 24px; color: #B06A00 }
+#au-faq .fq-lib-hit { background: #FBF1DF; font-weight: 700 }
+#au-faq .fq-lib-new { margin-top: 6px; border-top: 2px dashed #9BD3D8; background: #E7F5F6; font-weight: 700 }
+#au-faq .fq-lib-new .fq-lib-ic { color: #0C8A94 }
+#au-faq .fq-add { margin-left: auto; padding: 1px 10px; background: #0C8A94; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #FAFBFF }
+
+/* 流れる点 */
+#au-faq .fq-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50% }
+#au-faq .fq-dot-g { background: #138A5B }
+#au-faq .fq-dot-o { background: #D4612A }
+#au-faq .fq-dot ~ .fq-node { z-index: 1 }
+
+/* ── 動き ── */
+/* 返答を書いている間の点が出て、文が出ると消える */
+#au-faq.is-active .fq-typing { animation: au-faq-typing 1.2s linear both }
+#au-faq.is-active .fq-typing i { animation: au-faq-bounce .6s ease-in-out infinite }
+#au-faq.is-active .fq-typing i:nth-child(2) { animation-delay: .15s }
+#au-faq.is-active .fq-typing i:nth-child(3) { animation-delay: .3s }
+@keyframes au-faq-typing { 0%, 66% { opacity: 0 } 70%, 94% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes au-faq-bounce { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+/* 出典に挙がった資料が、右の一覧でも光る */
+#au-faq.is-active .fq-lib-hit { animation: au-faq-hit 1s ease both 1450ms }
+@keyframes au-faq-hit { 0% { background: #FFFFFF } 45% { background: #F6DFB4 } 100% { background: #FBF1DF } }
+#au-faq.is-active .fq-lib-hit:nth-child(2) { animation-delay: 1550ms }
+/* 引き継いだ先の部署が橙になる */
+#au-faq.is-active .fq-dept-on { animation: au-faq-dept .5s ease both 2150ms }
+@keyframes au-faq-dept { from { background: #FFFFFF; border-color: #F2CDB8; color: #444B60 } }
+/* 担当部署の回答が、資料の一覧に追記される */
+#au-faq.is-active .fq-lib-new { animation: au-faq-new .6s var(--ease) both 2400ms }
+@keyframes au-faq-new { from { opacity: 0; transform: translateY(12px) } }
+#au-faq.is-active .fq-add { animation: a-pop .4s var(--ease-back) both 2700ms }
+/* 流れる点は、AI を通り抜けるまでは質問の青。AI の後ろで行き先の色に変わる */
+#au-faq.is-active .fq-dot-g { animation-name: a-travel, au-faq-dot-g }
+#au-faq.is-active .fq-dot-o { animation-name: a-travel, au-faq-dot-o }
+@keyframes au-faq-dot-g { 0%, 38% { background: #164EEC } 42%, 100% { background: #138A5B } }
+@keyframes au-faq-dot-o { 0%, 17% { background: #164EEC } 21%, 100% { background: #D4612A } }
+
+
+/* ── 04-ai ── */
+/* 02 支援内容：社内AI（RAG）の活用の例（段階ごとに色を分ける。末尾の色分けを参照）。上の段で知識を保管庫に入れ、下の段で質問が確認・検索・AIを通って、根拠つきの回答になる。
+   回答から保管庫へは点線（担当者の確認後に更新）。下の段は 5 秒ごとにくり返す */
+#ai .ai-body { margin-top: 24px; display: flex; gap: 28px; height: 496px; flex: none }
+#ai .ai-flow { position: relative; flex: none; width: 1236px; height: 496px; overflow: hidden; background: #EEF3FE; border-radius: 8px }
+#ai .ai-svg { position: absolute; left: 0; top: 0 }
+
+/* 段の札 */
+#ai .ai-tag { position: absolute; left: 28px; padding: 2px 16px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #164EEC }
+#ai .ai-tag-prep { top: 18px }
+#ai .ai-tag-use { top: 240px }
+
+/* 事前の準備 */
+#ai .ai-src { position: absolute; left: 28px; top: 72px; width: 160px; display: flex; flex-direction: column; gap: 8px }
+#ai .ai-chip { box-sizing: border-box; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 10px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#ai .ai-chip p { font-size: 24px; font-weight: 700; line-height: 1.4 }
+#ai .ai-chip-ic { flex: none; width: 26px; height: 26px; color: #164EEC }
+#ai .ai-vault { position: absolute; left: 474px; top: 102px; box-sizing: border-box; width: 230px; height: 76px; display: flex; align-items: center; justify-content: center; gap: 10px; background: #FFFFFF; border: 3px solid #AFC3F9; border-radius: 10px }
+#ai .ai-vault-ic { width: 36px; height: 36px; color: #164EEC }
+#ai .ai-vault-t { font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#ai .ai-back { position: absolute; left: 776px; top: 122px; padding: 0 14px; background: #EEF3FE; font-size: 24px; font-weight: 700; line-height: 36px; color: #164EEC }
+
+/* 丸のノード */
+#ai .ai-node { position: absolute; box-sizing: border-box; width: 84px; height: 84px; display: grid; place-items: center; background: #FFFFFF; border: 3px solid #AFC3F9; border-radius: 50% }
+#ai .ai-node-main { background: #164EEC; border-color: #164EEC }
+#ai .ai-ic { width: 40px; height: 40px; color: #164EEC }
+#ai .ai-ic-w { color: #FAFBFF }
+#ai .ai-n-approve { left: 298px; top: 98px }
+#ai .ai-n-shield { left: 298px; top: 310px }
+#ai .ai-n-search { left: 547px; top: 310px }
+#ai .ai-n-ai { left: 796px; top: 310px }
+#ai .ai-phone { position: absolute; left: 76px; top: 302px; width: 68px; height: 100px }
+#ai .ai-phone svg { display: block }
+#ai .ai-badge { position: absolute; left: 355px; top: 307px; box-sizing: border-box; width: 30px; height: 30px; display: grid; place-items: center; background: #164EEC; border: 3px solid #EEF3FE; border-radius: 50% }
+#ai .ai-badge-ic { width: 16px; height: 16px; color: #FAFBFF }
+#ai .ai-badge-ic svg { stroke-width: 3.4 }
+#ai .ai-label { position: absolute; top: 404px; font-size: 24px; font-weight: 700; line-height: 1.5; text-align: center; color: #141B3A; white-space: nowrap }
+#ai .ai-l-approve { left: 240px; top: 192px; width: 200px }
+#ai .ai-l-phone { left: 10px; width: 200px }
+#ai .ai-l-shield { left: 240px; width: 200px }
+#ai .ai-l-search { left: 489px; width: 200px }
+#ai .ai-l-ai { left: 738px; width: 200px }
+
+/* 回答の札 */
+#ai .ai-ans { position: absolute; left: 978px; top: 232px; box-sizing: border-box; width: 234px; padding: 16px 20px 18px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 10px }
+#ai .ai-ans-h p { font-size: 24px; font-weight: 700; line-height: 1.5 }
+#ai .ai-ans-h { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; line-height: 1.5; color: #164EEC }
+#ai .ai-ans-ic { width: 26px; height: 26px }
+#ai .ai-ans-lines { margin-top: 8px; display: flex; flex-direction: column; gap: 8px }
+#ai .ai-ans-lines span { display: block; height: 8px; border-radius: 4px; background: #D5DEF5 }
+#ai .ai-ans-lines span + span { width: 72% }
+#ai .ai-ans-list { margin-top: 12px; display: flex; flex-direction: column; gap: 6px }
+#ai .ai-item { display: flex; align-items: center; gap: 10px }
+#ai .ai-item p { font-size: 24px; font-weight: 700; line-height: 1.5; color: #141B3A }
+#ai .ai-ck { flex: none; width: 28px; height: 28px; display: grid; place-items: center; background: #164EEC; border-radius: 50% }
+#ai .ai-ck-ic { width: 17px; height: 17px; color: #FAFBFF }
+#ai .ai-ck-ic svg { stroke-width: 3.4 }
+
+/* 3 つの考え方 */
+#ai .ai-ideas { flex: 1; display: flex; flex-direction: column; gap: 16px }
+#ai .ai-idea { flex: 1; display: flex; align-items: center; gap: 18px; padding: 16px 24px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#ai .ai-idea .tile { width: 56px; height: 56px }
+#ai .ai-idea .tile-ic { width: 32px; height: 32px }
+#ai .ai-idea-t { font-size: 28px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#ai .ai-idea-d { margin-top: 4px; font-size: 24px; line-height: 1.5; color: #444B60 }
+
+/* 動いているときだけの物 */
+#ai .ai-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .18); offset-rotate: 0deg; offset-distance: 100%; opacity: 0 }
+#ai .ai-doc { position: absolute; width: 30px; height: 38px }
+#ai .ai-doc svg { display: block }
+#ai .ai-doc1 { left: 572px; top: 126px }
+#ai .ai-doc2 { left: 580px; top: 130px }
+#ai .ai-ring { position: absolute; box-sizing: border-box; width: 100px; height: 100px; border: 3px solid #164EEC; border-radius: 50%; opacity: 0 }
+#ai .ai-ring-shield { left: 290px; top: 302px }
+#ai .ai-ring-search { left: 539px; top: 302px }
+#ai .ai-ring-ai { left: 796px; top: 310px; width: 84px; height: 84px }
+#ai .ai-ans-ring { position: absolute; inset: -8px; border: 3px solid #164EEC; border-radius: 14px; opacity: 0; pointer-events: none }
+
+/* ── くり返す動き（5 秒）：入力 → 送信 → 確認 → 資料が下りて検索 → AI → 回答のチェック ── */
+#ai.is-active .ai-loop { animation-duration: 5s; animation-timing-function: linear; animation-iteration-count: infinite; animation-fill-mode: both; animation-delay: .6s }
+#ai.is-active .ai-type { animation-name: ai-type; transform-box: fill-box; transform-origin: left center }
+@keyframes ai-type { 0% { transform: scaleX(0); opacity: 1 } 5% { transform: scaleX(1); opacity: 1 } 6%, 100% { transform: scaleX(1); opacity: 0 } }
+#ai.is-active .ai-q { animation-name: ai-q; transform-box: fill-box; transform-origin: 85% 100% }
+@keyframes ai-q { 0%, 6% { opacity: 0; transform: scale(.3) } 8% { opacity: 1; transform: scale(1.08) } 9.5%, 88% { opacity: 1; transform: scale(1) } }
+#ai.is-active .ai-dot { animation-name: ai-dot }
+@keyframes ai-dot {
+  0%, 8% { offset-distance: 0%; opacity: 0 } 8.5% { opacity: 1 }
+  12%, 14% { offset-distance: 23.7% } 19%, 22% { offset-distance: 53.5% } 27%, 29% { offset-distance: 83.3% }
+  32% { offset-distance: 100%; opacity: 1 } 32.5%, 100% { offset-distance: 100%; opacity: 0 }
+}
+#ai.is-active .ai-ring-shield { animation-name: ai-ring-shield }
+@keyframes ai-ring-shield { 0%, 11.5% { opacity: 0 } 13% { opacity: 1 } 17%, 100% { opacity: 0 } }
+#ai.is-active .ai-badge { animation-name: ai-badge }
+@keyframes ai-badge { 0%, 12.5% { transform: scale(0); opacity: 1 } 14.5% { transform: scale(1.2) } 16%, 88% { transform: scale(1); opacity: 1 } }
+#ai.is-active .ai-doc1 { animation-name: ai-doc1 }
+@keyframes ai-doc1 { 0%, 10% { transform: translateY(0); opacity: 0 } 10.2% { opacity: 1 } 12% { transform: translateY(28px) } 16% { transform: translateY(155px) } 19% { transform: translateY(200px); opacity: 1 } 19.5%, 100% { transform: translateY(200px); opacity: 0 } }
+#ai.is-active .ai-doc2 { animation-name: ai-doc2 }
+@keyframes ai-doc2 { 0%, 12.5% { transform: translateY(0); opacity: 0 } 12.7% { opacity: 1 } 14.5% { transform: translateY(28px) } 18.5% { transform: translateY(155px) } 21.5% { transform: translateY(200px); opacity: 1 } 22%, 100% { transform: translateY(200px); opacity: 0 } }
+#ai.is-active .ai-ring-search { animation-name: ai-ring-search }
+@keyframes ai-ring-search { 0%, 18.5% { opacity: 0 } 20% { opacity: 1 } 24%, 100% { opacity: 0 } }
+#ai.is-active .ai-ring-ai { animation-name: ai-ring-ai }
+@keyframes ai-ring-ai { 0%, 27% { opacity: 0; transform: scale(1) } 28% { opacity: .8; transform: scale(1) } 35%, 100% { opacity: 0; transform: scale(1.5) } }
+#ai.is-active .ai-ans-ring { animation-name: ai-ans-ring }
+@keyframes ai-ans-ring { 0%, 31.5% { opacity: 0 } 33% { opacity: 1 } 40%, 100% { opacity: 0 } }
+#ai.is-active .ai-ans-lines span { animation-name: ai-lines; transform-origin: left center }
+#ai.is-active .ai-ans-lines span + span { animation-delay: .7s }
+@keyframes ai-lines { 0%, 32% { transform: scaleX(0); opacity: 1 } 36%, 88% { transform: scaleX(1); opacity: 1 } }
+#ai.is-active .ai-ck1 { animation-name: ai-ck1 }
+#ai.is-active .ai-ck2 { animation-name: ai-ck2 }
+#ai.is-active .ai-ck3 { animation-name: ai-ck3 }
+@keyframes ai-ck1 { 0%, 33% { transform: scale(0); opacity: 1 } 35% { transform: scale(1.25) } 36.5%, 88% { transform: scale(1); opacity: 1 } }
+@keyframes ai-ck2 { 0%, 36.5% { transform: scale(0); opacity: 1 } 38.5% { transform: scale(1.25) } 40%, 88% { transform: scale(1); opacity: 1 } }
+@keyframes ai-ck3 { 0%, 40% { transform: scale(0); opacity: 1 } 42% { transform: scale(1.25) } 43.5%, 88% { transform: scale(1); opacity: 1 } }
+#ai.is-active .ai-li1 { animation-name: ai-li1 }
+#ai.is-active .ai-li2 { animation-name: ai-li2 }
+#ai.is-active .ai-li3 { animation-name: ai-li3 }
+@keyframes ai-li1 { 0%, 33% { color: #B4B9C8 } 35%, 88% { color: #141B3A } }
+@keyframes ai-li2 { 0%, 36.5% { color: #B4B9C8 } 38.5%, 88% { color: #141B3A } }
+@keyframes ai-li3 { 0%, 40% { color: #B4B9C8 } 42%, 88% { color: #141B3A } }
+/* 動きを減らす設定では、くり返しを止めて動き終わった姿を見せる */
+@media (prefers-reduced-motion: reduce) { #ai .ai-loop { animation-name: none !important } }
+
+/* 回答と質問は一度出したら残す（流れる点・資料・波紋だけがくり返す） */
+#ai.is-active .ai-q, #ai.is-active .ai-badge, #ai.is-active .ai-ans-lines span, #ai.is-active .ai-ck1, #ai.is-active .ai-ck2, #ai.is-active .ai-ck3, #ai.is-active .ai-li1, #ai.is-active .ai-li2, #ai.is-active .ai-li3 { animation-iteration-count: 1 }
+
+/* 色分け：事前の準備は橙、知識の保管庫と検索は紫、利用者と権限の確認は緑、AI と回答は青 */
+#ai .ai-tag-prep { border-color: #F0C9A6; color: #C9600E }
+#ai .ai-chip { border-color: #F0C9A6 }
+#ai .ai-chip-ic { color: #C9600E }
+#ai .ai-n-approve { border-color: #F0C9A6 }
+#ai .ai-n-approve .ai-ic { color: #C9600E }
+#ai .ai-vault { border-color: #C6BBF0 }
+#ai .ai-vault-ic { color: #6B4BD8 }
+#ai .ai-back { color: #6B4BD8 }
+#ai .ai-n-search { border-color: #C6BBF0 }
+#ai .ai-n-search .ai-ic { color: #6B4BD8 }
+#ai .ai-ring-search { border-color: #6B4BD8 }
+#ai .ai-n-shield { border-color: #A8DCC2 }
+#ai .ai-n-shield .ai-ic { color: #138A5B }
+#ai .ai-badge { background: #138A5B }
+#ai .ai-ring-shield { border-color: #138A5B }
+
+
+/* ── au-data ── */
+/* AI活用 10：数字への質問とレポート。左に社内データへの質問の画面（上に質問の欄ともとにするデータ、下に AI の答え：
+   前年と今年の売上の棒・下回った商品の表・ひとこと）。右に月次レポートの下書き（AI が作成 → 担当者が確認して共有）。
+   動き：質問が打ち込まれ、棒が伸び、表とひとことが出て、答えの札がレポートの「前年を下回った商品」へ移る */
+#au-data .dt-body { position: relative; flex: none; margin-top: 28px; height: 548px; display: flex; gap: 28px }
+
+/* ── 質問の画面 ── */
+#au-data .dt-app { flex: none; width: 1064px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-data .dt-bar { flex: none; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #141B3A }
+#au-data .dt-bar-ic { width: 28px; height: 28px; color: #AFC3F9 }
+#au-data .dt-bar-t { flex: 1; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#au-data .dt-ex { padding: 3px 16px; border: 2px solid rgba(250, 251, 255, .5); border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #FAFBFF }
+
+#au-data .dt-ask { flex: none; display: flex; align-items: center; gap: 16px; padding: 18px 24px 16px }
+#au-data .dt-q { flex: 1; height: 68px; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 8px 0 20px; background: #FFFFFF; border: 2px solid #164EEC; border-radius: 10px; box-shadow: 0 0 0 5px #E4EBFD }
+#au-data .dt-q-ic { flex: none; width: 28px; height: 28px; color: #7A8095 }
+#au-data .dt-q-t { flex: 1; font-size: 28px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-data .dt-send { flex: none; width: 50px; height: 50px; display: grid; place-items: center; background: #164EEC; border-radius: 8px }
+#au-data .dt-send-ic { width: 26px; height: 26px; color: #FAFBFF }
+#au-data .dt-src { flex: none; display: flex; flex-direction: column; gap: 6px }
+#au-data .dt-src-k { margin-right: 4px; font-size: 24px; line-height: 1.4; color: #7A8095 }
+#au-data .dt-chip { display: flex; align-items: center; gap: 8px; height: 34px; box-sizing: border-box; padding: 0 14px 0 12px; background: #E3F4F5; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #0C8A94; white-space: nowrap }
+#au-data .dt-chip-ic { width: 24px; height: 24px; color: #0C8A94 }
+
+/* AI の答え */
+#au-data .dt-ans { flex: 1; display: flex; gap: 18px; padding: 16px 24px 16px; background: #F7F9FE; border-top: 2px solid #E4E8F2 }
+#au-data .dt-ai { flex: none; width: 48px; height: 48px; display: grid; place-items: center; background: #6B4BD8; border-radius: 50% }
+#au-data .dt-ai-ic { width: 26px; height: 26px; color: #FAFBFF }
+#au-data .dt-res { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px }
+#au-data .dt-grid { flex: 1; display: flex; gap: 18px }
+
+#au-data .dt-chart { flex: none; width: 588px; box-sizing: border-box; padding: 12px 22px 10px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#au-data .dt-ch-h { display: flex; align-items: center; justify-content: space-between }
+#au-data .dt-ch-t { font-size: 24px; font-weight: 700; line-height: 1.5; color: #141B3A }
+#au-data .dt-lg { display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 1.5; color: #7A8095 }
+#au-data .dt-lg-m { width: 18px; height: 18px; border-radius: 4px }
+#au-data .dt-lg-p { background: #C9D4F2 }
+#au-data .dt-lg-c { margin-left: 10px; background: #164EEC }
+#au-data .dt-svg { display: block; margin-top: 8px }
+#au-data .dt-x { display: grid; grid-template-columns: repeat(5, 108px); margin-top: 2px }
+#au-data .dt-x p { font-size: 24px; line-height: 1.4; text-align: center; color: #444B60 }
+#au-data .dt-x .dt-x-dn { font-weight: 700; color: #CF4468 }
+
+#au-data .dt-tbl { flex: 1; box-sizing: border-box; display: flex; flex-direction: column; padding: 12px 20px 14px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#au-data .dt-tb-h { display: flex; align-items: baseline; justify-content: space-between }
+#au-data .dt-tb-t { font-size: 24px; font-weight: 700; line-height: 1.5; color: #141B3A }
+#au-data .dt-unit { font-size: 24px; line-height: 1.5; color: #7A8095 }
+#au-data .dt-tr { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; align-items: center; height: 56px; border-bottom: 2px dotted #C9D4F2 }
+#au-data .dt-tr:nth-last-child(2) { border-bottom: 0 }
+#au-data .dt-raw { margin-top: auto; display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #0C8A94; white-space: nowrap }
+#au-data .dt-raw-ic { width: 24px; height: 24px; color: #0C8A94 }
+#au-data .dt-tr p { font-size: 24px; line-height: 1; text-align: right; color: #141B3A; font-variant-numeric: tabular-nums }
+#au-data .dt-tr p:first-child { text-align: left }
+#au-data .dt-th { margin-top: 6px; height: 44px; border-bottom: 2px solid #D5DEF5 }
+#au-data .dt-th p { color: #7A8095 }
+#au-data .dt-nm { font-weight: 700 }
+#au-data .dt-tr .dt-df { font-weight: 700; color: #CF4468 }
+
+#au-data .dt-say { display: flex; align-items: center; gap: 16px }
+#au-data .dt-cm { flex: 1; min-width: 0; height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 18px; background: #F0ECFC; border-radius: 10px }
+#au-data .dt-cm-ic { flex: none; width: 28px; height: 28px; color: #6B4BD8 }
+#au-data .dt-cm-t { font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-data .dt-add { flex: none; height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 20px 0 16px; background: #FFFFFF; border: 2px solid #6B4BD8; border-radius: 10px; font-size: 24px; font-weight: 700; line-height: 1; color: #6B4BD8; white-space: nowrap }
+#au-data .dt-add-ic { width: 26px; height: 26px; color: #6B4BD8 }
+
+/* ── 月次レポートの下書き ── */
+#au-data .dt-rep { position: relative; flex: 1; margin-right: 8px; box-sizing: border-box; display: flex; flex-direction: column; padding: 22px 30px 20px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px; box-shadow: 8px 8px 0 -2px #E4E8F2, 8px 8px 0 0 #D5DEF5 }
+#au-data .dt-rp-h { display: flex; align-items: center; gap: 14px }
+#au-data .dt-rp-t { flex: 1; font-size: 30px; font-weight: 700; line-height: 1.3; color: #141B3A; white-space: nowrap }
+#au-data .dt-draft { padding: 2px 14px; background: #FDF3E1; border: 2px solid #B06A00; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #B06A00 }
+#au-data .dt-by { margin-top: 6px; display: flex; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 2px solid #E4E8F2; font-size: 24px; line-height: 1.4; color: #7A8095 }
+#au-data .dt-by-ic { width: 22px; height: 22px; color: #6B4BD8 }
+#au-data .dt-sec { margin-top: 12px; display: flex; flex-direction: column; gap: 10px }
+#au-data .dt-sec-t { font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#au-data .dt-trend { display: block }
+#au-data .dt-ln { display: block; height: 10px; border-radius: 5px; background: #E4E8F2 }
+#au-data .dt-slot { height: 64px; box-sizing: border-box; border: 2px dashed #C9C0F0; border-radius: 8px }
+#au-data .dt-put { height: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #F0ECFC; border-radius: 6px }
+#au-data .dt-put svg { flex: none; display: block }
+#au-data .dt-put-t { flex: none; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#au-data .dt-ln-in { flex: 1; background: #DCD4F7 }
+#au-data .dt-ok { margin-top: auto; display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 2px solid #E4E8F2 }
+#au-data .dt-ok-av { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: #E2F3EB; border-radius: 50% }
+#au-data .dt-ok-ic { width: 26px; height: 26px; color: #138A5B }
+#au-data .dt-ok-t { flex: 1; font-size: 24px; font-weight: 700; line-height: 1; color: #444B60; white-space: nowrap }
+#au-data .dt-ok-b { display: flex; align-items: center; gap: 8px; height: 52px; box-sizing: border-box; padding: 0 20px 0 16px; background: #138A5B; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF; white-space: nowrap }
+#au-data .dt-ok-bi { width: 24px; height: 24px; color: #FAFBFF }
+#au-data .dt-ok-bi svg { stroke-width: 3 }
+
+/* 移っていく札（ふだんは見えない） */
+#au-data .dt-fly { position: absolute; left: 0; top: 0; --fx0: 871px; --fy0: 474px; --fx1: 1130px; --fy1: 312px; width: 90px; height: 56px; box-sizing: border-box; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #6B4BD8; border-radius: 8px; opacity: 0; pointer-events: none }
+
+/* ── 動き ── */
+/* 質問が打ち込まれ、送信される */
+#au-data.is-active .dt-q-t { animation: au-data-type .75s steps(18, end) 450ms both }
+@keyframes au-data-type { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
+#au-data.is-active .dt-send { animation: au-data-press .35s ease 1150ms both }
+@keyframes au-data-press { 50% { transform: scale(.82); background: #0F3BB8 } }
+/* 棒が下から伸びる */
+#au-data.is-active .dt-col { transform-box: fill-box; transform-origin: center bottom; animation: au-data-grow .55s var(--ease) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes au-data-grow { from { transform: scaleY(0) } }
+/* ひとことは左から書かれる */
+#au-data.is-active .dt-cm-t { animation: au-data-type .6s steps(22, end) 1950ms both }
+/* レポートに追加 → 札がレポートへ移り、枠が埋まる */
+#au-data.is-active .dt-add { animation: a-pop .4s var(--ease-back) 2000ms both, au-data-tap .3s ease 2300ms }
+@keyframes au-data-tap { 50% { transform: scale(.92); background: #F0ECFC } }
+#au-data.is-active .dt-fly { animation: au-data-fly .6s cubic-bezier(.45, 0, .3, 1) 2350ms both }
+@keyframes au-data-fly {
+  0% { opacity: 0; transform: translate(var(--fx0), var(--fy0)) scale(.8) }
+  12% { opacity: 1 }
+  88% { opacity: 1 }
+  100% { opacity: 0; transform: translate(var(--fx1), var(--fy1)) scale(.9) }
+}
+#au-data.is-active .dt-put { animation: au-data-in .35s var(--ease) 2850ms both }
+@keyframes au-data-in { from { opacity: 0; transform: scale(.94) } }
+
+
+/* ── au-start ── */
+/* AI活用 06 進め方（始め方と情報の扱い）：左に 4 つのステップを横の流れで。01（業務の洗い出しと選定）だけ大きく、
+   洗い出しの表から最初に試す業務を選ぶ所を見せる。02〜04 は道の上の駅として小さな図と説明。右に情報の扱いの盾。
+   色：ステップ＝青、手間＝琥珀、AI の働き＝橙、担当者の確認・直した行＝緑、直す前＝ローズ、
+   渡す情報＝青緑、見られる人＝紫 */
+#au-start .st-body { position: relative; flex: none; margin-top: 36px; height: 540px }
+
+/* 道 */
+#au-start .st-track { position: absolute; left: 0; top: 0 }
+#au-start .st-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #164EEC }
+
+/* 番号の丸 */
+#au-start .st-no { position: absolute; left: 0; top: 20px; box-sizing: border-box; width: 52px; height: 52px; display: grid; place-items: center; background: #FFFFFF; border: 3px solid #164EEC; border-radius: 50%; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: #164EEC }
+#au-start .st-no-on { left: 22px; top: 18px; background: #164EEC; color: #FAFBFF }
+
+/* ── STEP 01（大きく） ── */
+#au-start .st-one { position: absolute; left: 0; top: 0; box-sizing: border-box; width: 470px; height: 540px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-start .st-one-t { position: absolute; left: 92px; top: 29px; font-size: 30px; font-weight: 700; line-height: 1.1; color: #141B3A; white-space: nowrap }
+#au-start .st-sheet { position: absolute; left: 20px; top: 128px; box-sizing: border-box; width: 426px; border: 2px solid #E4EBFD; border-radius: 10px; background: #FFFFFF }
+#au-start .st-ex { position: absolute; right: 0; top: -48px; padding: 3px 14px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #7A8095 }
+#au-start .st-th, #au-start .st-tr { position: relative; height: 50px; border-top: 2px solid #EEF3FE }
+#au-start .st-th { height: 44px; border-top: 0; background: #F7F9FE; border-radius: 8px 8px 0 0 }
+#au-start .st-th > p, #au-start .st-tr > p { position: absolute; top: 0; height: 100%; display: flex; align-items: center; font-size: 24px; line-height: 1; white-space: nowrap }
+#au-start .st-th > p { font-weight: 700; color: #7A8095 }
+#au-start .st-c1 { left: 18px }
+#au-start .st-c2 { left: 234px }
+#au-start .st-c3 { left: 298px }
+#au-start .st-tr .st-c1 { font-weight: 700; color: #141B3A }
+#au-start .st-tr .st-c2 { color: #444B60 }
+#au-start .st-load { display: block; height: 14px; border-radius: 7px; background: #E5B870 }
+#au-start .st-tr-on .st-load { background: #B06A00 }
+#au-start .st-hl { position: absolute; inset: 0; background: #EEF3FE }
+#au-start .st-hl::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 5px; border-radius: 0 3px 3px 0; background: #164EEC }
+#au-start .st-tr-on:last-child .st-hl { border-radius: 0 0 8px 8px }
+#au-start .st-tr-on .st-c1 { color: #164EEC }
+#au-start.is-active .st-tr-on .st-c1 { animation: au-start-on .3s linear both; animation-delay: 1.5s }
+@keyframes au-start-on { from { color: #141B3A } }
+#au-start .st-ok { position: absolute; right: 12px; top: 11px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #164EEC }
+#au-start .st-ok-ic { width: 20px; height: 20px; color: #FAFBFF }
+#au-start .st-one-d { position: absolute; left: 22px; top: 444px; font-size: 24px; line-height: 1.5; color: #444B60 }
+
+/* ── STEP 02〜04（道の上の駅） ── */
+#au-start .st-step { position: absolute; top: 0; width: 226px; height: 540px }
+#au-start .st-mini { position: absolute; left: 0; top: 104px; box-sizing: border-box; width: 226px; height: 254px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-start .st-mini-svg { position: absolute; left: -2px; top: 10px }
+#au-start .st-t { position: absolute; left: 0; top: 384px; font-size: 26px; font-weight: 700; line-height: 1.3; color: #141B3A; white-space: nowrap }
+#au-start .st-d { position: absolute; left: 0; top: 426px; font-size: 24px; line-height: 1.5; color: #444B60; white-space: nowrap }
+
+/* 02：AI が読んで欄を埋め、担当者が確かめる */
+#au-start .st-ai { position: absolute; left: 93px; top: 42px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #D4612A }
+#au-start .st-ai-ic { width: 22px; height: 22px; color: #FAFBFF }
+#au-start .st-check { position: absolute; left: 12px; top: 170px; height: 50px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 999px; background: #E6F4EE; font-size: 24px; font-weight: 700; line-height: 1; color: #138A5B; white-space: nowrap }
+#au-start .st-check-ic { width: 28px; height: 28px; color: #138A5B }
+
+/* 03：現場の声で一行を直す */
+#au-start .st-old { opacity: 0 }
+#au-start.is-active .st-old { animation: au-start-out 1s linear both; animation-delay: 1.1s }
+@keyframes au-start-out { 0%, 70% { opacity: 1 } 100% { opacity: 0 } }
+#au-start .st-voice { position: absolute; left: 14px; top: 172px; display: flex; align-items: center; gap: 10px }
+#au-start .st-voice-av { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #F1EDFC }
+#au-start .st-voice-ic { width: 28px; height: 28px; color: #6B4BD8 }
+#au-start .st-voice-b { position: relative; height: 40px; box-sizing: border-box; display: flex; align-items: center; gap: 7px; padding: 0 16px; background: #FFFFFF; border: 2px solid #D9D0F5; border-radius: 20px }
+#au-start .st-voice-b i { width: 8px; height: 8px; border-radius: 50%; background: #6B4BD8 }
+#au-start .st-loop { position: absolute; left: 160px; top: 124px; box-sizing: border-box; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #FFFFFF; border: 3px solid #138A5B }
+#au-start .st-loop-ic { width: 26px; height: 26px; color: #138A5B }
+#au-start.is-active .st-loop-ic { animation: au-start-spin .9s cubic-bezier(.3, .7, .3, 1) both; animation-delay: 1.75s }
+@keyframes au-start-spin { from { transform: rotate(-200deg) } }
+
+/* 04：ほかの業務へ枝分かれ */
+#au-start .st-tile { position: absolute; width: 56px; height: 56px; display: grid; place-items: center; box-sizing: border-box; border-radius: 12px }
+#au-start .st-tile-ic { width: 30px; height: 30px }
+#au-start .st-tile-src { background: #164EEC }
+#au-start .st-tile-src .st-tile-ic { color: #FAFBFF }
+#au-start .st-tile-a { background: #E7F5F6; border: 2px solid #9BD3D8 }
+#au-start .st-tile-a .st-tile-ic { color: #0C8A94 }
+#au-start .st-tile-b { background: #F1EDFC; border: 2px solid #D9D0F5 }
+#au-start .st-tile-b .st-tile-ic { color: #6B4BD8 }
+#au-start .st-tile-c { background: #FBF1E2; border: 2px solid #EBCB94 }
+#au-start .st-tile-c .st-tile-ic { color: #B06A00 }
+
+/* ── 右：情報の扱い ── */
+#au-start .st-guard { position: absolute; left: 1254px; top: 0; box-sizing: border-box; width: 410px; height: 540px; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 12px }
+#au-start .st-guard-hd { position: relative; height: 72px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #141B3A }
+#au-start .st-guard-hd-ic { width: 32px; height: 32px; color: #AFC3F9 }
+#au-start .st-guard-hd-t { font-size: 28px; font-weight: 700; line-height: 1; color: #FAFBFF; white-space: nowrap }
+#au-start .st-rule { position: relative; padding: 22px 20px 22px 96px }
+#au-start .st-rule + .st-rule { border-top: 2px dotted #C9D4F2 }
+#au-start .st-rule-ic { position: absolute; left: 24px; top: 24px; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50% }
+#au-start .st-rule-svg { width: 28px; height: 28px }
+#au-start .st-rule-ic-a { background: #E7F5F6 }
+#au-start .st-rule-ic-a .st-rule-svg { color: #0C8A94 }
+#au-start .st-rule-ic-b { background: #F1EDFC }
+#au-start .st-rule-ic-b .st-rule-svg { color: #6B4BD8 }
+#au-start .st-rule-ic-c { background: #E6F4EE }
+#au-start .st-rule-ic-c .st-rule-svg { color: #138A5B }
+#au-start .st-rule-t { font-size: 26px; font-weight: 700; line-height: 1.3; color: #141B3A; white-space: nowrap }
+#au-start .st-rule-d { margin-top: 6px; font-size: 24px; line-height: 1.5; color: #444B60; white-space: nowrap }

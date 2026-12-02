@@ -1,0 +1,126 @@
+<section id="au-data" data-ch="au5" data-topic="数字への質問">
+<h2 class="title a-rise" style="--at:120">売上や在庫の数字を、<span class="hl">ふだんの言葉で</span>聞けます</h2>
+<div class="dt-body">
+  <!-- 左：社内データへの質問の画面（活用の例）。質問を打つと、AI がグラフ・表・ひとことで答える -->
+  <div class="dt-app a-fade" style="--at:260;--dur:.6s">
+    <div class="dt-bar">
+      <x-icon name="Chart" class="dt-bar-ic"></x-icon><p class="dt-bar-t">社内データへの質問</p>
+      <p class="dt-ex">活用の例</p>
+    </div>
+
+    <div class="dt-ask">
+      <div class="dt-q">
+        <x-icon name="Search" class="dt-q-ic"></x-icon>
+        <p class="dt-q-t">先月、前年より売上が下がった商品は？</p>
+        <span class="dt-send"><x-icon name="PaperPlane" class="dt-send-ic"></x-icon></span>
+      </div>
+      <div class="dt-src">
+        <p class="dt-chip a-pop" style="--at:700"><x-icon name="Database" class="dt-chip-ic"></x-icon>販売データ</p>
+        <p class="dt-chip a-pop" style="--at:800"><x-icon name="Package" class="dt-chip-ic"></x-icon>在庫データ</p>
+      </div>
+    </div>
+
+    <div class="dt-ans">
+      <span class="dt-ai a-pop" style="--at:1250"><x-icon name="Sparkle" class="dt-ai-ic"></x-icon></span>
+      <div class="dt-res">
+        <div class="dt-grid">
+          <!-- 商品ごとの売上（前年・今年） -->
+          <div class="dt-chart a-fade" style="--at:1300;--dur:.4s">
+            <div class="dt-ch-h">
+              <p class="dt-ch-t">11月の売上</p>
+              <p class="dt-lg"><span class="dt-lg-m dt-lg-p"></span>前年<span class="dt-lg-m dt-lg-c"></span>今年</p>
+            </div>
+            <svg class="dt-svg" width="540" height="164" viewBox="0 0 540 164" aria-hidden="true">
+              <path d="M0 40H540M0 100H540" stroke="#E4EBFD" stroke-width="2" stroke-dasharray="6 8" fill="none"/>
+              <g fill="#C9D4F2">
+                <rect class="dt-col" style="--t:1350" x="18" y="23" width="34" height="137" rx="4"/>
+                <rect class="dt-col" style="--t:1410" x="126" y="9" width="34" height="151" rx="4"/>
+                <rect class="dt-col" style="--t:1470" x="234" y="66" width="34" height="94" rx="4"/>
+                <rect class="dt-col" style="--t:1530" x="342" y="48" width="34" height="112" rx="4"/>
+                <rect class="dt-col" style="--t:1590" x="450" y="95" width="34" height="65" rx="4"/>
+              </g>
+              <rect class="dt-col" style="--t:1450" x="56" y="12" width="34" height="148" rx="4" fill="#164EEC"/>
+              <rect class="dt-col" style="--t:1510" x="164" y="34" width="34" height="126" rx="4" fill="#CF4468"/>
+              <rect class="dt-col" style="--t:1570" x="272" y="56" width="34" height="104" rx="4" fill="#164EEC"/>
+              <rect class="dt-col" style="--t:1630" x="380" y="74" width="34" height="86" rx="4" fill="#CF4468"/>
+              <rect class="dt-col" style="--t:1690" x="488" y="86" width="34" height="74" rx="4" fill="#164EEC"/>
+              <path d="M0 161H540" stroke="#B4B9C8" stroke-width="2.5" fill="none"/>
+            </svg>
+            <div class="dt-x"><p>商品A</p><p class="dt-x-dn">商品B</p><p>商品C</p><p class="dt-x-dn">商品D</p><p>商品E</p></div>
+          </div>
+
+          <!-- 前年を下回った商品 -->
+          <div class="dt-tbl a-rise" style="--at:1750">
+            <div class="dt-tb-h"><p class="dt-tb-t">前年を下回った商品</p><p class="dt-unit">万円</p></div>
+            <div class="dt-tr dt-th"><p>商品</p><p>前年</p><p>今年</p><p>差</p></div>
+            <div class="dt-tr"><p class="dt-nm">商品B</p><p>420</p><p>350</p><p class="dt-df">−70</p></div>
+            <div class="dt-tr"><p class="dt-nm">商品D</p><p>310</p><p>240</p><p class="dt-df">−70</p></div>
+            <p class="dt-raw a-fade" style="--at:1900"><x-icon name="Database" class="dt-raw-ic"></x-icon>もとの明細を見る</p>
+          </div>
+        </div>
+
+        <div class="dt-say">
+          <div class="dt-cm a-rise" style="--at:1850">
+            <x-icon name="Lightbulb" class="dt-cm-ic"></x-icon>
+            <p class="dt-cm-t">商品Dは、月の半ばに在庫切れが続いていました</p>
+          </div>
+          <p class="dt-add a-pop" style="--at:2000"><x-icon name="FileText" class="dt-add-ic"></x-icon>レポートに追加</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右：月次レポートの下書き。AI が書き、担当者が確かめてから共有する -->
+  <div class="dt-rep a-rise" style="--at:400">
+    <div class="dt-rp-h">
+      <p class="dt-rp-t">11月 月次レポート</p>
+      <p class="dt-draft">下書き</p>
+    </div>
+    <p class="dt-by"><x-icon name="Sparkle" class="dt-by-ic"></x-icon>AIが作成　12/1</p>
+
+    <div class="dt-sec">
+      <p class="dt-sec-t">売上の概況</p>
+      <svg class="dt-trend" width="508" height="60" viewBox="0 0 508 60" aria-hidden="true">
+        <path d="M0 58H508" stroke="#D5DEF5" stroke-width="2" fill="none"/>
+        <path class="a-draw" style="--at:900;--dur:.9s" pathLength="1" d="M8 44L52 38L96 42L140 30L184 34L228 22L272 26L316 16L360 22L404 10L448 14L492 28" stroke="#164EEC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle class="a-pop" style="--at:1750" cx="492" cy="28" r="7" fill="#FFFFFF" stroke="#164EEC" stroke-width="3.5"/>
+      </svg>
+      <span class="dt-ln a-grow-x" style="--at:1100;width:84%"></span>
+    </div>
+
+    <div class="dt-sec">
+      <p class="dt-sec-t">前年を下回った商品</p>
+      <div class="dt-slot">
+        <div class="dt-put">
+          <svg width="66" height="40" viewBox="0 0 66 40" aria-hidden="true">
+            <rect x="2" y="4" width="12" height="36" rx="2" fill="#C9D4F2"/><rect x="16" y="12" width="12" height="28" rx="2" fill="#CF4468"/>
+            <rect x="36" y="10" width="12" height="30" rx="2" fill="#C9D4F2"/><rect x="50" y="20" width="12" height="20" rx="2" fill="#CF4468"/>
+          </svg>
+          <p class="dt-put-t">商品B・商品D</p>
+          <span class="dt-ln dt-ln-in"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dt-sec">
+      <p class="dt-sec-t">在庫の動き</p>
+      <span class="dt-ln a-grow-x" style="--at:1400;width:76%"></span>
+    </div>
+
+    <div class="dt-ok a-rise" style="--at:2500">
+      <span class="dt-ok-av"><x-icon name="UserCheck" class="dt-ok-ic"></x-icon></span>
+      <p class="dt-ok-t">担当者の確認</p>
+      <p class="dt-ok-b"><x-icon name="Check" class="dt-ok-bi"></x-icon>確認して共有</p>
+    </div>
+  </div>
+
+  <!-- 回答の札がレポートへ移る（動いているときだけ） -->
+  <div class="dt-fly motion-only">
+    <svg width="66" height="40" viewBox="0 0 66 40" aria-hidden="true">
+      <rect x="2" y="4" width="12" height="36" rx="2" fill="#C9D4F2"/><rect x="16" y="12" width="12" height="28" rx="2" fill="#CF4468"/>
+      <rect x="36" y="10" width="12" height="30" rx="2" fill="#C9D4F2"/><rect x="50" y="20" width="12" height="20" rx="2" fill="#CF4468"/>
+    </svg>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2600"><p class="bar-point">POINT</p><p class="bar-text">いまお使いの<span class="bar-hl"><u>Excelの売上表・在庫表</u></span>からでも始められます</p></div>
+</section>

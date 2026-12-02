@@ -1,0 +1,119 @@
+<section id="au-report" data-ch="au3" data-topic="日報・報告書の作成">
+<h2 class="title a-rise" style="--at:120">短いメモから日報と<span class="hl">週のまとめ</span>を作成します</h2>
+<div class="rp-body pin">
+  <p class="rp-ex a-fade" style="--at:260">活用の例</p>
+  <p class="rp-ai-t a-fade" style="--at:760"><x-icon name="Sparkle" class="rp-ai-t-ic"></x-icon>AIが日報の形に</p>
+
+  <!-- つなぐ線：メモ → AI → 日報、日報 3 件 → AI → 週のまとめ -->
+  <svg class="rp-wires" width="1664" height="552" viewBox="0 0 1664 552" aria-hidden="true">
+    <rect class="a-grow-y" style="--at:700;--dur:.6s" x="444" y="44" width="48" height="508" rx="24" fill="#F1EDFC"/>
+    <path class="a-draw" style="--at:1150;--dur:.3s" pathLength="1" d="M412 124H512" stroke="#6B4BD8" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:1220;--dur:.3s" pathLength="1" d="M412 298H512" stroke="#6B4BD8" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:1290;--dur:.3s" pathLength="1" d="M412 472H512" stroke="#6B4BD8" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:1380;--dur:.2s" d="M510 116l12 8-12 8z" fill="#6B4BD8"/>
+    <path class="a-fade" style="--at:1450;--dur:.2s" d="M510 290l12 8-12 8z" fill="#6B4BD8"/>
+    <path class="a-fade" style="--at:1520;--dur:.2s" d="M510 464l12 8-12 8z" fill="#6B4BD8"/>
+
+    <path class="a-draw" style="--at:1950;--dur:.35s" pathLength="1" d="M1024 124C1062 124 1050 298 1084 298" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:2000;--dur:.35s" pathLength="1" d="M1024 298H1084" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:2050;--dur:.35s" pathLength="1" d="M1024 472C1062 472 1050 298 1084 298" stroke="#AFC3F9" stroke-width="3" fill="none"/>
+    <path class="a-draw" style="--at:2250;--dur:.25s" pathLength="1" d="M1084 298H1132" stroke="#6B4BD8" stroke-width="3" fill="none"/>
+    <path class="a-fade" style="--at:2420;--dur:.2s" d="M1130 290l12 8-12 8z" fill="#6B4BD8"/>
+  </svg>
+  <span class="rp-node rp-node-1 a-pop" style="--at:820;top:100px"><x-icon name="Sparkle" class="rp-node-ic"></x-icon></span>
+  <span class="rp-node rp-node-1 a-pop" style="--at:880;top:274px"><x-icon name="Sparkle" class="rp-node-ic"></x-icon></span>
+  <span class="rp-node rp-node-1 a-pop" style="--at:940;top:448px"><x-icon name="Sparkle" class="rp-node-ic"></x-icon></span>
+  <span class="rp-node rp-node-2 a-pop" style="--at:2150"><x-icon name="Sparkle" class="rp-node-ic"></x-icon></span>
+
+  <span class="rp-go motion-only" style="--t:1170;offset-path:path('M412 124H520')"></span>
+  <span class="rp-go motion-only" style="--t:1240;offset-path:path('M412 298H520')"></span>
+  <span class="rp-go motion-only" style="--t:1310;offset-path:path('M412 472H520')"></span>
+  <span class="rp-go rp-go-b motion-only" style="--t:1990;offset-path:path('M1024 124C1062 124 1050 298 1084 298H1140')"></span>
+  <span class="rp-go rp-go-b motion-only" style="--t:2040;offset-path:path('M1024 298H1140')"></span>
+  <span class="rp-go rp-go-b motion-only" style="--t:2090;offset-path:path('M1024 472C1062 472 1050 298 1084 298H1140')"></span>
+
+  <!-- 左：担当者がスマホで残したメモ（話す・写真・ひとこと） -->
+  <div class="rp-memo rp-u1 a-rise" style="--at:300;top:44px">
+    <div class="rp-mh"><span class="rp-av">山</span><p class="rp-mn">山田</p><p class="rp-tm">17:42</p></div>
+    <div class="rp-voice">
+      <span class="rp-mic"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><rect x="6" y="1" width="10" height="15" rx="5" fill="#FAFBFF"/><path d="M2.5 11.5a8.5 8.5 0 0 0 17 0M11 20v4.5" stroke="#FAFBFF" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>
+      <span class="rp-wave"><i style="--h:10;--i:0"></i><i style="--h:18;--i:1"></i><i style="--h:26;--i:2"></i><i style="--h:14;--i:3"></i><i style="--h:30;--i:4"></i><i style="--h:22;--i:5"></i><i style="--h:12;--i:6"></i><i style="--h:24;--i:7"></i><i style="--h:32;--i:8"></i><i style="--h:18;--i:9"></i><i style="--h:10;--i:10"></i><i style="--h:20;--i:11"></i><i style="--h:28;--i:12"></i><i style="--h:16;--i:13"></i><i style="--h:24;--i:14"></i><i style="--h:12;--i:15"></i><i style="--h:20;--i:16"></i><i style="--h:8;--i:17"></i></span>
+      <p class="rp-dur">0:09</p>
+    </div>
+    <p class="rp-said">○○商事訪問、見積の件、来週再訪</p>
+  </div>
+
+  <div class="rp-memo rp-u2 a-rise" style="--at:380;top:218px">
+    <div class="rp-mh"><span class="rp-av">佐</span><p class="rp-mn">佐藤</p><p class="rp-tm">16:05</p></div>
+    <div class="rp-photo-row">
+      <svg class="rp-photo" width="96" height="74" viewBox="0 0 96 74" aria-hidden="true">
+        <rect width="96" height="74" fill="#D9DEE8"/>
+        <path d="M0 50H96V74H0Z" fill="#C7CDDA"/>
+        <rect x="0" y="22" width="96" height="16" fill="#9AA3B5"/>
+        <rect x="0" y="22" width="96" height="4" fill="#B3BBCB"/>
+        <rect x="40" y="18" width="16" height="24" rx="3" fill="#848DA0"/>
+        <ellipse cx="66" cy="31" rx="9" ry="6" fill="#B5652E"/>
+        <ellipse cx="72" cy="34" rx="5" ry="3.5" fill="#8E4A1F"/>
+        <ellipse cx="24" cy="33" rx="4" ry="3" fill="#B5652E" opacity=".8"/>
+        <path d="M68 38v8" stroke="#B5652E" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      </svg>
+      <p class="rp-typed">△△ビル点検完了<br>配管にさび、見積必要</p>
+    </div>
+  </div>
+
+  <div class="rp-memo rp-u3 a-rise" style="--at:460;top:392px">
+    <div class="rp-mh"><span class="rp-av">鈴</span><p class="rp-mn">鈴木</p><p class="rp-tm">18:20</p></div>
+    <p class="rp-typed rp-typed-only">□□工業 納期の相談あり<br>12/6までに回答する</p>
+  </div>
+
+  <!-- 中：AI が日報の形にした下書き。担当者が確かめて提出する -->
+  <div class="rp-rep rp-u1 a-left" style="--at:1400;top:44px">
+    <div class="rp-rh"><x-icon name="FileText" class="rp-rh-ic"></x-icon><p class="rp-rh-t">日報</p><p class="rp-rh-d">12/3</p><span class="rp-av rp-av-s">山</span>
+      <p class="rp-st"><span class="rp-st-a">確認して提出</span><span class="rp-st-b" style="--t:1900"><x-icon name="Check" class="rp-st-ic"></x-icon>提出済み</span><span class="rp-tap motion-only" style="--t:1800"></span></p></div>
+    <dl class="rp-dl">
+      <dt>訪問先</dt><dd>○○商事</dd>
+      <dt>内容</dt><dd>見積内容の打ち合わせ</dd>
+      <dt>次の対応</dt><dd>来週に再訪</dd>
+    </dl>
+  </div>
+
+  <div class="rp-rep rp-u2 a-left" style="--at:1470;top:218px">
+    <div class="rp-rh"><x-icon name="FileText" class="rp-rh-ic"></x-icon><p class="rp-rh-t">日報</p><p class="rp-rh-d">12/3</p><span class="rp-av rp-av-s">佐</span>
+      <p class="rp-st"><span class="rp-st-a">確認して提出</span><span class="rp-st-b" style="--t:1980"><x-icon name="Check" class="rp-st-ic"></x-icon>提出済み</span><span class="rp-tap motion-only" style="--t:1880"></span></p></div>
+    <dl class="rp-dl">
+      <dt>作業</dt><dd>△△ビル 定期点検</dd>
+      <dt>気づいた点</dt><dd>配管にさび（写真あり）</dd>
+      <dt>次の対応</dt><dd>補修の見積を作成</dd>
+    </dl>
+  </div>
+
+  <div class="rp-rep rp-u3 a-left" style="--at:1540;top:392px">
+    <div class="rp-rh"><x-icon name="FileText" class="rp-rh-ic"></x-icon><p class="rp-rh-t">日報</p><p class="rp-rh-d">12/3</p><span class="rp-av rp-av-s">鈴</span>
+      <p class="rp-st"><span class="rp-st-a">確認して提出</span><span class="rp-st-b" style="--t:2060"><x-icon name="Check" class="rp-st-ic"></x-icon>提出済み</span><span class="rp-tap motion-only" style="--t:1960"></span></p></div>
+    <dl class="rp-dl">
+      <dt>訪問先</dt><dd>□□工業</dd>
+      <dt>内容</dt><dd>納期のご相談</dd>
+      <dt>次の対応</dt><dd>12/6までに回答</dd>
+    </dl>
+  </div>
+
+  <!-- 右：管理者に届く週のまとめ（画面のイメージ） -->
+  <div class="rp-sum a-fade" style="--at:2100;--dur:.5s">
+    <div class="rp-sb"><x-icon name="Clipboard" class="rp-sb-ic"></x-icon><p class="rp-sb-t">週のまとめ</p><p class="rp-sb-ai"><x-icon name="Sparkle" class="rp-sb-ai-ic"></x-icon>AIが作成</p></div>
+    <p class="rp-sw">12/1〜12/5<span>日報15件から</span></p>
+
+    <p class="rp-sec rp-sec-ng a-fade" style="--at:2350"><x-icon name="Warning" class="rp-sec-ic"></x-icon>要対応の案件</p>
+    <div class="rp-it rp-it-ng a-rise" style="--at:2400"><p>□□工業へ納期を回答（12/6まで）</p><span class="rp-av rp-av-x rp-c3">鈴</span></div>
+    <div class="rp-it rp-it-ng a-rise" style="--at:2460"><p>△△ビル 配管の補修の見積</p><span class="rp-av rp-av-x rp-c2">佐</span></div>
+
+    <p class="rp-sec rp-sec-is a-fade" style="--at:2520"><x-icon name="Lightbulb" class="rp-sec-ic"></x-icon>共通する課題</p>
+    <div class="rp-it rp-it-is a-rise" style="--at:2570"><p>見積の作成待ちが重なっている</p><span class="rp-av rp-av-x rp-c1">山</span><span class="rp-av rp-av-x rp-c2">佐</span></div>
+
+    <p class="rp-sec rp-sec-nx a-fade" style="--at:2630"><x-icon name="Calendar" class="rp-sec-ic"></x-icon>来週の予定</p>
+    <div class="rp-it rp-it-nx a-rise" style="--at:2680"><p>○○商事へ再訪</p><span class="rp-av rp-av-x rp-c1">山</span></div>
+
+    <p class="rp-foot a-fade" style="--at:2740"><x-icon name="Link" class="rp-foot-ic"></x-icon>各項目から元の日報を開けます</p>
+  </div>
+</div>
+<div class="bar a-rise" style="--at:2800"><p class="bar-point">POINT</p><p class="bar-text">担当者は下書きを確かめて提出し、管理者は<span class="bar-hl"><u>要対応の案件から</u></span>目を通せます</p></div>
+</section>

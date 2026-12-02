@@ -1,0 +1,49 @@
+{
+  "title": "AIで進める業務効率化 10の活用例｜株式会社SHINJIDAI",
+  "description": "事務・営業・ノウハウの共有まで、AIで業務の手間を減らす10の活用の例をご紹介します。",
+  "pdf": "SHINJIDAI_ai-uses.pdf",
+  "pdf_name": "SHINJIDAI_AIで進める業務効率化.pdf",
+  "cover": {
+    "kind": "AI活用のご提案",
+    "title": "AIで業務の<br>手間を減らす",
+    "catch": "事務・営業・ノウハウの共有まで、<br>10の活用の例をご紹介します"
+  },
+  "chapters": {
+    "01": "会社概要",
+    "02": "AI活用の全体像",
+    "03": "事務・管理",
+    "04": "営業・顧客対応",
+    "05": "ノウハウとデータ",
+    "06": "進め方"
+  },
+  "ch_map": {
+    "01": "01",
+    "07": "01",
+    "au2": "02",
+    "au3": "03",
+    "au4": "04",
+    "ai2": "04",
+    "04": "05",
+    "au5": "05",
+    "au6": "06"
+  },
+  "slides": [
+    "00-cover",
+    "01-about",
+    "17-company",
+    "01-team",
+    "au-map",
+    "au-ocr",
+    "au-report",
+    "au-check",
+    "au-minutes",
+    "au-mail",
+    "au-proposal",
+    "ai-sales",
+    "au-faq",
+    "04-ai",
+    "au-data",
+    "au-start"
+  ],
+  "og_image": "https://tmksh.github.io/shinjidai-deck/ai-uses/og.png"
+}
