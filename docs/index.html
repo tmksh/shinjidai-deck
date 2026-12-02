@@ -16,12 +16,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/deck.css?v=19d8eb8f">
+<link rel="stylesheet" href="assets/deck.css?v=e15f9335">
 </head>
 <body>
 <p class="rotate-hint">画面を横向きにすると、1ページずつ大きく表示できます</p>
 <main class="viewport" id="viewport" aria-roledescription="スライド">
-<div class="stage" id="stage" data-shots="[&quot;shots/01.webp?v=38024dcb&quot;, &quot;shots/02.webp?v=6cf8e007&quot;, &quot;shots/03.webp?v=0dc613e2&quot;, &quot;shots/04.webp?v=3403d337&quot;, &quot;shots/05.webp?v=9f621638&quot;, &quot;shots/06.webp?v=a790779f&quot;, &quot;shots/07.webp?v=36abbf32&quot;, &quot;shots/08.webp?v=b4a1fad8&quot;, &quot;shots/09.webp?v=debe3a72&quot;, &quot;shots/10.webp?v=5e244e83&quot;, &quot;shots/11.webp?v=2e3493fe&quot;, &quot;shots/12.webp?v=8be0b2aa&quot;, &quot;shots/13.webp?v=52cbfc6a&quot;, &quot;shots/14.webp?v=6553e041&quot;, &quot;shots/15.webp?v=a811b0dd&quot;, &quot;shots/16.webp?v=4d347775&quot;, &quot;shots/17.webp?v=02a279ae&quot;, &quot;shots/18.webp?v=c28a9b78&quot;, &quot;shots/19.webp?v=d13a38fc&quot;, &quot;shots/20.webp?v=d5c150cb&quot;]">
+<div class="stage" id="stage" data-shots="[&quot;shots/01.webp?v=38024dcb&quot;, &quot;shots/02.webp?v=6cf8e007&quot;, &quot;shots/03.webp?v=0dc613e2&quot;, &quot;shots/04.webp?v=3403d337&quot;, &quot;shots/05.webp?v=9f621638&quot;, &quot;shots/06.webp?v=a790779f&quot;, &quot;shots/07.webp?v=36abbf32&quot;, &quot;shots/08.webp?v=b4a1fad8&quot;, &quot;shots/09.webp?v=debe3a72&quot;, &quot;shots/10.webp?v=5e244e83&quot;, &quot;shots/11.webp?v=2e3493fe&quot;, &quot;shots/12.webp?v=8be0b2aa&quot;, &quot;shots/13.webp?v=52cbfc6a&quot;, &quot;shots/14.webp?v=6553e041&quot;, &quot;shots/15.webp?v=a811b0dd&quot;, &quot;shots/16.webp?v=4d347775&quot;, &quot;shots/17.webp?v=02a279ae&quot;, &quot;shots/18.webp?v=276f37f9&quot;, &quot;shots/19.webp?v=d13a38fc&quot;, &quot;shots/20.webp?v=d5c150cb&quot;]">
 
 <section id="cover" class="slide cover">
 <svg class="cover-art cv-art a-blur" style="--at:150;--dur:1s" width="760" height="824" viewBox="0 0 760 824" role="img" aria-label="SHINJIDAIくんが、売上のグラフ・メール・資料・AIの吹き出しに囲まれて手を振っている図">
@@ -1456,55 +1456,88 @@
 <div class="wb-body">
   <div class="wb-loop a-fade" style="--at:280">
     <svg class="wb-ring" width="672" height="640" viewBox="0 0 672 640" aria-hidden="true">
-      <path class="a-draw" style="--at:500;--dur:1.2s" pathLength="1" d="M210.13 196.13A178 178 0 0 1 461.87 447.87A178 178 0 0 1 210.13 196.13" stroke="#AFC3F9" stroke-width="4" fill="none"/>
-      <polygon class="a-fade" style="--at:650;--dur:.3s" points="345,144 329,136 329,152" fill="#164EEC"/>
-      <polygon class="a-fade" style="--at:950;--dur:.3s" points="514,331 506,315 522,315" fill="#164EEC"/>
-      <polygon class="a-fade" style="--at:1250;--dur:.3s" points="327,500 343,492 343,508" fill="#164EEC"/>
-      <polygon class="a-fade" style="--at:1550;--dur:.3s" points="158,313 150,329 166,329" fill="#164EEC"/>
+      <defs>
+        <linearGradient id="web-hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#164EEC"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient>
+        <linearGradient id="web-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A5AF8" stop-opacity=".22"/><stop offset="1" stop-color="#7A5AF8" stop-opacity="0"/></linearGradient>
+      </defs>
+      <!-- 4 つの画面をつなぐ輪（画面の中心を通る） -->
+      <path class="a-draw" style="--at:450;--dur:1.2s" pathLength="1" d="M212 185H460Q500 185 500 225V415Q500 455 460 455H212Q172 455 172 415V225Q172 185 212 185" stroke="#C3CCE3" stroke-width="3" stroke-dasharray="7 9" fill="none"/>
+      <path class="a-fade" style="--at:700;--dur:.3s" d="M332 175l14 10-14 10z" fill="#C98A0B"/>
+      <path class="a-fade" style="--at:1000;--dur:.3s" d="M490 314l10 14 10-14z" fill="#164EEC"/>
+      <path class="a-fade" style="--at:1300;--dur:.3s" d="M342 445l-14 10 14 10z" fill="#1E9E6A"/>
+      <path class="a-fade" style="--at:1600;--dur:.3s" d="M162 334l10-14 10 14z" fill="#7A5AF8"/>
+
+      <!-- 広告・SEO：検索結果の 1 件目に広告の札 -->
+      <g class="wb-g a-rise" style="--at:500">
+        <rect x="32" y="100" width="280" height="170" rx="12" fill="#FFFFFF" stroke="#EADCB8" stroke-width="2"/>
+        <rect x="48" y="114" width="248" height="30" rx="15" fill="#FBF6EA"/>
+        <circle cx="66" cy="128" r="6.5" stroke="#C98A0B" stroke-width="2.6" fill="none"/><path d="M71 133l5 5" stroke="#C98A0B" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="84" y="126" width="118" height="6" rx="3" fill="#E3D7BA"/>
+        <rect x="44" y="154" width="256" height="66" rx="8" fill="#FFF8E6"/>
+        <rect x="54" y="162" width="34" height="18" rx="4" fill="#F5B400"/>
+        <rect x="96" y="166" width="148" height="9" rx="4.5" fill="#2F5FE8"/>
+        <rect x="54" y="188" width="96" height="6" rx="3" fill="#2E9E5B"/>
+        <rect x="54" y="202" width="214" height="6" rx="3" fill="#E6DECB"/>
+        <rect x="54" y="230" width="128" height="8" rx="4" fill="#BFCDF5"/>
+        <rect x="54" y="246" width="196" height="6" rx="3" fill="#EEEAE0"/>
+        <path class="wb-hand" d="M262 176V196L267.5 191L271.5 199.5L275 198L271 189.5H278.5Z" fill="#141B3A" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+      </g>
+
+      <!-- サイト・LP：ブラウザの画面 -->
+      <g class="wb-g a-rise" style="--at:800">
+        <rect x="360" y="100" width="280" height="170" rx="12" fill="#FFFFFF" stroke="#C9D6FA" stroke-width="2"/>
+        <path d="M361 124V112Q361 101 372 101H628Q639 101 639 112V124Z" fill="#EEF3FE"/>
+        <circle cx="377" cy="112.5" r="3.5" fill="#F28B82"/><circle cx="389" cy="112.5" r="3.5" fill="#F5C451"/><circle cx="401" cy="112.5" r="3.5" fill="#7CCB8A"/>
+        <rect x="372" y="132" width="256" height="70" rx="7" fill="url(#web-hero)"/>
+        <rect x="386" y="146" width="122" height="10" rx="5" fill="#FFFFFF"/>
+        <rect x="386" y="163" width="84" height="7" rx="3.5" fill="#FFFFFF" fill-opacity=".7"/>
+        <rect class="wb-cta" x="386" y="179" width="66" height="14" rx="7" fill="#FFC94D"/>
+        <circle cx="586" cy="167" r="22" fill="#FFFFFF" fill-opacity=".18"/><circle cx="604" cy="150" r="10" fill="#FFFFFF" fill-opacity=".25"/>
+        <rect x="372" y="212" width="80" height="46" rx="6" fill="#F3F6FE"/><rect x="460" y="212" width="80" height="46" rx="6" fill="#F3F6FE"/><rect x="548" y="212" width="80" height="46" rx="6" fill="#F3F6FE"/>
+        <circle cx="390" cy="228" r="7" fill="#AFC3F9"/><circle cx="478" cy="228" r="7" fill="#AFC3F9"/><circle cx="566" cy="228" r="7" fill="#AFC3F9"/>
+        <rect x="383" y="242" width="54" height="5" rx="2.5" fill="#D5DEF5"/><rect x="471" y="242" width="50" height="5" rx="2.5" fill="#D5DEF5"/><rect x="559" y="242" width="56" height="5" rx="2.5" fill="#D5DEF5"/>
+      </g>
+
+      <!-- お問い合わせ：フォームと送信 -->
+      <g class="wb-g a-rise" style="--at:1100">
+        <rect x="360" y="370" width="280" height="170" rx="12" fill="#FFFFFF" stroke="#BFE3D1" stroke-width="2"/>
+        <rect x="376" y="386" width="96" height="9" rx="4.5" fill="#1E9E6A"/>
+        <rect x="376" y="406" width="248" height="24" rx="5" fill="#FFFFFF" stroke="#CFE7DB" stroke-width="2"/><rect x="386" y="415" width="70" height="6" rx="3" fill="#BFE3D1"/>
+        <rect x="376" y="438" width="248" height="24" rx="5" fill="#FFFFFF" stroke="#CFE7DB" stroke-width="2"/><rect x="386" y="447" width="104" height="6" rx="3" fill="#BFE3D1"/>
+        <rect x="376" y="470" width="248" height="30" rx="5" fill="#FFFFFF" stroke="#CFE7DB" stroke-width="2"/><rect x="386" y="479" width="150" height="6" rx="3" fill="#BFE3D1"/>
+        <rect class="wb-send" x="376" y="510" width="96" height="20" rx="10" fill="#1E9E6A"/>
+      </g>
+
+      <!-- 数字を見て改善：伸びていく線のグラフ -->
+      <g class="wb-g a-rise" style="--at:1400">
+        <rect x="32" y="370" width="280" height="170" rx="12" fill="#FFFFFF" stroke="#D9CFFB" stroke-width="2"/>
+        <rect x="48" y="386" width="92" height="9" rx="4.5" fill="#7A5AF8"/>
+        <rect x="222" y="382" width="74" height="18" rx="9" fill="#F0EBFE"/>
+        <path d="M236 395l6-7 6 7" stroke="#7A5AF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="254" y="388" width="30" height="6" rx="3" fill="#C9BBFB"/>
+        <path d="M48 430H296M48 462H296M48 494H296M48 524H296" stroke="#F1EEFA" stroke-width="2"/>
+        <path class="wb-area" d="M56 510L100 494L144 500L188 470L232 456L282 418V524H56Z" fill="url(#web-area)"/>
+        <path class="wb-line" pathLength="1" d="M56 510L100 494L144 500L188 470L232 456L282 418" stroke="#7A5AF8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle class="wb-end" cx="282" cy="418" r="7" fill="#7A5AF8" stroke="#FFFFFF" stroke-width="3"/>
+      </g>
     </svg>
+    <div class="wb-mail"><x-icon name="Mail" class="wb-mail-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></x-icon></div>
+    <div class="wb-again a-pop" style="--at:1700"><x-icon name="Refresh" class="wb-again-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></x-icon></div>
     <span class="wb-dot motion-only"></span>
-    <!-- まんなか：回すほど伸びる成果 -->
-    <div class="wb-chart a-pop" style="--at:800">
-      <svg class="wb-chart-svg" width="160" height="96" viewBox="0 0 160 96" aria-hidden="true">
-        <path d="M6 90H154" stroke="#D5DEF5" stroke-width="3" stroke-linecap="round"/>
-        <rect class="wb-bar" style="--bt:1100ms" x="14" y="62" width="24" height="26" rx="4" fill="#D5DEF5"/>
-        <rect class="wb-bar" style="--bt:1220ms" x="50" y="48" width="24" height="40" rx="4" fill="#AFC3F9"/>
-        <rect class="wb-bar" style="--bt:1340ms" x="86" y="32" width="24" height="56" rx="4" fill="#AFC3F9"/>
-        <rect class="wb-bar" style="--bt:1460ms" x="122" y="10" width="24" height="78" rx="4" fill="#164EEC"/>
-      </svg>
-    </div>
-    <!-- 4 つの段階（左上から右回り） -->
-    <div class="wb-node" style="left:158px;top:144px">
-      <div class="wb-ping motion-only" style="--pk:0"></div>
-      <div class="wb-ic a-pop" style="--at:500"><x-icon name="Search" class="wb-ic-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></x-icon></div>
-    </div>
-    <div class="wb-node" style="left:410px;top:144px">
-      <div class="wb-ping motion-only" style="--pk:1"></div>
-      <div class="wb-ic a-pop" style="--at:800"><x-icon name="Monitor" class="wb-ic-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></x-icon></div>
-    </div>
-    <div class="wb-node" style="left:410px;top:396px">
-      <div class="wb-ping motion-only" style="--pk:2"></div>
-      <div class="wb-ic a-pop" style="--at:1100"><x-icon name="Mail" class="wb-ic-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></x-icon></div>
-    </div>
-    <div class="wb-node" style="left:158px;top:396px">
-      <div class="wb-ping motion-only" style="--pk:3"></div>
-      <div class="wb-ic wb-ic-main a-pop" style="--at:1400"><x-icon name="Chart" class="wb-ic-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></x-icon></div>
-    </div>
-    <div class="wb-label wb-label-top a-rise" style="left:90px;--at:580"><p class="wb-label-key">広告・SEO</p><p class="wb-label-sub">見つけてもらう</p></div>
-    <div class="wb-label wb-label-top a-rise" style="left:342px;--at:880"><p class="wb-label-key">サイト・LP</p><p class="wb-label-sub">魅力を伝える</p></div>
-    <div class="wb-label wb-label-bottom a-rise" style="left:342px;--at:1180"><p class="wb-label-key">お問い合わせ</p><p class="wb-label-sub">ご相談につながる</p></div>
-    <div class="wb-label wb-label-bottom a-rise" style="left:90px;--at:1480"><p class="wb-label-key">数字を見て改善</p><p class="wb-label-sub">次の打ち手へ</p></div>
+    <div class="wb-label a-rise" style="left:52px;top:14px;--at:580;--c:#B7790A"><p class="wb-label-key">広告・SEO</p><p class="wb-label-sub">見つけてもらう</p></div>
+    <div class="wb-label a-rise" style="left:380px;top:14px;--at:880;--c:#164EEC"><p class="wb-label-key">サイト・LP</p><p class="wb-label-sub">魅力を伝える</p></div>
+    <div class="wb-label a-rise" style="left:380px;top:550px;--at:1180;--c:#138A5B"><p class="wb-label-key">お問い合わせ</p><p class="wb-label-sub">ご相談につながる</p></div>
+    <div class="wb-label a-rise" style="left:52px;top:550px;--at:1480;--c:#6B4BD8"><p class="wb-label-key">数字を見て改善</p><p class="wb-label-sub">次の打ち手へ</p></div>
   </div>
   <div class="wb-cards">
     <div class="card wb-card a-rise" style="--at:700">
       <div class="card-head"><div class="tile"><x-icon name="Globe" class="tile-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></x-icon></div><div class="head-text"><h3 class="card-title">Webサイト制作・保守</h3><p class="wb-desc">HP・LP・ECサイト、一括見積りサイト、チラシ・名刺まで制作します。</p></div></div>
       <div class="wb-chips"><p class="chips-key">制作の例</p><div class="wb-chip-list"><p class="chip-t a-pop" style="--at:1150;--d:0">プロフットサルクラブ</p><p class="chip-t a-pop" style="--at:1150;--d:1">インフルエンサー事務所</p><p class="chip-t a-pop" style="--at:1150;--d:2">大規模修繕</p><p class="chip-t a-pop" style="--at:1150;--d:3">アーティスト事務所</p><p class="chip-t a-pop" style="--at:1150;--d:4">美容サロン</p></div></div>
     </div>
-    <div class="card wb-card a-rise" style="--at:850">
+    <div class="card wb-card tint a-rise" style="--at:850;--ac:#6B4BD8;--ac-bg:#F3F0FD">
       <div class="card-head"><div class="tile"><x-icon name="TrendingUp" class="tile-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></x-icon></div><div class="head-text"><h3 class="card-title">Webマーケティング伴走</h3><p class="wb-desc">企画設計から、成果を見ながらの改善まで一緒に進めます。</p></div></div>
       <div class="wb-chips"><p class="chips-key">支援の例</p><div class="wb-chip-list"><p class="chip-t a-pop" style="--at:1450;--d:0">SEO・コンテンツ</p><p class="chip-t a-pop" style="--at:1450;--d:1">Web広告の運用</p><p class="chip-t a-pop" style="--at:1450;--d:2">効果の測定</p></div></div>
     </div>
-    <div class="card wb-card a-rise" style="--at:1000">
+    <div class="card wb-card tint a-rise" style="--at:1000;--ac:#138A5B;--ac-bg:#E8F5EF">
       <div class="card-head"><div class="tile"><x-icon name="Yen" class="tile-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9.5V21m0-11.5L6 3m6 6.5L18 3"/><path d="M6 15h12"/><path d="M6 11h12"/></svg></x-icon></div><div class="head-text"><h3 class="card-title">補助金・助成金の申請サポート</h3><p class="wb-desc">デジタル化・AI導入補助金（旧IT導入補助金）や、厚生労働省の助成金などに対応します。</p></div></div>
       <div class="wb-flow">
         <div class="wb-step"><x-icon name="Check" class="wb-check a-pop" style="--at:1750"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></x-icon><p class="wb-step-text">企画</p></div>
