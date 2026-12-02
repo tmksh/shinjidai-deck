@@ -1152,7 +1152,7 @@ section {
 
 
 /* ── 06-speed ── */
-/* 04 従来の開発との違い：上に従来の 1 行、下に SHINJIDAI の 3 段（設計・デザイン・開発が重なる）のガントチャート（時刻のカーソルに合わせて棒が伸びる）、下に 3 つの札（小さな図つき） */
+/* 04 従来の開発との違い：上に従来の 1 行、下に SHINJIDAI の 3 段（要件定義・設計とデザイン・モックが同時に進み、そのあと開発が並行する）のガントチャート（時刻のカーソルに合わせて棒が伸びる）、下に 3 つの札（小さな図つき） */
 #speed .sp-gantt { position: relative; flex: none; margin-top: 30px; height: 320px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
 #speed .sp-label { position: absolute; left: 32px; font-size: 26px; font-weight: 700; line-height: 36px; white-space: nowrap }
 #speed .sp-label-a { top: 72px; color: #7A8095 }
@@ -1196,7 +1196,7 @@ section {
 #speed .sp-text { margin-top: 12px; font-size: 24px; line-height: 1.55; color: #444B60 }
 #speed .sp-viz { position: relative; margin-top: 16px; height: 110px; background: #EEF3FE; border-radius: 8px; overflow: hidden }
 
-/* 札 1：デザインと実装の 2 本の線が、動く画面に合流する */
+/* 札 1：デザインと要件の 2 本の線が、動く画面に合流する */
 #speed .sp-viz-svg { position: absolute; left: 0; top: 0 }
 #speed .sp-src { position: absolute; left: 16px; width: 40px; height: 40px; box-sizing: border-box; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 50%; color: #164EEC }
 #speed .sp-src-ic { width: 22px; height: 22px }

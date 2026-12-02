@@ -1,5 +1,5 @@
 <section id="speed" data-ch="03" data-topic="期間と費用を抑える進め方">
-<h2 class="title a-rise" style="--at:120">設計・デザイン・開発を<span class="hl">重ねて</span>、早く形にします</h2>
+<h2 class="title a-rise" style="--at:120">要件定義とデザインを<span class="hl">同時に</span>進め、早く形にします</h2>
 <div class="sp-gantt a-fade" style="--at:220;--dur:.5s">
   <p class="sp-label sp-label-a a-left" style="--at:300">従来の進め方</p>
   <p class="sp-label sp-label-b a-left" style="--at:380">SHINJIDAIの進め方</p>
@@ -18,13 +18,13 @@
     <p class="sp-bar sp-bar-a" style="--s:552;--w:306">開発</p>
     <p class="sp-bar sp-bar-a" style="--s:864;--w:174">動作テスト</p>
     <p class="sp-bar sp-bar-a" style="--s:1044;--w:190">修正・リリース</p>
-    <!-- SHINJIDAIの進め方：設計・デザイン・開発を重ねる（フロントエンドは設計と重なり、バックエンドがそのあとに伸びる） -->
+    <!-- SHINJIDAIの進め方：要件定義・設計とデザイン・モックを同時に進め、合意してからフロントエンドとバックエンドを並行して作る -->
     <p class="sp-bar sp-bar-b sp-r1" style="--s:0;--w:330">要件定義・設計</p>
-    <p class="sp-bar sp-bar-b sp-bar-main sp-r2" style="--s:110;--w:300">デザイン・モック</p>
-    <p class="sp-bar sp-bar-b sp-bar-main sp-r3" style="--s:200;--w:230">フロントエンド</p>
-    <p class="sp-bar sp-bar-b sp-bar-main sp-r3" style="--s:436;--w:300">バックエンド</p>
-    <p class="sp-bar sp-bar-b sp-r3" style="--s:742;--w:150">動作テスト</p>
-    <p class="sp-bar sp-bar-b sp-r3" style="--s:898;--w:192">修正・リリース</p>
+    <p class="sp-bar sp-bar-b sp-bar-main sp-r2" style="--s:0;--w:330">デザイン・モック</p>
+    <p class="sp-bar sp-bar-b sp-bar-main sp-r1" style="--s:336;--w:360">バックエンド</p>
+    <p class="sp-bar sp-bar-b sp-bar-main sp-r2" style="--s:336;--w:320">フロントエンド</p>
+    <p class="sp-bar sp-bar-b sp-r3" style="--s:702;--w:180">動作テスト</p>
+    <p class="sp-bar sp-bar-b sp-r3" style="--s:888;--w:202">修正・リリース</p>
     <svg class="sp-diff" width="1320" height="296" viewBox="0 0 1320 296" aria-hidden="true">
       <path class="a-draw" style="--at:2050;--dur:.5s" pathLength="1" d="M1102 148H1226" stroke="#164EEC" stroke-width="3" fill="none"/>
       <path class="a-fade" style="--at:2300;--dur:.2s" d="M1090 148l14 -9v18zM1238 148l-14 -9v18z" fill="#164EEC"/>
@@ -37,7 +37,7 @@
 <div class="grid3 sp-cards">
   <div class="card sp-card a-rise" style="--at:1000">
     <div class="card-head"><div class="tile"><x-icon name="Monitor" class="tile-ic"></x-icon></div><div class="head-text"><h3 class="card-title">動く画面で仕様を確認</h3></div></div>
-    <p class="sp-text">デザインの確定を待たずに実装を始め、<br>実際に操作しながら細部を詰めます。</p>
+    <p class="sp-text">要件の整理と並行して画面を試作し、<br>実際に操作しながら仕様を決めます。</p>
     <div class="sp-viz sp-viz-screen">
       <svg class="sp-viz-svg" width="473" height="110" viewBox="0 0 473 110" aria-hidden="true">
         <path class="a-draw" style="--at:1450;--dur:.6s" pathLength="1" d="M58 30H138C168 30 170 55 200 55" stroke="#AFC3F9" stroke-width="3" fill="none"/>
@@ -58,7 +58,7 @@
         </g>
       </svg>
       <div class="sp-src" style="top:10px"><x-icon name="Pencil" class="sp-src-ic"></x-icon></div>
-      <div class="sp-src" style="top:60px"><x-icon name="Code" class="sp-src-ic"></x-icon></div>
+      <div class="sp-src" style="top:60px"><x-icon name="Clipboard" class="sp-src-ic"></x-icon></div>
       <span class="sp-flow a-travel motion-only" style="--dur:2.4s;--at:2100;offset-path:path('M58 30H138C168 30 170 55 200 55H214')"></span>
       <span class="sp-flow a-travel motion-only" style="--dur:2.4s;--at:2100;offset-path:path('M58 80H138C168 80 170 55 200 55H214')"></span>
     </div>
