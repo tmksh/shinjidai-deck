@@ -5,13 +5,13 @@
   <div class="ai-flow a-fade" style="--at:200;--dur:.6s">
     <svg class="ai-svg" width="1236" height="496" viewBox="0 0 1236 496" aria-hidden="true">
       <!-- 事前の準備：資料・講演・聞き取り → 本人側が承認 → 知識の保管庫 -->
-      <path class="a-draw" style="--at:420;--dur:.35s" pathLength="1" d="M196 140H284" stroke="#164EEC" stroke-width="3" fill="none"/>
-      <path class="a-fade" style="--at:700;--dur:.2s" d="M282 132l12 8-12 8z" fill="#164EEC"/>
-      <path class="a-draw" style="--at:600;--dur:.35s" pathLength="1" d="M392 140H458" stroke="#164EEC" stroke-width="3" fill="none"/>
-      <path class="a-fade" style="--at:880;--dur:.2s" d="M458 132l12 8-12 8z" fill="#164EEC"/>
+      <path class="a-draw" style="--at:420;--dur:.35s" pathLength="1" d="M196 140H284" stroke="#C9600E" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:700;--dur:.2s" d="M282 132l12 8-12 8z" fill="#C9600E"/>
+      <path class="a-draw" style="--at:600;--dur:.35s" pathLength="1" d="M392 140H458" stroke="#C9600E" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:880;--dur:.2s" d="M458 132l12 8-12 8z" fill="#C9600E"/>
       <!-- 保管庫から、許可した資料を探す -->
-      <path class="a-draw" style="--at:850;--dur:.4s" pathLength="1" d="M589 180V298" stroke="#164EEC" stroke-width="3" fill="none"/>
-      <path class="a-fade" style="--at:1180;--dur:.2s" d="M581 298l8 12 8-12z" fill="#164EEC"/>
+      <path class="a-draw" style="--at:850;--dur:.4s" pathLength="1" d="M589 180V298" stroke="#6B4BD8" stroke-width="3" fill="none"/>
+      <path class="a-fade" style="--at:1180;--dur:.2s" d="M581 298l8 12 8-12z" fill="#6B4BD8"/>
       <!-- 使うとき：質問 → 本人・権限の確認 → 検索 → AIが説明 → 回答 -->
       <path class="a-draw" style="--at:400;--dur:.35s" pathLength="1" d="M154 352H284" stroke="#164EEC" stroke-width="3" fill="none"/>
       <path class="a-fade" style="--at:680;--dur:.2s" d="M282 344l12 8-12 8z" fill="#164EEC"/>
@@ -23,16 +23,16 @@
       <path class="a-fade" style="--at:950;--dur:.2s" d="M962 344l12 8-12 8z" fill="#164EEC"/>
       <!-- 回答から保管庫へ：担当者の確認後に更新 -->
       <g class="a-fade" style="--at:1100">
-        <path class="a-dash" style="--dash:-30;--dur:1.6s" d="M1095 232V156Q1095 140 1079 140H724" stroke="#AFC3F9" stroke-width="3" stroke-dasharray="6 9" stroke-linecap="round" fill="none"/>
-        <path d="M724 132l-12 8 12 8z" fill="#AFC3F9"/>
+        <path class="a-dash" style="--dash:-30;--dur:1.6s" d="M1095 232V156Q1095 140 1079 140H724" stroke="#C6BBF0" stroke-width="3" stroke-dasharray="6 9" stroke-linecap="round" fill="none"/>
+        <path d="M724 132l-12 8 12 8z" fill="#C6BBF0"/>
       </g>
     </svg>
     <p class="ai-back a-fade" style="--at:1200">担当者の確認後に更新</p>
 
     <!-- 動いているときだけ：質問の点・保管庫から下りてくる資料・通るときに光る輪 -->
     <span class="ai-dot ai-loop motion-only" style="offset-path:path('M142 352H978')"></span>
-    <div class="ai-doc ai-doc1 ai-loop motion-only"><svg width="30" height="38" viewBox="0 0 30 38"><rect x="1" y="1" width="28" height="36" rx="4" fill="#FFFFFF" stroke="#164EEC" stroke-width="2"/><path d="M7 10H23M7 17H21M7 24H23M7 31H16" stroke="#AFC3F9" stroke-width="3" stroke-linecap="round"/></svg></div>
-    <div class="ai-doc ai-doc2 ai-loop motion-only"><svg width="30" height="38" viewBox="0 0 30 38"><rect x="1" y="1" width="28" height="36" rx="4" fill="#FFFFFF" stroke="#164EEC" stroke-width="2"/><path d="M7 10H23M7 17H19M7 24H23M7 31H14" stroke="#AFC3F9" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="ai-doc ai-doc1 ai-loop motion-only"><svg width="30" height="38" viewBox="0 0 30 38"><rect x="1" y="1" width="28" height="36" rx="4" fill="#FFFFFF" stroke="#6B4BD8" stroke-width="2"/><path d="M7 10H23M7 17H21M7 24H23M7 31H16" stroke="#C6BBF0" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="ai-doc ai-doc2 ai-loop motion-only"><svg width="30" height="38" viewBox="0 0 30 38"><rect x="1" y="1" width="28" height="36" rx="4" fill="#FFFFFF" stroke="#6B4BD8" stroke-width="2"/><path d="M7 10H23M7 17H19M7 24H23M7 31H14" stroke="#C6BBF0" stroke-width="3" stroke-linecap="round"/></svg></div>
     <span class="ai-ring ai-ring-shield ai-loop motion-only"></span>
     <span class="ai-ring ai-ring-search ai-loop motion-only"></span>
     <span class="ai-ring ai-ring-ai ai-loop motion-only"></span>
@@ -80,15 +80,15 @@
     </div>
   </div>
   <div class="ai-ideas">
-    <div class="ai-idea a-rise" style="--at:900">
+    <div class="ai-idea tint a-rise" style="--at:900;--ac:#C9600E">
       <div class="tile"><x-icon name="Book" class="tile-ic"></x-icon></div>
       <div><h3 class="ai-idea-t">知識の引き継ぎ</h3><p class="ai-idea-d">判断の理由まで、<br>次の世代へ残します。</p></div>
     </div>
-    <div class="ai-idea a-rise" style="--at:1000">
+    <div class="ai-idea tint a-rise" style="--at:1000;--ac:#138A5B">
       <div class="tile"><x-icon name="Lock" class="tile-ic"></x-icon></div>
       <div><h3 class="ai-idea-t">見せる範囲の管理</h3><p class="ai-idea-d">資料の区分ごとに、<br>閲覧の範囲を決めます。</p></div>
     </div>
-    <div class="ai-idea a-rise" style="--at:1100">
+    <div class="ai-idea tint a-rise" style="--at:1100;--ac:#6B4BD8">
       <div class="tile"><x-icon name="Refresh" class="tile-ic"></x-icon></div>
       <div><h3 class="ai-idea-t">承認を経た更新</h3><p class="ai-idea-d">不足や修正点をもとに、<br>資料を育てます。</p></div>
     </div>

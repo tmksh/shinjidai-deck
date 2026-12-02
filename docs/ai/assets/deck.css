@@ -1214,7 +1214,7 @@ section {
 
 
 /* ── 04-ai ── */
-/* 02 支援内容：社内AI（RAG）の活用の例。上の段で知識を保管庫に入れ、下の段で質問が確認・検索・AIを通って、根拠つきの回答になる。
+/* 02 支援内容：社内AI（RAG）の活用の例（段階ごとに色を分ける。末尾の色分けを参照）。上の段で知識を保管庫に入れ、下の段で質問が確認・検索・AIを通って、根拠つきの回答になる。
    回答から保管庫へは点線（担当者の確認後に更新）。下の段は 5 秒ごとにくり返す */
 #ai .ai-body { margin-top: 24px; display: flex; gap: 28px; height: 496px; flex: none }
 #ai .ai-flow { position: relative; flex: none; width: 1236px; height: 496px; overflow: hidden; background: #EEF3FE; border-radius: 8px }
@@ -1337,6 +1337,23 @@ section {
 
 /* 回答と質問は一度出したら残す（流れる点・資料・波紋だけがくり返す） */
 #ai.is-active .ai-q, #ai.is-active .ai-badge, #ai.is-active .ai-ans-lines span, #ai.is-active .ai-ck1, #ai.is-active .ai-ck2, #ai.is-active .ai-ck3, #ai.is-active .ai-li1, #ai.is-active .ai-li2, #ai.is-active .ai-li3 { animation-iteration-count: 1 }
+
+/* 色分け：事前の準備は橙、知識の保管庫と検索は紫、利用者と権限の確認は緑、AI と回答は青 */
+#ai .ai-tag-prep { border-color: #F0C9A6; color: #C9600E }
+#ai .ai-chip { border-color: #F0C9A6 }
+#ai .ai-chip-ic { color: #C9600E }
+#ai .ai-n-approve { border-color: #F0C9A6 }
+#ai .ai-n-approve .ai-ic { color: #C9600E }
+#ai .ai-vault { border-color: #C6BBF0 }
+#ai .ai-vault-ic { color: #6B4BD8 }
+#ai .ai-back { color: #6B4BD8 }
+#ai .ai-n-search { border-color: #C6BBF0 }
+#ai .ai-n-search .ai-ic { color: #6B4BD8 }
+#ai .ai-ring-search { border-color: #6B4BD8 }
+#ai .ai-n-shield { border-color: #A8DCC2 }
+#ai .ai-n-shield .ai-ic { color: #138A5B }
+#ai .ai-badge { background: #138A5B }
+#ai .ai-ring-shield { border-color: #138A5B }
 
 
 /* ── 14-signai ── */
