@@ -1827,10 +1827,9 @@ section {
 
 /* ── 14-signai ── */
 /* 12 Sign AI 導入実績：元の資料（会社概要 2 ページ目）と同じ組み方。上に橙のリリース・導入企業数と 4 つの機能、下に実サービスの画面 3 枚 */
-#signai .lead { margin-top: 8px }
-#signai .sa-rule { display: block; margin-top: 18px; height: 4px; background: #164EEC; border-radius: 2px; transform-origin: left center }
+#signai .sa-rule { display: block; margin-top: 16px; height: 4px; background: #164EEC; border-radius: 2px; transform-origin: left center }
 
-#signai .sa-top { margin-top: 20px; display: grid; grid-template-columns: 600px minmax(0, 1fr); gap: 24px; height: 140px }
+#signai .sa-top { margin-top: 20px; display: grid; grid-template-columns: 600px minmax(0, 1fr); gap: 24px; height: 130px }
 #signai .sa-stat { display: flex; align-items: center; padding: 0 40px; background: #FDF1E6; border-radius: 16px }
 #signai .sa-rel { width: 230px }
 #signai .sa-rel-d { font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 40px; font-weight: 700; line-height: 1.2; color: #C4501A }
@@ -1838,6 +1837,7 @@ section {
 #signai .sa-sep { width: 2px; height: 92px; margin-right: 44px; background: #F2C9A5 }
 #signai .sa-num-k { font-size: 26px; font-weight: 700; line-height: 1.2; color: #C4501A }
 #signai .sa-num-v { display: flex; align-items: baseline; gap: 12px; font-family: 'Inter', sans-serif; font-size: 92px; font-weight: 800; line-height: .95; color: #C4501A; letter-spacing: .02em }
+#signai .sa-num-x { font-family: 'Noto Sans JP', sans-serif; font-size: 72px; font-weight: 800; letter-spacing: 0 }
 #signai .sa-num-u { font-family: 'Noto Sans JP', sans-serif; font-size: 38px; font-weight: 700; color: #141B3A; letter-spacing: 0 }
 
 #signai .sa-fn { padding: 18px 36px 0; background: #F3F5FA; border-radius: 16px }
@@ -1847,18 +1847,23 @@ section {
 #signai .sa-fn-ic { width: 44px; height: 44px; color: #164EEC }
 #signai .sa-fn-t { font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
 
-#signai .sa-sec { margin-top: 20px; display: flex; align-items: baseline; justify-content: space-between }
+/* Sign AI の強み（橙の札と 2 行の文） */
+#signai .sa-edge { margin-top: 16px; display: flex; align-items: center; gap: 24px; padding: 14px 28px; background: #FFFFFF; border: 2px solid #F2C9A5; border-radius: 16px }
+#signai .sa-edge-k { flex: none; padding: 6px 16px; background: #C4501A; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #FFFFFF }
+#signai .sa-edge-t { font-size: 24px; font-weight: 700; line-height: 1.55; color: #141B3A }
+
+#signai .sa-sec { margin-top: 16px; display: flex; align-items: baseline; justify-content: space-between }
 #signai .sa-sec-h { font-size: 30px; font-weight: 700; line-height: 1.3; color: #164EEC }
 #signai .sa-sec-s { font-size: 24px; line-height: 1.3; color: #444B60 }
 
-#signai .sa-cards { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px }
+#signai .sa-cards { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px }
 #signai .sa-card { box-sizing: border-box; padding: 20px 24px 18px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 16px }
 #signai .sa-card-h { display: flex; align-items: center; gap: 14px }
 #signai .sa-no { padding: 2px 10px; background: #EEF3FE; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.3; color: #164EEC }
 #signai .sa-card-t { font-size: 28px; font-weight: 700; line-height: 1.3; color: #164EEC }
-#signai .sa-shot { margin-top: 14px; height: 166px; overflow: hidden; border-bottom: 2px solid #E4E8F2 }
+#signai .sa-shot { margin-top: 12px; height: 120px; overflow: hidden; border-bottom: 2px solid #E4E8F2 }
 #signai .sa-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center }
-#signai .sa-card-d { margin-top: 14px; font-size: 24px; line-height: 1.45; color: #141B3A }
+#signai .sa-card-d { margin-top: 12px; font-size: 24px; line-height: 1.45; color: #141B3A }
 #signai .note { margin-top: 12px }
 
 
