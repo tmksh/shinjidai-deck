@@ -5,26 +5,26 @@
 #platform .pf-arw { position: absolute; top: 58px }
 
 /* ── 札 A：オンライン診療 ── */
-#platform .pf-chip { position: absolute; left: 0; box-sizing: border-box; width: 128px; height: 58px; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 10px }
-#platform .pf-chip-ic { flex: none; width: 28px; height: 28px; color: #164EEC }
+#platform .pf-chip { position: absolute; left: 0; box-sizing: border-box; width: 128px; height: 58px; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: #FFFFFF; border: 2px solid var(--ac-l, #AFC3F9); border-radius: 10px }
+#platform .pf-chip-ic { flex: none; width: 28px; height: 28px; color: var(--ac, #164EEC) }
 #platform .pf-chip-name { font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
-#platform .pf-dot { position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .16) }
+#platform .pf-dot { position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--ac, #164EEC); box-shadow: 0 0 0 5px rgba(var(--ac-rgb, 22, 78, 236), .16) }
 #platform .pf-node { position: absolute; top: 35px; width: 120px; display: flex; flex-direction: column; align-items: center }
-#platform .pf-node-ic { box-sizing: border-box; width: 64px; height: 64px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 50% }
+#platform .pf-node-ic { box-sizing: border-box; width: 64px; height: 64px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid var(--ac-l, #AFC3F9); border-radius: 50% }
 #platform .pf-node-text { margin-top: 10px; font-size: 24px; font-weight: 700; line-height: 1.4; text-align: center; color: #141B3A }
 /* 配送：道の上に載った箱が進み、家の手前で止まる。通った所の道が青くなる */
-#platform .pf-home { position: absolute; left: 644px; top: 35px; box-sizing: border-box; width: 64px; height: 64px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 50% }
+#platform .pf-home { position: absolute; left: 644px; top: 35px; box-sizing: border-box; width: 64px; height: 64px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid var(--ac-l, #AFC3F9); border-radius: 50% }
 #platform .pf-box { position: absolute; left: 586px; top: 25px }
 #platform .pf-ship-text { position: absolute; left: 527px; top: 99px; width: 120px }
 
 /* ── 札 B：採用管理のかんばん ── */
 #platform .pf-col { position: absolute; top: 0; box-sizing: border-box; width: 108px; height: 210px; padding-top: 8px; background: #FFFFFF; border-radius: 8px }
 #platform .pf-col-head { font-size: 24px; font-weight: 700; line-height: 34px; text-align: center; color: #141B3A }
-#platform .pf-cand { position: absolute; box-sizing: border-box; width: 92px; height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: #F7F9FE; border: 2px solid #AFC3F9; border-radius: 8px }
-#platform .pf-av { flex: none; fill: #AFC3F9 }
+#platform .pf-cand { position: absolute; box-sizing: border-box; width: 92px; height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--ac-s, #F7F9FE); border: 2px solid var(--ac-l, #AFC3F9); border-radius: 8px }
+#platform .pf-av { flex: none; fill: var(--ac-l, #AFC3F9) }
 #platform .pf-ln { position: absolute; left: 42px; top: 20px; width: 36px; height: 7px; background: #C9D4F2; border-radius: 4px }
 #platform .pf-ln2 { top: 33px; width: 24px }
-#platform .pf-hired { background: #164EEC; border-color: #164EEC }
+#platform .pf-hired { background: var(--ac, #164EEC); border-color: var(--ac, #164EEC) }
 #platform .pf-hired .pf-av { fill: #FAFBFF }
 #platform .pf-hired .pf-ln { opacity: 0 }
 #platform .pf-hired-ic { position: absolute; left: 44px; top: 16px; width: 30px; height: 30px; color: #FAFBFF }
@@ -40,9 +40,9 @@
 #platform.is-active .pf-mv { animation: platform-step .6s var(--ease) both; animation-delay: calc(var(--at, 1300) * 1ms) }
 @keyframes platform-step { from { transform: translateX(-120px) } }
 #platform.is-active .pf-hired { animation: platform-step .6s var(--ease) 1.35s both, platform-hire .35s ease 1.9s both }
-@keyframes platform-hire { from { background: #F7F9FE; border-color: #AFC3F9 } }
+@keyframes platform-hire { from { background: var(--ac-s, #F7F9FE); border-color: var(--ac-l, #AFC3F9) } }
 #platform.is-active .pf-hired .pf-av { animation: platform-av .35s ease 1.9s both }
-@keyframes platform-av { from { fill: #AFC3F9 } }
+@keyframes platform-av { from { fill: var(--ac-l, #AFC3F9) } }
 #platform.is-active .pf-hired .pf-ln { animation: platform-ln .25s ease 1.9s both }
 @keyframes platform-ln { from { opacity: 1 } to { opacity: 0 } }
 #platform.is-active .pf-hired-ic { animation: a-pop .45s var(--ease-back) 2s both }

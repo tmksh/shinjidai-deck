@@ -834,3 +834,9 @@ section {
   color: #7A8095;
 }
 
+
+/* 開発事例の札ごとの色（.tint の札に --ac などを置く。図の色は各ページの CSS が var(--ac) で受ける） */
+.tint .tile { background: var(--ac) }
+.tint .when-key, .tint .label, .tint .dg-label { color: var(--ac) }
+.tint .dg { background: var(--ac-bg) }
+.tint .arw { background: var(--ac) }

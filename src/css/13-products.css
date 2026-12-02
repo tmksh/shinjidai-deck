@@ -7,14 +7,14 @@
 #products .pr-zoom { position: absolute; inset: 0; transform: scale(1.04); transform-origin: 50% 50% }
 #products .pr-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30% }
 
-/* 業種・状態の札、名前、ひとこと、説明、公式サイト */
+/* 業種・状態の札、名前、ひとこと、説明、公式サイト（色は札ごとのブランドの色 --ac） */
 #products .pr-head { margin-top: 18px; padding: 0 10px; display: flex; align-items: center; gap: 10px }
-#products .pr-ind { padding: 2px 12px; background: #EEF3FE; border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.45; color: #164EEC }
+#products .pr-ind { padding: 2px 12px; background: var(--ac-bg, #EEF3FE); border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1.45; color: var(--ac, #164EEC) }
 #products .pr-name { margin-right: 6px; font-size: 34px; font-weight: 700; line-height: 1.3; color: #141B3A }
-#products .pr-catch { margin-top: 4px; padding: 0 10px; font-size: 26px; font-weight: 700; line-height: 1.5; color: #164EEC }
+#products .pr-catch { margin-top: 4px; padding: 0 10px; font-size: 26px; font-weight: 700; line-height: 1.5; color: var(--ac, #164EEC) }
 #products .pr-desc { flex: 1; margin-top: 6px; padding: 0 10px; font-size: 24px; line-height: 1.55; color: #444B60 }
 #products .pr-foot { margin: 14px 10px 0; padding-top: 12px; border-top: 2px dotted #C9D4F2; display: flex; align-items: center; gap: 10px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; line-height: 1.5; color: #7A8095; white-space: nowrap }
-#products .pr-foot-ic { flex: none; width: 26px; height: 26px; color: #164EEC }
+#products .pr-foot-ic { flex: none; width: 26px; height: 26px; color: var(--ac, #164EEC) }
 
 /* 画面がゆっくり少し寄る（1 回だけ） */
 #products.is-active .pr-zoom { animation: products-zoom 3.2s cubic-bezier(.3, .1, .3, 1) var(--zat, 400ms) both }

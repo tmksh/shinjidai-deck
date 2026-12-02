@@ -8,18 +8,18 @@
 #logistics .lg-row { position: absolute; left: 332px; width: 78px; font-size: 24px; line-height: 36px; color: #141B3A; white-space: nowrap }
 
 /* 期限の知らせ（カレンダーの角）・AI の印・指導の丸 */
-#logistics .lg-bell { position: absolute; left: 670px; top: 2px; box-sizing: border-box; width: 36px; height: 36px; display: grid; place-items: center; background: #FFFFFF; border: 2.5px solid #164EEC; border-radius: 50% }
-#logistics .lg-bell-ic { width: 19px; height: 19px; color: #164EEC }
-#logistics .lg-ai { position: absolute; left: 158px; top: -6px; width: 40px; height: 40px; display: grid; place-items: center; background: #164EEC; border-radius: 50%; box-shadow: 0 0 0 4px #EEF3FE }
+#logistics .lg-bell { position: absolute; left: 670px; top: 2px; box-sizing: border-box; width: 36px; height: 36px; display: grid; place-items: center; background: #FFFFFF; border: 2.5px solid var(--ac, #164EEC); border-radius: 50% }
+#logistics .lg-bell-ic { width: 19px; height: 19px; color: var(--ac, #164EEC) }
+#logistics .lg-ai { position: absolute; left: 158px; top: -6px; width: 40px; height: 40px; display: grid; place-items: center; background: var(--ac, #164EEC); border-radius: 50%; box-shadow: 0 0 0 4px var(--ac-bg, #EEF3FE) }
 #logistics .lg-ai-ic { width: 22px; height: 22px; color: #FAFBFF }
-#logistics .lg-guide { position: absolute; left: 624px; top: 32px; box-sizing: border-box; width: 80px; height: 80px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 50% }
-#logistics .lg-guide-ic { width: 40px; height: 40px; color: #164EEC }
-#logistics .lg-ok { position: absolute; left: 678px; top: 24px; box-sizing: border-box; width: 30px; height: 30px; display: grid; place-items: center; background: #FFFFFF; border: 2.5px solid #164EEC; border-radius: 50% }
-#logistics .lg-ok-ic { width: 17px; height: 17px; color: #164EEC }
+#logistics .lg-guide { position: absolute; left: 624px; top: 32px; box-sizing: border-box; width: 80px; height: 80px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid var(--ac-l, #AFC3F9); border-radius: 50% }
+#logistics .lg-guide-ic { width: 40px; height: 40px; color: var(--ac, #164EEC) }
+#logistics .lg-ok { position: absolute; left: 678px; top: 24px; box-sizing: border-box; width: 30px; height: 30px; display: grid; place-items: center; background: #FFFFFF; border: 2.5px solid var(--ac, #164EEC); border-radius: 50% }
+#logistics .lg-ok-ic { width: 17px; height: 17px; color: var(--ac, #164EEC) }
 #logistics .lg-ok-ic svg { stroke-width: 3 }
 
 /* 流れる点（データが送られる向き）。親の左上 (0,0) に置き、線の上を進む */
-#logistics .lg-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .16); opacity: 0; offset-rotate: 0deg }
+#logistics .lg-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--ac, #164EEC); box-shadow: 0 0 0 5px rgba(var(--ac-rgb, 22, 78, 236), .16); opacity: 0; offset-rotate: 0deg }
 #logistics .lg-dot-a { offset-path: path('M92 72H319') }
 #logistics .lg-dot-b { offset-path: path('M128 72H441') }
 
