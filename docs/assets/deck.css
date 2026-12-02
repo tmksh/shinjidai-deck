@@ -1128,6 +1128,7 @@ section {
 /* 写真が届くまでの似顔絵（丸いわくいっぱいに描く） */
 #team .tm2-photo-ill { background: var(--ac-bg) }
 #team .tm2-photo-ill img { object-position: 50% 50% }
+#team .tm2-fl-hl { color: #164EEC }
 
 
 /* ── 02-clients ── */
