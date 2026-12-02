@@ -15,8 +15,10 @@
 | 会社紹介（詳しい版） | https://tmksh.github.io/shinjidai-deck/ | 商談でひととおりご説明するとき |
 | 会社紹介（概要版・10 ページ） | https://tmksh.github.io/shinjidai-deck/intro/ | 顔合わせ・交流会で、どんな会社かを一目で伝えるとき |
 | 運送・産廃業のみなさまへ | https://tmksh.github.io/shinjidai-deck/logistics/ | 運送・産廃の会社さまへのアウトバウンド営業 |
+| 運送・産廃業向け会社紹介（詳しい版） | https://tmksh.github.io/shinjidai-deck/logistics-full/ | 運送・産廃の会社さまとの商談で、案件・配車の流れから会社紹介までご説明するとき |
 | 開発事例集 | https://tmksh.github.io/shinjidai-deck/cases/ | 似た案件の経験を聞かれたとき |
 | AI活用事例集 | https://tmksh.github.io/shinjidai-deck/ai/ | AI の使い方を聞かれたとき。HP からもダウンロードできる |
+| AIで進める業務効率化 10の活用例 | https://tmksh.github.io/shinjidai-deck/ai-uses/ | AI でどの業務の手間を減らせるかを、業務ごとにご説明するとき |
 
 ```bash
 python3 tools/check.py check          # はみ出し・文字の大きさなどを確かめる
