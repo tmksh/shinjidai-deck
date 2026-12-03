@@ -1,0 +1,78 @@
+<section id="c-signage" data-ch="cs" data-topic="看板広告・収支管理">
+<h2 class="title a-rise" style="--at:120">契約と収支をまとめ、<span class="hl">案件ごとの利益</span>が見えます</h2>
+<div class="card tint sg-card a-rise" style="--ac:#D4612A;--ac-l:#EFC3AE;--ac-m:#F6DFD4;--ac-t:#F9EAE3;--ac-bg:#FCF2EE;--ac-s:#FDF9F6;--ac-rgb:212,97,42;--at:240">
+  <div class="card-head"><div class="tile"><x-icon name="Signpost" class="tile-ic"></x-icon></div><div class="head-text"><h3 class="card-title">看板広告事業の一元管理</h3><p class="card-sub">Webアプリ ／ 広告・メディア</p></div></div>
+  <div class="sg-body">
+    <!-- 課題：情報ごとに別々の表があり、重ねて見比べている -->
+    <div class="sg-col sg-before a-rise" style="--at:380">
+      <p class="sg-key">こんなとき</p>
+      <div class="sg-pile">
+        <div class="sg-sheet a-down" style="--i:0;--at:500"><p class="sg-sheet-h"><x-icon name="MapPin" class="sg-sheet-ic"></x-icon><span>地主</span></p></div>
+        <div class="sg-sheet a-down" style="--i:1;--at:580"><p class="sg-sheet-h"><x-icon name="Megaphone" class="sg-sheet-ic"></x-icon><span>広告主</span></p></div>
+        <div class="sg-sheet a-down" style="--i:2;--at:660"><p class="sg-sheet-h"><x-icon name="FileText" class="sg-sheet-ic"></x-icon><span>契約</span></p></div>
+        <div class="sg-sheet a-down" style="--i:3;--at:740"><p class="sg-sheet-h"><x-icon name="Yen" class="sg-sheet-ic"></x-icon><span>支払い</span></p></div>
+        <div class="sg-sheet sg-sheet-front a-down" style="--i:4;--at:820">
+          <p class="sg-sheet-h"><x-icon name="Clipboard" class="sg-sheet-ic"></x-icon><span>請求</span></p>
+          <div class="sg-cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <p class="sg-pain a-fade" style="--at:920">利益を出すたびに、<br>表を突き合わせて計算</p>
+    </div>
+    <x-shape kind="arrow-right" class="arw sg-arw a-fade" style="--at:900"></x-shape>
+    <!-- 仕組み：土地代（支出）と広告費（収入）を契約で紐づけ、経営者向けの画面で案件ごとに見る -->
+    <div class="dg sg-mid a-rise" style="--at:480">
+      <p class="dg-label">仕組み</p>
+      <div class="sg-fig">
+        <svg class="sg-svg" width="372" height="420" viewBox="0 0 372 420" aria-hidden="true">
+          <path class="a-draw" style="--at:900;--dur:.6s" pathLength="1" d="M212 96C252 96 226 210 262 210" stroke="#EFC3AE" stroke-width="3" fill="none"/>
+          <path class="a-draw" style="--at:1000;--dur:.6s" pathLength="1" d="M212 324C252 324 226 210 262 210" stroke="#EFC3AE" stroke-width="3" fill="none"/>
+        </svg>
+        <span class="sg-coin a-travel motion-only" style="--dur:2s;--at:1700;offset-path:path('M212 96C252 96 226 210 262 210')"></span>
+        <span class="sg-coin a-travel motion-only" style="--dur:2s;--at:2700;offset-path:path('M212 324C252 324 226 210 262 210')"></span>
+        <div class="sg-chip a-left" style="top:40px;--at:620">
+          <p class="sg-chip-name"><span class="sg-chip-ic"><x-icon name="MapPin" class="sg-chip-svg"></x-icon></span><span>地主</span></p>
+          <p class="sg-chip-sub"><span>土地代</span><span class="sg-pill sg-pill-out">支出</span></p>
+        </div>
+        <div class="sg-chip a-left" style="top:268px;--at:720">
+          <p class="sg-chip-name"><span class="sg-chip-ic"><x-icon name="Megaphone" class="sg-chip-svg"></x-icon></span><span>広告主</span></p>
+          <p class="sg-chip-sub"><span>広告費</span><span class="sg-pill sg-pill-in">収入</span></p>
+        </div>
+        <div class="sg-link">
+          <div class="sg-link-ic a-pop" style="--at:1150"><x-icon name="Link" class="sg-link-svg"></x-icon></div>
+          <p class="sg-link-text a-rise" style="--at:1250">契約で<br>紐づけ</p>
+        </div>
+        <x-shape kind="arrow-right" class="arw sg-arw2 a-fade" style="--at:1300"></x-shape>
+        <!-- 経営者向けの画面（金額は伏せる） -->
+        <div class="sg-win a-rise" style="--at:1250">
+          <div class="sg-bar"><i></i><i></i><i></i></div>
+          <div class="sg-dash">
+            <p class="sg-dash-t"><x-icon name="Dashboard" class="sg-dash-ic"></x-icon><span>経営者向けの画面</span></p>
+            <div class="sg-kpis">
+              <div class="sg-kpi"><p class="sg-kpi-k">売上</p><p class="sg-kpi-v">¥○○○</p></div>
+              <div class="sg-kpi"><p class="sg-kpi-k">コスト</p><p class="sg-kpi-v">¥○○○</p></div>
+              <div class="sg-kpi sg-kpi-main"><p class="sg-kpi-k">営業利益</p><p class="sg-kpi-v">¥○○○</p></div>
+            </div>
+            <div class="sg-legend"><p><i class="sg-lg-cost"></i><span>土地代</span></p><p><i class="sg-lg-gain"></i><span>利益</span></p></div>
+            <div class="sg-rows">
+              <div class="sg-row"><x-icon name="Signpost" class="sg-row-ic"></x-icon><span class="sg-track"><span class="sg-bars a-grow-x" style="--at:1600;--dur:.8s"><i class="sg-cost" style="width:30%"></i><i class="sg-prof" style="width:54%"></i></span></span></div>
+              <div class="sg-row"><x-icon name="Signpost" class="sg-row-ic"></x-icon><span class="sg-track"><span class="sg-bars a-grow-x" style="--at:1700;--dur:.8s"><i class="sg-cost" style="width:26%"></i><i class="sg-prof" style="width:32%"></i></span></span></div>
+              <div class="sg-row"><x-icon name="Signpost" class="sg-row-ic"></x-icon><span class="sg-track"><span class="sg-bars a-grow-x" style="--at:1800;--dur:.8s"><i class="sg-cost" style="width:36%"></i><i class="sg-prof" style="width:62%"></i></span></span></div>
+              <div class="sg-row"><x-icon name="Signpost" class="sg-row-ic"></x-icon><span class="sg-track"><span class="sg-bars a-grow-x" style="--at:1900;--dur:.8s"><i class="sg-cost" style="width:22%"></i><i class="sg-prof" style="width:40%"></i></span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <x-shape kind="arrow-right" class="arw sg-arw a-fade" style="--at:1400"></x-shape>
+    <!-- 変わったこと -->
+    <div class="sg-col sg-after a-rise" style="--at:1250">
+      <p class="sg-key">変わったこと</p>
+      <ul class="sg-gains">
+        <li class="sg-gain a-rise" style="--at:1900"><span class="sg-gain-ic"><x-icon name="Database" class="sg-gain-svg"></x-icon></span><div><p class="sg-gain-t">情報の一元化</p><p class="sg-gain-s">地主・広告主・契約・<br>支払い・請求</p></div></li>
+        <li class="sg-gain a-rise" style="--at:2020"><span class="sg-gain-ic"><x-icon name="Link" class="sg-gain-svg"></x-icon></span><div><p class="sg-gain-t">収入と支出の対応</p><p class="sg-gain-s">土地代と広告費を<br>案件に紐づけ</p></div></li>
+        <li class="sg-gain a-rise" style="--at:2140"><span class="sg-gain-ic"><x-icon name="Chart" class="sg-gain-svg"></x-icon></span><div><p class="sg-gain-t">経営の数字を把握</p><p class="sg-gain-s">売上・コスト・<br>営業利益を確認</p></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>

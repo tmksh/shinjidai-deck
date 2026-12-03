@@ -1,0 +1,77 @@
+/* 開発事例｜営業・コンサルの日程管理：左に候補日のやり取りで日が空く流れ（課題）、中に電話・打ち合わせ中に空き状況の画面を見て、空き枠が光り予定が入り、共有される図（仕組み）、右に日程が決まるまでの手数の変化と変わったこと。色は 08-cases の札と同じ緑（--ac）。埋まった枠はグレー、空きは緑の点線 */
+#c-schedule .sc-card { margin-top: 26px; padding: 22px 28px 24px }
+#c-schedule .sc-body { margin-top: 16px; display: grid; grid-template-columns: 340px 34px minmax(0, 1fr) 34px 360px; column-gap: 12px; align-items: stretch }
+#c-schedule .sc-arw { align-self: center }
+#c-schedule .sc-col { box-sizing: border-box; display: flex; flex-direction: column; padding: 14px 20px 20px; border-radius: 8px }
+#c-schedule .sc-key { font-size: 24px; font-weight: 700; line-height: 1.5; color: var(--ac) }
+
+/* ── 課題：やり取りの流れ（縦の線でつなぐ）と、待つ間に過ぎる日 ── */
+#c-schedule .sc-before { background: #EDEFF5 }
+#c-schedule .sc-steps { position: relative; margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px }
+#c-schedule .sc-steps::before { content: ''; position: absolute; left: 21px; top: 22px; bottom: 18px; border-left: 2px dashed #B4B9C8 }
+#c-schedule .sc-step { position: relative; display: flex; align-items: center; gap: 12px }
+#c-schedule .sc-dot { flex: none; box-sizing: border-box; width: 44px; height: 44px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #B4B9C8; border-radius: 50% }
+#c-schedule .sc-dot-ic { width: 22px; height: 22px; color: #7A8095 }
+#c-schedule .sc-step-t { font-size: 24px; line-height: 1.4; color: #141B3A; white-space: nowrap }
+#c-schedule .sc-days { position: relative; margin-left: 56px; display: flex; gap: 10px }
+#c-schedule .sc-day { box-sizing: border-box; width: 40px; height: 40px; padding: 7px; background: #FFFFFF; border: 2px solid #D3D8E4; border-radius: 8px; color: #B4B9C8 }
+#c-schedule .sc-pain { margin-top: auto; font-size: 24px; line-height: 1.55; color: #444B60 }
+
+/* ── 仕組み：電話・打ち合わせ中 → 空き状況の画面 → 予定を共有 ── */
+#c-schedule .sc-mid { margin-top: 0; display: flex; flex-direction: column }
+#c-schedule .sc-fig { position: relative; height: 420px; margin: auto 0 }
+#c-schedule .sc-arw2 { position: absolute; top: 201px }
+#c-schedule .sc-node { position: absolute; top: 120px; width: 150px; display: flex; flex-direction: column; align-items: center }
+#c-schedule .sc-node-share { width: 102px }
+#c-schedule .sc-node-ic { position: relative; box-sizing: border-box; width: 88px; height: 88px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid var(--ac-l); border-radius: 50% }
+#c-schedule .sc-node-ic-on { background: var(--ac); border-color: var(--ac) }
+#c-schedule .sc-node-svg { width: 40px; height: 40px; color: var(--ac) }
+#c-schedule .sc-node-ic-on .sc-node-svg { color: #FAFBFF }
+#c-schedule .sc-ring { position: absolute; inset: -2px; box-sizing: border-box; border: 3px solid var(--ac); border-radius: 50% }
+#c-schedule .sc-badge { position: absolute; right: -8px; bottom: -6px; box-sizing: border-box; width: 38px; height: 38px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid var(--ac); border-radius: 50% }
+#c-schedule .sc-badge-ic { width: 20px; height: 20px; color: var(--ac) }
+#c-schedule .sc-node-text { margin-top: 12px; font-size: 24px; font-weight: 700; line-height: 1.4; text-align: center; color: #141B3A }
+
+#c-schedule .sc-win { position: absolute; left: 214px; top: 0; box-sizing: border-box; width: 376px; height: 420px; overflow: hidden; background: #FFFFFF; border: 2px solid var(--ac-l); border-radius: 10px }
+#c-schedule .sc-bar { height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: var(--ac-s); border-bottom: 1px solid var(--ac-m) }
+#c-schedule .sc-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--ac-l) }
+#c-schedule .sc-win-t { margin-top: 10px; font-size: 24px; font-weight: 700; line-height: 34px; text-align: center; color: #141B3A }
+#c-schedule .sc-grid { margin: 10px 16px 0; display: grid; grid-template-columns: 44px repeat(3, 1fr); grid-template-rows: 36px; grid-auto-rows: 46px; gap: 10px 10px }
+#c-schedule .sc-av { display: grid; place-items: center }
+#c-schedule .sc-tm { display: flex; align-items: center }
+#c-schedule .sc-tm i { display: block; width: 100%; height: 10px; border-radius: 5px; background: #E4E8F2 }
+#c-schedule .sc-busy { background: #E4E8F2; border-radius: 6px }
+#c-schedule .sc-free { box-sizing: border-box; background: #FFFFFF; border: 2px dashed var(--ac-l); border-radius: 6px }
+#c-schedule .sc-target { position: relative }
+#c-schedule .sc-appt { position: absolute; inset: -2px; display: grid; place-items: center; background: var(--ac); border-radius: 6px }
+#c-schedule .sc-appt-ic { width: 26px; height: 26px; color: #FAFBFF }
+#c-schedule .sc-appt-ic svg { stroke-width: 3 }
+
+/* ── 変わったこと：日程が決まるまでの手数（以前 → いま）と、2 つの変化 ── */
+#c-schedule .sc-after { background: #FFFFFF; border: 2px solid var(--ac-l) }
+#c-schedule .sc-cmp-h { margin-top: 10px; font-size: 24px; line-height: 1.5; color: #444B60 }
+#c-schedule .sc-cmp { margin-top: 10px; display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 12px 8px }
+#c-schedule .sc-cmp-k { font-size: 24px; font-weight: 700; line-height: 1; color: #7A8095 }
+#c-schedule .sc-cmp-now { color: var(--ac) }
+#c-schedule .sc-chain { height: 48px; display: flex; gap: 6px }
+#c-schedule .sc-chain span { flex: none; width: 46px; display: grid; place-items: center; border-radius: 8px }
+#c-schedule .sc-chain-old span { background: #E4E8F2 }
+#c-schedule .sc-chain-old .sc-chain-ic { color: #7A8095 }
+#c-schedule .sc-chain-new .sc-now { width: 98px; display: flex; justify-content: center; gap: 12px; background: var(--ac); transform-origin: left center }
+#c-schedule .sc-chain-new .sc-chain-ic { color: #FAFBFF }
+#c-schedule .sc-chain-ic { width: 24px; height: 24px }
+#c-schedule .sc-gains { margin-top: auto; display: flex; flex-direction: column; gap: 22px }
+#c-schedule .sc-gain { display: flex; align-items: flex-start; gap: 10px }
+#c-schedule .sc-gain-ic { flex: none; width: 40px; height: 40px; margin-top: 2px; display: grid; place-items: center; background: var(--ac-t); border-radius: 50% }
+#c-schedule .sc-gain-svg { width: 22px; height: 22px; color: var(--ac) }
+#c-schedule .sc-gain p { font-size: 24px; line-height: 1.5; color: #141B3A }
+
+/* ── 動き ── */
+/* 空き枠が順に光る → 予定がすっと入る */
+#c-schedule.is-active .sc-free { animation: c-schedule-glow .8s ease both; animation-delay: calc(var(--at, 1200) * 1ms) }
+@keyframes c-schedule-glow { 45% { background: var(--ac-t); border-color: var(--ac); box-shadow: 0 0 0 5px rgba(var(--ac-rgb), .14) } }
+#c-schedule.is-active .sc-appt { animation: c-schedule-drop .55s var(--ease) 1.9s both }
+@keyframes c-schedule-drop { from { opacity: 0; transform: translateY(-12px) } }
+/* いま：確定までの帯が左から伸びる */
+#c-schedule.is-active .sc-chain-new .sc-now { animation: c-schedule-grow .6s var(--ease) 1.65s both }
+@keyframes c-schedule-grow { from { opacity: 0; transform: scaleX(.3) } }

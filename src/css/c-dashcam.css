@@ -1,0 +1,77 @@
+/* 開発事例｜ドラレコ映像のAI解析：左に映像を一本ずつ再生して確かめる様子（課題）、中に映像の登録 → AI の解析（走査の線と検知の枠）→ 解析結果の一覧 → 指導・改善、右に変わったこと。色は 08-cases の札と同じ紫（--ac） */
+#c-dashcam .dc-card { margin-top: 26px; padding: 22px 28px 24px }
+#c-dashcam .dc-body { margin-top: 16px; display: grid; grid-template-columns: 380px 34px minmax(0, 1fr) 34px 392px; column-gap: 12px; align-items: stretch }
+#c-dashcam .dc-arw { align-self: center }
+#c-dashcam .dc-col { box-sizing: border-box; display: flex; flex-direction: column; padding: 14px 20px 20px; border-radius: 8px }
+#c-dashcam .dc-key { font-size: 24px; font-weight: 700; line-height: 1.5; color: #6A4BD8 }
+
+/* ── 課題：再生の一覧。1 本目は見終わり、2 本目を再生中、残りはまだ ── */
+#c-dashcam .dc-before { background: #EDEFF5 }
+#c-dashcam .dc-play { margin: auto 0; overflow: hidden; background: #FFFFFF; border: 2px solid #E4E8F2; border-radius: 10px }
+#c-dashcam .dc-play-bar { height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #F3F5FA; border-bottom: 1px solid #E4E8F2 }
+#c-dashcam .dc-play-bar i { width: 9px; height: 9px; border-radius: 50%; background: #B4B9C8 }
+#c-dashcam .dc-files { padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 8px }
+#c-dashcam .dc-file { height: 46px; display: flex; align-items: center; gap: 12px; padding: 0 8px; border-radius: 6px }
+#c-dashcam .dc-thumb { position: relative; flex: none; width: 62px; height: 38px; background: #E4E8F2; border-radius: 5px }
+#c-dashcam .dc-thumb::after { content: ''; position: absolute; left: 25px; top: 11px; width: 14px; height: 16px; background: #B4B9C8; clip-path: polygon(0 0, 100% 50%, 0 100%) }
+#c-dashcam .dc-track { position: relative; flex: 1; height: 8px; background: #EDEFF5; border-radius: 4px }
+#c-dashcam .dc-track i { position: absolute; left: 0; top: 0; height: 8px; border-radius: 4px; background: #7A8095 }
+#c-dashcam .dc-done .dc-track i { width: 100% }
+#c-dashcam .dc-file-ck { flex: none; width: 24px; height: 24px; color: #7A8095 }
+#c-dashcam .dc-now { background: #F3F5FA }
+#c-dashcam .dc-now .dc-thumb { background: #D5D9E3; box-shadow: inset 0 0 0 2px #7A8095 }
+#c-dashcam .dc-now .dc-thumb::after { background: #7A8095 }
+#c-dashcam .dc-head { width: 42% }
+#c-dashcam .dc-head::after { content: ''; position: absolute; right: -8px; top: -5px; width: 18px; height: 18px; box-sizing: border-box; background: #FFFFFF; border: 3px solid #7A8095; border-radius: 50% }
+#c-dashcam .dc-file:not(.dc-done) { padding-right: 44px }
+#c-dashcam .dc-pain { margin-top: auto; font-size: 24px; line-height: 1.55; color: #444B60 }
+
+/* ── 仕組み ── */
+#c-dashcam .dc-mid { margin-top: 0; display: flex; flex-direction: column }
+#c-dashcam .dc-fig { position: relative; width: 676px; height: 446px; margin: 12px auto 0 }
+#c-dashcam .dc-svg { position: absolute; left: 0; top: 0; overflow: visible }
+#c-dashcam .dc-lab { position: absolute; font-size: 24px; font-weight: 700; line-height: 1.45; text-align: center; color: #141B3A; white-space: nowrap }
+/* AI の札：映像の下の縁にかかる */
+#c-dashcam .dc-ai { position: absolute; left: 326px; top: 208px; box-sizing: border-box; height: 42px; display: flex; align-items: center; gap: 6px; padding: 0 16px 0 12px; background: #6A4BD8; border-radius: 21px; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF; white-space: nowrap }
+#c-dashcam .dc-ai-ic { flex: none; width: 22px; height: 22px; color: #FAFBFF }
+/* 一覧の見出し */
+#c-dashcam .dc-list-t { position: absolute; left: 18px; top: 280px; height: 36px; display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#c-dashcam .dc-list-ic { width: 24px; height: 24px; color: #6A4BD8 }
+/* 指導の丸と、確認の印 */
+#c-dashcam .dc-guide { position: absolute; left: 548px; top: 294px; box-sizing: border-box; width: 100px; height: 100px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #C6BBF0; border-radius: 50% }
+#c-dashcam .dc-guide-ic { width: 50px; height: 50px; color: #6A4BD8 }
+#c-dashcam .dc-ok { position: absolute; left: 626px; top: 288px; box-sizing: border-box; width: 34px; height: 34px; display: grid; place-items: center; background: #FFFFFF; border: 2.5px solid #6A4BD8; border-radius: 50% }
+#c-dashcam .dc-ok-ic { width: 19px; height: 19px; color: #6A4BD8 }
+#c-dashcam .dc-ok-ic svg { stroke-width: 3 }
+
+/* ── 変わったこと：検出する危険運転の札と、2 つの変化 ── */
+#c-dashcam .dc-after { background: #FFFFFF; border: 2px solid #C6BBF0 }
+#c-dashcam .dc-kinds { margin-top: 12px; padding: 14px 14px 16px; background: #F3F1FC; border-radius: 8px }
+#c-dashcam .dc-kinds-t { font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#c-dashcam .dc-chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px }
+#c-dashcam .dc-chip { box-sizing: border-box; height: 44px; display: flex; align-items: center; padding: 0 14px; background: #FFFFFF; border: 2px solid #C6BBF0; border-radius: 22px; font-size: 24px; font-weight: 700; line-height: 1; color: #6A4BD8; white-space: nowrap }
+#c-dashcam .dc-gains { margin: auto 0; display: flex; flex-direction: column; gap: 26px }
+#c-dashcam .dc-gain { display: flex; align-items: flex-start; gap: 12px }
+#c-dashcam .dc-gain-ic { flex: none; width: 42px; height: 42px; margin-top: 2px; display: grid; place-items: center; background: #F3F1FC; border-radius: 50% }
+#c-dashcam .dc-gain-svg { width: 23px; height: 23px; color: #6A4BD8 }
+#c-dashcam .dc-gain p { font-size: 24px; line-height: 1.5; color: #141B3A }
+
+/* ── 動き ── */
+/* 再生中の映像：再生位置がゆっくり進む（一本ずつ見ている時間） */
+#c-dashcam.is-active .dc-head { animation: c-dashcam-watch 9s linear 1200ms infinite }
+@keyframes c-dashcam-watch { 0% { width: 42% } 100% { width: 100% } }
+/* 映像が左から重なって入る */
+#c-dashcam.is-active .dc-clip { animation: c-dashcam-slide .6s var(--ease) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes c-dashcam-slide { from { opacity: 0; transform: translateX(-24px) } }
+/* 走査の線：はじめに一度上から下へ通り、そのあとはゆっくりくり返す */
+#c-dashcam.is-active .dc-scan { animation: c-dashcam-scan .8s linear 1080ms both, c-dashcam-scan-loop 4s linear 3400ms infinite }
+@keyframes c-dashcam-scan { 0% { transform: translateY(0); opacity: 0 } 8%, 90% { opacity: 1 } 100% { transform: translateY(120px); opacity: 0 } }
+@keyframes c-dashcam-scan-loop { 0%, 18% { transform: translateY(0); opacity: 0 } 22%, 56% { opacity: 1 } 60% { transform: translateY(120px); opacity: 0 } 100% { transform: translateY(120px); opacity: 0 } }
+/* 検知の枠：走査の線が通ったところでぽんと付く */
+#c-dashcam.is-active .dc-box { transform-box: fill-box; transform-origin: center; animation: c-dashcam-box .45s var(--ease-back) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes c-dashcam-box { from { opacity: 0; transform: scale(1.35) } }
+/* 一覧に検出した場面が 1 行ずつ入る */
+#c-dashcam.is-active .dc-item { animation: c-dashcam-slide .5s var(--ease) both; animation-delay: calc(var(--t) * 1ms) }
+/* 指導の確認の印 */
+#c-dashcam.is-active .dc-ok { animation: c-dashcam-pop .45s var(--ease-back) 2650ms both }
+@keyframes c-dashcam-pop { from { opacity: 0; transform: scale(.3) } }

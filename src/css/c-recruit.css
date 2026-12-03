@@ -1,0 +1,63 @@
+/* 開発事例｜採用管理システム：左に候補者ごとの進み具合が見えないまま確認して報告をつくる様子（課題）、中に管理画面の進捗のかんばん（札が一列ずつ右へ進み、入社の札に色が付き、応募が増える）、右に変わったこと。色は 08-cases の札と同じ赤紫（--ac）で、かんばんの札・タブの色も --ac から取る */
+#c-recruit .rc-card { margin-top: 26px; padding: 22px 28px 24px }
+#c-recruit .rc-body { margin-top: 16px; display: grid; grid-template-columns: 380px 34px minmax(0, 1fr) 34px 392px; column-gap: 12px; align-items: stretch }
+#c-recruit .rc-arw { align-self: center }
+#c-recruit .rc-col-b { box-sizing: border-box; display: flex; flex-direction: column; padding: 14px 20px 20px; border-radius: 8px }
+#c-recruit .rc-key { font-size: 24px; font-weight: 700; line-height: 1.5; color: var(--ac) }
+#c-recruit .rc-av { flex: none; fill: var(--ac-l) }
+
+/* ── 課題：状況の分からない候補者と、まとめて送る報告 ── */
+#c-recruit .rc-before { background: #EDEFF5 }
+#c-recruit .rc-asks { margin-top: 16px; display: flex; flex-direction: column; gap: 10px }
+#c-recruit .rc-ask { box-sizing: border-box; height: 64px; display: flex; align-items: center; gap: 14px; padding: 0 14px; background: #FFFFFF; border: 2px solid #E4E8F2; border-radius: 8px }
+#c-recruit .rc-av-g { fill: #C9D0DE }
+#c-recruit .rc-ask-ln { display: flex; flex-direction: column; gap: 8px }
+#c-recruit .rc-ask-ln i { display: block; height: 8px; border-radius: 4px; background: #E4E8F2 }
+#c-recruit .rc-q { margin-left: auto; flex: none; box-sizing: border-box; width: 36px; height: 36px; display: grid; place-items: center; border: 2px dashed #B4B9C8; border-radius: 50%; font-family: Inter, sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: #7A8095 }
+#c-recruit .rc-down { display: block; margin: 10px auto 0; width: 18px; height: 22px; background: #B4B9C8; clip-path: polygon(30% 0, 70% 0, 70% 50%, 100% 50%, 50% 100%, 0 50%, 30% 50%) }
+#c-recruit .rc-report { margin-top: 10px; box-sizing: border-box; height: 72px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #FFFFFF; border: 2px solid #E4E8F2; border-radius: 8px }
+#c-recruit .rc-report-ic { flex: none; width: 28px; height: 28px; color: #7A8095 }
+#c-recruit .rc-report-mail { margin-left: auto }
+#c-recruit .rc-pain { margin-top: auto; font-size: 24px; line-height: 1.55; color: #444B60 }
+
+/* ── 仕組み：管理画面（タブ）と進捗のかんばん ── */
+#c-recruit .rc-mid { margin-top: 0; display: flex; flex-direction: column }
+#c-recruit .rc-win { margin: 10px auto 0; box-sizing: border-box; width: 672px; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#c-recruit .rc-bar { height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #F3F5FA; border-bottom: 1px solid #E4E8F2 }
+#c-recruit .rc-bar i { width: 9px; height: 9px; border-radius: 50%; background: #C9D4F2 }
+#c-recruit .rc-tabs { height: 54px; display: flex; align-items: stretch; gap: 6px; padding: 0 14px; border-bottom: 2px solid #E4E8F2 }
+#c-recruit .rc-tabs p { display: flex; align-items: center; padding: 0 16px; margin-bottom: -2px; border-bottom: 3px solid transparent; font-size: 24px; line-height: 1; color: #7A8095; white-space: nowrap }
+#c-recruit .rc-tabs .rc-tab-on { border-bottom-color: var(--ac); font-weight: 700; color: var(--ac) }
+#c-recruit .rc-board { position: relative; height: 366px; background: var(--ac-s) }
+#c-recruit .rc-col { position: absolute; top: 12px; box-sizing: border-box; width: 102px; height: 342px; padding-top: 8px; background: #FFFFFF; border-radius: 8px }
+#c-recruit .rc-col-head { font-size: 24px; font-weight: 700; line-height: 34px; text-align: center; color: #141B3A; white-space: nowrap }
+#c-recruit .rc-cand { position: absolute; box-sizing: border-box; width: 88px; height: 76px; display: flex; align-items: center; padding: 0 9px; background: var(--ac-s); border: 2px solid var(--ac-l); border-radius: 8px }
+#c-recruit .rc-ln { position: absolute; left: 42px; top: 26px; width: 34px; height: 7px; background: var(--ac-m); border-radius: 4px }
+#c-recruit .rc-ln2 { top: 40px; width: 22px }
+#c-recruit .rc-hired { background: var(--ac); border-color: var(--ac) }
+#c-recruit .rc-hired .rc-av { fill: #FAFBFF }
+#c-recruit .rc-hired .rc-ln { opacity: 0 }
+#c-recruit .rc-hired-ic { position: absolute; left: 42px; top: 22px; width: 30px; height: 30px; color: #FAFBFF }
+#c-recruit .rc-hired-ic svg { stroke-width: 3 }
+
+/* ── 変わったこと：色の角丸のアイコンと 3 つの変化 ── */
+#c-recruit .rc-after { background: #FFFFFF; border: 2px solid var(--ac-l) }
+#c-recruit .rc-gains { margin-top: 18px; display: flex; flex-direction: column; gap: 26px }
+#c-recruit .rc-gain { display: flex; align-items: flex-start; gap: 12px }
+#c-recruit .rc-gain-ic { flex: none; width: 40px; height: 40px; margin-top: 0; display: grid; place-items: center; background: var(--ac-t); border-radius: 8px }
+#c-recruit .rc-gain-svg { width: 22px; height: 22px; color: var(--ac) }
+#c-recruit .rc-gain-t { font-size: 24px; font-weight: 700; line-height: 1.6; color: #141B3A; white-space: nowrap }
+#c-recruit .rc-gain-s { margin-top: 2px; font-size: 24px; line-height: 1.5; color: #444B60 }
+
+/* ── 動き ── */
+/* 札が一列ずつ右へ（右の列から順に動くので、札どうしは重ならない） */
+#c-recruit.is-active .rc-mv { animation: c-recruit-step .6s var(--ease) both; animation-delay: calc(var(--at, 1300) * 1ms) }
+@keyframes c-recruit-step { from { transform: translateX(-110px) } }
+/* 入社の列に着いた札に色が付き、印が出る */
+#c-recruit.is-active .rc-hired { animation: c-recruit-step .6s var(--ease) 1.35s both, c-recruit-hire .35s ease 1.9s both }
+@keyframes c-recruit-hire { from { background: var(--ac-s); border-color: var(--ac-l) } }
+#c-recruit.is-active .rc-hired .rc-av { animation: c-recruit-av .35s ease 1.9s both }
+@keyframes c-recruit-av { from { fill: var(--ac-l) } }
+#c-recruit.is-active .rc-hired .rc-ln { animation: c-recruit-ln .25s ease 1.9s both }
+@keyframes c-recruit-ln { from { opacity: 1 } to { opacity: 0 } }
+#c-recruit.is-active .rc-hired-ic { animation: a-pop .45s var(--ease-back) 2s both }

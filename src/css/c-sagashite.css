@@ -1,0 +1,110 @@
+/* 開発事例｜落とし物マッチングアプリ（サガシテ）：左に落とした方と拾った方の声と、間で宙に浮いた落とし物（課題）、中に両側の投稿が場所・日時・カテゴリの条件を通って重なり、アプリ内のチャットへ進む図、右に主な機能（変わったこと）。色は 08-cases の札と同じ黄土（--ac #B06A00）を .tint で受ける */
+#c-sagashite .ss-card { margin-top: 26px; padding: 22px 28px 24px }
+#c-sagashite .ss-body { margin-top: 16px; display: grid; grid-template-columns: 340px 34px minmax(0, 1fr) 34px 372px; column-gap: 12px; align-items: stretch }
+#c-sagashite .ss-arw { align-self: center }
+#c-sagashite .ss-col { box-sizing: border-box; display: flex; flex-direction: column; padding: 14px 20px 20px; border-radius: 8px }
+#c-sagashite .ss-key { font-size: 24px; font-weight: 700; line-height: 1.5; color: var(--ac) }
+
+/* ── 課題：二人の声と、間の落とし物 ── */
+#c-sagashite .ss-before { background: #EDEFF5 }
+#c-sagashite .ss-pair { margin-top: 18px; display: flex; flex-direction: column }
+#c-sagashite .ss-who { display: flex; align-items: center; gap: 14px }
+#c-sagashite .ss-av { flex: none; box-sizing: border-box; width: 52px; height: 52px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #B4B9C8; border-radius: 50% }
+#c-sagashite .ss-av-ic { width: 26px; height: 26px; color: #7A8095 }
+#c-sagashite .ss-bub { position: relative; flex: 1; box-sizing: border-box; padding: 10px 14px; background: #FFFFFF; border: 2px solid #E4E8F2; border-radius: 10px; font-size: 24px; line-height: 1.45; color: #444B60 }
+#c-sagashite .ss-bub::before { content: ''; position: absolute; left: -9px; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: #FFFFFF; border-left: 2px solid #E4E8F2; border-bottom: 2px solid #E4E8F2; transform: rotate(45deg) }
+/* 二人のあいだの点線は途中で切れ、落とし物に「？」 */
+#c-sagashite .ss-gap { position: relative; height: 112px }
+#c-sagashite .ss-gap::before, #c-sagashite .ss-gap::after { content: ''; position: absolute; left: 25px; width: 0; height: 22px; border-left: 3px dashed #B4B9C8 }
+#c-sagashite .ss-gap::before { top: 6px }
+#c-sagashite .ss-gap::after { bottom: 6px }
+#c-sagashite .ss-lost { position: absolute; left: 2px; top: 32px; box-sizing: border-box; width: 48px; height: 48px; display: grid; place-items: center; background: #FFFFFF; border: 2px dashed #B4B9C8; border-radius: 10px }
+#c-sagashite .ss-lost-ic { width: 26px; height: 26px; color: #7A8095 }
+#c-sagashite .ss-q { position: absolute; right: -15px; top: -15px; width: 30px; height: 30px; background: #7A8095; border-radius: 50%; font-size: 24px; font-weight: 700; line-height: 30px; text-align: center; color: #FAFBFF }
+#c-sagashite .ss-pain { margin-top: auto; font-size: 24px; line-height: 1.55; color: #444B60 }
+
+/* ── 仕組み ── */
+#c-sagashite .ss-mid { margin-top: 0; display: flex; flex-direction: column }
+#c-sagashite .ss-stage { position: relative; width: 740px; height: 420px; margin: auto }
+#c-sagashite .ss-svg { position: absolute; left: 0; top: 0 }
+#c-sagashite .ss-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 0 5px rgba(var(--ac-rgb), .16); opacity: 0 }
+/* 投稿の札：鍵の写真と、場所・日時・カテゴリの印 */
+#c-sagashite .ss-post { position: absolute; left: 0; box-sizing: border-box; width: 216px; height: 136px; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 0 14px; background: #FFFFFF; border: 2px solid var(--ac-l); border-radius: 10px }
+#c-sagashite .ss-post-top { display: flex; align-items: center; gap: 10px }
+#c-sagashite .ss-thumb { flex: none; width: 48px; height: 48px; display: grid; place-items: center; background: var(--ac-t); border-radius: 8px }
+#c-sagashite .ss-thumb-ic { width: 30px; height: 30px; color: var(--ac) }
+#c-sagashite .ss-thumb-ic svg, #c-sagashite .ss-pick-ic svg, #c-sagashite .ss-room-ic svg { stroke-width: 2.4 }
+#c-sagashite .ss-post-t { font-size: 24px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#c-sagashite .ss-meta { display: flex; gap: 6px }
+#c-sagashite .ss-meta span { width: 56px; height: 30px; display: grid; place-items: center; background: var(--ac-bg); border-radius: 6px }
+#c-sagashite .ss-meta-ic { width: 18px; height: 18px; color: var(--ac) }
+/* 条件の箱。投稿はこの後ろを通って出てくる */
+#c-sagashite .ss-gate { position: absolute; left: 262px; top: 100px; z-index: 2; box-sizing: border-box; width: 156px; height: 220px; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 0 10px; background: #FFFFFF; border: 2px solid var(--ac-l); border-radius: 12px }
+#c-sagashite .ss-cond { height: 54px; display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--ac-bg); border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: var(--ac); white-space: nowrap }
+#c-sagashite .ss-cond-ic { flex: none; width: 20px; height: 20px }
+/* 重なった 2 枚（同じ鍵）と、成立の印 */
+#c-sagashite .ss-pick { position: absolute; z-index: 1; box-sizing: border-box; width: 64px; height: 64px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid var(--ac-l); border-radius: 10px }
+#c-sagashite .ss-pick-a { left: 438px; top: 154px; transform: rotate(-8deg) }
+#c-sagashite .ss-pick-b { left: 460px; top: 198px; transform: rotate(7deg); border-color: var(--ac) }
+#c-sagashite .ss-pick-ic { width: 34px; height: 34px; color: var(--ac) }
+#c-sagashite .ss-ok { position: absolute; left: 498px; top: 130px; z-index: 3; width: 42px; height: 42px; display: grid; place-items: center; background: var(--ac); border-radius: 50% }
+#c-sagashite .ss-ok-ic { width: 24px; height: 24px; color: #FAFBFF }
+#c-sagashite .ss-ok-ic svg { stroke-width: 3 }
+#c-sagashite .ss-ring { position: absolute; left: 498px; top: 130px; box-sizing: border-box; width: 42px; height: 42px; border: 3px solid var(--ac); border-radius: 50% }
+#c-sagashite .ss-farw { position: absolute; left: 540px; top: 201px }
+/* アプリ内のチャット */
+#c-sagashite .ss-phone { position: absolute; left: 584px; top: 0; box-sizing: border-box; width: 156px; height: 420px; background: #FFFFFF; border: 4px solid #141B3A; border-radius: 24px }
+#c-sagashite .ss-notch { position: absolute; left: 56px; top: 7px; width: 36px; height: 6px; border-radius: 3px; background: #141B3A }
+#c-sagashite .ss-room { position: absolute; left: 8px; right: 8px; top: 24px; height: 50px; display: flex; align-items: center; gap: 8px; padding-bottom: 6px; border-bottom: 2px solid #EDEFF5 }
+#c-sagashite .ss-room-th { flex: none; width: 38px; height: 38px; display: grid; place-items: center; background: var(--ac-t); border-radius: 8px }
+#c-sagashite .ss-room-ic { width: 22px; height: 22px; color: var(--ac) }
+#c-sagashite .ss-room-l { flex: 1; display: flex; flex-direction: column; gap: 6px }
+#c-sagashite .ss-room-l i { display: block; height: 7px; border-radius: 4px; background: #B4B9C8 }
+#c-sagashite .ss-room-l i:last-child { width: 60%; background: #E4E8F2 }
+#c-sagashite .ss-bub-l, #c-sagashite .ss-bub-r { position: absolute; box-sizing: border-box; height: 42px; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 0 12px; border-radius: 14px }
+#c-sagashite .ss-bub-l i, #c-sagashite .ss-bub-r i { display: block; height: 7px; border-radius: 4px }
+#c-sagashite .ss-bub-l i:last-child, #c-sagashite .ss-bub-r i:last-child { width: 62% }
+#c-sagashite .ss-bub-l { left: 8px; background: var(--ac-t); border-bottom-left-radius: 4px; transform-origin: left bottom }
+#c-sagashite .ss-bub-l i { background: var(--ac-l) }
+#c-sagashite .ss-bub-r { right: 8px; background: var(--ac); border-bottom-right-radius: 4px; transform-origin: right bottom }
+#c-sagashite .ss-bub-r i { background: #FAFBFF; opacity: .85 }
+#c-sagashite .ss-b1 { top: 92px; width: 108px }
+#c-sagashite .ss-b2 { top: 146px; width: 100px }
+#c-sagashite .ss-b3 { top: 266px; width: 100px }
+/* お礼（謝礼）を送る札 */
+#c-sagashite .ss-thx { position: absolute; right: 8px; top: 200px; box-sizing: border-box; width: 110px; height: 52px; display: flex; align-items: center; justify-content: center; gap: 6px; background: #FFFFFF; border: 2px solid var(--ac); border-radius: 14px; border-bottom-right-radius: 4px; transform-origin: right bottom }
+#c-sagashite .ss-thx-ic { flex: none; width: 22px; height: 22px; color: var(--ac) }
+#c-sagashite .ss-thx span { font-size: 24px; font-weight: 700; line-height: 1; color: var(--ac); white-space: nowrap }
+#c-sagashite .ss-typing { position: absolute; left: 8px; top: 320px; box-sizing: border-box; width: 58px; height: 30px; display: flex; align-items: center; justify-content: center; gap: 5px; background: var(--ac-t); border-radius: 14px; border-bottom-left-radius: 4px; transform-origin: left bottom }
+#c-sagashite .ss-typing i { display: block; width: 7px; height: 7px; border-radius: 50%; background: #7A8095 }
+#c-sagashite .ss-input { position: absolute; left: 8px; right: 8px; bottom: 12px; height: 26px; border-radius: 13px; background: #EDEFF5 }
+#c-sagashite .ss-lock { position: absolute; left: 698px; top: -10px; z-index: 3; box-sizing: border-box; width: 44px; height: 44px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid var(--ac); border-radius: 50% }
+#c-sagashite .ss-lock-ic { width: 22px; height: 22px; color: var(--ac) }
+#c-sagashite .ss-lock-ic svg { stroke-width: 2.6 }
+
+/* ── 変わったこと ── */
+#c-sagashite .ss-after { background: #FFFFFF; border: 2px solid var(--ac-l) }
+#c-sagashite .ss-gains { flex: 1; margin-top: 6px; display: flex; flex-direction: column; justify-content: space-around }
+#c-sagashite .ss-gain { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 2px solid var(--ac-t) }
+#c-sagashite .ss-gain:first-child { border-top: 0 }
+#c-sagashite .ss-gain-ic { flex: none; width: 46px; height: 46px; display: grid; place-items: center; background: var(--ac-bg); border-radius: 50% }
+#c-sagashite .ss-gain-svg { width: 24px; height: 24px; color: var(--ac) }
+#c-sagashite .ss-gain p { font-size: 24px; line-height: 1.5; color: #141B3A }
+
+/* ── 動き ── */
+/* 投稿から条件の箱へ、点が一度ずつ進む */
+#c-sagashite.is-active .ss-dot { animation: c-sagashite-go .6s linear both; animation-delay: calc(var(--at) * 1ms) }
+@keyframes c-sagashite-go { 0% { offset-distance: 0%; opacity: 0 } 15%, 85% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+/* 点が届いたら、条件が上から順に光る */
+#c-sagashite.is-active .ss-cond { animation: c-sagashite-cond .5s ease both; animation-delay: calc(1160ms + var(--k) * 110ms) }
+@keyframes c-sagashite-cond { 40% { background: var(--ac); color: #FAFBFF } }
+/* 条件の箱の後ろから、同じ鍵の 2 枚が出て重なる */
+#c-sagashite.is-active .ss-pick-a { animation: c-sagashite-pick-a .55s var(--ease) 1.42s both }
+#c-sagashite.is-active .ss-pick-b { animation: c-sagashite-pick-b .55s var(--ease) 1.5s both }
+@keyframes c-sagashite-pick-a { 0% { transform: translate(-64px, -24px) rotate(0); opacity: 0 } 18% { opacity: 1 } }
+@keyframes c-sagashite-pick-b { 0% { transform: translate(-86px, 30px) rotate(0); opacity: 0 } 18% { opacity: 1 } }
+/* チャットの入力中の点（相手が返事を書いている） */
+#c-sagashite.is-active .ss-typing i { animation: c-sagashite-typing 1.2s ease-in-out 2.8s infinite }
+#c-sagashite.is-active .ss-typing i:nth-child(2) { animation-delay: 2.95s }
+#c-sagashite.is-active .ss-typing i:nth-child(3) { animation-delay: 3.1s }
+@keyframes c-sagashite-typing { 0%, 60%, 100% { transform: translateY(0) } 30% { transform: translateY(-5px) } }

@@ -1,0 +1,76 @@
+/* 開発事例｜スポーツキャリアのマッチング基盤：左にサービスごとにばらばらに開いた窓口（課題）、中に立場の違う利用者が両側から一つの基盤に集まり、成り立ったサービスが光る図と、その下に登録から選考までの流れ、右に利用者の入口の変化（以前 → いま）と主な機能。色は 08-cases の札と同じ青（--ac #164EEC）を .tint で受ける */
+#c-career .cr-card { margin-top: 26px; padding: 22px 28px 24px }
+#c-career .cr-body { margin-top: 16px; display: grid; grid-template-columns: 340px 34px minmax(0, 1fr) 34px 392px; column-gap: 12px; align-items: stretch }
+#c-career .cr-arw { align-self: center }
+#c-career .cr-col { box-sizing: border-box; display: flex; flex-direction: column; padding: 14px 20px 20px; border-radius: 8px }
+#c-career .cr-key { font-size: 24px; font-weight: 700; line-height: 1.5; color: var(--ac) }
+
+/* ── 課題：サービスごとに別々の窓口 ── */
+#c-career .cr-before { background: #EDEFF5 }
+#c-career .cr-wins { position: relative; height: 304px; margin-top: 18px }
+#c-career .cr-win { position: absolute; box-sizing: border-box; width: 156px; height: 120px; overflow: hidden; background: #FFFFFF; border: 2px solid #D0D4DE; border-radius: 10px; transform: rotate(var(--r)) }
+#c-career .cr-win-bar { height: 22px; display: flex; align-items: center; gap: 5px; padding: 0 10px; background: #E4E8F2 }
+#c-career .cr-win-bar i { width: 8px; height: 8px; border-radius: 50%; background: #B4B9C8 }
+#c-career .cr-win-body { height: 94px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px }
+#c-career .cr-win-ic { width: 30px; height: 30px; color: #7A8095 }
+#c-career .cr-win-t { font-size: 24px; font-weight: 700; line-height: 1.2; color: #444B60; white-space: nowrap }
+#c-career .cr-pain { margin-top: auto; font-size: 24px; line-height: 1.55; color: #444B60 }
+
+/* ── 仕組み ── */
+#c-career .cr-mid { margin-top: 0; display: flex; flex-direction: column }
+#c-career .cr-stage { position: relative; width: 720px; height: 410px; margin: auto }
+#c-career .cr-svg { position: absolute; left: 0; top: 0 }
+#c-career .cr-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 0 5px rgba(var(--ac-rgb), .16) }
+#c-career .cr-dot-s { width: 10px; height: 10px; box-shadow: none; background: #6F93F3 }
+#c-career .cr-go { opacity: 0 }
+#c-career .cr-user { position: absolute; box-sizing: border-box; width: 140px; height: 60px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid var(--ac-l); border-radius: 10px; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+/* 右側（企業・学校・運営）は地を薄い青にして、立場の違いを見せる */
+#c-career .cr-org { background: var(--ac-t); border-color: var(--ac-t) }
+#c-career .cr-base { position: absolute; left: 200px; top: 40px; z-index: 1; box-sizing: border-box; width: 320px; height: 240px; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; border: 2px solid var(--ac); border-radius: 12px }
+#c-career .cr-base-head { flex: none; height: 56px; display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--ac) }
+#c-career .cr-base-ic { width: 28px; height: 28px; color: #FAFBFF }
+#c-career .cr-base-name { font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF }
+#c-career .cr-svc { flex: 1; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 12px 10px; padding: 0 10px }
+#c-career .cr-svc-i { box-sizing: border-box; height: 52px; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: #FFFFFF; border: 2px solid var(--ac); border-radius: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: var(--ac); white-space: nowrap }
+#c-career .cr-svc-ic { flex: none; width: 22px; height: 22px }
+/* 登録から選考までの流れ */
+#c-career .cr-steps { position: absolute; left: 40px; right: 40px; top: 330px; box-sizing: border-box; height: 76px; display: flex; align-items: center; justify-content: center; gap: 10px; background: #FFFFFF; border: 2px solid var(--ac-l); border-radius: 12px }
+#c-career .cr-step { box-sizing: border-box; height: 46px; display: grid; place-items: center; padding: 0 14px; background: var(--ac-bg); border-radius: 23px; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#c-career .cr-step-end { background: var(--ac); color: #FAFBFF }
+#c-career .cr-to { flex: none; width: 14px; height: 14px; background: var(--ac-l); clip-path: polygon(0 20%, 55% 20%, 55% 0, 100% 50%, 55% 100%, 55% 80%, 0 80%) }
+
+/* ── 変わったこと ── */
+#c-career .cr-after { background: #FFFFFF; border: 2px solid var(--ac-l) }
+#c-career .cr-in-h { margin-top: 10px; font-size: 24px; line-height: 1.5; color: #444B60 }
+#c-career .cr-in { margin-top: 8px; display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 10px 8px }
+#c-career .cr-in-k { font-size: 24px; font-weight: 700; line-height: 1; color: #7A8095 }
+#c-career .cr-in-now { color: var(--ac) }
+#c-career .cr-in-row { height: 52px; display: flex; gap: 8px }
+#c-career .cr-in-row span { flex: 1; display: flex; align-items: center; justify-content: space-evenly; border-radius: 8px }
+#c-career .cr-in-old span { background: #E4E8F2 }
+#c-career .cr-in-old .cr-in-ic { color: #7A8095 }
+#c-career .cr-in-new span { background: var(--ac); transform-origin: left center }
+#c-career .cr-in-new .cr-in-ic { color: #FAFBFF }
+#c-career .cr-in-ic { width: 24px; height: 24px }
+#c-career .cr-gains { flex: 1; margin-top: 18px; display: flex; flex-direction: column; justify-content: space-evenly; gap: 18px; border-top: 2px solid var(--ac-t) }
+#c-career .cr-gain { display: flex; align-items: center; gap: 14px }
+#c-career .cr-gain-ic { flex: none; width: 46px; height: 46px; display: grid; place-items: center; background: var(--ac-bg); border-radius: 50% }
+#c-career .cr-gain-svg { width: 24px; height: 24px; color: var(--ac) }
+#c-career .cr-gain p { font-size: 24px; line-height: 1.5; color: #141B3A }
+
+/* ── 動き ── */
+/* 両側から同時に届いた組で、マッチングが成り立つ */
+#c-career.is-active .cr-go { animation: c-career-go .6s linear both; animation-delay: calc(var(--at) * 1ms) }
+@keyframes c-career-go { 0% { offset-distance: 0%; opacity: 0 } 15%, 85% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+/* 成り立ったサービスが順に光る */
+#c-career.is-active .cr-svc-i { animation: c-career-lit .6s var(--ease) both; animation-delay: var(--lit) }
+@keyframes c-career-lit {
+  0% { background: var(--ac-bg); border-color: var(--ac-bg); color: #7A8095; box-shadow: 0 0 0 0 rgba(var(--ac-rgb), .35) }
+  45% { background: var(--ac); border-color: var(--ac); color: #FAFBFF; box-shadow: 0 0 0 8px rgba(var(--ac-rgb), 0) }
+}
+/* 登録から選考まで、左から順に進む */
+#c-career.is-active .cr-step { animation: c-career-step .5s var(--ease) both; animation-delay: calc(2050ms + var(--k) * 100ms) }
+@keyframes c-career-step { 0% { opacity: 0; transform: translateX(-10px) } 100% { opacity: 1 } }
+/* いまの入口：一本の帯が左から伸びる */
+#c-career.is-active .cr-in-new span { animation: c-career-grow .6s var(--ease) 1500ms both }
+@keyframes c-career-grow { from { opacity: 0; transform: scaleX(.2) } }

@@ -1,0 +1,72 @@
+/* 開発事例｜通話アプリの開発・ストア申請：左に公開までの道筋が見えない状態（? の付いた道のり）、中に一つの土台から iOS・Android のスマホへ分かれて通話がつながり、申請資料にチェックが付いて 2 つのストアへ届く図、右に変わったこと。色は 08-cases の札と同じ緑（--ac） */
+#c-call .cl-card { margin-top: 26px; padding: 22px 28px 24px }
+#c-call .cl-body { margin-top: 16px; display: grid; grid-template-columns: 360px 34px minmax(0, 1fr) 34px 392px; column-gap: 12px; align-items: stretch }
+#c-call .cl-arw { align-self: center }
+#c-call .cl-col { box-sizing: border-box; display: flex; flex-direction: column; padding: 14px 20px 20px; border-radius: 8px }
+#c-call .cl-key { font-size: 24px; font-weight: 700; line-height: 1.5; color: var(--ac) }
+
+/* ── こんなとき：アプリから公開までの道のりに ? が並ぶ ── */
+#c-call .cl-before { background: #EDEFF5 }
+#c-call .cl-route { position: relative; margin-top: 16px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px }
+#c-call .cl-route::before { content: ''; position: absolute; left: 21px; top: 30px; bottom: 30px; border-left: 3px dashed #B4B9C8 }
+#c-call .cl-stop { position: relative; box-sizing: border-box; height: 60px; display: flex; align-items: center; gap: 12px }
+#c-call .cl-mark { flex: none; box-sizing: border-box; width: 44px; height: 44px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #B4B9C8; border-radius: 50%; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: #7A8095 }
+#c-call .cl-mark-ic { width: 22px; height: 22px; color: #7A8095 }
+#c-call .cl-stop-t { flex: 1; box-sizing: border-box; height: 60px; display: flex; align-items: center; padding: 0 14px; background: #FFFFFF; border: 2px solid #E4E8F2; border-radius: 8px; font-size: 24px; line-height: 1; color: #444B60; white-space: nowrap }
+#c-call .cl-stop-q .cl-mark { border-style: dashed }
+#c-call .cl-stop-q .cl-stop-t { background: transparent; border-style: dashed; border-color: #B4B9C8 }
+#c-call .cl-stop-end .cl-stop-t { background: transparent; border-color: #D3D7E2; color: #7A8095 }
+#c-call .cl-pain { margin-top: auto; font-size: 24px; line-height: 1.55; color: #444B60 }
+
+/* ── 仕組み ── */
+#c-call .cl-mid { margin-top: 0; display: flex; flex-direction: column }
+#c-call .cl-fig { position: relative; flex: none; width: 696px; height: 416px; margin: auto }
+#c-call .cl-line { position: absolute; left: 0; top: 0 }
+#c-call .cl-lab { position: absolute; font-size: 24px; font-weight: 700; line-height: 1.45; text-align: center; color: #141B3A; white-space: nowrap }
+#c-call .cl-fig-arw { position: absolute; top: 109px }
+#c-call .cl-base { position: absolute; left: 0; top: 68px; width: 100px; height: 100px; display: grid; place-items: center; background: var(--ac); border-radius: 18px }
+#c-call .cl-base-ic { width: 52px; height: 52px; color: #FAFBFF }
+
+/* スマホ 2 種（iOS はノッチ、Android はパンチホール） */
+#c-call .cl-phone { position: absolute; top: 0; box-sizing: border-box; width: 116px; height: 236px; background: #FFFFFF; border: 5px solid #141B3A; border-radius: 24px }
+#c-call .cl-phone-a { left: 160px }
+#c-call .cl-phone-b { left: 352px; border-radius: 16px }
+#c-call .cl-notch { position: absolute; left: 34px; top: 4px; width: 38px; height: 10px; border-radius: 5px; background: #141B3A }
+#c-call .cl-hole { position: absolute; left: 47px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: #141B3A }
+#c-call .cl-face { position: absolute; left: 21px; top: 34px; width: 64px; height: 64px; display: grid; place-items: end center; overflow: hidden; background: var(--ac-bg); border-radius: 50% }
+#c-call .cl-name { position: absolute; left: 25px; top: 114px; width: 56px; height: 9px; border-radius: 4px; background: #D5DEF5 }
+#c-call .cl-time { position: absolute; left: 36px; top: 132px; width: 34px; height: 7px; border-radius: 3px; background: var(--ac-l) }
+#c-call .cl-call { position: absolute; left: 30px; bottom: 16px; width: 46px; height: 46px; display: grid; place-items: center; background: var(--ac); border-radius: 50% }
+#c-call .cl-call-ic { width: 22px; height: 22px; color: #FAFBFF }
+#c-call .cl-wave { position: absolute; left: 290px; top: 96px; width: 48px; height: 44px; display: flex; align-items: center; justify-content: space-between }
+#c-call .cl-wave i { display: block; width: 5px; height: 26px; border-radius: 3px; background: var(--ac) }
+#c-call .cl-wave i:nth-child(1), #c-call .cl-wave i:nth-child(5) { height: 12px }
+#c-call .cl-wave i:nth-child(2), #c-call .cl-wave i:nth-child(4) { height: 24px }
+#c-call .cl-wave i:nth-child(3) { height: 42px }
+#c-call .cl-os { position: absolute; top: 248px; width: 116px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.3; text-align: center; color: #444B60 }
+
+/* 申請資料と 2 つのストア */
+#c-call .cl-doc { position: absolute; left: 530px; top: 26px }
+#c-call .cl-store { position: absolute; top: 350px; box-sizing: border-box; width: 240px; height: 60px; display: flex; align-items: center; justify-content: center; gap: 8px; background: #FFFFFF; border: 2px solid var(--ac-l); border-radius: 10px; font-family: 'Inter', 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#c-call .cl-store-ic { flex: none; width: 24px; height: 24px; color: var(--ac) }
+
+/* ── 変わったこと ── */
+#c-call .cl-after { background: #FFFFFF; border: 2px solid var(--ac-l) }
+#c-call .cl-gains { flex: 1; margin-top: 12px; display: flex; flex-direction: column; justify-content: space-around }
+#c-call .cl-gain { display: flex; align-items: flex-start; gap: 12px; padding: 16px 0; border-top: 2px solid var(--ac-t) }
+#c-call .cl-gain:first-child { border-top: 0 }
+#c-call .cl-gain-ic { flex: none; width: 44px; height: 44px; margin-top: 4px; display: grid; place-items: center; background: var(--ac-bg); border-radius: 12px }
+#c-call .cl-gain-svg { width: 24px; height: 24px; color: var(--ac) }
+#c-call .cl-gain p { font-size: 24px; line-height: 1.55; color: #141B3A }
+
+/* ── 動き ── */
+/* 一つの土台から、2 種類のスマホが順に出てくる */
+#c-call.is-active .cl-phone-a { animation: c-call-out .7s var(--ease) 900ms both }
+#c-call.is-active .cl-phone-b { animation: c-call-out .7s var(--ease) 1020ms both }
+@keyframes c-call-out { from { opacity: 0; transform: translateX(-60px) scale(.92) } }
+/* こんなときの道のりの点線が上から伸びる */
+#c-call.is-active .cl-route::before { transform-origin: top center; animation: c-call-line .6s var(--ease) 520ms both }
+@keyframes c-call-line { from { transform: scaleY(0) } }
+/* 通話中の声：棒が小さく伸び縮みし続ける */
+#c-call.is-active .cl-wave i { animation: c-call-voice 1.1s ease-in-out infinite; animation-delay: calc(1400ms + var(--k) * 120ms) }
+@keyframes c-call-voice { 0%, 100% { transform: scaleY(1) } 50% { transform: scaleY(.45) } }

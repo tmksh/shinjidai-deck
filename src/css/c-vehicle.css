@@ -1,0 +1,62 @@
+/* 開発事例｜車両管理システム：左に事務所の PC の中だけにある記録（課題。現場のスマホは×）、中にトラック → 現場のスマホで入力 → 一つの台帳 → 車検などの期限（期限の印と知らせ）、右に変わったこと。色は 08-cases の札と同じ青 */
+#c-vehicle .vh-card { margin-top: 26px; padding: 22px 28px 24px }
+#c-vehicle .vh-body { margin-top: 16px; display: grid; grid-template-columns: 380px 34px minmax(0, 1fr) 34px 392px; column-gap: 12px; align-items: stretch }
+#c-vehicle .vh-arw { align-self: center }
+#c-vehicle .vh-col { box-sizing: border-box; display: flex; flex-direction: column; padding: 14px 20px 20px; border-radius: 8px }
+#c-vehicle .vh-key { font-size: 24px; font-weight: 700; line-height: 1.5; color: #164EEC }
+
+/* ── 課題：事務所の PC の中だけにある記録 ── */
+#c-vehicle .vh-before { background: #EDEFF5 }
+#c-vehicle .vh-office { position: relative; margin: auto 0; height: 286px }
+#c-vehicle .vh-office-svg { position: absolute; left: 0; top: 0; overflow: visible }
+#c-vehicle .vh-rec { position: absolute; left: 18px; font-size: 24px; line-height: 36px; color: #444B60; white-space: nowrap }
+#c-vehicle .vh-pain { margin-top: auto; font-size: 24px; line-height: 1.55; color: #444B60 }
+
+/* ── 仕組み ── */
+#c-vehicle .vh-mid { margin-top: 0; display: flex; flex-direction: column }
+#c-vehicle .vh-fig { position: relative; width: 676px; height: 446px; margin: 12px auto 0 }
+#c-vehicle .vh-svg { position: absolute; left: 0; top: 0; overflow: visible }
+#c-vehicle .vh-lab { position: absolute; top: 230px; font-size: 24px; font-weight: 700; line-height: 1.45; text-align: center; color: #141B3A; white-space: nowrap }
+/* 台帳の見出しと行の名前 */
+#c-vehicle .vh-head { position: absolute; left: 352px; top: 7px; height: 36px; display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #FAFBFF; white-space: nowrap }
+#c-vehicle .vh-head-ic { width: 24px; height: 24px; color: #FAFBFF }
+#c-vehicle .vh-row { position: absolute; left: 354px; font-size: 24px; line-height: 36px; color: #141B3A; white-space: nowrap }
+/* 期限の欄：題と知らせ */
+#c-vehicle .vh-limit { position: absolute; left: 146px; top: 336px; font-size: 26px; font-weight: 700; line-height: 36px; color: #141B3A; white-space: nowrap }
+#c-vehicle .vh-bell { position: absolute; left: 610px; top: 330px; box-sizing: border-box; width: 44px; height: 44px; display: grid; place-items: center; background: #FFFFFF; border: 2.5px solid #164EEC; border-radius: 50% }
+#c-vehicle .vh-bell-ic { width: 22px; height: 22px; color: #164EEC }
+/* 流れる点（トラック → スマホ → 台帳）。親の左上 (0,0) に置き、線の上を進む */
+#c-vehicle .vh-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #164EEC; box-shadow: 0 0 0 5px rgba(22, 78, 236, .16); opacity: 0; offset-path: path('M116 112H336'); offset-rotate: 0deg }
+
+/* ── 変わったこと ── */
+#c-vehicle .vh-after { background: #FFFFFF; border: 2px solid #AFC3F9 }
+#c-vehicle .vh-gains { flex: 1; margin-top: 6px; display: flex; flex-direction: column; justify-content: space-around }
+#c-vehicle .vh-gain { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0 }
+#c-vehicle .vh-gain + .vh-gain { border-top: 2px solid #E4EBFD }
+#c-vehicle .vh-gain-ic { flex: none; width: 48px; height: 48px; display: grid; place-items: center; background: #EEF3FE; border-radius: 10px }
+#c-vehicle .vh-gain-svg { width: 26px; height: 26px; color: #164EEC }
+#c-vehicle .vh-gain-t { font-size: 26px; font-weight: 700; line-height: 1.4; color: #141B3A; white-space: nowrap }
+#c-vehicle .vh-gain-s { margin-top: 2px; font-size: 24px; line-height: 1.5; color: #444B60 }
+
+/* ── 動き ── */
+/* トラックが左から走ってきて止まる */
+#c-vehicle.is-active .vh-truck { animation: c-vehicle-drive .8s cubic-bezier(.25, .8, .3, 1) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes c-vehicle-drive { from { opacity: 0; transform: translateX(-44px) } }
+/* 課題のスマホ：PC のあとに出て、× が付く */
+#c-vehicle.is-active .vh-phone-off { animation: c-vehicle-pop .5s var(--ease-back) 700ms both }
+/* 台帳の行が左から埋まる */
+#c-vehicle.is-active .vh-cell { transform-box: fill-box; transform-origin: left center; animation: c-vehicle-fill .36s var(--ease) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes c-vehicle-fill { from { transform: scaleX(0) } }
+/* 期限の印（台帳の欄・カレンダー・時間の線の先）がぽんと付く */
+#c-vehicle.is-active .vh-due { transform-box: fill-box; transform-origin: center; animation: c-vehicle-pop .5s var(--ease-back) 2100ms both }
+/* いまの位置まで時間の線が伸びる */
+#c-vehicle.is-active .vh-now-line { animation: c-vehicle-line .7s var(--ease) 1800ms both }
+@keyframes c-vehicle-line { from { stroke-dasharray: 0 1000 } to { stroke-dasharray: 234 1000 } }
+/* 知らせがぽんと出て、一度だけ揺れる */
+#c-vehicle.is-active .vh-bell { animation: c-vehicle-pop .45s var(--ease-back) 2500ms both }
+#c-vehicle.is-active .vh-bell-ic { transform-origin: 50% 12%; animation: c-vehicle-ring .7s ease-in-out 2850ms both }
+@keyframes c-vehicle-pop { from { opacity: 0; transform: scale(.3) } }
+@keyframes c-vehicle-ring { 0%, 100% { transform: rotate(0) } 20% { transform: rotate(16deg) } 45% { transform: rotate(-13deg) } 70% { transform: rotate(7deg) } }
+/* 点：トラックからスマホを通って台帳へ（スマホの中を通る間は見えない）。はじめの 1 回のあとは間をあけてくり返す */
+#c-vehicle.is-active .vh-dot { animation: c-vehicle-run 1.2s linear 900ms both, c-vehicle-run 4s linear 3400ms infinite }
+@keyframes c-vehicle-run { 0% { offset-distance: 0%; opacity: 0 } 4%, 22% { opacity: 1 } 25%, 76% { opacity: 0 } 79%, 95% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }

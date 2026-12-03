@@ -1,0 +1,78 @@
+/* 開発事例｜看板広告事業の一元管理：左に地主・広告主・契約・支払い・請求の表が重なった山（課題）、中に土地代と広告費が契約で結ばれ、経営者向けの画面で案件ごとの土地代と利益の棒が伸びる図（仕組み）、右に変わったこと。色は 08-cases の札と同じ橙（--ac）。支出はグレー、収入と利益は橙 */
+#c-signage .sg-card { margin-top: 26px; padding: 22px 28px 24px }
+#c-signage .sg-body { margin-top: 16px; display: grid; grid-template-columns: 320px 34px minmax(0, 1fr) 34px 352px; column-gap: 12px; align-items: stretch }
+#c-signage .sg-arw { align-self: center }
+#c-signage .sg-col { box-sizing: border-box; display: flex; flex-direction: column; padding: 14px 20px 20px; border-radius: 8px }
+#c-signage .sg-key { font-size: 24px; font-weight: 700; line-height: 1.5; color: var(--ac) }
+
+/* ── 課題：情報ごとの表が重なっている ── */
+#c-signage .sg-before { background: #EDEFF5 }
+#c-signage .sg-pile { position: relative; margin-top: 14px; height: 336px }
+#c-signage .sg-sheet { position: absolute; left: calc(var(--i) * 10px); top: calc(var(--i) * 48px); box-sizing: border-box; width: calc(100% - 40px); height: 144px; padding: 0 14px; background: #FFFFFF; border: 2px solid #D3D8E4; border-radius: 8px }
+#c-signage .sg-sheet-h { height: 44px; display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; line-height: 1; color: #444B60; white-space: nowrap }
+#c-signage .sg-sheet-ic { flex: none; width: 24px; height: 24px; color: #7A8095 }
+#c-signage .sg-cells { margin-top: 6px; display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 12px 10px }
+#c-signage .sg-cells i { display: block; height: 12px; border-radius: 6px; background: #E4E8F2 }
+#c-signage .sg-cells i:nth-child(-n+3) { background: #C9CEDB }
+#c-signage .sg-pain { margin-top: auto; font-size: 24px; line-height: 1.55; color: #444B60 }
+
+/* ── 仕組み：地主と広告主 → 契約で紐づけ → 経営者向けの画面 ── */
+#c-signage .sg-mid { margin-top: 0; display: flex; flex-direction: column }
+#c-signage .sg-fig { position: relative; height: 420px; margin: auto 0 }
+#c-signage .sg-svg { position: absolute; left: 0; top: 0 }
+#c-signage .sg-coin { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 0 5px rgba(var(--ac-rgb), .16) }
+
+#c-signage .sg-chip { position: absolute; left: 0; box-sizing: border-box; width: 212px; height: 112px; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0 16px; background: #FFFFFF; border: 2px solid var(--ac-l); border-radius: 10px }
+#c-signage .sg-chip-name { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#c-signage .sg-chip-ic { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: var(--ac-bg); border-radius: 50%; color: var(--ac) }
+#c-signage .sg-chip-svg { width: 24px; height: 24px }
+#c-signage .sg-chip-sub { display: flex; align-items: center; gap: 10px; font-size: 24px; line-height: 1; color: #444B60; white-space: nowrap }
+#c-signage .sg-pill { padding: 0 10px; border-radius: 999px; font-size: 24px; font-weight: 700; line-height: 32px }
+#c-signage .sg-pill-out { background: #EDEFF5; color: #444B60 }
+#c-signage .sg-pill-in { background: var(--ac-t); color: var(--ac) }
+
+#c-signage .sg-link { position: absolute; left: 250px; top: 174px; width: 96px; display: flex; flex-direction: column; align-items: center }
+#c-signage .sg-link-ic { width: 72px; height: 72px; display: grid; place-items: center; background: var(--ac); border-radius: 50% }
+#c-signage .sg-link-svg { width: 34px; height: 34px; color: #FAFBFF }
+#c-signage .sg-link-text { margin-top: 10px; font-size: 24px; font-weight: 700; line-height: 1.3; text-align: center; color: #141B3A }
+#c-signage .sg-arw2 { position: absolute; left: 350px; top: 201px }
+
+/* 経営者向けの画面 */
+#c-signage .sg-win { position: absolute; left: 398px; right: 0; top: 0; height: 420px; box-sizing: border-box; overflow: hidden; background: #FFFFFF; border: 2px solid var(--ac-l); border-radius: 10px }
+#c-signage .sg-bar { height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: var(--ac-s); border-bottom: 1px solid var(--ac-m) }
+#c-signage .sg-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--ac-l) }
+#c-signage .sg-dash { padding: 12px 16px 0 }
+#c-signage .sg-dash-t { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; line-height: 34px; color: #141B3A; white-space: nowrap }
+#c-signage .sg-dash-ic { flex: none; width: 26px; height: 26px; color: var(--ac) }
+#c-signage .sg-kpis { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 8px }
+#c-signage .sg-kpi { box-sizing: border-box; height: 80px; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 10px; background: #F5F6FA; border-radius: 8px }
+#c-signage .sg-kpi-k { font-size: 24px; line-height: 1; color: #7A8095; white-space: nowrap }
+#c-signage .sg-kpi-v { font-family: Inter, 'Noto Sans JP', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: #141B3A; white-space: nowrap }
+#c-signage .sg-kpi-main { background: var(--ac-t) }
+#c-signage .sg-kpi-main .sg-kpi-k, #c-signage .sg-kpi-main .sg-kpi-v { color: var(--ac) }
+#c-signage .sg-legend { margin-top: 14px; display: flex; justify-content: flex-end; gap: 18px }
+#c-signage .sg-legend p { display: flex; align-items: center; gap: 6px; font-size: 24px; line-height: 1; color: #444B60; white-space: nowrap }
+#c-signage .sg-legend i { display: block; width: 18px; height: 12px; border-radius: 3px }
+#c-signage .sg-lg-cost { background: #C9CEDB }
+#c-signage .sg-lg-gain { background: var(--ac) }
+#c-signage .sg-rows { margin-top: 16px; display: flex; flex-direction: column; gap: 22px }
+#c-signage .sg-row { height: 28px; display: flex; align-items: center; gap: 10px }
+#c-signage .sg-row-ic { flex: none; width: 24px; height: 24px; color: var(--ac-l) }
+#c-signage .sg-track { flex: 1; height: 20px; background: var(--ac-s); border-radius: 999px; overflow: hidden }
+#c-signage .sg-bars { display: flex; height: 100% }
+#c-signage .sg-bars i { display: block; height: 100% }
+#c-signage .sg-cost { background: #C9CEDB }
+#c-signage .sg-prof { background: var(--ac); border-radius: 0 999px 999px 0 }
+
+/* ── 変わったこと ── */
+#c-signage .sg-after { background: #FFFFFF; border: 2px solid var(--ac-l) }
+#c-signage .sg-gains { margin: 18px 0 auto; display: flex; flex-direction: column; gap: 28px }
+#c-signage .sg-gain { display: flex; align-items: flex-start; gap: 14px }
+#c-signage .sg-gain-ic { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: var(--ac-t); border-radius: 10px }
+#c-signage .sg-gain-svg { width: 24px; height: 24px; color: var(--ac) }
+#c-signage .sg-gain-t { font-size: 26px; font-weight: 700; line-height: 44px; color: #141B3A; white-space: nowrap }
+#c-signage .sg-gain-s { margin-top: 2px; font-size: 24px; line-height: 1.5; color: #444B60 }
+
+/* ── 動き ── */
+/* 画面の棒：伸びる（a-grow-x）。ふだんは伸びきった姿 */
+#c-signage .sg-bars { transform-origin: left center }

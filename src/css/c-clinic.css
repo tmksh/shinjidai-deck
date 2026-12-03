@@ -1,0 +1,85 @@
+/* 開発事例｜オンライン診療の一元管理：左に診察・決済・配送が別々の画面に分かれた様子と担当者の声（課題）、中に患者・医師・運営の画面を結ぶ線（点が行き来する）と、診察 → 決済 → 薬の配送の流れ（箱が家まで進む）、右に変わったこと。色は 08-cases の札と同じ青緑（--ac）で、図の線・画面の色も --ac から取る */
+#c-clinic .cl-card { margin-top: 26px; padding: 22px 28px 24px }
+#c-clinic .cl-body { margin-top: 16px; display: grid; grid-template-columns: 380px 34px minmax(0, 1fr) 34px 392px; column-gap: 12px; align-items: stretch }
+#c-clinic .cl-arw { align-self: center }
+#c-clinic .cl-col { box-sizing: border-box; display: flex; flex-direction: column; padding: 14px 20px 20px; border-radius: 8px }
+#c-clinic .cl-key { font-size: 24px; font-weight: 700; line-height: 1.5; color: var(--ac) }
+
+/* ── 課題：別々の画面と、担当者の声 ── */
+#c-clinic .cl-before { background: #EDEFF5 }
+#c-clinic .cl-apart { margin-top: 16px; display: flex; flex-direction: column; gap: 16px }
+#c-clinic .cl-w { box-sizing: border-box; width: 294px; background: #FFFFFF; border: 2px solid #E4E8F2; border-radius: 8px; overflow: hidden }
+#c-clinic .cl-w-bar { height: 18px; display: flex; align-items: center; gap: 5px; padding: 0 10px; background: #F3F5FA; border-bottom: 1px solid #E4E8F2 }
+#c-clinic .cl-w-bar i { width: 7px; height: 7px; border-radius: 50%; background: #C9D0DE }
+#c-clinic .cl-w-row { height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 14px }
+#c-clinic .cl-w-ic { flex: none; width: 26px; height: 26px; color: #7A8095 }
+#c-clinic .cl-w-name { font-size: 24px; font-weight: 700; line-height: 1; color: #444B60; white-space: nowrap }
+#c-clinic .cl-w-ln { margin-left: auto; display: flex; flex-direction: column; gap: 7px; align-items: flex-end }
+#c-clinic .cl-w-ln i { display: block; height: 8px; border-radius: 4px; background: #E4E8F2 }
+#c-clinic .cl-voice { margin-top: auto; display: flex; flex-direction: column }
+#c-clinic .cl-bubble { position: relative; padding: 12px 16px; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px; font-size: 24px; line-height: 1.55; color: #141B3A }
+#c-clinic .cl-bubble::before { content: ''; position: absolute; left: 26px; bottom: -11px; width: 18px; height: 18px; background: #FFFFFF; border-right: 2px solid #D5DEF5; border-bottom: 2px solid #D5DEF5; transform: rotate(45deg) }
+#c-clinic .cl-who { margin-top: 14px; box-sizing: border-box; width: 48px; height: 48px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #B4B9C8; border-radius: 50% }
+#c-clinic .cl-who-ic { width: 26px; height: 26px; color: #7A8095 }
+
+/* ── 仕組み：3 つの画面と、診察から配送までの流れ ── */
+#c-clinic .cl-mid { margin-top: 0; display: flex; flex-direction: column }
+#c-clinic .cl-fig { position: relative; width: 672px; height: 448px; margin: 10px auto 0 }
+#c-clinic .cl-svg { position: absolute; left: 0; top: 0 }
+#c-clinic .cl-dev { position: absolute; top: 0; width: 200px; display: flex; flex-direction: column; align-items: center }
+#c-clinic .cl-dev-name { margin-top: 6px; font-size: 24px; font-weight: 700; line-height: 34px; color: #141B3A }
+#c-clinic .cl-av { fill: var(--ac-l) }
+
+/* 患者：スマートフォン */
+#c-clinic .cl-phone { box-sizing: border-box; width: 100px; height: 148px; padding: 18px 10px 0; display: flex; flex-direction: column; gap: 8px; background: #FFFFFF; border: 2px solid var(--ac-l); border-radius: 14px }
+#c-clinic .cl-vid { display: grid; place-items: end center; background: var(--ac-t); border-radius: 6px; overflow: hidden }
+#c-clinic .cl-vid-s { height: 64px }
+#c-clinic .cl-msg { display: block; width: 52px; height: 12px; border-radius: 6px; background: var(--ac-m) }
+#c-clinic .cl-msg-r { align-self: flex-end; width: 40px; background: #E4E8F2 }
+
+/* 医師・運営：画面 */
+#c-clinic .cl-mon { width: 200px; height: 148px; display: flex; flex-direction: column; align-items: center }
+#c-clinic .cl-scr { box-sizing: border-box; width: 200px; height: 134px; background: #FFFFFF; border: 2px solid var(--ac-l); border-radius: 8px; overflow: hidden }
+#c-clinic .cl-scr-bar { height: 16px; display: flex; align-items: center; gap: 4px; padding: 0 8px; background: var(--ac-s); border-bottom: 1px solid var(--ac-m) }
+#c-clinic .cl-scr-bar i { width: 6px; height: 6px; border-radius: 50%; background: var(--ac-l) }
+#c-clinic .cl-scr-body { height: 114px; box-sizing: border-box; padding: 10px; display: flex; gap: 10px }
+#c-clinic .cl-scr-body .cl-vid { flex: none; width: 92px }
+#c-clinic .cl-lines { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px }
+#c-clinic .cl-lines i { display: block; height: 8px; border-radius: 4px; background: #E4E8F2 }
+#c-clinic .cl-lines i:first-child { background: var(--ac-m) }
+#c-clinic .cl-stand { display: block; margin-top: 4px; width: 56px; height: 8px; border-radius: 4px; background: var(--ac-l) }
+#c-clinic .cl-rows { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 9px }
+#c-clinic .cl-rows p { display: flex; align-items: center; gap: 6px }
+#c-clinic .cl-rows b { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--ac-l) }
+#c-clinic .cl-rows i { display: block; height: 8px; border-radius: 4px; background: #E4E8F2 }
+#c-clinic .cl-bars { flex: none; align-self: flex-end; fill: var(--ac-m) }
+#c-clinic .cl-bars .cl-bar-hi { fill: var(--ac) }
+
+/* 画面のあいだを行き来する点 */
+#c-clinic .cl-dot { position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 0 5px rgba(var(--ac-rgb), .16) }
+
+/* 流れ：診察 → 決済 → 配送（道の上の箱が家の手前まで進む） */
+#c-clinic .cl-panel { position: absolute; left: 0; top: 244px; box-sizing: border-box; width: 672px; height: 204px; background: #FFFFFF; border: 2px solid var(--ac-l); border-radius: 10px }
+#c-clinic .cl-road { position: absolute; left: -2px; top: -2px }
+#c-clinic .cl-node { position: absolute; top: 36px; width: 140px; display: flex; flex-direction: column; align-items: center }
+#c-clinic .cl-node-ic { box-sizing: border-box; width: 72px; height: 72px; display: grid; place-items: center; background: var(--ac-s); border: 2px solid var(--ac-l); border-radius: 50% }
+#c-clinic .cl-node-svg { width: 34px; height: 34px; color: var(--ac) }
+#c-clinic .cl-node-t { margin-top: 8px; font-size: 24px; font-weight: 700; line-height: 1.4; text-align: center; color: #141B3A }
+#c-clinic .cl-flow-arw { position: absolute; top: 63px }
+#c-clinic .cl-home { position: absolute; left: 574px; top: 36px; box-sizing: border-box; width: 72px; height: 72px; display: grid; place-items: center; background: var(--ac-s); border: 2px solid var(--ac-l); border-radius: 50% }
+#c-clinic .cl-box { position: absolute; left: 512px; top: 26px }
+#c-clinic .cl-ship-t { position: absolute; left: 462px; top: 120px; width: 150px; margin-top: 0 }
+
+/* ── 変わったこと：左に色の線を引いた 3 つの変化 ── */
+#c-clinic .cl-after { background: #FFFFFF; border: 2px solid var(--ac-l) }
+#c-clinic .cl-gains { margin-top: 18px; display: flex; flex-direction: column; gap: 30px }
+#c-clinic .cl-gain { padding-left: 16px; border-left: 4px solid var(--ac) }
+#c-clinic .cl-gain-t { font-size: 26px; font-weight: 700; line-height: 1.4; color: #141B3A }
+#c-clinic .cl-gain-s { margin-top: 4px; font-size: 24px; line-height: 1.5; color: #444B60 }
+
+/* ── 動き ── */
+/* 箱が道の上を進み、通った所が色づく */
+#c-clinic.is-active .cl-box { animation: a-fade .4s ease 1.45s both, c-clinic-ship 1.1s var(--ease) 1.7s both }
+@keyframes c-clinic-ship { from { transform: translateX(-150px) } }
+#c-clinic.is-active .cl-route { transform-box: fill-box; transform-origin: left center; animation: a-fade .4s ease 1.45s both, c-clinic-route 1.1s var(--ease) 1.7s both }
+@keyframes c-clinic-route { from { transform: scaleX(.12) } }

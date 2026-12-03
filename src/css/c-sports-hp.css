@@ -1,0 +1,58 @@
+/* 開発事例｜プロスポーツチームのHP制作支援：左に見る方ごとに違う情報（ファン・観戦に来る方・スポンサー企業）、中にスタッフの更新が公式サイト（実際の画面 2 枚）に届き、PC・スマホで見られる図（PC・スマホは絵だけで、文字は付けない）、右に変わったこと。色は 08-cases の札と同じ赤（--ac） */
+#c-sports-hp .sh-card { margin-top: 26px; padding: 22px 28px 24px }
+#c-sports-hp .sh-body { margin-top: 16px; display: grid; grid-template-columns: 336px 34px minmax(0, 1fr) 34px 404px; column-gap: 12px; align-items: stretch }
+#c-sports-hp .sh-arw { align-self: center }
+#c-sports-hp .sh-col { box-sizing: border-box; display: flex; flex-direction: column; padding: 14px 20px 20px; border-radius: 8px }
+#c-sports-hp .sh-key { font-size: 24px; font-weight: 700; line-height: 1.5; color: var(--ac) }
+
+/* ── こんなとき：見る方ごとに求める情報 ── */
+#c-sports-hp .sh-before { background: #EDEFF5 }
+#c-sports-hp .sh-who { margin-top: 14px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px }
+#c-sports-hp .sh-g { box-sizing: border-box; padding: 10px 12px 12px; background: #FFFFFF; border: 2px solid #E4E8F2; border-radius: 8px }
+#c-sports-hp .sh-g-name { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; line-height: 1.3; color: #444B60; white-space: nowrap }
+#c-sports-hp .sh-g-av { flex: none; box-sizing: border-box; width: 36px; height: 36px; display: grid; place-items: center; background: #EDEFF5; border-radius: 50% }
+#c-sports-hp .sh-g-ic { width: 20px; height: 20px; color: #7A8095 }
+#c-sports-hp .sh-tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px }
+#c-sports-hp .sh-tags span { box-sizing: border-box; height: 36px; display: inline-flex; align-items: center; padding: 0 9px; background: #F4F5F9; border: 1.5px solid #D3D7E2; border-radius: 19px; font-size: 24px; line-height: 1; color: #444B60; white-space: nowrap }
+#c-sports-hp .sh-pain { margin-top: auto; padding-top: 12px; font-size: 24px; line-height: 1.55; color: #444B60 }
+
+/* ── 仕組み ── */
+#c-sports-hp .sh-mid { margin-top: 0; display: flex; flex-direction: column }
+#c-sports-hp .sh-fig { position: relative; flex: none; width: 708px; height: 420px; margin: auto }
+#c-sports-hp .sh-line { position: absolute; left: 0; top: 0 }
+#c-sports-hp .sh-dot { position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 0 5px rgba(var(--ac-rgb), .16) }
+#c-sports-hp .sh-lab { position: absolute; font-size: 24px; font-weight: 700; line-height: 1.45; text-align: center; color: #141B3A; white-space: nowrap }
+
+/* スタッフの更新画面（記事の行が埋まり、公開ボタン） */
+#c-sports-hp .sh-edit { position: absolute; left: 0; top: 130px; box-sizing: border-box; width: 110px; height: 170px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 14px; background: #FFFFFF; border: 2px solid var(--ac-l); border-radius: 10px }
+#c-sports-hp .sh-edit-ic { width: 40px; height: 40px; display: grid; place-items: center; background: var(--ac); border-radius: 50% }
+#c-sports-hp .sh-edit-svg { width: 22px; height: 22px; color: #FAFBFF }
+#c-sports-hp .sh-edit-l { display: block; height: 8px; border-radius: 4px; background: var(--ac-m) }
+#c-sports-hp .sh-edit-btn { margin-top: auto; align-self: flex-end; width: 52px; height: 20px; border-radius: 6px; background: var(--ac) }
+
+/* 公式サイト（実際の画面） */
+#c-sports-hp .sh-real { position: absolute; left: 140px; top: 0; box-sizing: border-box; height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #FFFFFF; border: 2px solid var(--ac-l); border-radius: 18px; font-size: 24px; font-weight: 700; line-height: 1; color: var(--ac); white-space: nowrap }
+#c-sports-hp .sh-real-ic { width: 20px; height: 20px; color: var(--ac) }
+#c-sports-hp .sh-win { position: absolute; box-sizing: border-box; overflow: hidden; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
+#c-sports-hp .sh-win-bar { height: 18px; display: flex; align-items: center; gap: 5px; padding: 0 10px; background: #F3F5FA }
+#c-sports-hp .sh-win-bar i { width: 7px; height: 7px; border-radius: 50%; background: #C9D4F2 }
+#c-sports-hp .sh-win img { display: block; width: 100%; height: auto }
+#c-sports-hp .sh-win-back { left: 140px; top: 46px; width: 430px }
+#c-sports-hp .sh-win-front { left: 300px; top: 194px; width: 340px; border-color: var(--ac-l) }
+#c-sports-hp .sh-dev { position: absolute; left: 590px; top: 70px }
+
+/* ── 変わったこと ── */
+#c-sports-hp .sh-after { background: #FFFFFF; border: 2px solid var(--ac-l) }
+#c-sports-hp .sh-done { flex: 1; margin-top: 14px; display: flex; flex-direction: column; justify-content: space-evenly; gap: 18px }
+#c-sports-hp .sh-d { display: flex; align-items: flex-start; gap: 12px }
+#c-sports-hp .sh-ck { flex: none; width: 36px; height: 36px; margin-top: 2px; display: grid; place-items: center; background: var(--ac); border-radius: 50% }
+#c-sports-hp .sh-ck-ic { width: 20px; height: 20px; color: #FAFBFF }
+#c-sports-hp .sh-ck-ic svg { stroke-width: 3 }
+#c-sports-hp .sh-d p { font-size: 24px; line-height: 1.55; color: #141B3A }
+
+/* ── 動き ── */
+/* 更新画面の行が左から埋まる */
+#c-sports-hp.is-active .sh-edit-l { transform-origin: left center; animation: c-sports-hp-fill .4s var(--ease) both; animation-delay: calc(var(--t) * 1ms) }
+/* PC・スマホの画面が左から埋まる */
+#c-sports-hp.is-active .sh-fill { transform-box: fill-box; transform-origin: left center; animation: c-sports-hp-fill .45s var(--ease) both; animation-delay: calc(var(--t) * 1ms) }
+@keyframes c-sports-hp-fill { from { transform: scaleX(0) } }

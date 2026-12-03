@@ -1,0 +1,62 @@
+<section id="c-recruit" data-ch="cs" data-topic="人材紹介・選考管理">
+<h2 class="title a-rise" style="--at:120">候補者ごとの選考状況を<span class="hl">一目で把握</span>できます</h2>
+<div class="card tint rc-card a-rise" style="--ac:#CF4468;--ac-l:#EDB8C6;--ac-m:#F5DAE1;--ac-t:#F9E7EB;--ac-bg:#FBF0F3;--ac-s:#FDF8F9;--ac-rgb:207,68,104;--at:240">
+  <div class="card-head"><div class="tile"><x-icon name="UserCheck" class="tile-ic"></x-icon></div><div class="head-text"><h3 class="card-title">採用管理システム</h3><p class="card-sub">Webアプリ ／ 人材紹介</p></div></div>
+  <div class="rc-body">
+    <!-- 課題：候補者ごとの進み具合が見えず、確かめてから報告をつくる -->
+    <div class="rc-col-b rc-before a-rise" style="--at:380">
+      <p class="rc-key">こんなとき</p>
+      <ul class="rc-asks">
+        <li class="rc-ask a-down" style="--at:520"><svg class="rc-av rc-av-g" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="8" r="6"/><path d="M2 26c0-6.6 4.9-10 11-10s11 3.4 11 10z"/></svg><span class="rc-ask-ln"><i style="width:96px"></i><i style="width:64px"></i></span><span class="rc-q">?</span></li>
+        <li class="rc-ask a-down" style="--at:610"><svg class="rc-av rc-av-g" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="8" r="6"/><path d="M2 26c0-6.6 4.9-10 11-10s11 3.4 11 10z"/></svg><span class="rc-ask-ln"><i style="width:80px"></i><i style="width:104px"></i></span><span class="rc-q">?</span></li>
+        <li class="rc-ask a-down" style="--at:700"><svg class="rc-av rc-av-g" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="8" r="6"/><path d="M2 26c0-6.6 4.9-10 11-10s11 3.4 11 10z"/></svg><span class="rc-ask-ln"><i style="width:108px"></i><i style="width:56px"></i></span><span class="rc-q">?</span></li>
+      </ul>
+      <i class="rc-down a-fade" style="--at:780"></i>
+      <div class="rc-report a-rise" style="--at:820"><x-icon name="FileText" class="rc-report-ic"></x-icon><span class="rc-ask-ln"><i style="width:120px"></i><i style="width:150px"></i><i style="width:90px"></i></span><x-icon name="Mail" class="rc-report-ic rc-report-mail"></x-icon></div>
+      <p class="rc-pain a-fade" style="--at:900">選考の進み具合の確認と<br>報告に、手間がかかる</p>
+    </div>
+    <x-shape kind="arrow-right" class="arw rc-arw a-fade" style="--at:900"></x-shape>
+    <!-- 仕組み：管理画面の進捗のかんばん。候補者の札が一列ずつ右へ進み、入社で色が付く -->
+    <div class="dg rc-mid a-rise" style="--at:480">
+      <p class="dg-label">仕組み</p>
+      <div class="rc-win a-rise" style="--at:620">
+        <div class="rc-bar"><i></i><i></i><i></i></div>
+        <div class="rc-tabs"><p>応募者</p><p class="rc-tab-on">進捗</p><p>顧客</p><p>コンテンツ</p></div>
+        <div class="rc-board a-fade" style="--at:850;--dur:.5s">
+          <div class="rc-col" style="left:8px"><p class="rc-col-head">応募</p></div>
+          <div class="rc-col" style="left:118px"><p class="rc-col-head">書類選考</p></div>
+          <div class="rc-col" style="left:228px"><p class="rc-col-head">一次面接</p></div>
+          <div class="rc-col" style="left:338px"><p class="rc-col-head">二次面接</p></div>
+          <div class="rc-col" style="left:448px"><p class="rc-col-head">内定</p></div>
+          <div class="rc-col" style="left:558px"><p class="rc-col-head">入社</p></div>
+          <!-- 動かない札 -->
+          <span class="rc-cand" style="left:15px;top:156px"><svg class="rc-av" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="8" r="6"/><path d="M2 26c0-6.6 4.9-10 11-10s11 3.4 11 10z"/></svg><i class="rc-ln"></i><i class="rc-ln rc-ln2"></i></span>
+          <span class="rc-cand" style="left:15px;top:248px"><svg class="rc-av" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="8" r="6"/><path d="M2 26c0-6.6 4.9-10 11-10s11 3.4 11 10z"/></svg><i class="rc-ln"></i><i class="rc-ln rc-ln2"></i></span>
+          <span class="rc-cand" style="left:125px;top:156px"><svg class="rc-av" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="8" r="6"/><path d="M2 26c0-6.6 4.9-10 11-10s11 3.4 11 10z"/></svg><i class="rc-ln"></i><i class="rc-ln rc-ln2"></i></span>
+          <span class="rc-cand" style="left:125px;top:248px"><svg class="rc-av" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="8" r="6"/><path d="M2 26c0-6.6 4.9-10 11-10s11 3.4 11 10z"/></svg><i class="rc-ln"></i><i class="rc-ln rc-ln2"></i></span>
+          <span class="rc-cand" style="left:235px;top:156px"><svg class="rc-av" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="8" r="6"/><path d="M2 26c0-6.6 4.9-10 11-10s11 3.4 11 10z"/></svg><i class="rc-ln"></i><i class="rc-ln rc-ln2"></i></span>
+          <span class="rc-cand" style="left:345px;top:156px"><svg class="rc-av" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="8" r="6"/><path d="M2 26c0-6.6 4.9-10 11-10s11 3.4 11 10z"/></svg><i class="rc-ln"></i><i class="rc-ln rc-ln2"></i></span>
+          <!-- 一列ずつ右へ進む札（右の列から順に） -->
+          <span class="rc-cand rc-mv" style="left:125px;top:64px;--at:1830"><svg class="rc-av" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="8" r="6"/><path d="M2 26c0-6.6 4.9-10 11-10s11 3.4 11 10z"/></svg><i class="rc-ln"></i><i class="rc-ln rc-ln2"></i></span>
+          <span class="rc-cand rc-mv" style="left:235px;top:64px;--at:1710"><svg class="rc-av" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="8" r="6"/><path d="M2 26c0-6.6 4.9-10 11-10s11 3.4 11 10z"/></svg><i class="rc-ln"></i><i class="rc-ln rc-ln2"></i></span>
+          <span class="rc-cand rc-mv" style="left:345px;top:64px;--at:1590"><svg class="rc-av" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="8" r="6"/><path d="M2 26c0-6.6 4.9-10 11-10s11 3.4 11 10z"/></svg><i class="rc-ln"></i><i class="rc-ln rc-ln2"></i></span>
+          <span class="rc-cand rc-mv" style="left:455px;top:64px;--at:1470"><svg class="rc-av" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="8" r="6"/><path d="M2 26c0-6.6 4.9-10 11-10s11 3.4 11 10z"/></svg><i class="rc-ln"></i><i class="rc-ln rc-ln2"></i></span>
+          <span class="rc-cand rc-mv rc-hired" style="left:565px;top:64px;--at:1350"><svg class="rc-av" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="8" r="6"/><path d="M2 26c0-6.6 4.9-10 11-10s11 3.4 11 10z"/></svg><i class="rc-ln motion-only"></i><i class="rc-ln rc-ln2 motion-only"></i><x-icon name="Check" class="rc-hired-ic"></x-icon></span>
+          <!-- 新しい応募 -->
+          <span class="rc-cand a-pop" style="--dur:.5s;left:15px;top:64px;--at:2150"><svg class="rc-av" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="8" r="6"/><path d="M2 26c0-6.6 4.9-10 11-10s11 3.4 11 10z"/></svg><i class="rc-ln"></i><i class="rc-ln rc-ln2"></i></span>
+        </div>
+      </div>
+    </div>
+    <x-shape kind="arrow-right" class="arw rc-arw a-fade" style="--at:1300"></x-shape>
+    <!-- 変わったこと -->
+    <div class="rc-col-b rc-after a-rise" style="--at:1150">
+      <p class="rc-key">変わったこと</p>
+      <ul class="rc-gains">
+        <li class="rc-gain a-rise" style="--at:1750"><span class="rc-gain-ic"><x-icon name="Layers" class="rc-gain-svg"></x-icon></span><div><p class="rc-gain-t">管理を一本化</p><p class="rc-gain-s">応募者・進捗から<br>顧客・コラムまで</p></div></li>
+        <li class="rc-gain a-rise" style="--at:1870"><span class="rc-gain-ic"><x-icon name="Refresh" class="rc-gain-svg"></x-icon></span><div><p class="rc-gain-t">状況をリアルタイムに共有</p><p class="rc-gain-s">確認と報告のやり取りを<br>減らせる</p></div></li>
+        <li class="rc-gain a-rise" style="--at:1990"><span class="rc-gain-ic"><x-icon name="Yen" class="rc-gain-svg"></x-icon></span><div><p class="rc-gain-t">他サービスの利用費を削減</p><p class="rc-gain-s">顧客管理・コラム作成も<br>同じシステムで</p></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>

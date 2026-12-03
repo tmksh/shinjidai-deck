@@ -1,0 +1,80 @@
+<section id="c-sagashite" data-ch="cs" data-topic="落とし物マッチング">
+<h2 class="title a-rise" style="--at:120">持ち主と拾った方を、<span class="hl">連絡先を明かさず</span>つなぎます</h2>
+<div class="card tint ss-card a-rise" style="--ac:#B06A00;--ac-l:#E1C69E;--ac-m:#EFE1CC;--ac-t:#F5ECDE;--ac-bg:#F9F3EB;--ac-s:#FCF9F5;--ac-rgb:176,106,0;--at:240">
+  <div class="card-head"><div class="tile"><x-icon name="Search" class="tile-ic"></x-icon></div><div class="head-text"><h3 class="card-title">落とし物マッチングアプリ</h3><p class="card-sub">ネイティブアプリ ／ 株式会社サガシテ</p></div></div>
+  <div class="ss-body">
+    <!-- 課題：落とした方と拾った方が、互いにたどり着けない（間の落とし物に「？」） -->
+    <div class="ss-col ss-before a-rise" style="--at:380">
+      <p class="ss-key">こんなとき</p>
+      <div class="ss-pair">
+        <div class="ss-who a-left" style="--at:520">
+          <span class="ss-av"><x-icon name="Search" class="ss-av-ic"></x-icon></span>
+          <p class="ss-bub">どこで落としたのか<br>分からない</p>
+        </div>
+        <div class="ss-gap a-fade" style="--at:640">
+          <span class="ss-lost"><x-icon name="Key" class="ss-lost-ic"></x-icon><b class="ss-q">?</b></span>
+        </div>
+        <div class="ss-who a-left" style="--at:720">
+          <span class="ss-av"><x-icon name="Hand" class="ss-av-ic"></x-icon></span>
+          <p class="ss-bub">持ち主に返したいが<br>手がかりがない</p>
+        </div>
+      </div>
+      <p class="ss-pain a-fade" style="--at:900">落とした方と拾った方が、<br>互いを見つけにくい</p>
+    </div>
+    <x-shape kind="arrow-right" class="arw ss-arw a-fade" style="--at:900"></x-shape>
+    <!-- 仕組み：両側の投稿が条件を通って重なり、アプリ内のチャットへ -->
+    <div class="dg ss-mid a-rise" style="--at:480">
+      <p class="dg-label">仕組み</p>
+      <div class="ss-stage">
+        <svg class="ss-svg" width="740" height="420" viewBox="0 0 740 420" aria-hidden="true">
+          <path class="a-draw" style="--at:860;--dur:.4s" pathLength="1" d="M216 92C242 92 236 150 262 150" stroke="#E1C69E" stroke-width="3" fill="none"/>
+          <path class="a-draw" style="--at:940;--dur:.4s" pathLength="1" d="M216 328C242 328 236 270 262 270" stroke="#E1C69E" stroke-width="3" fill="none"/>
+        </svg>
+        <span class="ss-dot motion-only" style="--at:1000;offset-path:path('M216 92C242 92 236 150 268 150')"></span>
+        <span class="ss-dot motion-only" style="--at:1080;offset-path:path('M216 328C242 328 236 270 268 270')"></span>
+        <div class="ss-post a-left" style="top:24px;--at:600">
+          <div class="ss-post-top"><span class="ss-thumb"><x-icon name="Key" class="ss-thumb-ic"></x-icon></span><p class="ss-post-t">落とし物を<br>投稿</p></div>
+          <div class="ss-meta"><span><x-icon name="MapPin" class="ss-meta-ic"></x-icon></span><span><x-icon name="Clock" class="ss-meta-ic"></x-icon></span><span><x-icon name="Layers" class="ss-meta-ic"></x-icon></span></div>
+        </div>
+        <div class="ss-post a-left" style="top:260px;--at:720">
+          <div class="ss-post-top"><span class="ss-thumb"><x-icon name="Key" class="ss-thumb-ic"></x-icon></span><p class="ss-post-t">拾った物を<br>投稿</p></div>
+          <div class="ss-meta"><span><x-icon name="MapPin" class="ss-meta-ic"></x-icon></span><span><x-icon name="Clock" class="ss-meta-ic"></x-icon></span><span><x-icon name="Layers" class="ss-meta-ic"></x-icon></span></div>
+        </div>
+        <div class="ss-pick ss-pick-a"><x-icon name="Key" class="ss-pick-ic"></x-icon></div>
+        <div class="ss-pick ss-pick-b"><x-icon name="Key" class="ss-pick-ic"></x-icon></div>
+        <div class="ss-gate a-pop" style="--at:760">
+          <p class="ss-cond" style="--k:0"><x-icon name="MapPin" class="ss-cond-ic"></x-icon><span>場所</span></p>
+          <p class="ss-cond" style="--k:1"><x-icon name="Clock" class="ss-cond-ic"></x-icon><span>日時</span></p>
+          <p class="ss-cond" style="--k:2"><x-icon name="Layers" class="ss-cond-ic"></x-icon><span>カテゴリ</span></p>
+        </div>
+        <div class="ss-ring a-pulse motion-only" style="--at:1950;--dur:2.8s"></div>
+        <div class="ss-ok a-pop" style="--at:1800"><x-icon name="Check" class="ss-ok-ic"></x-icon></div>
+        <x-shape kind="arrow-right" class="arw ss-farw a-fade" style="--at:1850"></x-shape>
+        <!-- アプリ内のチャット（鍵の印 = 連絡先を明かさない）。お礼もチャットの中で -->
+        <div class="ss-phone a-rise" style="--at:1850">
+          <span class="ss-notch"></span>
+          <div class="ss-room a-fade" style="--at:2000"><span class="ss-room-th"><x-icon name="Key" class="ss-room-ic"></x-icon></span><span class="ss-room-l"><i></i><i></i></span></div>
+          <div class="ss-bub-l ss-b1 a-pop" style="--at:2080"><i></i><i></i></div>
+          <div class="ss-bub-r ss-b2 a-pop" style="--at:2180"><i></i><i></i></div>
+          <div class="ss-thx a-pop" style="--at:2300"><x-icon name="Heart" class="ss-thx-ic"></x-icon><span>お礼</span></div>
+          <div class="ss-bub-l ss-b3 a-pop" style="--at:2400"><i></i><i></i></div>
+          <div class="ss-typing a-pop" style="--at:2500"><i></i><i></i><i></i></div>
+          <span class="ss-input"></span>
+        </div>
+        <div class="ss-lock a-pop" style="--at:2250"><x-icon name="Lock" class="ss-lock-ic"></x-icon></div>
+      </div>
+    </div>
+    <x-shape kind="arrow-right" class="arw ss-arw a-fade" style="--at:1300"></x-shape>
+    <!-- 変わったこと（主な機能） -->
+    <div class="ss-col ss-after a-rise" style="--at:1150">
+      <p class="ss-key">変わったこと</p>
+      <ul class="ss-gains">
+        <li class="ss-gain a-rise" style="--at:1900"><span class="ss-gain-ic"><x-icon name="Search" class="ss-gain-svg"></x-icon></span><p>探す側・見つけた側の<br>どちらからでも照合</p></li>
+        <li class="ss-gain a-rise" style="--at:2020"><span class="ss-gain-ic"><x-icon name="Chat" class="ss-gain-svg"></x-icon></span><p>やり取りはアプリ内の<br>匿名チャットで</p></li>
+        <li class="ss-gain a-rise" style="--at:2140"><span class="ss-gain-ic"><x-icon name="Heart" class="ss-gain-svg"></x-icon></span><p>謝礼の機能にも対応</p></li>
+        <li class="ss-gain a-rise" style="--at:2260"><span class="ss-gain-ic"><x-icon name="Layers" class="ss-gain-svg"></x-icon></span><p>利用者や機能の追加を<br>見据えた設計</p></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>

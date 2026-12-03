@@ -1,0 +1,142 @@
+<section id="c-vehicle" data-ch="cs" data-topic="物流・整備の記録">
+<h2 class="title a-rise" style="--at:120">整備と車検の記録を、<span class="hl">現場のスマホ</span>で確認できます</h2>
+<div class="card tint vh-card a-rise" style="--ac:#164EEC;--ac-l:#AFC3F9;--ac-m:#D5DEF5;--ac-t:#E4EBFD;--ac-bg:#EEF3FE;--ac-s:#F7F9FE;--ac-rgb:22,78,236;--at:240">
+  <div class="card-head"><div class="tile"><x-icon name="Truck" class="tile-ic"></x-icon></div><div class="head-text"><h3 class="card-title">車両管理システム</h3><p class="card-sub">Webアプリ ／ 物流・廃棄物処理業</p></div></div>
+  <div class="vh-body">
+    <!-- 課題：記録は事務所の PC の中だけ。現場のスマホからは見られない -->
+    <div class="vh-col vh-before a-rise" style="--at:380">
+      <p class="vh-key">こんなとき</p>
+      <div class="vh-office">
+        <svg class="vh-office-svg" width="340" height="286" viewBox="0 0 340 286" aria-hidden="true">
+          <!-- 事務所の PC -->
+          <g class="a-fade" style="--at:500">
+            <path d="M118 198H162L170 232H110Z" fill="#B4B9C8"/>
+            <rect x="86" y="229" width="108" height="10" rx="5" fill="#B4B9C8"/>
+            <rect x="2" y="2" width="276" height="196" rx="12" fill="#FFFFFF" stroke="#B4B9C8" stroke-width="3"/>
+            <path d="M3.5 40V14Q3.5 3.5 14 3.5H266Q276.5 3.5 276.5 14V40Z" fill="#E4E8F2"/>
+            <circle cx="22" cy="22" r="4" fill="#B4B9C8"/><circle cx="36" cy="22" r="4" fill="#B4B9C8"/><circle cx="50" cy="22" r="4" fill="#B4B9C8"/>
+            <path d="M16 88H264M16 136H264" stroke="#EDEFF5" stroke-width="2" fill="none"/>
+            <rect x="152" y="59.5" width="92" height="9" rx="4.5" fill="#D5D9E3"/>
+            <rect x="152" y="107.5" width="64" height="9" rx="4.5" fill="#D5D9E3"/>
+            <rect x="152" y="155.5" width="80" height="9" rx="4.5" fill="#D5D9E3"/>
+          </g>
+          <!-- 現場のスマホ：記録に届かない -->
+          <g class="vh-phone-off">
+            <rect x="252" y="116" width="84" height="166" rx="14" fill="#FFFFFF" stroke="#7A8095" stroke-width="3"/>
+            <rect x="262" y="134" width="64" height="130" rx="5" fill="#EDEFF5"/>
+            <rect x="284" y="123" width="20" height="4" rx="2" fill="#B4B9C8"/>
+            <circle cx="294" cy="199" r="21" fill="#FFFFFF" stroke="#7A8095" stroke-width="3"/>
+            <path d="M286 191l16 16M302 191l-16 16" stroke="#7A8095" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          </g>
+        </svg>
+        <p class="vh-rec a-fade" style="--at:560;top:46px">整備・点検</p>
+        <p class="vh-rec a-fade" style="--at:600;top:94px">車検</p>
+        <p class="vh-rec a-fade" style="--at:640;top:142px">運転手</p>
+      </div>
+      <p class="vh-pain a-fade" style="--at:900">記録を見られるのは、<br>事務所のPCの前だけ</p>
+    </div>
+    <x-shape kind="arrow-right" class="arw vh-arw a-fade" style="--at:900"></x-shape>
+    <!-- 仕組み：トラック → 現場のスマホで入力 → 一つの台帳 → 車検などの期限 -->
+    <div class="dg vh-mid a-rise" style="--at:480">
+      <p class="dg-label">仕組み</p>
+      <div class="vh-fig">
+        <svg class="vh-svg" width="676" height="446" viewBox="0 0 676 446" aria-hidden="true">
+          <defs>
+            <g id="c-vehicle-truck">
+              <rect x="0" y="2" width="64" height="38" rx="5" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2.4"/>
+              <rect x="9" y="13" width="46" height="7" rx="3.5" fill="#E4EBFD"/>
+              <path d="M67 40V14Q67 10 71 10H85Q88 10 90 13L98 26Q99 28 99 30V40Z" fill="#164EEC"/>
+              <path d="M72 15H84L90 26H72Z" fill="#E4EBFD"/>
+              <rect x="94" y="31" width="5" height="4" rx="1.5" fill="#FAFBFF"/>
+              <rect x="-1" y="39" width="101" height="6" rx="3" fill="#141B3A"/>
+              <circle cx="18" cy="46" r="7.5" fill="#141B3A"/><circle cx="18" cy="46" r="3" fill="#B4B9C8"/>
+              <circle cx="82" cy="46" r="7.5" fill="#141B3A"/><circle cx="82" cy="46" r="3" fill="#B4B9C8"/>
+            </g>
+          </defs>
+          <!-- 数百台のトラック -->
+          <g class="vh-truck" style="--t:550"><use href="#c-vehicle-truck" transform="translate(24 20) scale(.92)"/></g>
+          <g class="vh-truck" style="--t:650"><use href="#c-vehicle-truck" transform="translate(2 88) scale(.92)"/></g>
+          <g class="vh-truck" style="--t:750"><use href="#c-vehicle-truck" transform="translate(24 156) scale(.92)"/></g>
+          <!-- つなぐ矢印 -->
+          <path class="a-draw" style="--at:700;--dur:.4s" pathLength="1" d="M126 112H154" stroke="#164EEC" stroke-width="3" fill="none"/>
+          <path class="a-fade" style="--at:950;--dur:.3s" d="M152 104l12 8-12 8z" fill="#164EEC"/>
+          <path class="a-draw" style="--at:1250;--dur:.4s" pathLength="1" d="M292 112H316" stroke="#164EEC" stroke-width="3" fill="none"/>
+          <path class="a-fade" style="--at:1500;--dur:.3s" d="M314 104l12 8-12 8z" fill="#164EEC"/>
+          <!-- 現場のスマホ：点検・整備のチェックが付く -->
+          <g class="a-rise" style="--at:700">
+            <rect x="174" y="2" width="110" height="218" rx="16" fill="#141B3A"/>
+            <rect x="182" y="20" width="94" height="182" rx="7" fill="#FFFFFF"/>
+            <rect x="219" y="9" width="20" height="4" rx="2" fill="#444B60"/>
+            <rect x="219" y="208" width="20" height="4" rx="2" fill="#444B60"/>
+            <rect x="190" y="30" width="44" height="8" rx="4" fill="#AFC3F9"/>
+            <rect x="190" y="50" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/><rect x="218" y="57" width="46" height="6" rx="3" fill="#D5DEF5"/>
+            <rect x="190" y="82" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/><rect x="218" y="89" width="36" height="6" rx="3" fill="#D5DEF5"/>
+            <rect x="190" y="114" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/><rect x="218" y="121" width="42" height="6" rx="3" fill="#D5DEF5"/>
+            <rect x="190" y="146" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/><rect x="218" y="153" width="30" height="6" rx="3" fill="#D5DEF5"/>
+            <rect x="190" y="178" width="78" height="16" rx="8" fill="#164EEC"/>
+          </g>
+          <path class="a-draw" style="--at:1250;--dur:.3s" pathLength="1" d="M194 60.5l4 4 7.5-8.5" stroke="#164EEC" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path class="a-draw" style="--at:1370;--dur:.3s" pathLength="1" d="M194 92.5l4 4 7.5-8.5" stroke="#164EEC" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path class="a-draw" style="--at:1490;--dur:.3s" pathLength="1" d="M194 124.5l4 4 7.5-8.5" stroke="#164EEC" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path class="a-draw" style="--at:1610;--dur:.3s" pathLength="1" d="M194 156.5l4 4 7.5-8.5" stroke="#164EEC" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- 一つの台帳：行が埋まり、車検の欄に期限の印 -->
+          <g class="a-rise" style="--at:800">
+            <rect x="337" y="3" width="338" height="216" rx="9" fill="#FFFFFF" stroke="#164EEC" stroke-width="2"/>
+            <path d="M337 47V12Q337 3 346 3H666Q675 3 675 12V47Z" fill="#164EEC"/>
+            <path d="M345 90H667M345 133H667M345 176H667M444 47V215" stroke="#EEF3FE" stroke-width="2" fill="none"/>
+          </g>
+          <rect class="vh-cell" style="--t:1750" x="458" y="64" width="84" height="9" rx="4.5" fill="#AFC3F9"/>
+          <rect class="vh-cell" style="--t:1810" x="552" y="64" width="50" height="9" rx="4.5" fill="#D5DEF5"/>
+          <rect class="vh-cell" style="--t:1840" x="458" y="107" width="64" height="9" rx="4.5" fill="#AFC3F9"/>
+          <rect class="vh-cell" style="--t:1900" x="532" y="107" width="70" height="9" rx="4.5" fill="#D5DEF5"/>
+          <rect class="vh-cell" style="--t:1930" x="458" y="150" width="76" height="9" rx="4.5" fill="#AFC3F9"/>
+          <rect class="vh-cell" style="--t:2020" x="458" y="193" width="92" height="9" rx="4.5" fill="#AFC3F9"/>
+          <rect class="vh-cell" style="--t:2080" x="560" y="193" width="40" height="9" rx="4.5" fill="#D5DEF5"/>
+          <rect class="vh-due" x="606" y="145" width="52" height="19" rx="9.5" fill="#164EEC"/>
+          <!-- 期限へ -->
+          <path class="a-draw" style="--at:2200;--dur:.35s" pathLength="1" d="M632 224V294" stroke="#164EEC" stroke-width="3" fill="none"/>
+          <path class="a-fade" style="--at:2450;--dur:.3s" d="M624 292l8 12 8-12z" fill="#164EEC"/>
+          <!-- 車検などの期限：カレンダーと、期限へ近づく時間の線 -->
+          <g class="a-rise" style="--at:1000">
+            <rect x="1" y="312" width="674" height="133" rx="10" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+            <rect x="22" y="332" width="96" height="100" rx="9" fill="#FFFFFF" stroke="#AFC3F9" stroke-width="2"/>
+            <path d="M23 358V341Q23 333 31 333H109Q117 333 117 341V358Z" fill="#E4EBFD"/>
+            <rect x="40" y="324" width="7" height="17" rx="3.5" fill="#AFC3F9"/>
+            <rect x="93" y="324" width="7" height="17" rx="3.5" fill="#AFC3F9"/>
+            <rect x="32" y="368" width="15" height="12" rx="3" fill="#EEF3FE"/><rect x="53" y="368" width="15" height="12" rx="3" fill="#EEF3FE"/><rect x="74" y="368" width="15" height="12" rx="3" fill="#EEF3FE"/><rect x="95" y="368" width="15" height="12" rx="3" fill="#EEF3FE"/>
+            <rect x="32" y="388" width="15" height="12" rx="3" fill="#EEF3FE"/><rect x="53" y="388" width="15" height="12" rx="3" fill="#EEF3FE"/><rect x="95" y="388" width="15" height="12" rx="3" fill="#EEF3FE"/>
+            <rect x="32" y="408" width="15" height="12" rx="3" fill="#EEF3FE"/><rect x="53" y="408" width="15" height="12" rx="3" fill="#EEF3FE"/><rect x="74" y="408" width="15" height="12" rx="3" fill="#EEF3FE"/><rect x="95" y="408" width="15" height="12" rx="3" fill="#EEF3FE"/>
+            <path d="M150 410H632" stroke="#E4EBFD" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M230 402V418M310 402V418M390 402V418M470 402V418M550 402V418" stroke="#D5DEF5" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </g>
+          <rect class="vh-due" x="72" y="386" width="19" height="16" rx="4" fill="#164EEC"/>
+          <path class="vh-now-line" d="M150 410H384" stroke="#AFC3F9" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <circle class="vh-now a-fade" style="--at:2400" cx="384" cy="410" r="8" fill="#FFFFFF" stroke="#164EEC" stroke-width="3"/>
+          <path class="a-fade" style="--at:2550" d="M632 375V398" stroke="#AFC3F9" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+          <circle class="vh-due" cx="632" cy="410" r="9" fill="#164EEC"/>
+        </svg>
+        <p class="vh-head a-fade" style="--at:900"><x-icon name="Database" class="vh-head-ic"></x-icon><span>一つの台帳</span></p>
+        <p class="vh-row a-fade" style="--at:900;top:50.5px">車両</p>
+        <p class="vh-row a-fade" style="--at:940;top:93.5px">整備</p>
+        <p class="vh-row a-fade" style="--at:980;top:136.5px">車検</p>
+        <p class="vh-row a-fade" style="--at:1020;top:179.5px">運転手</p>
+        <p class="vh-lab a-fade" style="--at:800;left:0;width:118px">数百台の<br>トラック</p>
+        <p class="vh-lab a-fade" style="--at:900;left:157px;width:144px">点検・整備の<br>結果を入力</p>
+        <p class="vh-limit a-fade" style="--at:1100">車検などの期限を管理</p>
+        <div class="vh-bell"><x-icon name="Bell" class="vh-bell-ic"></x-icon></div>
+        <span class="vh-dot motion-only"></span>
+      </div>
+    </div>
+    <x-shape kind="arrow-right" class="arw vh-arw a-fade" style="--at:1300"></x-shape>
+    <!-- 変わったこと -->
+    <div class="vh-col vh-after a-rise" style="--at:1150">
+      <p class="vh-key">変わったこと</p>
+      <ul class="vh-gains">
+        <li class="vh-gain a-rise" style="--at:1800"><span class="vh-gain-ic"><x-icon name="Layers" class="vh-gain-svg"></x-icon></span><div><p class="vh-gain-t">記録を一元管理</p><p class="vh-gain-s">整備・点検・修理・<br>車検・運転手の情報</p></div></li>
+        <li class="vh-gain a-rise" style="--at:1920"><span class="vh-gain-ic"><x-icon name="Monitor" class="vh-gain-svg"></x-icon></span><div><p class="vh-gain-t">事務所のPCからも</p><p class="vh-gain-s">現場と同じ記録を<br>入力・確認</p></div></li>
+        <li class="vh-gain a-rise" style="--at:2040"><span class="vh-gain-ic"><x-icon name="Eye" class="vh-gain-svg"></x-icon></span><div><p class="vh-gain-t">分かりやすい画面</p><p class="vh-gain-s">ITに不慣れな<br>現場でも使える</p></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
