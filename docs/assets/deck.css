@@ -1713,9 +1713,13 @@ section {
 #logistics.is-active .lg-dot-b { animation: logistics-run-b 1.3s linear 850ms both, logistics-run-b 4s linear 3400ms infinite }
 @keyframes logistics-run-b { 0% { offset-distance: 0%; opacity: 0 } 4%, 13% { opacity: 1 } 16%, 84% { opacity: 0 } 87%, 96% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
 
-/* 見出しを置かないページ。SHINJIDAIくんが入る高さ（下端 840 まで）の中で、札を少し下げて間を広げる */
+/* 見出しを置かないページ。空いた高さを札の中の余白に配り、下端 920 近くまで使う（SHINJIDAIくんは置かない） */
 #logistics .pair { margin-top: 32px }
-#logistics .label { margin-top: 20px }
+#logistics .card { padding: 36px 32px 38px }
+#logistics .when { margin-top: 24px }
+#logistics .dg { margin-top: 24px; padding: 20px 20px 28px }
+#logistics .label { margin-top: 30px }
+#logistics .do { line-height: 1.75 }
 
 
 /* ── 10-case-business ── */
@@ -1769,9 +1773,13 @@ section {
 #business.is-active .bz-appt { animation: business-drop .55s var(--ease) 1.75s both }
 @keyframes business-drop { from { opacity: 0; transform: translateY(-12px) } }
 
-/* 見出しを置かないページ。SHINJIDAIくんが入る高さ（下端 840 まで）の中で、札を少し下げて間を広げる */
+/* 見出しを置かないページ。空いた高さを札の中の余白に配り、下端 920 近くまで使う（SHINJIDAIくんは置かない） */
 #business .pair { margin-top: 32px }
-#business .label { margin-top: 20px }
+#business .card { padding: 36px 32px 38px }
+#business .when { margin-top: 24px }
+#business .dg { margin-top: 24px; padding: 20px 20px 28px }
+#business .label { margin-top: 30px }
+#business .do { line-height: 1.75 }
 
 
 /* ── 11-case-platform ── */
@@ -1824,9 +1832,13 @@ section {
 @keyframes platform-ln { from { opacity: 1 } to { opacity: 0 } }
 #platform.is-active .pf-hired-ic { animation: a-pop .45s var(--ease-back) 2s both }
 
-/* 見出しを置かないページ。SHINJIDAIくんが入る高さ（下端 840 まで）の中で、札を少し下げて間を広げる */
+/* 見出しを置かないページ。空いた高さを札の中の余白に配り、下端 920 近くまで使う（SHINJIDAIくんは置かない） */
 #platform .pair { margin-top: 32px }
-#platform .label { margin-top: 20px }
+#platform .card { padding: 36px 32px 38px }
+#platform .when { margin-top: 24px }
+#platform .dg { margin-top: 24px; padding: 20px 20px 28px }
+#platform .label { margin-top: 30px }
+#platform .do { line-height: 1.75 }
 
 
 /* ── 12-case-matching ── */
@@ -1903,9 +1915,13 @@ section {
   45% { background: var(--ac, #164EEC); border-color: var(--ac, #164EEC); color: #FAFBFF; box-shadow: 0 0 0 8px rgba(var(--ac-rgb, 22, 78, 236), 0) }
 }
 
-/* 見出しを置かないページ。SHINJIDAIくんが入る高さ（下端 840 まで）の中で、札を少し下げて間を広げる */
+/* 見出しを置かないページ。空いた高さを札の中の余白に配り、下端 920 近くまで使う（SHINJIDAIくんは置かない） */
 #matching .pair { margin-top: 32px }
-#matching .label { margin-top: 20px }
+#matching .card { padding: 36px 32px 38px }
+#matching .when { margin-top: 24px }
+#matching .dg { margin-top: 24px; padding: 20px 20px 28px }
+#matching .label { margin-top: 30px }
+#matching .do { line-height: 1.75 }
 
 
 /* ── 13-products ── */

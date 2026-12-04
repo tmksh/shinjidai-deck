@@ -71,6 +71,10 @@
   45% { background: var(--ac, #164EEC); border-color: var(--ac, #164EEC); color: #FAFBFF; box-shadow: 0 0 0 8px rgba(var(--ac-rgb, 22, 78, 236), 0) }
 }
 
-/* 見出しを置かないページ。SHINJIDAIくんが入る高さ（下端 840 まで）の中で、札を少し下げて間を広げる */
+/* 見出しを置かないページ。空いた高さを札の中の余白に配り、下端 920 近くまで使う（SHINJIDAIくんは置かない） */
 #matching .pair { margin-top: 32px }
-#matching .label { margin-top: 20px }
+#matching .card { padding: 36px 32px 38px }
+#matching .when { margin-top: 24px }
+#matching .dg { margin-top: 24px; padding: 20px 20px 28px }
+#matching .label { margin-top: 30px }
+#matching .do { line-height: 1.75 }

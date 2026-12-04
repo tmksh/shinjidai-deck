@@ -47,6 +47,10 @@
 @keyframes platform-ln { from { opacity: 1 } to { opacity: 0 } }
 #platform.is-active .pf-hired-ic { animation: a-pop .45s var(--ease-back) 2s both }
 
-/* 見出しを置かないページ。SHINJIDAIくんが入る高さ（下端 840 まで）の中で、札を少し下げて間を広げる */
+/* 見出しを置かないページ。空いた高さを札の中の余白に配り、下端 920 近くまで使う（SHINJIDAIくんは置かない） */
 #platform .pair { margin-top: 32px }
-#platform .label { margin-top: 20px }
+#platform .card { padding: 36px 32px 38px }
+#platform .when { margin-top: 24px }
+#platform .dg { margin-top: 24px; padding: 20px 20px 28px }
+#platform .label { margin-top: 30px }
+#platform .do { line-height: 1.75 }

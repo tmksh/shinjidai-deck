@@ -48,6 +48,10 @@
 #business.is-active .bz-appt { animation: business-drop .55s var(--ease) 1.75s both }
 @keyframes business-drop { from { opacity: 0; transform: translateY(-12px) } }
 
-/* 見出しを置かないページ。SHINJIDAIくんが入る高さ（下端 840 まで）の中で、札を少し下げて間を広げる */
+/* 見出しを置かないページ。空いた高さを札の中の余白に配り、下端 920 近くまで使う（SHINJIDAIくんは置かない） */
 #business .pair { margin-top: 32px }
-#business .label { margin-top: 20px }
+#business .card { padding: 36px 32px 38px }
+#business .when { margin-top: 24px }
+#business .dg { margin-top: 24px; padding: 20px 20px 28px }
+#business .label { margin-top: 30px }
+#business .do { line-height: 1.75 }
