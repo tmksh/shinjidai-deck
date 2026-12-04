@@ -1713,6 +1713,10 @@ section {
 #logistics.is-active .lg-dot-b { animation: logistics-run-b 1.3s linear 850ms both, logistics-run-b 4s linear 3400ms infinite }
 @keyframes logistics-run-b { 0% { offset-distance: 0%; opacity: 0 } 4%, 13% { opacity: 1 } 16%, 84% { opacity: 0 } 87%, 96% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
 
+/* 見出しを置かないページ。SHINJIDAIくんが入る高さ（下端 840 まで）の中で、札を少し下げて間を広げる */
+#logistics .pair { margin-top: 32px }
+#logistics .label { margin-top: 20px }
+
 
 /* ── 10-case-business ── */
 /* 09 開発事例（広告・営業）：土地代と広告費が契約で結ばれて利益の棒が伸びる図と、空き枠が光って予定が入るカレンダー */
@@ -1765,6 +1769,10 @@ section {
 #business.is-active .bz-appt { animation: business-drop .55s var(--ease) 1.75s both }
 @keyframes business-drop { from { opacity: 0; transform: translateY(-12px) } }
 
+/* 見出しを置かないページ。SHINJIDAIくんが入る高さ（下端 840 まで）の中で、札を少し下げて間を広げる */
+#business .pair { margin-top: 32px }
+#business .label { margin-top: 20px }
+
 
 /* ── 11-case-platform ── */
 /* 10 開発事例（医療・人材）：3 つの画面の間を点が行き来して薬の箱が届く図と、候補者の札が右の列へ進むかんばん */
@@ -1815,6 +1823,10 @@ section {
 #platform.is-active .pf-hired .pf-ln { animation: platform-ln .25s ease 1.9s both }
 @keyframes platform-ln { from { opacity: 1 } to { opacity: 0 } }
 #platform.is-active .pf-hired-ic { animation: a-pop .45s var(--ease-back) 2s both }
+
+/* 見出しを置かないページ。SHINJIDAIくんが入る高さ（下端 840 まで）の中で、札を少し下げて間を広げる */
+#platform .pair { margin-top: 32px }
+#platform .label { margin-top: 20px }
 
 
 /* ── 12-case-matching ── */
@@ -1890,6 +1902,10 @@ section {
   0% { background: var(--ac-bg, #EEF3FE); border-color: var(--ac-bg, #EEF3FE); color: #7A8095; box-shadow: 0 0 0 0 rgba(var(--ac-rgb, 22, 78, 236), .35) }
   45% { background: var(--ac, #164EEC); border-color: var(--ac, #164EEC); color: #FAFBFF; box-shadow: 0 0 0 8px rgba(var(--ac-rgb, 22, 78, 236), 0) }
 }
+
+/* 見出しを置かないページ。SHINJIDAIくんが入る高さ（下端 840 まで）の中で、札を少し下げて間を広げる */
+#matching .pair { margin-top: 32px }
+#matching .label { margin-top: 20px }
 
 
 /* ── 13-products ── */

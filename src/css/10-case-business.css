@@ -47,3 +47,7 @@
 @keyframes business-glow { 45% { background: var(--ac-t, #E4EBFD); border-color: var(--ac, #164EEC); box-shadow: 0 0 0 5px rgba(var(--ac-rgb, 22, 78, 236), .14) } }
 #business.is-active .bz-appt { animation: business-drop .55s var(--ease) 1.75s both }
 @keyframes business-drop { from { opacity: 0; transform: translateY(-12px) } }
+
+/* 見出しを置かないページ。SHINJIDAIくんが入る高さ（下端 840 まで）の中で、札を少し下げて間を広げる */
+#business .pair { margin-top: 32px }
+#business .label { margin-top: 20px }

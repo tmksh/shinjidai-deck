@@ -56,3 +56,7 @@
 @keyframes logistics-run-a { 0% { offset-distance: 0%; opacity: 0 } 5%, 37% { opacity: 1 } 40%, 72% { opacity: 0 } 75%, 95% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
 #logistics.is-active .lg-dot-b { animation: logistics-run-b 1.3s linear 850ms both, logistics-run-b 4s linear 3400ms infinite }
 @keyframes logistics-run-b { 0% { offset-distance: 0%; opacity: 0 } 4%, 13% { opacity: 1 } 16%, 84% { opacity: 0 } 87%, 96% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+
+/* 見出しを置かないページ。SHINJIDAIくんが入る高さ（下端 840 まで）の中で、札を少し下げて間を広げる */
+#logistics .pair { margin-top: 32px }
+#logistics .label { margin-top: 20px }

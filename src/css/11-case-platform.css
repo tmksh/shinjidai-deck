@@ -46,3 +46,7 @@
 #platform.is-active .pf-hired .pf-ln { animation: platform-ln .25s ease 1.9s both }
 @keyframes platform-ln { from { opacity: 1 } to { opacity: 0 } }
 #platform.is-active .pf-hired-ic { animation: a-pop .45s var(--ease-back) 2s both }
+
+/* 見出しを置かないページ。SHINJIDAIくんが入る高さ（下端 840 まで）の中で、札を少し下げて間を広げる */
+#platform .pair { margin-top: 32px }
+#platform .label { margin-top: 20px }
