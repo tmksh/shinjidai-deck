@@ -1093,6 +1093,67 @@ section {
 #about .ab-rank-sub { margin-top: 8px; font-size: 24px; line-height: 1.5; color: #444B60 }
 
 
+/* ── 17-company ── */
+/* 16 SHINJIDAIについて：左に会社概要の表、中に 一貫対応と費用の考え方、右にご相談の流れ。最後に CONTACT の帯 */
+#company .co-body { margin-top: 26px; display: grid; grid-template-columns: 630px 540px 1fr; gap: 32px; height: 558px }
+#company .co-h { font-size: 28px; font-weight: 700; line-height: 1.4; color: #141B3A }
+
+/* ── 会社概要の表 ── */
+#company .co-prof { box-sizing: border-box; padding: 6px 28px; justify-content: center }
+#company .co-row { display: grid; grid-template-columns: 186px 1fr; align-items: start; padding: 7px 0; border-bottom: 2px solid #E4EBFD }
+#company .co-row:last-child { border-bottom: 0 }
+#company .co-key { font-size: 24px; font-weight: 700; line-height: 39px; color: #7A8095 }
+#company .co-val { font-size: 26px; line-height: 1.5; color: #141B3A }
+#company .co-note { font-size: 24px; font-weight: 400; color: #444B60 }
+#company .co-em { font-weight: 700 }
+#company .co-em .a-count { font-variant-numeric: tabular-nums }
+#company .co-vals .co-val { font-weight: 700 }
+
+/* ── 中の列 ── */
+#company .co-mid { display: flex; flex-direction: column; gap: 14px }
+#company .co-one, #company .co-cost { box-sizing: border-box; padding: 20px 28px 22px }
+#company .co-one { flex: none }
+#company .co-cost { flex: 1 }
+
+/* 一貫対応：担当できる範囲の札（動かさない） */
+#company .co-roles { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px }
+#company .co-role { padding: 6px 0; background: #EEF3FE; border-radius: 6px; font-size: 24px; font-weight: 700; line-height: 1.5; color: #164EEC; text-align: center; white-space: nowrap }
+
+/* 費用の考え方：業務の中から最初の範囲を囲んで、お見積りへ */
+#company .co-text { margin-top: 6px; font-size: 26px; line-height: 1.6; color: #444B60; white-space: nowrap }
+#company .co-scope { margin-top: 14px; display: flex; align-items: center }
+#company .co-blocks { position: relative; display: flex; gap: 10px }
+#company .co-blk-wrap { position: relative; z-index: 1 }
+#company .co-blk { box-sizing: border-box; width: 48px; height: 48px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px; color: #AFC3F9 }
+#company .co-blk-in { border-color: #164EEC; color: #164EEC }
+#company .co-blk-ic { width: 26px; height: 26px }
+#company .co-frame { position: absolute; left: -7px; top: -7px; width: 120px; height: 62px; box-sizing: border-box; background: #EEF3FE; border: 2px dashed #164EEC; border-radius: 14px }
+#company .co-arw { flex: none; margin: 0 16px 0 22px; width: 34px; height: 18px; background: #164EEC }
+#company .co-yen { box-sizing: border-box; width: 56px; height: 56px; display: grid; place-items: center; background: #164EEC; border-radius: 8px; color: #FAFBFF }
+#company .co-yen-ic { width: 30px; height: 30px }
+
+/* ── ご相談の流れ ── */
+#company .co-flow { box-sizing: border-box; padding: 22px 26px }
+#company .co-steps { position: relative; margin-top: 18px; display: grid; grid-template-rows: repeat(4, 78px); row-gap: 46px }
+#company .co-rail { position: absolute; left: 27px; top: 39px; width: 2px; height: 372px; background: #AFC3F9 }
+#company .co-step { position: relative; display: flex; align-items: center; gap: 18px }
+#company .co-ic { position: relative; z-index: 2; flex: none; box-sizing: border-box; width: 56px; height: 56px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 50%; color: #164EEC }
+#company .co-ic-main { background: #164EEC; border-color: #164EEC; color: #FAFBFF }
+#company .co-ic-svg { width: 28px; height: 28px }
+#company .co-step-text { flex: 1; min-width: 0; font-size: 26px; font-weight: 700; line-height: 1.5; color: #141B3A; white-space: nowrap }
+
+/* CONTACT の帯：URL はリンク（青・下線） */
+#company .co-link { font-family: 'Inter', sans-serif; text-decoration: none }
+#company .co-link u { text-underline-offset: 4px }
+
+/* ── 動き ── */
+/* 業務の中から最初に取り組む範囲を囲む */
+#company.is-active .co-frame { animation: company-frame .5s var(--ease-back) 1.4s both }
+@keyframes company-frame { from { opacity: 0; transform: scale(1.18) } }
+#company.is-active .co-blk-in { animation: company-pick .4s ease 1.45s both }
+@keyframes company-pick { from { border-color: #D5DEF5; color: #AFC3F9 } }
+
+
 /* ── 01-team ── */
 /* 01 体制とメンバー（写真・役職・担当の一文は届きしだい差し替え）：主要メンバー 6 人を 3 × 2 で同じ大きさに並べ、下にこのメンバーが担当する範囲。人ごとに色を変える */
 #team .tm2-grid { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 24px }
@@ -1139,6 +1200,28 @@ section {
 #clients .cl-wall { margin-top: 16px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px }
 #clients .cl-tile { box-sizing: border-box; height: 112px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px }
 #clients .cl-tile img { display: block; max-width: 88%; height: auto; object-fit: contain }
+
+
+/* ── 16-reputation ── */
+/* 16 外部からの評価：比較サイトの実際の画面（撮った画像）を、ブラウザの枠に入れて横いっぱいに見せる。掲載の箇所を青い枠で囲む */
+#reputation .rp-body { margin-top: 20px }
+#reputation .rp-main { box-sizing: border-box; padding: 18px 32px 14px }
+
+/* ブラウザの枠 */
+#reputation .rp-win { margin-top: 12px; border: 2px solid #D5DEF5; border-radius: 10px; overflow: hidden; background: #FFFFFF }
+#reputation .rp-url { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; background: #EEF3FE; border-bottom: 2px solid #D5DEF5 }
+#reputation .rp-url i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #C9D4F2 }
+#reputation .rp-url span { margin-left: 10px; font-family: 'Inter', sans-serif; font-size: 24px; line-height: 1; color: #5A6178; white-space: nowrap }
+/* 画面は事例の行までを切り出した画像（beatribes-top.webp） */
+#reputation .rp-shot { position: relative }
+#reputation .rp-win img { display: block; width: 100%; height: auto }
+
+/* 掲載の箇所を囲む枠と、1番目の札（位置は画像に対する割合） */
+#reputation .rp-ring { position: absolute; box-sizing: border-box; border: 4px solid #164EEC; border-radius: 12px; box-shadow: 0 0 0 4px rgba(22, 78, 236, .16) }
+#reputation .rp-ring-count { left: 0.4%; top: 14.5%; width: 11.6%; height: 16.4% }
+#reputation .rp-ring-me { left: 3.2%; top: 37.5%; width: 93.4%; height: 34.9% }
+#reputation .rp-tag { position: absolute; right: 4.6%; top: 26.3%; display: flex; align-items: center; gap: 8px; padding: 6px 18px; background: #C4501A; border-radius: 999px; font-size: 26px; font-weight: 700; line-height: 1.3; color: #FAFBFF }
+#reputation .rp-tag-ic { width: 28px; height: 28px }
 
 
 /* ── 03-services ── */
@@ -1971,86 +2054,3 @@ section {
 @keyframes web-draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
 #web.is-active .wb-area { animation: a-fade .8s ease 2200ms both }
 #web.is-active .wb-end { transform-box: fill-box; transform-origin: center; animation: a-pop .4s var(--ease-back) 2600ms both }
-
-
-/* ── 16-reputation ── */
-/* 16 外部からの評価：比較サイトの実際の画面（撮った画像）を、ブラウザの枠に入れて横いっぱいに見せる。掲載の箇所を青い枠で囲む */
-#reputation .rp-body { margin-top: 20px }
-#reputation .rp-main { box-sizing: border-box; padding: 18px 32px 14px }
-
-/* ブラウザの枠 */
-#reputation .rp-win { margin-top: 12px; border: 2px solid #D5DEF5; border-radius: 10px; overflow: hidden; background: #FFFFFF }
-#reputation .rp-url { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; background: #EEF3FE; border-bottom: 2px solid #D5DEF5 }
-#reputation .rp-url i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #C9D4F2 }
-#reputation .rp-url span { margin-left: 10px; font-family: 'Inter', sans-serif; font-size: 24px; line-height: 1; color: #5A6178; white-space: nowrap }
-/* 画面は事例の行までを切り出した画像（beatribes-top.webp） */
-#reputation .rp-shot { position: relative }
-#reputation .rp-win img { display: block; width: 100%; height: auto }
-
-/* 掲載の箇所を囲む枠と、1番目の札（位置は画像に対する割合） */
-#reputation .rp-ring { position: absolute; box-sizing: border-box; border: 4px solid #164EEC; border-radius: 12px; box-shadow: 0 0 0 4px rgba(22, 78, 236, .16) }
-#reputation .rp-ring-count { left: 0.4%; top: 14.5%; width: 11.6%; height: 16.4% }
-#reputation .rp-ring-me { left: 3.2%; top: 37.5%; width: 93.4%; height: 34.9% }
-#reputation .rp-tag { position: absolute; right: 4.6%; top: 26.3%; display: flex; align-items: center; gap: 8px; padding: 6px 18px; background: #C4501A; border-radius: 999px; font-size: 26px; font-weight: 700; line-height: 1.3; color: #FAFBFF }
-#reputation .rp-tag-ic { width: 28px; height: 28px }
-
-
-/* ── 17-company ── */
-/* 16 SHINJIDAIについて：左に会社概要の表、中に 一貫対応と費用の考え方、右にご相談の流れ。最後に CONTACT の帯 */
-#company .co-body { margin-top: 26px; display: grid; grid-template-columns: 630px 540px 1fr; gap: 32px; height: 558px }
-#company .co-h { font-size: 28px; font-weight: 700; line-height: 1.4; color: #141B3A }
-
-/* ── 会社概要の表 ── */
-#company .co-prof { box-sizing: border-box; padding: 6px 28px; justify-content: center }
-#company .co-row { display: grid; grid-template-columns: 186px 1fr; align-items: start; padding: 7px 0; border-bottom: 2px solid #E4EBFD }
-#company .co-row:last-child { border-bottom: 0 }
-#company .co-key { font-size: 24px; font-weight: 700; line-height: 39px; color: #7A8095 }
-#company .co-val { font-size: 26px; line-height: 1.5; color: #141B3A }
-#company .co-note { font-size: 24px; font-weight: 400; color: #444B60 }
-#company .co-em { font-weight: 700 }
-#company .co-em .a-count { font-variant-numeric: tabular-nums }
-#company .co-vals .co-val { font-weight: 700 }
-
-/* ── 中の列 ── */
-#company .co-mid { display: flex; flex-direction: column; gap: 14px }
-#company .co-one, #company .co-cost { box-sizing: border-box; padding: 20px 28px 22px }
-#company .co-one { flex: none }
-#company .co-cost { flex: 1 }
-
-/* 一貫対応：担当できる範囲の札（動かさない） */
-#company .co-roles { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px }
-#company .co-role { padding: 6px 0; background: #EEF3FE; border-radius: 6px; font-size: 24px; font-weight: 700; line-height: 1.5; color: #164EEC; text-align: center; white-space: nowrap }
-
-/* 費用の考え方：業務の中から最初の範囲を囲んで、お見積りへ */
-#company .co-text { margin-top: 6px; font-size: 26px; line-height: 1.6; color: #444B60; white-space: nowrap }
-#company .co-scope { margin-top: 14px; display: flex; align-items: center }
-#company .co-blocks { position: relative; display: flex; gap: 10px }
-#company .co-blk-wrap { position: relative; z-index: 1 }
-#company .co-blk { box-sizing: border-box; width: 48px; height: 48px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #D5DEF5; border-radius: 10px; color: #AFC3F9 }
-#company .co-blk-in { border-color: #164EEC; color: #164EEC }
-#company .co-blk-ic { width: 26px; height: 26px }
-#company .co-frame { position: absolute; left: -7px; top: -7px; width: 120px; height: 62px; box-sizing: border-box; background: #EEF3FE; border: 2px dashed #164EEC; border-radius: 14px }
-#company .co-arw { flex: none; margin: 0 16px 0 22px; width: 34px; height: 18px; background: #164EEC }
-#company .co-yen { box-sizing: border-box; width: 56px; height: 56px; display: grid; place-items: center; background: #164EEC; border-radius: 8px; color: #FAFBFF }
-#company .co-yen-ic { width: 30px; height: 30px }
-
-/* ── ご相談の流れ ── */
-#company .co-flow { box-sizing: border-box; padding: 22px 26px }
-#company .co-steps { position: relative; margin-top: 18px; display: grid; grid-template-rows: repeat(4, 78px); row-gap: 46px }
-#company .co-rail { position: absolute; left: 27px; top: 39px; width: 2px; height: 372px; background: #AFC3F9 }
-#company .co-step { position: relative; display: flex; align-items: center; gap: 18px }
-#company .co-ic { position: relative; z-index: 2; flex: none; box-sizing: border-box; width: 56px; height: 56px; display: grid; place-items: center; background: #FFFFFF; border: 2px solid #AFC3F9; border-radius: 50%; color: #164EEC }
-#company .co-ic-main { background: #164EEC; border-color: #164EEC; color: #FAFBFF }
-#company .co-ic-svg { width: 28px; height: 28px }
-#company .co-step-text { flex: 1; min-width: 0; font-size: 26px; font-weight: 700; line-height: 1.5; color: #141B3A; white-space: nowrap }
-
-/* CONTACT の帯：URL はリンク（青・下線） */
-#company .co-link { font-family: 'Inter', sans-serif; text-decoration: none }
-#company .co-link u { text-underline-offset: 4px }
-
-/* ── 動き ── */
-/* 業務の中から最初に取り組む範囲を囲む */
-#company.is-active .co-frame { animation: company-frame .5s var(--ease-back) 1.4s both }
-@keyframes company-frame { from { opacity: 0; transform: scale(1.18) } }
-#company.is-active .co-blk-in { animation: company-pick .4s ease 1.45s both }
-@keyframes company-pick { from { border-color: #D5DEF5; color: #AFC3F9 } }

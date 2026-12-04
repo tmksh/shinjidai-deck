@@ -5,19 +5,20 @@
   "pdf_name": "SHINJIDAI_会社紹介.pdf",
   "og_image": "https://tmksh.github.io/shinjidai-deck/og.png",
   "chapters": {
-    "01": "SHINJIDAIとは",
+    "01": "会社概要",
     "02": "支援内容",
     "03": "進め方",
     "04": "開発事例",
     "05": "プロダクト",
-    "06": "Web・集客",
-    "07": "会社概要"
+    "06": "Web・集客"
   },
   "slides": [
     "00-cover",
     "01-about",
+    "17-company",
     "01-team",
     "02-clients",
+    "16-reputation",
     "03-services",
     "05-safe",
     "05-design",
@@ -32,8 +33,9 @@
     "13-products",
     "14-joint",
     "14-signai",
-    "15-web",
-    "16-reputation",
-    "17-company"
-  ]
+    "15-web"
+  ],
+  "ch_map": {
+    "07": "01"
+  }
 }
