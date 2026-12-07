@@ -73,8 +73,12 @@ x-icon > svg { display: block; width: 100%; height: 100%; fill: none; stroke: cu
 html.grid-mode body, html.scroll-mode body { overflow: auto }
 html.grid-mode .ui-progress, html.scroll-mode .ui-progress { display: none }
 html.scroll-mode .ui { display: none }
-.rotate-hint { display: none }
-html.scroll-mode .rotate-hint { display: block; margin: 0; padding: 14px 16px 2px; font: 500 13px/1.5 'Noto Sans JP', sans-serif; color: #C9D7FF; text-align: center }
+/* 縦長のスマホの上の帯：使い方のひとことと PDF */
+.phone-bar { display: none }
+html.scroll-mode .phone-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 0 16px }
+.phone-hint { font: 500 13px/1.5 'Noto Sans JP', sans-serif; color: #C9D7FF }
+.phone-pdf { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #164EEC; color: #FAFBFF; font: 700 14px/1 'Inter', 'Noto Sans JP', sans-serif; cursor: pointer }
+.phone-pdf svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 
 /* ── 一覧（G）と、縦長の小さい画面（縦に並べてスクロール） ── */
 html.grid-mode .viewport, html.scroll-mode .viewport { position: relative; inset: auto; overflow: visible }
@@ -89,6 +93,19 @@ html.has-shots .viewport { display: none }
 html.has-shots .shots { display: flex; flex-direction: column; gap: 14px; padding: 12px 12px 28px }
 .shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; background: #F5F7FD }
 html.grid-mode .stage > section.is-current { outline: 10px solid #5C86FF; outline-offset: 10px }
+
+/* ── 縦長のスマホで 1 ページを大きく見る：縦に持ったままなら画像を 90° 回して画面いっぱいに置く
+   （画面の向きを固定している方でも、スマホを横に倒すだけで読める） ── */
+.reader { display: none }
+html.reader-open, html.reader-open body { overflow: hidden }
+html.reader-open .reader { display: block; position: fixed; inset: 0; z-index: 50; background: #0F1533; overscroll-behavior: contain; -webkit-user-select: none; user-select: none }
+.reader-sheet { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) }
+.reader.turned .reader-sheet { transform: translate(-50%, -50%) rotate(90deg) }
+.reader-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
+.reader-close, .reader-count { position: absolute; right: 10px; display: grid; place-items: center; color: #FAFBFF; background: rgba(20, 27, 58, .72); border-radius: 999px }
+.reader-close { top: 10px; width: 40px; height: 40px; border: 0; padding: 0; cursor: pointer }
+.reader-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round }
+.reader-count { bottom: 10px; padding: 6px 12px; font: 500 13px/1 'Inter', sans-serif; letter-spacing: .04em; font-variant-numeric: tabular-nums }
 
 /* ══════════════════ アニメーションの部品 ══════════════════
    使い方：<div class="a-rise" style="--d:2"> … --d は順番（1 つ 110ms ずつ遅れる）
@@ -170,7 +187,8 @@ html.static .stage > section { transform: none !important }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
   *, *::before, *::after { animation: none !important; transition: none !important }
   html, body { height: auto; overflow: visible; background: none }
-  .ui { display: none !important }
+  .ui, .phone-bar, .reader, .shots { display: none !important }
+  html.has-shots .viewport { display: block !important }
   .motion-only { display: none !important }
   .viewport { position: static; overflow: visible }
   .stage { position: static; transform: none !important; width: auto; height: auto }
@@ -1470,7 +1488,7 @@ section {
 
 /* ── 会社概要の表 ── */
 #company .co-prof { box-sizing: border-box; padding: 6px 28px; justify-content: center }
-#company .co-row { display: grid; grid-template-columns: 186px 1fr; align-items: start; padding: 7px 0; border-bottom: 2px solid #E4EBFD }
+#company .co-row { display: grid; grid-template-columns: 186px 1fr; align-items: start; padding: 10px 0; border-bottom: 2px solid #E4EBFD }
 #company .co-row:last-child { border-bottom: 0 }
 #company .co-key { font-size: 24px; font-weight: 700; line-height: 39px; color: #7A8095 }
 #company .co-val { font-size: 26px; line-height: 1.5; color: #141B3A }

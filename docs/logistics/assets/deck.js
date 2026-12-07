@@ -151,7 +151,7 @@
     if (io) { io.disconnect(); io = null; }
     for (const s of slides) deactivate(s);
     layout();
-    if (m === 'present') { const i = cur; cur = -1; go(i < 0 ? 0 : i, { push: false }); }
+    if (m === 'present') { const i = cur; cur = -1; for (const s of slides) s.classList.remove('is-current'); go(i < 0 ? 0 : i, { push: false }); }
     else if (m === 'grid') { slides[cur]?.scrollIntoView({ block: 'center' }); }
     else if (m === 'scroll') showShots();
   }
@@ -170,9 +170,10 @@
       shotsBox.className = 'shots';
       list.forEach((src, i) => {
         const img = document.createElement('img');
-        img.src = src; img.width = 1600; img.height = 900;
+        img.src = src; img.width = 2000; img.height = 1125;
         img.loading = i < 2 ? 'eager' : 'lazy'; img.decoding = 'async';
         img.id = 'shot-' + slides[i].id;
+        img.addEventListener('click', () => openReader(i));
         img.alt = (slides[i].querySelector('.title, .cover-title')?.textContent || '').trim() || `${i + 1}ページ`;
         shotsBox.appendChild(img);
       });
@@ -182,6 +183,67 @@
     if (h && h !== 'cover') document.getElementById('shot-' + h)?.scrollIntoView();
   }
   const wantsScroll = () => !CHECK && window.innerWidth < 760 && window.innerHeight > window.innerWidth;
+
+  /* ── 縦長のスマホで 1 ページを大きく見る（ページの画像をタップ） ──
+     縦に持ったままなら画像を 90° 回して画面いっぱいに置く。送りは、回した向きで見て左右（画面では上下）のスワイプか、端のタップ。
+     スマホを横にして画面が横長になったら閉じて、ふだんの表示でそのページを出す。 */
+  let reader = null, rIdx = 0;
+  function buildReader() {
+    reader = document.createElement('div');
+    reader.className = 'reader';
+    reader.setAttribute('role', 'dialog');
+    reader.setAttribute('aria-label', 'ページを大きく表示');
+    reader.innerHTML = '<div class="reader-sheet"><img class="reader-img" alt=""><button type="button" class="reader-close" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="reader-count"></span></div>';
+    document.body.appendChild(reader);
+    reader.querySelector('.reader-close').addEventListener('click', e => { e.stopPropagation(); closeReader(); });
+    // タップ：回した向きで見て左 3 割は前、ほかは次
+    reader.addEventListener('click', e => {
+      if (e.target.closest('button')) return;
+      const r = reader.getBoundingClientRect();
+      const f = reader.classList.contains('turned') ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+      readerGo(rIdx + (f < .3 ? -1 : 1));
+    });
+    let sx = null, sy = null, multi = false;
+    reader.addEventListener('touchstart', e => { multi = e.touches.length > 1; if (!multi) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+    // 1 本指で動かしても後ろの一覧が動かないように（2 本指の拡大は止めない）
+    reader.addEventListener('touchmove', e => { if (e.touches.length === 1 && !multi) e.preventDefault(); }, { passive: false });
+    reader.addEventListener('touchend', e => {
+      if (sx === null || multi) { sx = sy = null; return; }
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = sy = null;
+      const turned = reader.classList.contains('turned');
+      const d = turned ? dy : dx, o = turned ? dx : dy;
+      if (Math.abs(d) > 40 && Math.abs(d) > Math.abs(o) * 1.2) { e.preventDefault(); readerGo(rIdx + (d < 0 ? 1 : -1)); }
+    });
+  }
+  function fitReader() {
+    const vw = window.innerWidth, vh = window.innerHeight, turned = vh > vw;
+    const sheet = reader.querySelector('.reader-sheet');
+    reader.classList.toggle('turned', turned);
+    sheet.style.width = (turned ? vh : vw) + 'px';
+    sheet.style.height = (turned ? vw : vh) + 'px';
+  }
+  function readerGo(i) {
+    const imgs = shotsBox ? [...shotsBox.querySelectorAll('img')] : [];
+    if (!imgs.length) return;
+    rIdx = Math.max(0, Math.min(imgs.length - 1, i));
+    reader.querySelector('.reader-img').src = imgs[rIdx].src;
+    reader.querySelector('.reader-img').alt = imgs[rIdx].alt;
+    reader.querySelector('.reader-count').textContent = `${rIdx + 1} / ${imgs.length}`;
+    if (imgs[rIdx + 1]) imgs[rIdx + 1].loading = 'eager'; // 次のページを先に読んでおく
+    history.replaceState(null, '', `${location.pathname}${location.search}#${slides[rIdx].id}`);
+  }
+  function openReader(i) {
+    if (!reader) buildReader();
+    html.classList.add('reader-open');
+    fitReader();
+    readerGo(i);
+  }
+  function closeReader() {
+    if (!html.classList.contains('reader-open')) return;
+    html.classList.remove('reader-open');
+    document.getElementById('shot-' + slides[rIdx].id)?.scrollIntoView({ block: 'center' });
+  }
 
   /* ── 全画面・印刷 ── */
   function fullscreen() {
@@ -205,6 +267,12 @@
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key;
+    if (html.classList.contains('reader-open')) {
+      if (k === 'Escape') closeReader();
+      else if (['ArrowRight', 'ArrowDown', ' '].includes(k)) { e.preventDefault(); readerGo(rIdx + 1); }
+      else if (['ArrowLeft', 'ArrowUp'].includes(k)) { e.preventDefault(); readerGo(rIdx - 1); }
+      return;
+    }
     if (mode === 'grid') {
       if (k === 'Escape' || k === 'g' || k === 'G' || k === 'Enter') { e.preventDefault(); setMode('present'); }
       return;
@@ -223,6 +291,7 @@
   document.getElementById('ui-grid').addEventListener('click', () => setMode(mode === 'grid' ? 'present' : 'grid'));
   document.getElementById('ui-full').addEventListener('click', fullscreen);
   document.getElementById('ui-print').addEventListener('click', printDeck);
+  document.getElementById('phone-pdf')?.addEventListener('click', printDeck);
 
   stage.addEventListener('click', e => {
     const sec = e.target.closest('section');
@@ -248,6 +317,10 @@
   window.addEventListener('resize', () => {
     if (CHECK) return;
     markMateRoom();
+    if (reader && html.classList.contains('reader-open')) {
+      if (wantsScroll()) fitReader();
+      else { html.classList.remove('reader-open'); cur = rIdx; } // 横長になったら、ふだんの表示でこのページを出す
+    }
     if (wantsScroll() && mode === 'present') setMode('scroll');
     else if (!wantsScroll() && mode === 'scroll') setMode('present');
     else layout();

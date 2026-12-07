@@ -18,7 +18,10 @@
 <link rel="stylesheet" href="assets/deck.css">
 </head>
 <body>
-<p class="rotate-hint">画面を横向きにすると、1ページずつ大きく表示できます</p>
+<div class="phone-bar">
+  <p class="phone-hint">ページをタップすると大きく表示します</p>
+  <button type="button" class="phone-pdf" id="phone-pdf" aria-label="PDFをダウンロード"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>PDF</button>
+</div>
 <main class="viewport" id="viewport" aria-roledescription="スライド">
 <div class="stage" id="stage">
 

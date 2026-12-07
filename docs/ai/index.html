@@ -16,12 +16,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/deck.css?v=96b6139d">
+<link rel="stylesheet" href="assets/deck.css?v=7bce9b77">
 </head>
 <body>
-<p class="rotate-hint">画面を横向きにすると、1ページずつ大きく表示できます</p>
+<div class="phone-bar">
+  <p class="phone-hint">ページをタップすると大きく表示します</p>
+  <button type="button" class="phone-pdf" id="phone-pdf" aria-label="PDFをダウンロード"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>PDF</button>
+</div>
 <main class="viewport" id="viewport" aria-roledescription="スライド">
-<div class="stage" id="stage" data-shots="[&quot;shots/01.webp?v=0aacf1f6&quot;, &quot;shots/02.webp?v=03461143&quot;, &quot;shots/03.webp?v=b4e392c0&quot;, &quot;shots/04.webp?v=5e8ecc17&quot;, &quot;shots/05.webp?v=72c668e8&quot;, &quot;shots/06.webp?v=d81764d2&quot;, &quot;shots/07.webp?v=2c2139a6&quot;, &quot;shots/08.webp?v=68e47eb6&quot;, &quot;shots/09.webp?v=05df70e2&quot;, &quot;shots/10.webp?v=3f44e6a7&quot;]">
+<div class="stage" id="stage" data-shots="[&quot;shots/01.webp?v=5e982f14&quot;, &quot;shots/02.webp?v=eebc063d&quot;, &quot;shots/03.webp?v=751f55cf&quot;, &quot;shots/04.webp?v=b0c99c91&quot;, &quot;shots/05.webp?v=a2cf0d06&quot;, &quot;shots/06.webp?v=efced28e&quot;, &quot;shots/07.webp?v=d6b1aafa&quot;, &quot;shots/08.webp?v=f2badaca&quot;, &quot;shots/09.webp?v=694cddd7&quot;, &quot;shots/10.webp?v=715f6d88&quot;]">
 
 <section id="cover" class="slide cover">
 <svg class="cover-art cv-art a-blur" style="--at:150;--dur:1s" width="760" height="824" viewBox="0 0 760 824" role="img" aria-label="SHINJIDAIくんが、売上のグラフ・メール・資料・AIの吹き出しに囲まれて手を振っている図">
@@ -983,9 +986,8 @@
     <div class="co-row a-rise" style="--at:540"><p class="co-key">取締役副社長</p><p class="co-val">村上 佳汰</p></div>
     <div class="co-row a-rise" style="--at:600"><p class="co-key">最高技術責任者</p><p class="co-val">藤原 寿暉斗</p></div>
     <div class="co-row a-rise" style="--at:660"><p class="co-key">資本金</p><p class="co-val">1,000万円</p></div>
-    <div class="co-row a-rise" style="--at:720"><p class="co-key">従業員数</p><p class="co-val">18名<span class="co-note">（業務委託・契約社員含む）</span></p></div>
-    <div class="co-row a-rise" style="--at:780"><p class="co-key">支援実績</p><p class="co-val"><b class="co-em">400件以上</b>のプロジェクト</p></div>
-    <div class="co-row a-rise" style="--at:840"><p class="co-key">拠点</p><div class="co-vals"><p class="co-val">島根支店<span class="co-note">（島根県松江市）</span></p><p class="co-val">池尻営業所<span class="co-note">（東京都世田谷区）</span></p></div></div>
+    <div class="co-row a-rise" style="--at:720"><p class="co-key">支援実績</p><p class="co-val"><b class="co-em">400件以上</b>のプロジェクト</p></div>
+    <div class="co-row a-rise" style="--at:780"><p class="co-key">拠点</p><div class="co-vals"><p class="co-val">島根支店<span class="co-note">（島根県松江市）</span></p><p class="co-val">池尻営業所<span class="co-note">（東京都世田谷区）</span></p></div></div>
   </div>
   <div class="co-mid">
     <div class="card co-one a-rise" style="--at:400">
@@ -1047,6 +1049,6 @@
   </div>
 </div>
 
-<script src="assets/deck.js?v=b74d70c2"></script>
+<script src="assets/deck.js?v=ee5288e3"></script>
 </body>
 </html>

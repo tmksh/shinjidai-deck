@@ -4,7 +4,7 @@
 
 /* ── 会社概要の表 ── */
 #company .co-prof { box-sizing: border-box; padding: 6px 28px; justify-content: center }
-#company .co-row { display: grid; grid-template-columns: 186px 1fr; align-items: start; padding: 7px 0; border-bottom: 2px solid #E4EBFD }
+#company .co-row { display: grid; grid-template-columns: 186px 1fr; align-items: start; padding: 10px 0; border-bottom: 2px solid #E4EBFD }
 #company .co-row:last-child { border-bottom: 0 }
 #company .co-key { font-size: 24px; font-weight: 700; line-height: 39px; color: #7A8095 }
 #company .co-val { font-size: 26px; line-height: 1.5; color: #141B3A }

@@ -38,10 +38,10 @@ def find_chrome():
     sys.exit('Chrome が見つかりません（CHROME_PATH で指定できます）')
 
 
-def run_chrome(args, budget=8000, timeout=90):
+def run_chrome(args, budget=8000, timeout=90, scale=1):
     prof = tempfile.mkdtemp(prefix='deck-chrome-')
     cmd = [find_chrome(), '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run',
-           '--no-default-browser-check', '--force-device-scale-factor=1', f'--user-data-dir={prof}',
+           '--no-default-browser-check', f'--force-device-scale-factor={scale}', f'--user-data-dir={prof}',
            f'--virtual-time-budget={budget}'] + args
     try:
         return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
@@ -135,11 +135,12 @@ def release_one(dfile, out):
     og = os.path.join(out, 'og.png')
     run_chrome(['--window-size=1200,675', f'--screenshot={og}', f'file://{path}?static&shot#cover'], budget=6000)
     print(f'og: {og}' if os.path.exists(og) else 'og.png を書き出せませんでした')
-    # 縦長のスマホで並べる各ページの画像（動きのない、出きった姿）
+    # 縦長のスマホで並べる各ページの画像（動きのない、出きった姿）。
+    # タップして画面いっぱいに大きくしても文字がにじまないよう、2000×1125 で書き出す（1600×900 の窓を 1.25 倍）
     os.makedirs(sdir, exist_ok=True)
     for i, sid in enumerate(ids_in(path)):
         img = os.path.join(sdir, f'{i + 1:02d}.webp')
-        run_chrome(['--window-size=1600,900', f'--screenshot={img}', f'file://{path}?static&shot#{sid}'], budget=6000)
+        run_chrome(['--window-size=1600,900', f'--screenshot={img}', f'file://{path}?static&shot#{sid}'], budget=6000, scale=1.25)
         if not os.path.exists(img):
             print(f'ページの画像を書き出せませんでした: {sid}')
     print(f'shots: {sdir}（{len(os.listdir(sdir))} 枚）')
